@@ -5,9 +5,13 @@ permissions:
   contents: write
 jobs:
   ipa:
-    runs-on: macos-latest
+    runs-on: ${{ inputs.runner || 'macos-latest' }}
     timeout-minutes: 40
     steps:
+      - name: Самый новый Xcode
+        run: |
+          X=$(ls -d /Applications/Xcode_26*.app | grep -vi beta | sort -V | tail -1)
+          [ -n "$X" ] && sudo xcode-select -s "$X"; xcodebuild -version
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
