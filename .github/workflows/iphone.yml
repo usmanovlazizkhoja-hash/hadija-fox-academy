@@ -11,7 +11,7 @@ permissions:
 jobs:
   ipa:
     runs-on: ${{ inputs.runner || 'macos-latest' }}
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - name: Самый новый Xcode
         run: |
@@ -37,16 +37,23 @@ jobs:
           set -o pipefail
           cd ios/App
           xcodebuild -project App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/sim" CODE_SIGNING_ALLOWED=NO build | tail -20
-          ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;print([d['udid'] for r,l in json.load(sys.stdin)['devices'].items() if 'iOS' in r for d in l if d['name'].startswith('iPhone')][-1])")
+          ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;print([d['udid'] for r,l in json.load(sys.stdin)['devices'].items() if 'iOS' in r for d in l if d['name'].startswith('iPhone 1') and 'Pro' in d['name']][-1])")
           xcrun simctl boot "$ID" && xcrun simctl bootstatus "$ID" -b
           xcrun simctl install "$ID" "$RUNNER_TEMP/sim/Build/Products/Debug-iphonesimulator/App.app"
           xcrun simctl launch "$ID" uz.hadija.app
-          sleep 8 && xcrun simctl io "$ID" screenshot "$RUNNER_TEMP/out/start-1.png"
-          sleep 25 && xcrun simctl io "$ID" screenshot "$RUNNER_TEMP/out/start-2.png"
+          # медленный Mac рисует первый экран не сразу: ждём настоящую картинку до 7 минут
+          for n in $(seq 1 28); do
+            sleep 15; xcrun simctl io "$ID" screenshot "$RUNNER_TEMP/out/start-1.png" >/dev/null 2>&1 || continue
+            Z=$(stat -f%z "$RUNNER_TEMP/out/start-1.png"); echo "снимок $n: $Z"; [ "$Z" -gt 250000 ] && break
+          done
+          sleep 20 && xcrun simctl io "$ID" screenshot "$RUNNER_TEMP/out/start-2.png"
+          xcrun simctl spawn "$ID" log show --last 10m --style compact --predicate 'process == "App" AND (subsystem CONTAINS "WebKit" OR eventMessage CONTAINS "JS" OR eventMessage CONTAINS "⚡")' | tail -60 || true
           xcrun simctl spawn "$ID" launchctl list | grep uz.hadija.app
       - name: Сохранить
+        if: always()
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.runner == 'macos-latest' && 'iphone-build' || 'iphone-build-intel' }}
         run: |
-          gh release delete iphone-build --cleanup-tag -y -R "$GITHUB_REPOSITORY" || true
-          gh release create iphone-build "$RUNNER_TEMP"/out/* -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "iPhone" --notes "Без подписи, для Sideloadly"
+          gh release delete "$TAG" --cleanup-tag -y -R "$GITHUB_REPOSITORY" || true
+          gh release create "$TAG" "$RUNNER_TEMP"/out/* -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "iPhone" --notes "Без подписи, для Sideloadly"
