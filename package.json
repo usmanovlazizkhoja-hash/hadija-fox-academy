@@ -1,0 +1,20 @@
+{
+  "name": "hadija",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Hadija — учёба для 1–4 класса: математика и английский",
+  "scripts": {
+    "sync": "cap sync",
+    "android": "cap open android",
+    "ios": "cap open ios"
+  },
+  "dependencies": {
+    "@capacitor-community/speech-recognition": "^8.0.0",
+    "@capacitor-community/text-to-speech": "^8.0.2",
+    "@capacitor/android": "^8.7.1",
+    "@capacitor/cli": "^8.7.1",
+    "@capacitor/core": "^8.7.1",
+    "@capacitor/ios": "^8.7.1",
+    "@capacitor/preferences": "^8.0.2"
+  }
+}

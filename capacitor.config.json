@@ -1,0 +1,12 @@
+{
+  "appId": "uz.hadija.app",
+  "appName": "Fox and Hadija Academy",
+  "webDir": "www",
+  "backgroundColor": "#efe8ff",
+  "android": {
+    "allowMixedContent": false
+  },
+  "ios": {
+    "contentInset": "never"
+  }
+}

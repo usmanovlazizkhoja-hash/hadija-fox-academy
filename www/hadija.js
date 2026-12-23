@@ -1,0 +1,100 @@
+/* Hadija: общий модуль для всех предметов — язык, имя, бесплатная часть, родительская защита */
+(function(){
+var S = {lang:"ru", name:"", full:false, grade:1, started:false};
+try { var v = JSON.parse(localStorage.getItem("hadija") || "null"); if (v) for (var k in S) if (v[k] != null) S[k] = v[k]; } catch(e){}
+function save(){ try { localStorage.setItem("hadija", JSON.stringify(S)); } catch(e){} }
+var TX = {
+ ru:{home:"Домой", lockT:"Это остров полной версии", lockP:"Первые острова бесплатны. Чтобы открыть все острова, попроси взрослого.", ask:"Позвать взрослого", close:"Закрыть",
+     gateT:"Только для взрослых", gateP:"Чтобы продолжить, напишите ответ цифрами:", wrong:"Неверно, попробуйте ещё раз",
+     fullT:"Fox and Hadija Academy — полная версия", fullP:"Все острова по всем предметам, новые задания каждый день, без рекламы.", m:"$2.99 в месяц", y:"$14.99 в год", best:"выгодно",
+     soon:"Оплата заработает, когда приложение появится в App Store и Google Play.", restore:"Восстановить покупки", test:"Тест: открыть всё", testOff:"Тест: вернуть бесплатную версию", ok:"Готово! Всё открыто."},
+ uz:{home:"Bosh sahifa", lockT:"Bu orol to‘liq versiyada", lockP:"Birinchi orollar bepul. Hamma orollarni ochish uchun kattalardan so‘ra.", ask:"Kattalarni chaqirish", close:"Yopish",
+     gateT:"Faqat kattalar uchun", gateP:"Davom etish uchun javobni raqamlarda yozing:", wrong:"Noto‘g‘ri, yana urinib ko‘ring",
+     fullT:"Fox and Hadija Academy — to‘liq versiya", fullP:"Barcha fanlar bo‘yicha hamma orollar, har kuni yangi topshiriqlar, reklamasiz.", m:"oyiga $2.99", y:"yiliga $14.99", best:"foydali",
+     soon:"To‘lov ilova App Store va Google Play’da chiqqanda ishlaydi.", restore:"Xaridlarni tiklash", test:"Test: hammasini ochish", testOff:"Test: bepul versiyaga qaytish", ok:"Tayyor! Hammasi ochildi."},
+ en:{home:"Home", lockT:"This island is in the full version", lockP:"The first islands are free. Ask a grown-up to open all islands.", ask:"Ask a grown-up", close:"Close",
+     gateT:"Grown-ups only", gateP:"To continue, type the answer in digits:", wrong:"Not right, try again",
+     fullT:"Fox and Hadija Academy — full version", fullP:"All islands in every subject, new tasks every day, no ads.", m:"$2.99 a month", y:"$14.99 a year", best:"best value",
+     soon:"Payment will work once the app is in the App Store and Google Play.", restore:"Restore purchases", test:"Test: unlock all", testOff:"Test: back to free version", ok:"Done! Everything is open."}
+};
+var NUMW = {ru:["","один","два","три","четыре","пять","шесть","семь","восемь","девять"], uz:["","bir","ikki","uch","to‘rt","besh","olti","yetti","sakkiz","to‘qqiz"], en:["","one","two","three","four","five","six","seven","eight","nine"]};
+var OP = {ru:"умножить на", uz:"ko‘paytirilsin", en:"times"};
+function t(k){ return (TX[S.lang] || TX.ru)[k]; }
+var css = document.createElement("style");
+css.textContent = '.hj-home{position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;border:0;border-radius:999px;padding:9px 14px;font:700 14px system-ui;color:#fff;background:#7b4fd6;box-shadow:0 4px 14px rgba(70,30,140,.3)}' +
+ '.hj-ov{position:fixed;inset:0;z-index:100;background:rgba(30,20,60,.55);display:flex;align-items:center;justify-content:center;padding:18px}' +
+ '.hj-box{background:#fff;border-radius:24px;max-width:380px;width:100%;padding:22px;font:16px/1.4 system-ui;color:#2b2350;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.25)}' +
+ '.hj-box h3{margin:6px 0 8px;font-size:21px}.hj-box p{margin:0 0 14px;color:#5d567a}.hj-big{font-size:46px}' +
+ '.hj-b{display:block;width:100%;border:0;border-radius:14px;padding:13px;margin:8px 0;font:700 16px system-ui;cursor:pointer}' +
+ '.hj-p{background:#7b4fd6;color:#fff}.hj-s{background:#efe9fb;color:#5b3bb0}.hj-g{background:transparent;color:#8a84a3;font-weight:600}' +
+ '.hj-plan{display:flex;justify-content:space-between;align-items:center;border:2px solid #e3dbf7;border-radius:14px;padding:12px 14px;margin:8px 0;font-weight:700}.hj-plan em{font-style:normal;font-size:12px;background:#ffcf3f;color:#5a3d00;border-radius:999px;padding:2px 8px}' +
+ '.hj-in{width:100%;box-sizing:border-box;font:700 22px system-ui;text-align:center;padding:10px;border:2px solid #d9d0f2;border-radius:14px;margin-bottom:6px}' +
+ '.hj-err{color:#d33;font-size:14px;min-height:20px}.hj-note{font-size:13px;color:#8a84a3}' +
+ '.hj-pic{height:110px;display:block;margin:0 auto}.hj-wide{max-width:460px;max-height:88vh;overflow:auto;text-align:left}.hj-wide h3{text-align:center}.hj-h{font-weight:800;color:#2b2350;margin:14px 0 6px}.hj-grs{display:flex;gap:8px;align-items:center;justify-content:center;font-weight:700}.hj-gr{width:42px;height:42px;border-radius:12px;border:2px solid #d9d0f2;background:#fff;font:800 17px system-ui;color:#5b3bb0}.hj-gr.on{background:#7b4fd6;color:#fff;border-color:#7b4fd6}.hj-sub{border:2px solid #eee8fb;border-radius:16px;padding:10px 12px;margin:8px 0}.hj-sub summary{list-style:none;display:grid;grid-template-columns:1fr auto;gap:4px 8px;cursor:pointer}.hj-sub summary span{font-size:13px;color:#6d6690}.hj-bar{grid-column:1/-1;height:8px;border-radius:99px;background:#eee8fb;overflow:hidden}.hj-bar i{display:block;height:100%;background:linear-gradient(90deg,#33c49a,#7b4fd6)}.hj-row{display:grid;grid-template-columns:26px 1fr auto;gap:8px;align-items:center;padding:6px 0;border-top:1px solid #f2eefb;font-size:14px}.hj-row b{font-weight:600}.hj-dots{display:flex;gap:3px}.hj-dots i{width:10px;height:10px;border-radius:50%;background:#e6e0f5}.hj-dots i.on{background:#33c49a}' +
+ '.hj-lock{position:relative;filter:saturate(.35);opacity:.8}.hj-lock::before{content:"🔒";position:absolute;right:-4px;top:-6px;font-size:18px;z-index:3;filter:none}';
+document.head.appendChild(css);
+
+/* ---------- голос: английские слова и подсказки на языке ребёнка ---------- */
+var TAG = {en:"en-US", ru:"ru-RU", uz:"uz-UZ"}, turn = 0, uzOk = false;
+function plug(){ return window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.TextToSpeech; }
+try { if (plug()) plug().isLanguageSupported({lang:"uz-UZ"}).then(function(r){ uzOk = !!(r && r.supported); }).catch(function(){}); } catch(e){}
+var GOOD = /Samantha|Ava|Allison|Google US English|Karen|Daniel|Milena|Google русский|Katya|Yuri/i;
+var ODD = /Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Ralph|Kathy|Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley/i;
+function voiceFor(lang){
+  var all = []; try { all = speechSynthesis.getVoices().filter(function(v){ return v.lang.replace("_", "-").toLowerCase().indexOf(lang) === 0; }); } catch(e){}
+  function rank(v){ return (GOOD.test(v.name) ? 0 : ODD.test(v.name) ? 9 : 3) + (/^en.(US|GB)|^ru|^uz/i.test(v.lang) ? 0 : 2) + (v.default ? -.5 : 0); }
+  return all.sort(function(a, b){ return rank(a) - rank(b); })[0] || null;
+}
+function canSay(lang){ return plug() ? lang !== "uz" || uzOk : !!voiceFor(lang); }
+function onTalk(on){ if (window.Live) Live.talk(on); }
+/* say("cat") или say([["ru","Выбери картинку"],["en","cat"]]) — фразы идут одна за другой */
+function say(list){
+  if (!Array.isArray(list)) list = [["en", list]];
+  list = list.map(function(x){ var s = String(x[1] || ""); if (x[0] === "en") s = s.replace(/[^\x20-\x7E’']/g, " "); return [x[0], s.replace(/\s+/g, " ").trim(), x[2] || 1.05]; }).filter(function(x){ return /[A-Za-zА-Яа-яЁё0-9]/.test(x[1]); });
+  hush(); if (!list.length) return;
+  var my = turn, P = plug();
+  if (P){
+    onTalk(true);
+    list.reduce(function(p, x){ return p.then(function(){ if (my !== turn || !canSay(x[0])) return; return P.speak({text:x[1], lang:TAG[x[0]], rate:x[0] === "en" ? .85 : .95, pitch:x[2], volume:1}).catch(function(){}); }); }, Promise.resolve()).then(function(){ if (my === turn) onTalk(false); });
+    return;
+  }
+  if (!window.speechSynthesis) return;
+  try {
+    list.forEach(function(x, i){
+      var v = voiceFor(x[0]); if (!v && x[0] !== "en") return;
+      var u = new SpeechSynthesisUtterance(x[1]); u.lang = v ? v.lang : TAG[x[0]]; if (v) u.voice = v; u.rate = x[0] === "en" ? .85 : .95; u.pitch = x[2];
+      u.onstart = function(){ if (my === turn) onTalk(true); }; u.onend = u.onerror = function(){ if (my === turn && i === list.length - 1) onTalk(false); };
+      speechSynthesis.speak(u);
+    });
+  } catch(e){}
+}
+function hush(){ turn++; onTalk(false); try { var P = plug(); if (P) P.stop().catch(function(){}); else if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){} }
+/* iPhone разрешает голос только после первого касания */
+document.addEventListener("pointerdown", function un(){ document.removeEventListener("pointerdown", un, true); try { if (!plug() && window.speechSynthesis){ speechSynthesis.getVoices(); var u = new SpeechSynthesisUtterance(" "); u.volume = 0; speechSynthesis.speak(u); } } catch(e){} }, true);
+function ov(html){ var d = document.createElement("div"); d.className = "hj-ov"; d.innerHTML = '<div class="hj-box">' + html + '</div>'; d.onclick = function(e){ if (e.target === d) d.remove(); }; document.body.appendChild(d); return d; }
+/* no: если взрослый не ответил; note: пояснение, зачем нужен взрослый */
+function gate(next, no, note){
+  var a = 2 + Math.floor(Math.random() * 8), b = 2 + Math.floor(Math.random() * 8);
+  var d = ov('<div class="hj-big">🔐</div><h3>' + t("gateT") + '</h3>' + (note ? '<p class="hj-note">' + note + '</p>' : "") + '<p>' + t("gateP") + '<br><b>' + NUMW[S.lang][a] + ' ' + OP[S.lang] + ' ' + NUMW[S.lang][b] + '</b></p>' +
+    '<input class="hj-in" inputmode="numeric" autocomplete="off"><div class="hj-err"></div><button class="hj-b hj-p">OK</button><button class="hj-b hj-g">' + t("close") + '</button>');
+  var i = d.querySelector("input");
+  d.querySelector(".hj-p").onclick = function(){ if (+i.value === a * b){ d.remove(); next(); } else { d.querySelector(".hj-err").textContent = t("wrong"); i.value = ""; } };
+  d.querySelector(".hj-g").onclick = function(){ d.remove(); if (no) no(); };
+  if (no) d.onclick = null;
+}
+function full(){
+  var d = ov('<img class="hj-pic" src="img/h_joy.webp" alt=""><h3>' + t("fullT") + '</h3><p>' + t("fullP") + '</p>' +
+    '<div class="hj-plan"><span>' + t("m") + '</span></div><div class="hj-plan"><span>' + t("y") + '</span><em>' + t("best") + '</em></div>' +
+    '<p class="hj-note">' + t("soon") + '</p><button class="hj-b hj-s">' + t("restore") + '</button>' +
+    '<button class="hj-b hj-g">' + t("close") + '</button>');
+  d.querySelector(".hj-s").onclick = function(){ d.querySelector(".hj-note").textContent = t("soon"); };
+  d.querySelector(".hj-g").onclick = function(){ d.remove(); };
+}
+function paywall(){
+  var d = ov('<img class="hj-pic" src="img/h_think.webp" alt=""><h3>' + t("lockT") + '</h3><p>' + t("lockP") + '</p><button class="hj-b hj-p">' + t("ask") + '</button><button class="hj-b hj-g">' + t("close") + '</button>');
+  d.querySelector(".hj-p").onclick = function(){ d.remove(); gate(full); };
+  d.querySelector(".hj-g").onclick = function(){ d.remove(); };
+}
+window.Hadija = {S:S, save:save, t:t, gate:gate, full:full, paywall:paywall,
+  parents:function(next){ gate(next); }, say:say, hush:hush, canSay:canSay};
+})();

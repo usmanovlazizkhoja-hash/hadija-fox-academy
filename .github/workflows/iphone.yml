@@ -1,0 +1,43 @@
+name: iPhone file
+# Запускается вручную: проверка на виртуальном iPhone и файл .ipa без подписи (подписывает Sideloadly)
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  ipa:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx cap sync ios
+      - name: Файл для iPhone
+        run: |
+          set -o pipefail
+          cd ios/App
+          xcodebuild -project App.xcodeproj -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/dev" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= build | tail -40
+          cd "$RUNNER_TEMP" && mkdir -p out Payload && cp -R dev/Build/Products/Release-iphoneos/App.app Payload/
+          V=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' Payload/App.app/Info.plist)
+          zip -qry "out/Fox-and-Hadija-$V.ipa" Payload
+      - name: Запуск на виртуальном iPhone
+        run: |
+          set -o pipefail
+          cd ios/App
+          xcodebuild -project App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/sim" CODE_SIGNING_ALLOWED=NO build | tail -20
+          ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;print([d['udid'] for r,l in json.load(sys.stdin)['devices'].items() if 'iOS' in r for d in l if d['name'].startswith('iPhone')][-1])")
+          xcrun simctl boot "$ID" && xcrun simctl bootstatus "$ID" -b
+          xcrun simctl install "$ID" "$RUNNER_TEMP/sim/Build/Products/Debug-iphonesimulator/App.app"
+          xcrun simctl launch "$ID" uz.hadija.app
+          sleep 8 && xcrun simctl io "$ID" screenshot "$RUNNER_TEMP/out/start-1.png"
+          sleep 25 && xcrun simctl io "$ID" screenshot "$RUNNER_TEMP/out/start-2.png"
+          xcrun simctl spawn "$ID" launchctl list | grep uz.hadija.app
+      - name: Сохранить
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete iphone-build --cleanup-tag -y -R "$GITHUB_REPOSITORY" || true
+          gh release create iphone-build "$RUNNER_TEMP"/out/* -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "iPhone" --notes "Без подписи, для Sideloadly"
