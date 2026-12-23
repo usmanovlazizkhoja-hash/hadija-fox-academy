@@ -144,7 +144,7 @@ window.IEMock = function(A){
         each(sec, function(q, j, k){ if (k !== i) return; var ok = right(q, x.ans[j]); h += '<div class="rvq ' + (ok ? "y" : "n") + '"><p><b class="qn">' + (j + 1) + '</b>' + esc(q.q).replace("___", "…") + '</p><p>' + (ok ? "✅ " + esc(shown(q, x.ans[j])) : "❌ " + U("you") + ": " + esc(shown(q, x.ans[j])) + '<br><b>' + U("right") + ": " + esc(correct(q)) + '</b>') + '</p>' + (q.e ? '<small>“' + esc(q.e) + '”</small>' : "") + '</div>'; });
       });
     } else {
-      h += '<div class="card"><p>' + U("noband") + '</p><b>' + U("crit") + '</b><ul class="crl">' + CR[sec][A.LANG()].map(function(c){ return '<li>' + c + '</li>'; }).join("") + '</ul></div>';
+      h += '<div class="card"><p>' + U("noband") + '</p><b>' + U("crit") + '</b><ul class="crl">' + (CR[sec][A.LANG()] || CR[sec].ru).map(function(c){ return '<li>' + c + '</li>'; }).join("") + '</ul></div>';
       if (sec === "W") M.W.forEach(function(T, i){ h += '<h3 class="mkt">' + T.t + '</h3><div class="card smp"><b>' + U("mine") + ' · ' + wc(x.ans[i]) + ' ' + U("words") + '</b><p>' + (esc(x.ans[i] || "") || U("none")) + '</p></div><div class="card smp"><b>' + U("sample") + '</b><p>' + esc(T.m) + '</p></div>'; });
       else x.said.forEach(function(s, k){ var q = M.S[s[0]]; h += '<h3 class="mkt">' + esc(q.q) + '</h3>' + IE.clip(clips[k]) + (MKan ? MKan(s[1], s[2], s[3]) : '<div class="card smp"><p>' + (esc(s[1]) || U("none")) + '</p></div>') + IE.sample(q); });
     }

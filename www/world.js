@@ -16,7 +16,7 @@ var TX = {
      okE:"Answer right in English", okM:"Solve maths tasks", lesson:"Finish a lesson", perf:"Get 3 stars in a lesson", fresh:"Finish a new lesson", rev:"Practise your words", loot:"Gift: {n} 🪙",
      pT:"For parents", age:"Child’s grade", less:"lessons done", words:"words known", right:"answers right", days:"days in a row", hard:"Words to practise", none:"None yet: every word is going well.", snd:"Sounds and voice", mus:"Music", reset:"Reset progress", sure:"Press again to erase all progress", priv:"The name and progress stay on this device and are not sent to us. If you answer aloud in IELTS Speaking, an Apple or Google service turns speech into text, and the voice may go to their servers.", tip:"Progress by island", lv:"level"}
 };
-function N(k){ return (TX[A.LANG()] || TX.ru)[k]; }
+function N(k){ return I18.deep((TX[A.LANG()] || TX.ru)[k]); }
 function li(){ return {ru:0, uz:1, en:2}[A.LANG()] || 0; }
 
 /* ---------- Мой мир ---------- */
@@ -37,10 +37,10 @@ function world(){
   S.world = S.world || {}; var t = Live.hour();
   A.screen("world", A.top(A.T("world"), "home") + '<div class="tabs"><button data-t="g" class="' + (tab === "g" ? "on" : "") + '">🌳 ' + N("yard") + '</button><button data-t="r" class="' + (tab === "r" ? "on" : "") + '">🏠 ' + N("room") + '</button></div>' +
     '<div class="scene wide t-' + t + '" id="wsc">' + (tab === "g" ? Live.backdrop(t, true) + Live.pup("hd") + Live.pup("fh") : room(t) + Live.pup("hd") + Live.pup("fx")) +
-    IT.filter(function(x){ return x[6] === tab && S.world[x[0]]; }).map(function(x){ var p = S.world[x[0]]; return '<button class="thing" data-id="' + x[0] + '" aria-label="' + x[8][li()] + '" style="left:' + p.x + '%;top:' + p.y + '%;font-size:' + x[3] + 'px;z-index:' + Math.round(p.y) + '"><span>' + x[1] + '</span></button>'; }).join("") + '</div>' +
+    IT.filter(function(x){ return x[6] === tab && S.world[x[0]]; }).map(function(x){ var p = S.world[x[0]]; return '<button class="thing" data-id="' + x[0] + '" aria-label="' + x[8][li()] + '" style="left:' + p.x + '%;top:' + p.y + '%;font-size:' + x[3] + 'px;z-index:' + Math.round(p.y) + '"><span>' + x[1] + '</span></button>'; }).join("") + Pets.things() + '</div>' +
     '<p class="sub">' + N("drag") + '</p><div class="shoph"><b>' + N("shop") + '</b><span class="pill">🪙 ' + S.coins + '</span></div><div class="shop">' +
-    IT.filter(function(x){ return x[6] === tab; }).map(function(x){ var own = S.world[x[0]]; return '<button class="good1' + (own ? " own" : S.coins < x[2] ? " far" : "") + '" data-buy="' + x[0] + '"><span>' + x[1] + '</span><b>' + x[8][li()] + '</b><small>' + (own ? "✓ " + N("mine") : "🪙 " + x[2]) + '</small></button>'; }).join("") + '</div>');
-  A.wire(); A.pokes();
+    IT.filter(function(x){ return x[6] === tab; }).map(function(x){ var own = S.world[x[0]]; return '<button class="good1' + (own ? " own" : S.coins < x[2] ? " far" : "") + '" data-buy="' + x[0] + '"><span>' + x[1] + '</span><b>' + x[8][li()] + '</b><small>' + (own ? "✓ " + N("mine") : "🪙 " + x[2]) + '</small></button>'; }).join("") + '</div>' + Pets.shelf());
+  A.wire(); A.pokes(); Pets.wire(function(){ var y = scrollY; world(); window.scrollTo(0, y); });
   A.app.querySelectorAll("[data-t]").forEach(function(b){ b.onclick = function(){ if (tab === b.dataset.t) return; tab = b.dataset.t; Live.sfx("tap"); world(); }; });
   A.app.querySelectorAll("[data-buy]").forEach(function(b){ b.onclick = function(){ buy(b.dataset.buy); }; });
   A.app.querySelectorAll(".thing").forEach(drag);
@@ -56,16 +56,17 @@ function buy(id){
 }
 function wiggle(el, x){ if (!el) return; var s = el.firstChild; s.className = ""; void s.offsetWidth; s.className = "m-" + x[7] + " once"; Live.sfx("pop"); Live.burstAt(el, ["💛","✨"], 7, 70); setTimeout(function(){ s.className = ""; }, 1700); }
 function drag(el){
-  var st = null, x = it(el.dataset.id), box = document.getElementById("wsc");
-  el.onpointerdown = function(e){ st = {x:e.clientX, y:e.clientY, l:S.world[x[0]].x, t:S.world[x[0]].y, mv:false}; try { el.setPointerCapture(e.pointerId); } catch(_){} };
+  var st = null, id = el.dataset.id, pt = Pets.has(id), x = it(id), P = pt ? Pets.pos(id) : S.world[id], box = document.getElementById("wsc");
+  el.onpointerdown = function(e){ st = {x:e.clientX, y:e.clientY, l:P.x, t:P.y, mv:false}; try { el.setPointerCapture(e.pointerId); } catch(_){} };
   el.onpointermove = function(e){
     if (!st) return; var dx = e.clientX - st.x, dy = e.clientY - st.y; if (!st.mv && Math.abs(dx) + Math.abs(dy) < 7) return;
     if (!st.mv){ st.mv = true; el.classList.add("held"); }
-    var r = box.getBoundingClientRect(), p = S.world[x[0]]; p.x = Math.max(4, Math.min(96, st.l + dx / r.width * 100)); p.y = Math.max(16, Math.min(99, st.t + dy / r.height * 100));
+    var r = box.getBoundingClientRect(), p = P; p.x = Math.max(4, Math.min(96, st.l + dx / r.width * 100)); p.y = Math.max(16, Math.min(99, st.t + dy / r.height * 100));
     el.style.left = p.x + "%"; el.style.top = p.y + "%"; el.style.zIndex = Math.round(p.y);
   };
-  el.onpointerup = el.onpointercancel = function(e){ if (!st) return; var m = st.mv; st = null; el.classList.remove("held"); if (m){ A.save(); Live.sfx("tap"); } else if (e.type === "pointerup") wiggle(el, x); };
-  el.onclick = function(e){ if (!e.detail) wiggle(el, x); };
+  el.onpointerup = el.onpointercancel = function(e){ if (!st) return; var m = st.mv; st = null; el.classList.remove("held"); if (m){ A.save(); Live.sfx("tap"); } else if (e.type === "pointerup") poke(); };
+  function poke(){ if (pt) Pets.squeeze(el, id); else wiggle(el, x); }
+  el.onclick = function(e){ if (!e.detail) poke(); };
 }
 
 /* ---------- Достижения ---------- */
@@ -157,12 +158,13 @@ function parents(){
   A.screen("par", A.top(N("pT"), "home") + '<div class="stats">' + [[nl, "less"], [nWords(), "words"], [tot ? Math.round(st.ok / tot * 100) + "%" : "–", "right"], [streak(), "days"]].map(function(x){ return '<div class="card c"><b class="big">' + x[0] + '</b><small>' + N(x[1]) + '</small></div>'; }).join("") + '</div>' +
     '<div class="card"><b>' + N("tip") + '</b><p class="ph">' + A.T("eng") + '</p>' + rows(E) + '<p class="ph">' + A.T("math") + '</p>' + rows(M) + ["ALG", "GEO", "MENT", "LOGIC", "CHESS"].map(function(k){ return '<p class="ph">' + A.M("S")[{ALG:"alg", GEO:"geo", MENT:"ment", LOGIC:"logic", CHESS:"chess"}[k]][0] + '</p>' + rows(window[k]); }).join("") + '<p class="ph">' + A.M("S").oly[0] + '</p>' + ["OLA", "OLG", "OLY", "OLE", "OLR", "OLU"].map(function(k){ return sum(A.M("olN")[k.toLowerCase()], window[k]); }).join("") + '<p class="ph">IELTS</p>' + [["5", "IELTS"], ["6", "IE6"], ["7", "IE7"], ["7,5+", "IE8"]].map(function(x){ return sum(x[0], window[x[1]]); }).join("") + '</div>' +
     '<div class="card"><b>' + N("hard") + '</b><p class="rw">' + (S.review.length ? S.review.slice(-24).map(function(w){ return '<span>' + A.esc(w) + '</span>'; }).join("") : N("none")) + '</p></div>' +
-    '<div class="card"><b>' + N("age") + '</b>' + A.clsGrid(typeof S.cls === "number" ? S.cls : -1) +
+    '<button class="opt lngb" id="lng">🌐 <span>' + A.T("lang") + '</span><b>' + A.langName() + '</b></button><div class="card"><b>' + N("age") + '</b>' + A.clsGrid(typeof S.cls === "number" ? S.cls : -1) +
     [["snd", S.snd], ["mus", S.mus]].map(function(x){ return '<button class="tog' + (x[1] ? " on" : "") + '" role="switch" aria-checked="' + !!x[1] + '" data-s="' + x[0] + '">' + N(x[0]) + '<i></i></button>'; }).join("") + '</div>' +
     '<p class="sub">' + N("priv") + '</p><button class="link red" id="rs">' + N("reset") + '</button>');
   A.wire();
   A.app.querySelectorAll("[data-c]").forEach(function(b){ b.onclick = function(){ A.setCls(+b.dataset.c); A.save(); var y = scrollY; parents(); window.scrollTo(0, y); }; });
   A.app.querySelectorAll("[data-s]").forEach(function(b){ b.onclick = function(){ var k = b.dataset.s; S[k] = !S[k]; A.save(); b.classList.toggle("on", S[k]); b.setAttribute("aria-checked", S[k]); if (S[k]) Live.sfx("pop"); }; });
+  document.getElementById("lng").onclick = function(){ A.langScr("par"); };
   var sure = false; document.getElementById("rs").onclick = function(){
     if (!sure){ sure = true; this.textContent = N("sure"); return; }
     ["done","words","mlv","world","ach","streak","day","stat"].forEach(function(k){ S[k] = {}; }); S.day = null; S.streak = null; S.stat = null; S.mk = {}; S.mks = {}; S.review = []; S.stars = S.coins = S.best = S.chests = 0; A.save(); A.home();

@@ -11,7 +11,7 @@
 	<key>NSSpeechRecognitionUsageDescription</key>
 	<string>Распознавание речи печатает на экране то, что вы говорите по-английски.</string>
 	<key>CFBundleDisplayName</key>
-        <string>Fox &amp; Hadija</string>
+        <string>Hadija &amp; Fox</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>

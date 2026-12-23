@@ -9,6 +9,12 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Hadija & Fox">
 <script src="hadija.js"></script>
+<script src="i18n.js"></script>
+<script src="dict1.js"></script>
+<script src="dict2.js"></script>
+<script src="dict3.js"></script>
+<script src="dict4.js"></script>
+<script src="dict5.js"></script>
 <script src="live.js"></script>
 <script src="data.js"></script>
 <script src="more.js"></script>
@@ -46,6 +52,8 @@
 <script src="mock9.js"></script>
 <script src="mock10.js"></script>
 <script src="mock.js"></script>
+<script src="store.js"></script>
+<script src="pets.js"></script>
 <script src="world.js"></script>
 <style>
 :root{--ink:#24305e;--mut:#6a7396;--pur:#7b4fd6;--yel1:#ffd84a;--yel2:#ffb21e;--card:#fff;--ok:#2fbf71;--bad:#f0566a}
@@ -85,7 +93,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .opt .ck{margin-left:auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;background:#e3e8f5}
 .opt.on{border-color:var(--pur);background:#f2ecff}.opt.on .ck{background:var(--pur)}
 .flag{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:900;color:#fff}
-.f-uz{background:linear-gradient(180deg,#1eb5e8 33%,#fff 33% 66%,#21a454 66%);color:#24305e}.f-ru{background:linear-gradient(180deg,#fff 33%,#2a5bd7 33% 66%,#e2343f 66%);color:#24305e}.f-en{background:#24305e}
+.f-uz{background:linear-gradient(180deg,#1eb5e8 33%,#fff 33% 66%,#21a454 66%);color:#24305e}.f-ru{background:linear-gradient(180deg,#fff 33%,#2a5bd7 33% 66%,#e2343f 66%);color:#24305e}.f-en{background:#24305e}.f-tg{background:linear-gradient(180deg,#d8232f 30%,#fff 30% 70%,#0b7a35 70%)}.f-tg{color:#24305e}.f-kk{background:#1fb3cf;color:#ffe04a}
 .face{font-size:34px}
 .bar{display:flex;align-items:center;gap:10px;margin-bottom:6px}
 .bar h2{flex:1;text-align:center}.bar .sp{width:44px}
@@ -247,6 +255,24 @@ input#nm:focus{border-color:var(--pur)}
 .mapbtn span{font-size:30px}.mapbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #d7e3f5}
 .pill.out{font-size:12px;padding:9px 10px;color:var(--mut)}
 .me small{white-space:nowrap}.me{min-width:0}.me b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:110px}
+.sub.sm{font-size:13px;margin:4px 0 8px}
+.lngb span:not(.flag){font-size:15px}.lngb b{margin-left:auto}
+.langs #lng{background:#fff;padding:8px 16px;font-size:14px}
+.hnt em,.hq{font-style:normal;background:#ffd84a;color:#4a2a00;border-radius:99px;padding:1px 8px;margin-left:4px;font-weight:900}
+.mbox h3{margin:6px 0}.mbox p{margin:6px 0;font-weight:700}
+.petsh{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.petc{display:flex;flex-direction:column;align-items:center;border:3px solid #ffd84a;border-radius:22px;background:linear-gradient(180deg,#fffdf0,#fff);padding:8px 4px;box-shadow:0 6px 16px rgba(40,80,160,.12)}
+.petc svg{width:78px;height:78px}.petc b{font-size:15px}.petc small{font-weight:800;color:var(--pur)}.petc.own{border-color:var(--ok)}.petc.own small{color:var(--ok)}
+.petw{width:84px}.petw svg,.petb svg{display:block;width:100%;transform-origin:50% 95%;animation:petbr 3.4s ease-in-out infinite}
+.petb{display:block;width:170px;margin:0 auto;border:0;background:none;touch-action:manipulation}.petm .mbox{max-height:92vh;overflow:auto;width:100%}.petm small{color:var(--mut)}
+.petp{display:inline-block;background:#fff7d6;border-radius:99px;padding:6px 14px}.petl{text-align:left;font-size:14px;font-weight:700;padding-left:20px;margin:8px 0}.petl li{margin:6px 0}
+@keyframes petbr{50%{transform:scale(1.03,.97)}}
+.sq-squ{animation:petsq 1.9s cubic-bezier(.2,.7,.3,1)!important}.sq-fur{animation:petfu .9s ease!important}
+@keyframes petsq{0%{transform:none}14%{transform:scale(1.32,.5)}26%{transform:scale(1.3,.54)}60%{transform:scale(1.12,.84)}100%{transform:none}}
+@keyframes petfu{15%{transform:rotate(-7deg)}30%{transform:rotate(7deg)}45%{transform:rotate(-6deg) scale(1.05)}60%{transform:rotate(5deg)}80%{transform:rotate(-2deg)}}
+.eye{transform-box:fill-box;transform-origin:center;animation:blk 4.2s infinite}@keyframes blk{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}
+.steam path{animation:stm 2.4s infinite}@keyframes stm{0%{opacity:0;transform:translateY(4px)}50%{opacity:1}100%{opacity:0;transform:translateY(-5px)}}
+@media (prefers-reduced-motion:reduce){.petw svg,.petb svg,.eye,.steam path{animation:none}}
 </style>
 <link rel="stylesheet" href="live.css">
 </head>

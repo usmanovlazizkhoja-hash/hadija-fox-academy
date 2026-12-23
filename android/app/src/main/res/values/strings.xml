@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Fox &amp; Hadija</string>
-    <string name="title_activity_main">Fox &amp; Hadija</string>
+    <string name="app_name">Hadija &amp; Fox</string>
+    <string name="title_activity_main">Hadija &amp; Fox</string>
     <string name="package_name">uz.hadija.app</string>
     <string name="custom_url_scheme">uz.hadija.app</string>
 </resources>

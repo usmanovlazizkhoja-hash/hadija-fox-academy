@@ -1,11 +1,13 @@
 var LANG = "ru";
+/* таджикский и казахский: задача составляется по-русски без падежей и родов, готовую фразу переводит i18n.js */
+function NEWL(){ return LANG === "tg" || LANG === "kk"; }
 /* ===== помощники ===== */
 function R(a, b){ return a + Math.floor(Math.random() * (b - a + 1)); }
 function pick(a){ return a[Math.floor(Math.random() * a.length)]; }
 function shuffle(a){ for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 function fmt(n){ var s = String(Math.abs(n)); if (s.length >= 4) s = s.replace(/\B(?=(\d{3})+(?!\d))/g, " "); return (n < 0 ? "−" : "") + s; }
 function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]; }); }
-function pl(n, f){ var a = Math.abs(n) % 100, b = a % 10; if (a > 10 && a < 20) return f[2]; if (b === 1) return f[0]; if (b >= 2 && b <= 4) return f[1]; return f[2]; }
+function pl(n, f){ if (NEWL()) return f[2]; var a = Math.abs(n) % 100, b = a % 10; if (a > 10 && a < 20) return f[2]; if (b === 1) return f[0]; if (b >= 2 && b <= 4) return f[1]; return f[2]; }
 function pn(n, f){ return fmt(n) + " " + pl(n, f); }
 function X(ru, uz, en){ return LANG === "uz" ? uz : LANG === "en" ? en : ru; }
 function enS(n, one, many){ return fmt(n) + " " + (n === 1 ? one : many); }
@@ -23,7 +25,7 @@ var NAMES = [ // ru, ru (у кого), женский, uz, en
 var RU_NAMES = NAMES.map(function(x){ return [x[0], x[2], x[1]]; }), UZ_NAMES = NAMES.map(function(x){ return x[3]; }), EN_NAMES = NAMES.map(function(x){ return [x[4], x[2]]; });
 function person(){
   var x = pick(NAMES);
-  return { n:X(x[0], x[3], x[4]), f:x[2], gen:x[1], uz:x[3], en:x[4],
+  return { n:X(x[0], x[3], x[4]), f:NEWL() ? 0 : x[2], gen:x[1], uz:x[3], en:x[4],
     v:function(m, f){ return this.f ? f : m; },
     he:function(){ return X(this.f ? "она" : "он", "u", this.f ? "she" : "he"); },
     He:function(){ return X(this.f ? "Она" : "Он", "U", this.f ? "She" : "He"); } };

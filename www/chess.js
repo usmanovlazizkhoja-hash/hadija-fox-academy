@@ -243,12 +243,12 @@ window.ChessPlay = function(a){
       if (pos) h += board(pos, o); else if (t.pc) h += '<div class="pcs">' + t.pc.map(function(v, i){ return '<span>' + pic(i ? -v : v) + '</span>'; }).join("<b>" + (t.q === "sum" ? "+" : t.q === "swap" ? "→" : "?") + "</b>") + '</div>';
       h += '<p class="chn">' + (note || (t.k === "walk" ? u("par", [steps, t.par]) : t.n ? u("left", [t.n, t.all]) : "&nbsp;")) + '</p>';
       if (t.k === "mc") h += '<div class="mcs' + (t.o.some(function(x){ return x.length > 12; }) ? " long" : "") + '">' + t.o.map(function(x, i){ return '<button class="mopt" data-v="' + i + '">' + esc(x) + '</button>'; }).join("") + '</div>';
-      else if (!busy && t.k !== "tap") h += '<div class="wayl">' + (t.k === "move" ? '<button class="link" id="hn">💡 ' + u("hint") + '</button>' : '<button class="link" id="re">' + u("re") + '</button>') + '</div>';
+      else if (!busy && t.k !== "tap") h += '<div class="wayl">' + (t.k === "move" ? Hints.btn("hn") : '<button class="link" id="re">' + u("re") + '</button>') + '</div>';
       a.screen("game mgame chs", h, !fresh); a.wire(); Live.sky(X.I.id);
       $("ex").onclick = function(){ a.islScr(X.i); };
       if (busy) return;
       if ($("re")) $("re").onclick = function(){ Live.sfx("pop"); var b = miss; begin(); miss = b; };
-      if ($("hn")) $("hn").onclick = function(){ miss = Math.max(miss, 1); var m = sol(), lv = this.dataset.n; Live.sfx("pop"); sel = -1; if (lv) draw(false, u("sol"), {g:[m.f, m.t]}); else { draw(false, u("hint"), {g:[m.f]}); $("hn").dataset.n = 1; $("hn").textContent = "💡 " + u("sol"); } };
+      if ($("hn")) $("hn").onclick = function(){ var m = sol(), lv = this.dataset.n; if (!lv && !Hints.use()) return; miss = Math.max(miss, 1); Live.sfx("pop"); sel = -1; if (lv) draw(false, u("sol"), {g:[m.f, m.t]}); else { draw(false, u("hint"), {g:[m.f]}); $("hn").dataset.n = 1; $("hn").textContent = "💡 " + u("sol"); } };
       if (t.k === "mc") app.querySelectorAll(".mopt").forEach(function(b){ b.onclick = function(){ if (+b.dataset.v === t.a) good(t.w); else { bad(b); b.disabled = true; b.classList.add("off"); } }; });
       else squares(function(i, b){ tapSq(i, b); });
     }
@@ -320,11 +320,11 @@ window.ChessPlay = function(a){
       var me = l.lv ? G.me : 1, v = lost(), chk = C.check(p), o = {flip:me < 0, sel:sel, l:lastM ? [lastM.f, lastM.t] : [], chk:chk ? p.k[p.s] : -1, d:sel >= 0 ? C.moves(p).filter(function(m){ return m.f === sel; }).map(function(m){ return m.t; }) : [], g:hint ? [hint.f, hint.t] : [], ro:!!end || think};
       var st = end ? endT2() : (chk ? u("ch") + " " : "") + (l.lv ? mine() ? u("you") : u("wait", [a.tr(l.t)]) : p.s > 0 ? u("tw") : u("tb"));
       a.screen("game chs chg", '<div class="gbar"><button class="x" id="ex" aria-label="←">←</button><div class="chst' + (end ? " fin" : chk ? " ck" : "") + '">' + st + '</div></div>' + side(-me, v, l.lv ? l.ic + " " + esc(a.tr(l.t)) : u("b")) + board(p, o) + side(me, v, l.lv ? "🙂 " + esc(S.name || u(me > 0 ? "w" : "b")) : u("w")) +
-        (end ? '<button class="cta" id="fn">' + u("fin") + '</button>' : '<div class="chb"><button class="mopt" id="un"' + (G.mv.length > (l.lv && G.me < 0 ? 1 : 0) && !think ? "" : " disabled") + '>' + u("undo") + '</button><button class="mopt" id="hn"' + (think ? " disabled" : "") + '>💡 ' + u("hint") + '</button></div>'), !fresh);
+        (end ? '<button class="cta" id="fn">' + u("fin") + '</button>' : '<div class="chb"><button class="mopt" id="un"' + (G.mv.length > (l.lv && G.me < 0 ? 1 : 0) && !think ? "" : " disabled") + '>' + u("undo") + '</button><button class="mopt" id="hn"' + (think ? " disabled" : "") + '>💡 ' + u("hint") + ' <em class="hq">' + Hints.left() + '</em></button></div>'), !fresh);
       Live.sky(X.I.id); $("ex").onclick = function(){ a.save(); a.islScr(X.i); };
       if (end){ $("fn").onclick = finish; return; }
       $("un").onclick = function(){ G.mv.pop(); if (l.lv && G.mv.length % 2 !== (G.me > 0 ? 0 : 1)) G.mv.pop(); sel = -1; hint = null; a.save(); rebuild(); Live.sfx("tap"); draw(); };
-      $("hn").onclick = function(){ G.hl++; sel = -1; hint = C.rank(p, 4, 900, H)[0].m; Live.sfx("pop"); draw(); };
+      $("hn").onclick = function(){ if (!Hints.use()) return; G.hl++; sel = -1; hint = C.rank(p, 4, 900, H)[0].m; Live.sfx("pop"); draw(); };
       if (!think) squares(tap);
     }
     function endT2(){ if (end !== "mate") return u(end); return l.lv ? p.s === G.me ? u("lose") : u("win") : p.s > 0 ? u("bw") : u("ww"); }

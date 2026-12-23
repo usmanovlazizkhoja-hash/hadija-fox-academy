@@ -226,7 +226,7 @@ window.ieNorm = function(s){
 window.IEPlay = function(A){
   var S = A.S, esc = A.esc, app = A.app;
   function U(k){ return (X3[A.LANG()] || X3.ru)[k]; }
-  function tx(v){ return Array.isArray(v) ? v[{ru:0, uz:1, en:2}[A.LANG()]] : v; }
+  function tx(v){ return Array.isArray(v) ? v[{ru:0, uz:1, en:2}[A.LANG()] || 0] : v; }
   function canEn(){ return !!(A.H && A.H.canSay && A.H.canSay("en")); }
   function voice(list){ if (A.H) A.H.say(list.map(function(x){ return ["en", x[1], x[0] === "m" ? .8 : 1.15]; })); }
   function hush(){ if (A.H && A.H.hush) A.H.hush(); }
