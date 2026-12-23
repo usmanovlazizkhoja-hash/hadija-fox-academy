@@ -167,7 +167,7 @@ function parents(){
   document.getElementById("lng").onclick = function(){ A.langScr("par"); };
   var sure = false; document.getElementById("rs").onclick = function(){
     if (!sure){ sure = true; this.textContent = N("sure"); return; }
-    ["done","words","mlv","world","ach","streak","day","stat"].forEach(function(k){ S[k] = {}; }); S.day = null; S.streak = null; S.stat = null; S.mk = {}; S.mks = {}; S.review = []; S.stars = S.coins = S.best = S.chests = 0; A.save(); A.home();
+    ["done","words","mlv","world","ach","streak","day","stat"].forEach(function(k){ S[k] = {}; }); S.day = null; S.streak = null; S.stat = null; S.mk = {}; S.mks = {}; ["iw","chg","chp","chw","tb"].forEach(function(k){ delete S[k]; }); S.review = []; S.stars = S.coins = S.best = S.chests = 0; A.save(); A.home();
   };
 }
 window.W = {init:function(a){ A = a; S = a.S; }, world:world, ach:ach, daily:daily, parents:parents, check:check, track:track, dailyLeft:dailyLeft};

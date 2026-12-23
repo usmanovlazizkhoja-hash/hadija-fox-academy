@@ -1,6 +1,11 @@
 name: iPhone file
 # Запускается вручную: проверка на виртуальном iPhone и файл .ipa без подписи (подписывает Sideloadly)
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: macos-latest или macos-15-intel, если очередь долгая
+        default: macos-latest
 permissions:
   contents: write
 jobs:
