@@ -52,7 +52,7 @@ var FX = {
   tap:function(t){ note(620, t, .07, "sine", .16, null, 820); },
   pop:function(t){ note(320, t, .11, "sine", .3, null, 760); },
   ok:function(t){ note(784, t, .16, "triangle", .3); note(1175, t + .09, .26, "triangle", .3); },
-  no:function(t){ note(330, t, .16, "sine", .22, null, 262); note(262, t + .13, .22, "sine", .18, null, 220); },
+  no:function(t){ note(392, t, .12, "sine", .18); note(440, t + .13, .2, "sine", .16); },
   coin:function(t){ note(1319, t, .07, "square", .07); note(1760, t + .07, .24, "square", .07); },
   star:function(t, i){ var f = [784, 988, 1319][i || 0]; note(f, t, .4, "triangle", .32); note(f * 2, t, .3, "sine", .12); },
   win:function(t){ [523, 659, 784, 1047, 784, 1047, 1319].forEach(function(f, i){ note(f, t + i * .11, .34, "triangle", .26); note(f / 2, t + i * .11, .3, "sine", .14); }); },
@@ -94,7 +94,7 @@ function pup(k, cls){
   return '<span class="pup p-' + k + ' ' + (cls || "") + '" role="img" aria-label="' + NAME[k] + '" style="--d:' + (-rnd(0, 4)).toFixed(2) + 's"><span class="pin-b">' +
     LAY[k].map(function(l){ return '<img class="l-' + l + '" src="img/' + k + '_' + l + '.webp" alt="" draggable="false">'; }).join("") + '</span></span>';
 }
-function act(el, name, ms){ if (!el) return; el.classList.remove("a-hop", "a-shy", "a-spin"); void el.offsetWidth; el.classList.add("a-" + name); setTimeout(function(){ el.classList.remove("a-" + name); }, ms || 900); }
+function act(el, name, ms){ if (!el) return; el.classList.remove("a-hop", "a-shy", "a-spin", "a-nod"); void el.offsetWidth; el.classList.add("a-" + name); setTimeout(function(){ el.classList.remove("a-" + name); }, ms || 900); }
 function talk(on){ document.querySelectorAll(".pup").forEach(function(p){ p.classList.toggle("talk", on); }); }
 
 /* ---------- частицы ---------- */

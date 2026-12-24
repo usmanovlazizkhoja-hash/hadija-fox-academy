@@ -252,13 +252,12 @@ window.IEPlay = function(A){
   /* сколько секунд на урок в режиме «На время» */
   function limit(l){ var n = 0; for (var i = 0; i < l.q.length; i++){ var k = l.q[i].k; if (k === "write" || k === "speak" || k === "echo") return 0; n += l.p ? 85 : l.a ? 25 : k === "ord" ? 40 : 25; } return Math.ceil((n + (l.a ? 210 : 0)) / 30) * 30; }
   function play(id){
-    var X = typeof id === "object" ? id : A.lessonById(id), l = X.l, Q = l.q, r = l.r0 || 0, ok1 = 0, mist = 0, tried = false, timer = 0, said = (l.said0 || []).slice(), sTop = 0, lim = S.timed && !l.mock ? limit(l) : 0, t9 = Date.now() + lim * 1000, big = 0, open = !canEn();
+    var X = typeof id === "object" ? id : A.lessonById(id), l = X.l, Q = l.q, r = l.r0 || 0, ok1 = 0, tried = false, timer = 0, said = (l.said0 || []).slice(), sTop = 0, lim = S.timed && !l.mock ? limit(l) : 0, t9 = Date.now() + lim * 1000, big = 0, open = !canEn();
     Ear.forget();
     function stop(){ clearInterval(timer); clearTimeout(timer); hush(); Ear.drop(); }
     function leave(){ clearInterval(big); stop(); }
     function total(){ var e = document.getElementById("tleft"), s = Math.max(0, Math.ceil((t9 - Date.now()) / 1000)); if (!app.classList.contains("iegame")){ clearInterval(big); return; } if (e){ e.textContent = "⏱ " + mmss(s); e.classList.toggle("low", s < 30); } if (!s){ clearInterval(big); stop(); A.toast(U("tleft")); A.reward(X, ok1, Q.length, null, "⏱ " + U("tleft")); } }
-    function hearts(){ var h = Math.max(0, 3 - mist); return '<span class="hearts">' + "❤️".repeat(h) + "🤍".repeat(3 - h) + '</span>'; }
-    function head(){ return '<div class="gbar"><button class="x" id="ex">✕</button><button class="snd" id="snd">' + (S.snd ? "🔊" : "🔇") + '</button>' + hearts() + '<span class="gprog"><i style="width:' + Math.round(r / Q.length * 100) + '%"></i></span><small>' + (r + 1) + '/' + Q.length + '</small></div>' + (lim ? '<div class="tleft" id="tleft"></div>' : ""); }
+    function head(){ return '<div class="gbar"><button class="x" id="ex">✕</button><button class="snd" id="snd">' + (S.snd ? "🔊" : "🔇") + '</button><span class="gprog"><i style="width:' + Math.round(r / Q.length * 100) + '%"></i></span><small>' + (r + 1) + '/' + Q.length + '</small></div>' + (lim ? '<div class="tleft" id="tleft"></div>' : ""); }
     function common(){
       document.getElementById("ex").onclick = function(){
         var d = document.createElement("div"); d.className = "modal"; d.innerHTML = '<div class="mbox"><img src="img/h_sad.webp" alt=""><p>' + A.T("exitQ") + '</p><button class="cta" id="stay">' + A.T("no") + '</button><button class="link" id="lv">' + A.T("yes") + '</button></div>';
@@ -277,7 +276,7 @@ window.IEPlay = function(A){
     }
     function pic(q){ var g = q.g || l.g; return g ? '<div class="fig ieg">' + g + '</div>' : ""; }
     function miss(el){
-      A.count(false); A.oops(); if (!tried){ tried = true; mist++; var h = app.querySelector(".hearts"); if (h) h.outerHTML = hearts(); }
+      A.count(false); A.oops(); tried = true;
       if (el){ el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake", "bad"); setTimeout(function(){ el.classList.remove("bad"); }, 600); }
     }
     function hit(el){ if (el){ el.classList.add("good"); Live.burstAt(el, ["⭐","✨","💛"], 10, 80); } A.cheer(!tried); A.count(true); A.track("okE"); if (!tried) ok1++; after(); }

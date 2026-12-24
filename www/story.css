@@ -1,0 +1,33 @@
+/* 0.18: спокойные ошибки, простой главный экран, урок-история */
+.a-nod{animation:nod .9s ease-in-out}@keyframes nod{30%,70%{transform:rotate(-7deg)}}
+.shake{animation:shs .35s}@keyframes shs{30%{transform:translateX(-4px)}70%{transform:translateX(4px)}}
+.t.off{opacity:.28;pointer-events:none}
+.t.tip{border-color:var(--yel2)!important;box-shadow:0 0 0 5px #ffd84a80;animation:tip8 1s ease-in-out infinite}@keyframes tip8{50%{transform:scale(1.05)}}
+.slot.fixed{opacity:.85}
+.s-home .cta.big{margin:16px 0 8px;font-size:24px;padding:22px 18px}
+.s-home .menu{grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.s-home .menu button{padding:10px 6px;font-size:13.5px}.s-home .menu span{font-size:30px}
+.s-home .hud{justify-content:space-between}.s-home .me{flex:0 1 auto}.s-home .pill{background:#ffffffb0;font-size:14px}
+.stcd{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;width:100%;text-align:left;border:0;border-radius:20px;padding:9px 16px;background:#ffffffee;box-shadow:0 4px 0 #d7e3f5}
+.stcd span{grid-row:span 2;font-size:32px}.stcd b{font-size:16px;line-height:1.2}.stcd small{color:var(--mut);font-weight:700;font-size:13px}.stcd:active{transform:translateY(3px)}
+.stcd.on{background:linear-gradient(135deg,#ff9d5c,#e8568f);color:#fff;box-shadow:0 4px 0 #b53a6c}.stcd.on small{color:#fff}
+.s-map .stcd{margin:6px 16px 8px;width:calc(100% - 32px)}
+.strk{flex-wrap:wrap}.strk small{display:block;font-size:13px;font-weight:700;color:var(--mut);margin-top:3px;line-height:1.3}.strk>span:first-child{animation:none}
+.days{width:100%;justify-content:space-between}.days i{width:36px;height:36px;font:800 14px/36px system-ui;text-align:center;color:#6d7896}.days i.on{background:linear-gradient(180deg,#5fdc97,#2fbf71);color:#063d20}
+/* сцена истории */
+.sty .bubble{font-size:17px;min-height:52px;display:flex;align-items:center;justify-content:center;text-align:center}
+.stw{position:relative;width:100%;aspect-ratio:36/34;border:4px solid #fff;border-radius:28px;overflow:hidden;box-shadow:0 12px 26px rgba(30,60,120,.22);margin:12px 0 10px}
+.stw>svg{position:absolute;inset:0;width:100%;height:100%}
+.an{position:absolute;transform:translate(-50%,-100%);border:0;background:none;padding:0;line-height:1;font-size:min(17vw,76px);min-width:60px;min-height:60px;z-index:3;filter:drop-shadow(0 5px 4px #0003)}
+.an span{display:block;transform-origin:50% 90%}.an.up span{animation:anup .5s cubic-bezier(.2,1.6,.5,1)}@keyframes anup{from{transform:translateY(60%) scale(.3);opacity:0}}
+.an.tip span{animation:anh .7s ease-in-out infinite}@keyframes anh{40%{transform:translateY(-14%) rotate(-4deg)}}
+.an em{position:absolute;left:50%;bottom:98%;transform:translateX(-50%);background:#fff;color:#2b2350;border-radius:14px;padding:4px 11px;font:900 17px/1.25 system-ui;white-space:nowrap;box-shadow:0 3px 8px #0003}.an em small{display:block;font-size:12px;font-weight:700;color:var(--mut)}
+.an.met::after{content:"✓";position:absolute;right:-4px;bottom:-2px;width:24px;height:24px;border-radius:50%;background:var(--ok);color:#fff;font:900 15px/24px system-ui}
+.sp8{position:absolute;border:0;background:none;padding:0;transform:translate(-50%,-100%);z-index:4}.sp8 svg{display:block;width:100%;height:auto;overflow:visible;transition:.35s}.sp8:not(.op) svg{animation:sway8 2.4s ease-in-out infinite}@keyframes sway8{50%{transform:rotate(1.6deg)}}.sp8.op{pointer-events:none}.sp8.op svg{transform:translateY(12%)}
+.paw{position:absolute;font-size:22px;z-index:3;animation:anup .4s backwards}
+.sph{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;background:#fff;border-radius:22px;padding:14px;font-size:25px;font-weight:900;box-shadow:0 5px 0 #d7e3f5}.sph small{display:block;font-size:14px;color:var(--mut)}
+.stw.eve>svg{filter:none}.stof{border:3px solid #ffd84a;background:#fffdf0;text-align:left;font-weight:700;line-height:1.4;font-size:16px}
+.stwd{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}.stwd button{border:0;border-radius:99px;background:#fff;padding:8px 14px;font-weight:800;font-size:16px;box-shadow:0 3px 0 #d7e3f5}
+.an:has(em){z-index:9}
+.s-home .scene{height:min(290px,33vh)}.s-home .scene .p-hd{--h:min(250px,28.5vh)}.s-home .scene .p-fh{--h:min(182px,21vh)}
+.an em{pointer-events:none}.sp8~.an,.an:has(~.sp8){pointer-events:none}
+.s-home .menu button{font-size:12.5px}

@@ -53,6 +53,7 @@
 <script src="mock10.js"></script>
 <script src="mock.js"></script>
 <script src="kid.js"></script>
+<script src="story.js"></script>
 <script src="store.js"></script>
 <script src="pets.js"></script>
 <script src="world.js"></script>
@@ -161,7 +162,6 @@ input#nm:focus{border-color:var(--pur)}
 /* games */
 .gbar{display:flex;align-items:center;gap:8px}
 .gbar .x,.gbar .snd{width:40px;height:40px;border-radius:50%;border:0;background:#fff;font-weight:900}
-.hearts{font-size:15px;letter-spacing:-2px}
 .gprog{flex:1;height:12px;border-radius:99px;background:#ffffffaa;overflow:hidden}.gprog i{display:block;height:100%;background:linear-gradient(90deg,#4fd1ff,#7b4fd6)}
 .gbar small{font-weight:900;color:var(--mut)}
 .chip{display:block;margin:0 auto 14px;border:0;border-radius:999px;padding:12px 24px;font-size:28px;font-weight:900;background:#fff;color:var(--pur);box-shadow:0 6px 14px rgba(40,80,160,.15)}
@@ -169,8 +169,8 @@ input#nm:focus{border-color:var(--pur)}
 .grid4{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .t.pic{aspect-ratio:1;border:4px solid #fff;border-radius:26px;background:#fff;font-size:72px;box-shadow:0 6px 0 #d7e3f5}
 .t.pic.good,.good{border-color:var(--ok)!important;background:#e5f9ee!important}
-.bad{border-color:var(--bad)!important;background:#ffe9ec!important}
-.hint{text-align:center;font-weight:900;color:var(--bad);min-height:24px;margin:10px 0 0;opacity:0}.hint.on{opacity:1}
+.bad{border-color:#ffc93c!important;background:#fff6d8!important}
+.hint{text-align:center;font-weight:900;color:var(--pur);min-height:24px;margin:10px 0 0;opacity:0}.hint.on{opacity:1}
 .bigpic{width:160px;height:160px;margin:0 auto 12px;border-radius:30px;background:#fff;display:grid;place-items:center;font-size:100px;box-shadow:0 8px 18px rgba(40,80,160,.14)}
 .bigpic.sm{width:120px;height:120px;font-size:72px}
 .slots,.sline{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;min-height:62px;border-radius:20px;padding:6px}
@@ -277,6 +277,7 @@ input#nm:focus{border-color:var(--pur)}
 </style>
 <link rel="stylesheet" href="live.css">
 <link rel="stylesheet" href="kid.css">
+<link rel="stylesheet" href="story.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="bH" viewBox="0 0 26 26"><rect width="26" height="26" fill="#ffd08a" stroke="#c97a1e" stroke-width="1.5"/><path d="M5.2 0V26M10.4 0V26M15.6 0V26M20.8 0V26M0 5.2H26M0 10.4H26M0 15.6H26M0 20.8H26" stroke="#c97a1e" stroke-width=".6"/></symbol><symbol id="bT" viewBox="0 0 5 26" width="5" height="26"><rect width="5" height="26" fill="#8fc0ff" stroke="#3976db" stroke-width="1"/><path d="M0 5.2H5M0 10.4H5M0 15.6H5M0 20.8H5" stroke="#3976db" stroke-width=".5"/></symbol><symbol id="bO" viewBox="0 0 5 5" width="5" height="5"><rect width="5" height="5" fill="#7cd39b" stroke="#1f9d5a" stroke-width="1"/></symbol></defs></svg>

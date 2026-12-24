@@ -231,7 +231,7 @@ window.ChessPlay = function(a){
   }
   /* ---------- урок из задач ---------- */
   function play(id){
-    var X = a.lessonById(id), l = X.l, Q = tasksOf(l, S), r = 0, ok1 = 0, miss, busy, sel, steps, left, phase, pos, lastM;
+    var X = a.lessonById(id), l = X.l, Q = tasksOf(l, S), r = 0, ok1 = 0, sco = 0, hlp = 0, miss, busy, sel, steps, left, phase, pos, lastM;
     function head(t){ return '<div class="gbar"><button class="x" id="ex" aria-label="✕">✕</button><span class="gprog"><i style="width:' + r / Q.length * 100 + '%"></i></span><small>' + (r + 1) + '/' + Q.length + '</small></div><div class="chq"><b>' + esc(t) + '</b>' + a.reader(t) + '</div>'; }
     function begin(){ var t = Q[r]; miss = 0; busy = false; steps = 0; phase = 1; lastM = null; left = t.st ? t.st.slice() : null; pos = t.p ? C.load(C.fen(t.p)) : null; if (pos && t.p.e >= 0) pos.e = t.p.e; if (pos && (t.k === "walk" || t.k === "pawn")) pos.k = {"1":t.p.k[1], "-1":-1}; sel = t.a !== undefined && (t.k === "walk" || t.k === "pawn") ? t.a : -1; draw(true); }
     function qt(){ var t = Q[r]; return t.qt || (t.two && phase === 2 ? u("m2b") : u(t.q, t.v)); }
@@ -284,12 +284,12 @@ window.ChessPlay = function(a){
       draw(false, "&nbsp;"); good();
     }
     function good(w){
-      busy = true; if (!miss) ok1++; a.count(!miss); a.cheer(!miss); Live.confetti && !miss && Live.burstAt(app.querySelector(".cb,.pcs"), ["⭐", "✨", "💛"], 10, 100);
+      busy = true; if (!miss){ ok1++; sco++; } else if (miss < 3){ hlp++; sco += miss < 2 ? .6 : .4; } a.count(!miss); a.cheer(!miss); Live.confetti && !miss && Live.burstAt(app.querySelector(".cb,.pcs"), ["⭐", "✨", "💛"], 10, 100);
       var t = Q[r]; app.querySelectorAll(".mopt").forEach(function(b){ b.disabled = true; if (+b.dataset.v === t.a) b.classList.add("good"); });
       if (t.wg) t.wg.forEach(function(i){ app.querySelector('[data-q="' + i + '"]').classList.add("gr"); });
       var n = app.querySelector(".chn"); n.className = "chn yes"; n.textContent = w || a.praise(); var wl = app.querySelector(".wayl"); if (wl) wl.remove();
       var c = document.createElement("button"); c.className = "cta"; c.id = "nq"; c.textContent = u("nx") + " →"; app.appendChild(c); if (c.getBoundingClientRect().bottom > innerHeight) c.scrollIntoView({block:"end", behavior:"smooth"});
-      c.onclick = function(){ c.disabled = true; r++; if (l.b){ S.chp = S.chp || {}; S.chp[l.b] = (Q[r - 1].n) % Q[r - 1].all; a.save(); } if (r >= Q.length) a.reward(X, ok1, Q.length, null, ""); else begin(); };
+      c.onclick = function(){ c.disabled = true; r++; if (l.b){ S.chp = S.chp || {}; S.chp[l.b] = (Q[r - 1].n) % Q[r - 1].all; a.save(); } if (r >= Q.length) a.reward(X, ok1, Q.length, null, "", null, sco, hlp); else begin(); };
     }
     begin();
   }

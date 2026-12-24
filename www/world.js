@@ -4,17 +4,17 @@
 var A, S;
 var TX = {
  ru:{room:"Дом", yard:"Сад", shop:"Магазин", mine:"Уже твоё", drag:"Двигай предметы пальцем. Нажми, и они оживут!", few:"Нужно ещё {n} 🪙. Монеты дают за уроки!", bought:"Новая вещь в твоём мире!",
-     got:"Открыто", newA:"Новое достижение: {t}", dayT:"Выполни 3 задания и открой сундук", take:"Забрать", done:"Готово", chest:"Сундук дня", chestP:"Открой его, когда выполнишь все задания", chestD:"Сундук открыт! Приходи завтра за новым.", open:"Открыть", streak:"Дней подряд", goT:"Начать",
+     got:"Открыто", newA:"Новое достижение: {t}", dayT:"Выполни 3 задания и открой сундук", take:"Забрать", done:"Готово", chest:"Сундук дня", chestP:"Открой его, когда выполнишь все задания", chestD:"Сундук открыт! На сегодня всё, можно и отдохнуть.", open:"Открыть", week:"Дней на этой неделе: {n}", total:"Всего дней вместе: {n}. Они не сгорают, приходи, когда хочется.", wd:"ПВСЧПСВ", goT:"Начать",
      okE:"Ответь правильно в English", okM:"Реши примеры по математике", lesson:"Пройди урок", perf:"Получи 3 звезды за урок", fresh:"Пройди новый урок", rev:"Повтори слова", loot:"Подарок: {n} 🪙",
-     pT:"Для родителей", age:"Класс ребёнка", less:"уроков пройдено", words:"слов знает", right:"ответов верно", days:"дней подряд", hard:"Слова для повторения", none:"Пока нет: все слова даются легко.", snd:"Звуки и голос", mus:"Музыка", reset:"Сбросить прогресс", sure:"Нажмите ещё раз, чтобы стереть весь прогресс", priv:"Имя и прогресс хранятся на этом устройстве, нам они не отправляются. Если отвечать голосом в IELTS Speaking, речь превращает в текст служба Apple или Google, и голос может уйти на их серверы. В разделе «Малыши» телефон слышит только громкость, а записи голоса взрослого остаются на этом телефоне.", tip:"Прогресс по островам", lv:"уровень"},
+     pT:"Для родителей", age:"Класс ребёнка", less:"уроков пройдено", words:"слов знает", learn:"слов учит", wNote:"«Знает»: вспомнил слово в три разных дня. «Учит»: слово уже встречалось, Fox спросит его снова через несколько дней.", right:"ответов верно", days:"дней занятий", wk:"дней на этой неделе", hard:"Слова для повторения", none:"Пока нет: все слова даются легко.", snd:"Звуки и голос", mus:"Музыка", reset:"Сбросить прогресс", sure:"Нажмите ещё раз, чтобы стереть весь прогресс", priv:"Имя и прогресс хранятся на этом устройстве, нам они не отправляются. Если отвечать голосом в IELTS Speaking, речь превращает в текст служба Apple или Google, и голос может уйти на их серверы. В разделе «Малыши» телефон слышит только громкость, а записи голоса взрослого остаются на этом телефоне.", tip:"Прогресс по островам", lv:"уровень"},
  uz:{room:"Uy", yard:"Bog‘", shop:"Do‘kon", mine:"Seniki", drag:"Buyumlarni barmog‘ing bilan sur. Bossang, ular jonlanadi!", few:"Yana {n} 🪙 kerak. Tangalar darslar uchun beriladi!", bought:"Dunyoingda yangi buyum!",
-     got:"Ochildi", newA:"Yangi yutuq: {t}", dayT:"3 ta vazifani bajar va sandiqni och", take:"Olish", done:"Tayyor", chest:"Kun sandig‘i", chestP:"Hamma vazifalarni bajarganda uni och", chestD:"Sandiq ochildi! Ertaga yangisi uchun kel.", open:"Ochish", streak:"Ketma-ket kunlar", goT:"Boshlash",
+     got:"Ochildi", newA:"Yangi yutuq: {t}", dayT:"3 ta vazifani bajar va sandiqni och", take:"Olish", done:"Tayyor", chest:"Kun sandig‘i", chestP:"Hamma vazifalarni bajarganda uni och", chestD:"Sandiq ochildi! Bugunga yetarli, dam olsa ham bo‘ladi.", open:"Ochish", week:"Bu haftadagi kunlar: {n}", total:"Birga o‘tgan kunlar: {n}. Ular yo‘qolmaydi, xohlagan payting kel.", wd:"DSCPJSY", goT:"Boshlash",
      okE:"English’da to‘g‘ri javob ber", okM:"Matematikadan misollar yech", lesson:"Darsni o‘t", perf:"Dars uchun 3 yulduz ol", fresh:"Yangi darsni o‘t", rev:"So‘zlarni takrorla", loot:"Sovg‘a: {n} 🪙",
-     pT:"Ota-onalar uchun", age:"Bolaning sinfi", less:"dars o‘tildi", words:"so‘z biladi", right:"to‘g‘ri javob", days:"kun ketma-ket", hard:"Takrorlash uchun so‘zlar", none:"Hozircha yo‘q: hamma so‘zlar oson.", snd:"Tovush va ovoz", mus:"Musiqa", reset:"Natijalarni o‘chirish", sure:"Hamma natijani o‘chirish uchun yana bosing", priv:"Ism va natijalar shu qurilmada saqlanadi, bizga yuborilmaydi. IELTS Speaking da ovoz bilan javob berilsa, nutqni Apple yoki Google xizmati matnga aylantiradi va ovoz ularning serverlariga yuborilishi mumkin. «Kichkintoylar» bo‘limida telefon faqat ovoz balandligini eshitadi, kattalarning ovoz yozuvlari esa shu telefonda qoladi.", tip:"Orollar bo‘yicha natija", lv:"daraja"},
+     pT:"Ota-onalar uchun", age:"Bolaning sinfi", less:"dars o‘tildi", words:"so‘z biladi", learn:"so‘z o‘rganmoqda", wNote:"«Biladi»: so‘zni uch xil kunda esladi. «O‘rganmoqda»: so‘z uchragan, Fox uni bir necha kundan keyin yana so‘raydi.", right:"to‘g‘ri javob", days:"kun shug‘ullandi", wk:"kun shu haftada", hard:"Takrorlash uchun so‘zlar", none:"Hozircha yo‘q: hamma so‘zlar oson.", snd:"Tovush va ovoz", mus:"Musiqa", reset:"Natijalarni o‘chirish", sure:"Hamma natijani o‘chirish uchun yana bosing", priv:"Ism va natijalar shu qurilmada saqlanadi, bizga yuborilmaydi. IELTS Speaking da ovoz bilan javob berilsa, nutqni Apple yoki Google xizmati matnga aylantiradi va ovoz ularning serverlariga yuborilishi mumkin. «Kichkintoylar» bo‘limida telefon faqat ovoz balandligini eshitadi, kattalarning ovoz yozuvlari esa shu telefonda qoladi.", tip:"Orollar bo‘yicha natija", lv:"daraja"},
  en:{room:"House", yard:"Garden", shop:"Shop", mine:"Yours", drag:"Move things with your finger. Tap to bring them to life!", few:"You need {n} 🪙 more. Lessons give coins!", bought:"A new thing in your world!",
-     got:"Unlocked", newA:"New achievement: {t}", dayT:"Do 3 tasks and open the chest", take:"Collect", done:"Done", chest:"Chest of the day", chestP:"Open it when all tasks are done", chestD:"Chest opened! Come back tomorrow.", open:"Open", streak:"Days in a row", goT:"Start",
+     got:"Unlocked", newA:"New achievement: {t}", dayT:"Do 3 tasks and open the chest", take:"Collect", done:"Done", chest:"Chest of the day", chestP:"Open it when all tasks are done", chestD:"Chest opened! All done for today, time to rest.", open:"Open", week:"Days this week: {n}", total:"Days together: {n}. They never disappear, come whenever you like.", wd:"MTWTFSS", goT:"Start",
      okE:"Answer right in English", okM:"Solve maths tasks", lesson:"Finish a lesson", perf:"Get 3 stars in a lesson", fresh:"Finish a new lesson", rev:"Practise your words", loot:"Gift: {n} 🪙",
-     pT:"For parents", age:"Child’s grade", less:"lessons done", words:"words known", right:"answers right", days:"days in a row", hard:"Words to practise", none:"None yet: every word is going well.", snd:"Sounds and voice", mus:"Music", reset:"Reset progress", sure:"Press again to erase all progress", priv:"The name and progress stay on this device and are not sent to us. If you answer aloud in IELTS Speaking, an Apple or Google service turns speech into text, and the voice may go to their servers. In “Little ones” the phone only measures loudness, and a grown-up’s voice recordings stay on this phone.", tip:"Progress by island", lv:"level"}
+     pT:"For parents", age:"Child’s grade", less:"lessons done", words:"words known", learn:"words in progress", wNote:"“Known”: recalled on three different days. “In progress”: already met, Fox will ask again in a few days.", right:"answers right", days:"days of learning", wk:"days this week", hard:"Words to practise", none:"None yet: every word is going well.", snd:"Sounds and voice", mus:"Music", reset:"Reset progress", sure:"Press again to erase all progress", priv:"The name and progress stay on this device and are not sent to us. If you answer aloud in IELTS Speaking, an Apple or Google service turns speech into text, and the voice may go to their servers. In “Little ones” the phone only measures loudness, and a grown-up’s voice recordings stay on this phone.", tip:"Progress by island", lv:"level"}
 };
 function N(k){ return I18.deep((TX[A.LANG()] || TX.ru)[k]); }
 function li(){ return {ru:0, uz:1, en:2}[A.LANG()] || 0; }
@@ -74,6 +74,8 @@ function drag(el){
 function nDone(s){ return Object.keys(S.done).filter(function(k){ return ({"m-":1, "s-":2, "g-":2, "l-":2, "x-":1, "o-":3, "oe":3, "or":3, "ou":3, "i-":4}[k.slice(0, 2)] || 0) === (s || 0); }).length; }
 function nAll(){ return Object.keys(S.done).length; }
 function nWords(){ return Object.keys(S.words).filter(function(k){ return S.words[k].ok > 0; }).length; }
+/* знает: вспомнил в три разных дня */
+function nKnow(){ return Object.keys(S.words).filter(function(k){ return S.words[k].n > 2; }).length; }
 function isl(id){ var I = window.ISL.filter(function(x){ return x.id === id; })[0]; return I.L.filter(function(l){ return S.done[l.id]; }).length; }
 var AC = [
  ["first","🐣",1,nAll,["Первый шаг","Birinchi qadam","First step"],["Пройди 1 урок","1 ta dars o‘t","Finish 1 lesson"]],
@@ -87,10 +89,10 @@ var AC = [
  ["s13","🧭",13,function(){ return nDone(2); },["Путь к синусу","Sinus sari yo‘l","Road to sine"],["Пройди 13 тем алгебры, геометрии или логики","Algebra, geometriya yoki mantiqdan 13 mavzu o‘t","Finish 13 topics in algebra, geometry or logic"]],
  ["o5","🥇",5,function(){ return nDone(3); },["Олимпиец","Olimpiadachi","Olympian"],["Пройди 5 тем олимпиады","Olimpiadaning 5 mavzusini o‘t","Finish 5 olympiad topics"]],
  ["i10","🎧",10,function(){ return nDone(4); },["Готов к экзамену","Imtihonga tayyor","Exam explorer"],["Пройди 10 уроков IELTS","IELTSning 10 darsini o‘t","Finish 10 IELTS lessons"]],
- ["perf","🌟",5,function(){ return Object.keys(S.done).filter(function(k){ return S.done[k].stars === 3; }).length; },["Без ошибок","Xatosiz","Star collector"],["Получи 3 звезды в 5 уроках","5 ta darsda 3 yulduz ol","Get 3 stars in 5 lessons"]],
+ ["perf","🌟",5,function(){ return Object.keys(S.done).filter(function(k){ return S.done[k].stars === 3; }).length; },["Звездочёт","Yulduz yig‘uvchi","Star collector"],["Получи 3 звезды в 5 уроках","5 ta darsda 3 yulduz ol","Get 3 stars in 5 lessons"]],
  ["combo","🔥",10,function(){ return S.best || 0; },["В ударе","Olov","On fire"],["10 верных ответов подряд","Ketma-ket 10 ta to‘g‘ri javob","10 right answers in a row"]],
- ["st3","📅",3,function(){ return (S.streak || {}).max || 0; },["Три дня вместе","Uch kun birga","Three days"],["Занимайся 3 дня подряд","3 kun ketma-ket shug‘ullan","Learn 3 days in a row"]],
- ["st7","🏆",7,function(){ return (S.streak || {}).max || 0; },["Неделя чемпиона","Chempion haftasi","Champion week"],["Занимайся 7 дней подряд","7 kun ketma-ket shug‘ullan","Learn 7 days in a row"]],
+ ["st3","📅",3,function(){ return S.dn || 0; },["Три дня вместе","Uch kun birga","Three days"],["Занимайся в 3 разных дня","3 xil kunda shug‘ullan","Learn on 3 different days"]],
+ ["st7","🏆",7,function(){ return S.dn || 0; },["Семь дней вместе","Yetti kun birga","Seven days"],["Занимайся в 7 разных дней","7 xil kunda shug‘ullan","Learn on 7 different days"]],
  ["chest","🎁",5,function(){ return S.chests || 0; },["Искатель сокровищ","Xazina izlovchi","Treasure hunter"],["Открой 5 сундуков дня","5 ta kun sandig‘ini och","Open 5 daily chests"]],
  ["deco","🏡",5,function(){ return Object.keys(S.world || {}).length; },["Дизайнер","Dizayner","Designer"],["Поставь 5 вещей в своём мире","Dunyoingga 5 ta buyum qo‘y","Place 5 things in your world"]]
 ];
@@ -102,7 +104,7 @@ function check(){
 }
 function popA(a){
   var o = document.querySelector(".achp"); if (o) o.remove();
-  var d = document.createElement("div"); d.className = "achp"; d.setAttribute("role", "status"); d.innerHTML = '<span class="medal">' + a[1] + '</span><span><b>' + N("newA").replace("{t}", a[4][li()]) + '</b><small>🪙 +20</small></span>'; document.body.appendChild(d);
+  var d = document.createElement("div"); d.className = "achp"; d.setAttribute("role", "status"); d.innerHTML = '<span class="medal">' + a[1] + '</span><span><b>' + N("newA").replace("{t}", I18.deep(a[4][li()])) + '</b><small>🪙 +20</small></span>'; document.body.appendChild(d);
   Live.sfx("open"); Live.burstAt(d.querySelector(".medal"), ["⭐","✨"], 12, 90); setTimeout(function(){ d.remove(); }, 2800);
 }
 function ach(){
@@ -118,7 +120,7 @@ function key(d){ return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.get
 function day(){
   var k = key(new Date());
   if (!S.day || S.day.k !== k){
-    var n = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5), rev = nDone() > 0 && n % 2;
+    var n = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5), rev = nDone() > 0 && (n % 2 || A.toRepeat().length > 5);
     S.day = {k:k, t:[rev ? "rev" : "okE", "okM", ["lesson", "perf", "fresh"][n % 3]], p:{}, c:{}, chest:0}; A.save();
   }
   return S.day;
@@ -126,16 +128,20 @@ function day(){
 function dayOk(t){ return (day().p[t] || 0) >= TK[t][1]; }
 function track(w){
   var D = day(); D.p[w] = (D.p[w] || 0) + 1;
-  if (w === "lesson"){
-    var s = S.streak = S.streak || {n:0, last:"", max:0}, y = new Date(); y.setDate(y.getDate() - 1);
-    if (s.last !== D.k){ s.n = s.last === key(y) ? s.n + 1 : 1; s.last = D.k; s.max = Math.max(s.max, s.n); }
-  }
+  if (w === "lesson"){ var d = A.dayN(); S.days = S.days || []; if (S.days.indexOf(d) < 0){ S.days = S.days.slice(-13).concat(d); S.dn = (S.dn || 0) + 1; } }
 }
-function streak(){ var s = S.streak, y = new Date(); if (!s) return 0; y.setDate(y.getDate() - 1); return s.last === key(new Date()) || s.last === key(y) ? s.n : 0; }
+/* Дни занятий только копятся и не сгорают. Из прежних версий берём лучшую серию. */
+function days0(){
+  if (S.dn !== undefined) return; var s = S.streak || {}, d = A.dayN(), i; S.dn = Math.max(s.max || 0, s.n || 0); S.days = [];
+  if (s.last === key(new Date())) for (i = Math.min(s.n, 7) - 1; i >= 0; i--) S.days.push(d - i);
+}
+/* дни текущей недели, понедельник первый */
+function week(){ var d = A.dayN(), mon = d - (new Date().getDay() + 6) % 7, w = []; for (var i = 0; i < 7; i++) w.push((S.days || []).indexOf(mon + i) >= 0); return w; }
+function wdays(){ return {tg:"ДСЧПҶШЯ", kk:"ДСССЖСЖ"}[S.lang] || N("wd"); }
 function dailyLeft(){ var D = day(); return D.chest ? 0 : D.t.filter(function(t){ return !D.c[t]; }).length || 1; }
 function daily(){
-  var D = day(), all = D.t.every(function(t){ return D.c[t]; }), sn = streak();
-  A.screen("daily", A.top(A.T("daily"), "home") + '<div class="fox-talk">' + Live.pup("fr") + '<div class="bubble">' + N("dayT") + '</div></div><div class="card strk"><span>🔥</span><b>' + N("streak") + ': ' + sn + '</b><span class="days">' + [1,2,3,4,5,6,7].map(function(i){ return '<i class="' + (i <= (sn ? (sn - 1) % 7 + 1 : 0) ? "on" : "") + '"></i>'; }).join("") + '</span></div>' +
+  var D = day(), all = D.t.every(function(t){ return D.c[t]; }), wk = week(), wn = wk.filter(Boolean).length;
+  A.screen("daily", A.top(A.T("daily"), "home") + '<div class="fox-talk">' + Live.pup("fr") + '<div class="bubble">' + N("dayT") + '</div></div><div class="card strk"><span>🌱</span><b>' + N("week").replace("{n}", wn) + '<small>' + N("total").replace("{n}", S.dn || 0) + '</small></b><span class="days" data-nt="1">' + wk.map(function(on, i){ return '<i class="' + (on ? "on" : "") + '">' + wdays()[i] + '</i>'; }).join("") + '</span></div>' +
     D.t.map(function(t, i){ var v = Math.min(TK[t][1], D.p[t] || 0), ok = dayOk(t), c = D.c[t]; return '<div class="les task' + (c ? " done" : ok ? " cur" : "") + '" style="animation-delay:' + i * 60 + 'ms"><span class="ic">' + TK[t][0] + '</span><span class="tx"><b>' + N(t) + '</b><span class="prog"><i style="width:' + v / TK[t][1] * 100 + '%"></i></span><small>' + v + ' / ' + TK[t][1] + ' · 🪙 10</small></span>' + (c ? '<span class="ok">✅</span>' : '<button class="' + (ok ? "take" : "goB") + '" data-k="' + t + '">' + N(ok ? "take" : "goT") + '</button>') + '</div>'; }).join("") +
     '<div class="card c chest' + (all && !D.chest ? " rdy" : D.chest ? " opn" : "") + '"><button id="ch" aria-label="' + N("chest") + '"><svg viewBox="0 0 120 100"><ellipse cx="60" cy="92" rx="50" ry="7" fill="#0002"/><g class="glow"><path d="M60 50L10 6M60 50L34 -4M60 50V-10M60 50L86 -4M60 50L110 6" stroke="#ffe98a" stroke-width="7" stroke-linecap="round"/></g><rect x="14" y="48" width="92" height="42" rx="6" fill="#a8672a"/><path d="M14 62h92M14 76h92" stroke="#8a5220" stroke-width="2.5"/><g class="ld"><path d="M14 50C14 18 106 18 106 50Z" fill="#c27f37"/><path d="M14 50h92v-6H14z" fill="#ffd84a"/></g><rect x="26" y="46" width="8" height="44" fill="#ffd84a"/><rect x="86" y="46" width="8" height="44" fill="#ffd84a"/><rect x="51" y="44" width="18" height="21" rx="5" fill="#ffe98a"/><circle cx="60" cy="53" r="3.4" fill="#7a4a1c"/><path d="M58.6 54h2.8v6h-2.8z" fill="#7a4a1c"/></svg></button><b class="big">' + N("chest") + '</b><p class="sub">' + (D.chest ? N("chestD") : N("chestP")) + '</p></div>');
   A.wire(); A.pokes();
@@ -143,7 +149,7 @@ function daily(){
   A.app.querySelectorAll(".goB").forEach(function(b){ b.onclick = function(){ var k = b.dataset.k; Live.sfx("pop"); if (k === "rev" && A.review()) return; if (k === "okM") HFA.setSubj(/^1/.test(S.age) ? "alg" : "math"); else if (k === "okE" || k === "rev") HFA.setSubj("eng"); HFA.map(); }; });
   document.getElementById("ch").onclick = function(){
     if (D.chest) return; if (!all){ Live.sfx("no"); Live.act(this, "shy"); A.toast(N("chestP")); return; }
-    D.chest = 1; S.chests = (S.chests || 0) + 1; var g = 30 + Math.min(streak(), 7) * 5; S.coins += g; A.save();
+    D.chest = 1; S.chests = (S.chests || 0) + 1; var g = 45; S.coins += g; A.save();
     this.closest(".chest").classList.add("opn"); this.closest(".chest").classList.remove("rdy"); this.closest(".chest").querySelector(".sub").textContent = N("chestD"); Live.sfx("win"); Live.confetti(); Live.burstAt(this, ["🪙","⭐","💎"], 18, 150); A.toast(N("loot").replace("{n}", g), "h_wow"); setTimeout(check, 3000);
   };
 }
@@ -155,21 +161,22 @@ function parents(){
   /* одна строка на весь предмет */
   function sum(t, L){ var n = 0, d = 0; L.forEach(function(I){ I.L.forEach(function(l){ n++; if (S.done[l.id]) d++; }); }); return '<div class="prow"><span>' + L[0].ic + '</span><b>' + t + '</b><span class="prog"><i style="width:' + d / n * 100 + '%"></i></span><small>' + d + '/' + n + '</small></div>'; }
   var nl = nAll();
-  A.screen("par", A.top(N("pT"), "home") + '<div class="stats">' + [[nl, "less"], [nWords(), "words"], [tot ? Math.round(st.ok / tot * 100) + "%" : "–", "right"], [streak(), "days"]].map(function(x){ return '<div class="card c"><b class="big">' + x[0] + '</b><small>' + N(x[1]) + '</small></div>'; }).join("") + '</div>' +
+  A.screen("par", A.top(N("pT"), "home") + '<div class="stats">' + [[nl, "less"], [nKnow(), "words"], [nWords() - nKnow(), "learn"], [tot ? Math.round(st.ok / tot * 100) + "%" : "–", "right"], [S.dn || 0, "days"], [week().filter(Boolean).length, "wk"]].map(function(x){ return '<div class="card c"><b class="big">' + x[0] + '</b><small>' + N(x[1]) + '</small></div>'; }).join("") + '</div><p class="sub sm">' + N("wNote") + '</p>' +
     '<div class="card"><b>' + N("tip") + '</b><p class="ph">' + A.T("eng") + '</p>' + rows(E) + '<p class="ph">' + A.T("math") + '</p>' + rows(M) + ["ALG", "GEO", "MENT", "LOGIC", "CHESS"].map(function(k){ return '<p class="ph">' + A.M("S")[{ALG:"alg", GEO:"geo", MENT:"ment", LOGIC:"logic", CHESS:"chess"}[k]][0] + '</p>' + rows(window[k]); }).join("") + '<p class="ph">' + A.M("S").oly[0] + '</p>' + ["OLA", "OLG", "OLY", "OLE", "OLR", "OLU"].map(function(k){ return sum(A.M("olN")[k.toLowerCase()], window[k]); }).join("") + '<p class="ph">IELTS</p>' + [["5", "IELTS"], ["6", "IE6"], ["7", "IE7"], ["7,5+", "IE8"]].map(function(x){ return sum(x[0], window[x[1]]); }).join("") + '</div>' +
-    '<div class="card"><b>' + N("hard") + '</b><p class="rw">' + (S.review.length ? S.review.slice(-24).map(function(w){ return '<span>' + A.esc(w) + '</span>'; }).join("") : N("none")) + '</p></div>' +
+    '<div class="card"><b>' + N("hard") + '</b><p class="rw">' + (A.toRepeat().length ? A.toRepeat().slice(0, 24).map(function(w){ return '<span>' + A.esc(w) + '</span>'; }).join("") : N("none")) + '</p></div>' +
     '<button class="opt lngb" id="lng">🌐 <span>' + A.T("lang") + '</span><b>' + A.langName() + '</b></button><div class="card"><b>' + N("age") + '</b>' + A.clsGrid(typeof S.cls === "number" ? S.cls : -1) +
     [["snd", S.snd], ["mus", S.mus]].map(function(x){ return '<button class="tog' + (x[1] ? " on" : "") + '" role="switch" aria-checked="' + !!x[1] + '" data-s="' + x[0] + '">' + N(x[0]) + '<i></i></button>'; }).join("") + '</div>' +
-    '<button class="opt" id="kdt" data-nt="1">🧸 ' + Kid.U.name[Kid.li()] + ': ' + Kid.U.tT[Kid.li()].toLowerCase() + '<span class="ck">→</span></button><p class="sub">' + N("priv") + '</p><button class="link red" id="rs">' + N("reset") + '</button>');
+    '<button class="opt" id="kdt" data-nt="1">🧸 ' + Kid.U.name[Kid.li()] + ': ' + Kid.U.tT[Kid.li()].toLowerCase() + '<span class="ck">→</span></button><p class="sub">' + N("priv") + '</p><button class="opt" id="out">⎋ ' + A.T("exit") + '</button><button class="link red" id="rs">' + N("reset") + '</button>');
   A.wire();
   A.app.querySelectorAll("[data-c]").forEach(function(b){ b.onclick = function(){ A.setCls(+b.dataset.c); A.save(); var y = scrollY; parents(); window.scrollTo(0, y); }; });
   A.app.querySelectorAll("[data-s]").forEach(function(b){ b.onclick = function(){ var k = b.dataset.s; S[k] = !S[k]; A.save(); b.classList.toggle("on", S[k]); b.setAttribute("aria-checked", S[k]); if (S[k]) Live.sfx("pop"); }; });
   document.getElementById("lng").onclick = function(){ A.langScr("par"); };
+  document.getElementById("out").onclick = A.askExit;
   document.getElementById("kdt").onclick = function(){ HFA.setSubj("kid"); Kid.tips(); };
   var sure = false; document.getElementById("rs").onclick = function(){
     if (!sure){ sure = true; this.textContent = N("sure"); return; }
-    ["done","words","mlv","world","ach","streak","day","stat"].forEach(function(k){ S[k] = {}; }); S.day = null; S.streak = null; S.stat = null; S.mk = {}; S.mks = {}; ["iw","chg","chp","chw","tb"].forEach(function(k){ delete S[k]; }); Kid.forget(); S.review = []; S.stars = S.coins = S.best = S.chests = 0; A.save(); A.home();
+    ["done","words","mlv","world","ach","streak","day","stat"].forEach(function(k){ S[k] = {}; }); S.day = null; S.streak = null; S.days = []; S.dn = 0; S.stat = null; S.mk = {}; S.mks = {}; ["iw","chg","chp","chw","tb"].forEach(function(k){ delete S[k]; }); Kid.forget(); S.review = []; S.stars = S.coins = S.best = S.chests = 0; A.save(); A.home();
   };
 }
-window.W = {init:function(a){ A = a; S = a.S; }, world:world, ach:ach, daily:daily, parents:parents, check:check, track:track, dailyLeft:dailyLeft};
+window.W = {init:function(a){ A = a; S = a.S; days0(); }, world:world, ach:ach, daily:daily, parents:parents, check:check, track:track, dailyLeft:dailyLeft};
 })();
