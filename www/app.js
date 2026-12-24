@@ -64,7 +64,7 @@ function say(t){ if (!S.snd) return; if (H && H.say) H.say(t); }
 function prompt(title, word, more){ var q = []; if (title && (S.age === "5-6" || S.age === "7-8") && LANG() !== "en") q.push([LANG(), I18.deep(title)]); if (word) q.push(["en", word]); if (more) q.push(more); if (q.length) say(q); }
 function reader(t){ return H && H.canSay && H.canSay(LANG(), I18.deep(t)) ? ' <button class="rd" data-read="' + esc(t) + '" aria-label="🔊">🔊</button>' : ""; }
 /* голоса подгружаются, пока ребёнок смотрит заставку */
-if (window.Vox){ Vox.load("snd"); if (Vox.own(S.lang)) Vox.load(S.lang); }
+if (window.Vox){ Vox.load("snd"); Vox.load("en"); if (Vox.own(S.lang)) Vox.load(S.lang); }
 /* до 4 класса Фокс хвалит и подсказывает вслух */
 function little(){ return S.snd && H && /^(5-6|7-8|9-10)$/.test(S.age); }
 /* задачу словами читаем вслух тем, кто ещё плохо читает */
@@ -512,7 +512,7 @@ function reward(X, firstOk, total, review, note, clean, score, helped){
   document.getElementById("ok").onclick = function(){ if (X.rev) W.daily(); else if (X.story) map(); else if (newIsland && !X.math){ Live.sfx("open"); map(); } else islScr(X.i); };
   var ag = document.getElementById("ag"); if (ag) ag.onclick = function(){ combo = 0; if (X.rev) play(X); else if (X.story) Story.play(); else if (X.ie) IE.play(l.id); else if (X.ch) (l.k === "game" ? CP.start : CP.play)(l.id); else if (X.math) mplay(l.id); else play(l.id); };
 }
-function start(id){ combo = 0; var X = lessonById(id); save(); if (X.ie) IE.intro(id); else if (X.ch) CP.start(id); else if (X.math) mintro(id); else intro(id); }
+function start(id){ combo = 0; if (/^k-/.test(id)){ Kid.play(id); return; } var X = lessonById(id); save(); if (X.ie) IE.intro(id); else if (X.ch) CP.start(id); else if (X.math) mintro(id); else intro(id); }
 
 /* ---------- Математика: уровень темы ---------- */
 var LVN = {ru:["Разминка","Лёгкий","Средний","Сложный","Мастер"], uz:["Mashq","Oson","O‘rtacha","Qiyin","Usta"], en:["Warm-up","Easy","Medium","Hard","Master"]};

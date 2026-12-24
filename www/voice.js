@@ -5,6 +5,7 @@
 (function(){
 "use strict";
 var P = window.VOX = {}, wait = {}, buf = {}, cur = [];
+/* en.js: английские слова уроков, записаны весёлым голосом */
 /* файл голоса: {k:{фраза:[начало, длина]}, b:"base64"} */
 function load(l, f){
   if (P[l]){ if (f) f(); return; } if (wait[l]){ if (f) wait[l].push(f); return; }
@@ -30,8 +31,8 @@ function split(s, l){
   });
   o.pop(); return bad || !o.length ? null : o;
 }
-function plan(l, s){ var k = P[l] && P[l].k, n = norm(s), o; if (!k) return null; if (k[n]) return [n]; o = split(s, l); return o && o.every(function(x){ return x === null || k[x]; }) ? o : null; }
-function has(l, s){ return own(l) && !!plan(l, s); }
+function plan(l, s){ var k = P[l] && P[l].k, n = norm(s), o; if (!k) return null; if (k[n]) return [n]; if (l === "en") return null; o = split(s, l); return o && o.every(function(x){ return x === null || k[x]; }) ? o : null; }
+function has(l, s){ return !!plan(l, s); }
 function ctx(){ return window.Live && Live.ctx ? Live.ctx() : null; }
 function clip(l, k){
   var id = l + ":" + k; if (buf[id]) return Promise.resolve(buf[id]);
@@ -42,6 +43,8 @@ function clip(l, k){
 }
 /* пока звучит запись, iPhone играет её и с выключенным звонком; потом всё как было, чтобы не мешать микрофону */
 var loud = 0; function session(on){ loud = Math.max(0, loud + (on ? 1 : -1)); try { if (navigator.audioSession) navigator.audioSession.type = loud ? "playback" : "auto"; } catch(e){} }
+/* все записи одинаково громкие: усиление и мягкий ограничитель */
+var out = null; function bus(c){ if (!out){ var g = c.createGain(), e = c.createGain(), k = c.createDynamicsCompressor(); e.gain.value = .89; g.gain.value = 1.9; k.threshold.value = -9; k.ratio.value = 12; k.knee.value = 6; k.attack.value = .002; k.release.value = .12; g.connect(k); k.connect(e); e.connect(c.destination); out = g; } return out; }
 function awake(c){ return new Promise(function(ok){ if (c.state === "running") return ok(true); var t = setTimeout(function(){ ok(c.state === "running"); }, 700); c.resume().then(function(){ clearTimeout(t); ok(true); }).catch(function(){}); }); }
 /* сыграть кусочки подряд; ответ true, если прозвучало */
 function run(l, keys, vol, free){
@@ -51,7 +54,7 @@ function run(l, keys, vol, free){
   return awake(c).then(function(on){ return on && Promise.all(keys.map(function(k){ return k === null ? null : clip(l, k); })); }).then(function(bs){
     if (!bs || !me || me.off || bs.every(function(b){ return !b; })) return fin(false);
     return new Promise(function(ok){
-      var t = c.currentTime + .03, g = c.createGain(); g.gain.value = vol || 1; g.connect(c.destination);
+      var t = c.currentTime + .03, g = c.createGain(); g.gain.value = vol || 1; g.connect(bus(c));
       bs.forEach(function(b){ if (!b){ t += .22; return; } var s = c.createBufferSource(); s.buffer = b; s.connect(g); s.start(t); t += b.duration + .02; me.src.push(s); });
       var tm = setTimeout(function(){ ok(fin(true)); }, (t - c.currentTime) * 1000 + 30); me.end = function(){ clearTimeout(tm); ok(fin(false)); };
     });

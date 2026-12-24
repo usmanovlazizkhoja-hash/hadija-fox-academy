@@ -46,11 +46,11 @@ function voiceFor(lang){
   return all.sort(function(a, b){ return rank(a) - rank(b); })[0] || null;
 }
 /* dev: умеет ли сам телефон; canSay: прозвучит ли эта фраза (без text: есть ли голос вообще) */
-function canSay(lang, text){ if (window.Vox && Vox.own(lang) && (!text || Vox.has(lang, text))) return true; return dev(lang); }
+function canSay(lang, text){ if (window.Vox && (text ? Vox.has(lang, text) : Vox.own(lang))) return true; return dev(lang); }
 function dev(lang){ return plug() ? lang === "ru" || lang === "en" || !!sayOk[lang] : !!voiceFor(lang); }
 function onTalk(on){ if (window.Live) Live.talk(on); }
 /* say("cat") или say([["ru","Выбери картинку"],["en","cat"],["snd","cow"]]): фразы идут одна за другой.
-   Узбекский, таджикский и казахский звучат из записей приложения, русский и английский говорит телефон,
+   Узбекский, таджикский и казахский звучат из записей приложения, английские слова уроков тоже; русский и остальной английский говорит телефон,
    "snd" играет настоящий звук */
 var hold = 0, pend = 0;
 function say(list, done){
