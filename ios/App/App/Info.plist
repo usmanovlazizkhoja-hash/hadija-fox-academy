@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Микрофон нужен, чтобы отвечать голосом в IELTS Speaking.</string>
+	<string>Микрофон нужен, чтобы отвечать голосом в IELTS Speaking и чтобы картинки в разделе «Малыши» оживали от голоса ребёнка.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
 	<string>Распознавание речи печатает на экране то, что вы говорите по-английски.</string>
 	<key>CFBundleDisplayName</key>

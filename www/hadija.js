@@ -48,22 +48,23 @@ function voiceFor(lang){
 function canSay(lang){ return plug() ? lang === "ru" || lang === "en" || !!sayOk[lang] : !!voiceFor(lang); }
 function onTalk(on){ if (window.Live) Live.talk(on); }
 /* say("cat") или say([["ru","Выбери картинку"],["en","cat"]]) — фразы идут одна за другой */
-function say(list){
+function say(list, done){
+  var fin = function(){ if (done){ var f = done; done = null; f(); } };
   if (!Array.isArray(list)) list = [["en", list]];
   list = list.map(function(x){ var s = String(x[1] || ""); if (x[0] === "en") s = s.replace(/[^\x20-\x7E’']/g, " "); return [x[0], s.replace(/\s+/g, " ").trim(), x[2] || 1.05]; }).filter(function(x){ return /[A-Za-z\u0400-\u04FF0-9]/.test(x[1]); });
-  hush(); if (!list.length) return;
+  hush(); if (!list.length){ fin(); return; }
   var my = turn, P = plug();
   if (P){
     onTalk(true);
-    list.reduce(function(p, x){ return p.then(function(){ if (my !== turn || !canSay(x[0])) return; return P.speak({text:x[1], lang:TAG[x[0]], rate:x[0] === "en" ? .85 : .95, pitch:x[2], volume:1}).catch(function(){}); }); }, Promise.resolve()).then(function(){ if (my === turn) onTalk(false); });
+    list.reduce(function(p, x){ return p.then(function(){ if (my !== turn || !canSay(x[0])) return; return P.speak({text:x[1], lang:TAG[x[0]], rate:x[0] === "en" ? .85 : .95, pitch:x[2], volume:1}).catch(function(){}); }); }, Promise.resolve()).then(function(){ if (my === turn) onTalk(false); fin(); });
     return;
   }
-  if (!window.speechSynthesis) return;
+  if (!window.speechSynthesis){ fin(); return; }
   try {
     list.forEach(function(x, i){
       var v = voiceFor(x[0]); if (!v && x[0] !== "en") return;
       var u = new SpeechSynthesisUtterance(x[1]); u.lang = v ? v.lang : TAG[x[0]]; if (v) u.voice = v; u.rate = x[0] === "en" ? .85 : .95; u.pitch = x[2];
-      u.onstart = function(){ if (my === turn) onTalk(true); }; u.onend = u.onerror = function(){ if (my === turn && i === list.length - 1) onTalk(false); };
+      u.onstart = function(){ if (my === turn) onTalk(true); }; u.onend = u.onerror = function(){ if (i !== list.length - 1) return; if (my === turn) onTalk(false); fin(); };
       speechSynthesis.speak(u);
     });
   } catch(e){}
