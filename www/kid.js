@@ -11,7 +11,9 @@ function $(id){ return document.getElementById(id); }
 
 /* ---------- слова: значок, пять языков ---------- */
 var D = {
- anim:[["🐮","Му-у","Mu-u","Moo","Му-у","Мө-ө"],["🐱","Мяу","Miyov","Meow","Мяу","Мияу"],["🐶","Гав-гав","Vov-vov","Woof woof","Вов-вов","Ау-ау"],["🐑","Бе-е","Ba-a","Baa","Ба-а","Ма-а"],["🐸","Ква-ква","Vaq-vaq","Ribbit","Қур-қур","Құр-құр"],["🐔","Ко-ко-ко","Qa-qa-qa","Cluck cluck","Қа-қа-қа","Қо-қо-қо"],["🦆","Кря-кря","G‘a-g‘a","Quack quack","Ға-ға","Қа-қа"],["🐝","Ж-ж-ж","J-j-j","Buzz","Ж-ж-ж","Ы-ы-з"],["🐍","Ш-ш-ш","Sh-sh-sh","Sss","Ш-ш-ш","Ш-ш-ш"],["🐭","Пи-пи","Chiy-chiy","Squeak","Чи-чи","Ши-ши"],["🐴","И-го-го","I-ha-ha","Neigh","И-ҳо-ҳо","И-га-га"],["🐦","Чик-чирик","Chiq-chiriq","Tweet tweet","Чир-чир","Шиқ-шиқ"]],
+ anim:[["🐮","Му-у","Mu-u","Moo","Му-у","Мө-ө"],["🐱","Мяу","Miyov","Meow","Мяу","Мияу"],["🐶","Гав-гав","Vov-vov","Woof woof","Вов-вов","Ау-ау"],["🐑","Бе-е","Ba-a","Baa","Ба-а","Ма-а"],["🐸","Ква-ква","Vaq-vaq","Ribbit","Қур-қур","Құр-құр"],["🐔","Ко-ко-ко","Qa-qa-qa","Cluck cluck","Қа-қа-қа","Қо-қо-қо"],["🦆","Кря-кря","G‘a-g‘a","Quack quack","Ға-ға","Қа-қа"],["🐝","Ж-ж-ж","J-j-j","Buzz","Ж-ж-ж","Ы-ы-з"],["🐍","Ш-ш-ш","Sh-sh-sh","Sss","Ш-ш-ш","Ш-ш-ш"],["🐓","Ку-ка-ре-ку","Qu-qu-ru-qu","Cock-a-doodle-doo","Қу-қу-қу","Ку-ка-ре-ку"],["🦁","Р-р-р","R-r-r","Roar","Р-р-р","Ыр-р-р"],["🐴","И-го-го","I-ha-ha","Neigh","И-ҳо-ҳо","И-га-га"],["🐦","Чик-чирик","Chiq-chiriq","Tweet tweet","Чир-чир","Шиқ-шиқ"]],
+ /* как зовут того, кто звучит */
+ nm:[["cow","корова","sigir","cow","гов","сиыр"],["cat","кошка","mushuk","cat","гурба","мысық"],["dog","собака","kuchuk","dog","саг","ит"],["sheep","овечка","qo‘y","sheep","гӯсфанд","қой"],["frog","лягушка","qurbaqa","frog","қурбоққа","бақа"],["hen","курочка","tovuq","hen","мурғ","тауық"],["duck","утка","o‘rdak","duck","мурғобӣ","үйрек"],["bee","пчела","asalari","bee","занбӯр","ара"],["snake","змея","ilon","snake","мор","жылан"],["pig","свинка","cho‘chqa","pig","хук","шошқа"],["horse","лошадка","ot","horse","асп","жылқы"],["bird","птичка","qush","bird","парранда","құс"],["rooster","петушок","xo‘roz","rooster","хурӯс","әтеш"],["lion","лев","sher","lion","шер","арыстан"],["car","машина","mashina","car","мошин","машина"],["train","поезд","poyezd","train","қатора","пойыз"],["clock","часы","soat","clock","соат","сағат"],["drip","водичка","suv","water","об","су"],["bell","звоночек","qo‘ng‘iroq","bell","зангӯла","қоңырау"],["drum","барабан","nog‘ora","drum","нақора","барабан"],["pop","шарик","shar","balloon","пуфак","шар"],["plane","самолёт","samolyot","plane","ҳавопаймо","ұшақ"],["ball","мячик","to‘p","ball","тӯб","доп"]],
  snd:[["🚗","Би-би","Bi-bip","Beep beep","Би-бип","Би-бип"],["🚂","Ту-ту","Tu-tu","Choo choo","Ту-ту","Ту-ту"],["⏰","Тик-так","Tik-tak","Tick tock","Тик-так","Тық-тық"],["💧","Кап-кап","Chak-chak","Drip drip","Чак-чак","Тамшы: тып-тып"],["🔔","Динь-динь","Jing-jing","Ding ding","Динг-динг","Сылдыр-сылдыр"],["🥁","Бум-бум","Bum-bum","Boom boom","Бум-бум","Бум-бум"],["🍎","Ам!","Am!","Yum!","Ам!","Ам!"],["🤕","Ой!","Voy!","Ouch!","Вой!","Ой!"],["🎈","Бах!","Paq!","Pop!","Пақ!","Тарс!"],["👶","А-а-а","A-a-a","Ah-ah","А-а-а","А-а-а"],["✈️","У-у-у","U-u-u","Whoosh","У-у-у","У-у-у"],["⚽","Прыг-скок","Dik-dik","Hop hop","Ҷаст-ҷаст","Секір-секір"]],
  word:[["👩","Мама","Oyi","Mama","Оча","Мама"],["👨","Папа","Dada","Dada","Дада","Папа"],["👵","Баба","Buvi","Granny","Бибӣ","Әже"],["👴","Деда","Bobo","Grandpa","Бобо","Ата"],["🤲","Дай","Ber","Give","Деҳ","Бер"],["👋","Пока","Xayr","Bye","Хайр","Сау бол"],["⚽","Мяч","To‘p","Ball","Тӯб","Доп"],["💧","Вода","Suv","Water","Об","Су"],["🍞","Хлеб","Non","Bread","Нон","Нан"],["🐱","Киса","Mushuk","Kitty","Пишак","Мысық"],["🏠","Дом","Uy","Home","Хона","Үй"],["🚗","Машина","Mashina","Car","Мошин","Машина"],["🍌","Банан","Banan","Banana","Банан","Банан"],["🥛","Молоко","Sut","Milk","Шир","Сүт"]],
  act:[["👏","Хлоп-хлоп","Chap-chap","Clap clap","Чап-чап","Шап-шап"],["🦶","Топ-топ","Tap-tup","Stomp stomp","Тап-туп","Топ-топ"],["💨","Дуй: фу-у","Pufla: fu-u","Blow: foo","Пуф кун: фу-у","Үрле: фу-у"],["😘","Чмок","Cho‘p","Mwah","Мо-мо","Мәу-мәу"],["😮","Рот открой: а-а","Og‘zingni och: a-a","Open: aah","Даҳон кушо: а-а","Аузыңды аш: а-а"],["😁","Улыбнись: и-и","Jilmay: i-i","Smile: eee","Табассум кун: и-и","Күлімде: и-и"],["😛","Покажи язычок","Tilingni ko‘rsat","Show your tongue","Забонатро нишон деҳ","Тіліңді көрсет"],["🤫","Тише: т-с-с","Jim: t-s-s","Hush: shh","Ором: т-с-с","Тыныш: т-с-с"],["🙌","Вверх: оп!","Yuqoriga: hop!","Up: hop!","Боло: ҳоп!","Жоғары: оп!"],["👋","Помаши: пока","Qo‘l silkit: xayr","Wave: bye","Даст афшон: хайр","Қол бұлға: сау бол"]],
@@ -81,11 +83,19 @@ function clip(buf){ var c = ctx(); if (!c) return Promise.resolve(false); return
 function stopClip(){ if (src) try { src.stop(); } catch(e){} src = null; }
 /* сказать слово: запись взрослого, иначе голос телефона, иначе тишина, чтобы слово прочитал взрослый */
 function say(x, text){
+  return talk(x, text).then(function(){ return null; });
+}
+/* корова мычит сама: сначала кто это, потом настоящий звук. still: только звук */
+function live(x, still){
+  var id = window.Vox ? Vox.of(x[0]) : "", nm = id && D.nm.filter(function(n){ return n[0] === id; })[0]; if (!nm || !S.snd) return say(x);
+  stopClip(); var t0 = V[vk(x)] ? say(x) : Promise.resolve(), l = []; if (!V[vk(x)] && !still && A.H.canSay(lang(), w(nm))) l.push([lang(), w(nm), 1.15]); l.push(["snd", id]);
+  return t0.then(function(){ return Promise.race([new Promise(function(ok){ A.H.say(l, ok); }), wait(7000 + A.H.busy())]); });
+}
+function talk(x, text){
   if (!S.snd) return wait(700); A.H.hush(); stopClip(); var r = V[vk(x)];
   if (r) return clip(r).then(function(ok){ return ok ? null : wait(800); });
-  if (!A.H.canSay(lang())) return wait(1300);
-  text = text || w(x);
-  return Promise.race([new Promise(function(ok){ A.H.say([[lang(), text, 1.15]], ok); }), wait(1500 + text.length * 170)]);
+  text = text || w(x); if (!A.H.canSay(lang(), text)) return wait(1300);
+  return Promise.race([new Promise(function(ok){ A.H.say([[lang(), text, 1.15]], ok); }), wait(1900 + text.length * 170 + A.H.busy())]);
 }
 
 /* ---------- слышим голос: только громкость, без записи ---------- */
@@ -159,7 +169,7 @@ function frame(x, n, all, body, foot){
 function ear(){ return '<div class="kear" id="ke"><span class="rg"></span><img src="img/face_fox.webp" alt=""><b id="kht">' + u("hear") + '</b></div><div class="kbt"><button class="kb2" id="kr" aria-label="🔊">🔊</button><button class="kb1" id="ks">👍 ' + u("said") + '</button></div>'; }
 function lev(v){ var e = $("ke"); if (e) e.style.setProperty("--v", v.toFixed(2)); }
 function turn(on){ var e = $("ke"); if (!e) return; e.classList.toggle("on", on); $("kht").textContent = u(on ? "turn" : "hear"); }
-function yay(el, e){ Live.sfx("ok"); if (el) Live.burstAt(el, [e || "⭐", "✨", "💛"], 12, 130); }
+function yay(el, e, q){ Live.sfx("ok"); if (S.snd && !q) A.H.praise(lang(), ""); if (el) Live.burstAt(el, [e || "⭐", "✨", "💛"], 12, 130); }
 function pr(){ return D.say[2 + Math.floor(Math.random() * 3)]; }
 
 /* «скажи за мной» и «кто там?»: слово, тишина, любой звук оживляет картинку */
@@ -169,17 +179,17 @@ function echo(x){
     if (n >= Q.length){ fin(x); return; }
     var q = Q[n], alive = frame(x, n, Q.length, '<button class="kpic' + (door ? " dr" : "") + '" id="kc"><span class="em ' + Live.move(q[0]) + '">' + (door ? "🚪" : q[0]) + '</span></button><p class="kw" id="kw">' + w(door ? D.say[1] : q) + '</p>', ear());
     var hit = null, got = new Promise(function(r){ hit = r; }), ph = 0, first = door ? D.say[1] : q;
-    $("ks").onclick = function(){ hit(true); }; $("kr").onclick = $("kc").onclick = function(){ if (ph === 1) return; Live.act($("kc"), "hop"); if (ph === 0) say(first); };
+    $("ks").onclick = function(){ hit(true); }; $("kr").onclick = $("kc").onclick = function(){ if (ph === 1) return; Live.act($("kc"), "hop"); if (ph === 0) (door ? say : live)(first); };
     await wait(350); if (!alive()) return;
     var ok = false;
     for (var i = 0; i < 2 && !ok; i++){
-      ph = 1; turn(false); Live.act($("kc"), "hop"); await say(first); if (!alive()) return;
+      ph = 1; turn(false); Live.act($("kc"), "hop"); await (door ? say : live)(first); if (!alive()) return;
       await wait(250); if (!alive()) return; ph = 0; turn(true);
       ok = await Promise.race([got, listen(S.kmic === 1 ? 6500 : 9000, lev, function(){ return alive() && ph === 0 && !ok; })]); if (!alive()) return;
     }
     ph = 1; var hd = ok; ok = true; micOff(); turn(false); $("ks").disabled = true;
     if (door){ $("kc").classList.add("op"); await wait(380); if (!alive()) return; $("kc").querySelector(".em").textContent = q[0]; $("kw").textContent = w(q); }
-    if (hd){ $("kc").classList.add("yes"); yay($("kc"), q[0]); } await say(q); if (!alive()) return; await wait(300); if (!alive()) return;
+    if (hd){ $("kc").classList.add("yes"); yay($("kc"), q[0]); } await live(q, !door); if (!alive()) return; await wait(300); if (!alive()) return;
     if (hd && n % 2) await say(pr()); if (!alive()) return; await wait(700); if (!alive()) return; n++; step();
   })();
 }
@@ -199,7 +209,7 @@ function fly(x){
       await Promise.race([done, listen(6000, lev, function(){ return alive() && !over; }, function(dt, v){ set(dt / 1500 * (.6 + v)); })]); if (!alive()) return;
       if (!over) set(Math.max(0, .3 * (i + 1) - p));
     }
-    over = true; micOff(); $("kc").style.transform = MV[q[0]](1); turn(false); $("kw").textContent = w(q); yay($("kc"), q[0]); $("kc").classList.add("bye"); await say(q); if (!alive()) return; await wait(800); if (!alive()) return; n++; step();
+    over = true; micOff(); $("kc").style.transform = MV[q[0]](1); turn(false); $("kw").textContent = w(q); yay($("kc"), q[0]); $("kc").classList.add("bye"); await say(q); if (!alive()) return; if (S.snd && Vox.of(q[0]) && /pop|car/.test(Vox.of(q[0]))) await Promise.race([Vox.snd(Vox.of(q[0])), wait(2500)]); if (!alive()) return; await wait(800); if (!alive()) return; n++; step();
   })();
 }
 
@@ -262,7 +272,7 @@ function board(){
 function fin(x){
   gen++; var nw = !S.done[x[0]]; S.done[x[0]] = {stars:3, pct:100, at:Date.now()}; S.stars += nw ? 10 : 3; S.coins += 5; W.track("lesson"); if (nw) W.track("fresh"); A.save();
   A.screen("reward kidf", '<div data-nt="1"><div class="duo win"><img class="em big" src="img/h_excited.webp" alt="">' + Live.pup("fw") + '</div><h1 class="ribbon">' + w(D.say[2]) + '</h1><p class="big">⭐ +' + (nw ? 10 : 3) + ' &nbsp; 🪙 +5</p><div class="card koff"><b>🏡 ' + u("off") + '</b><p>' + x[6][L()] + '</p></div><button class="cta" id="ok">' + u("fin") + '</button><button class="link" id="ag">↻ ' + u("more") + '</button></div>');
-  Live.sfx("win"); Live.confetti(); say(D.say[2]); $("ok").onclick = home; $("ag").onclick = function(){ play(x[0]); };
+  Live.sfx("win"); Live.confetti(); if (S.snd) A.H.praise(lang(), w(D.say[2]), true); $("ok").onclick = home; $("ag").onclick = function(){ play(x[0]); };
 }
 
 /* ---------- для мамы и папы ---------- */

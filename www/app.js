@@ -18,6 +18,7 @@ function restore(next){
 }
 function save(){
   if (window.Live){ Live.opt.snd = S.snd; Live.opt.mus = S.mus; }
+  if (window.Vox && Vox.own(S.lang)) Vox.load(S.lang);
   var js = JSON.stringify(S); try { localStorage.setItem(KEY, js); } catch(e){}
   copy(js);
   if (H){ H.S.lang = S.lang || "ru"; H.S.name = S.name; H.S.grade = {"5-6":1, "7-8":2, "9-10":3, "11-12":3, "13-14":3, "15+":3}[S.age] || 1; H.S.started = true; H.save(); }
@@ -60,8 +61,14 @@ function shuffle(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--){ var 
 function wTr(w){ return LANG() === "uz" ? w[3] : LANG() === "en" ? "" : I18.deep(w[2]); }
 function say(t){ if (!S.snd) return; if (H && H.say) H.say(t); }
 /* задание на своём языке слышат дошкольники и 1–2 класс: они ещё плохо читают */
-function prompt(title, word){ var q = []; if (title && (S.age === "5-6" || S.age === "7-8") && LANG() !== "en") q.push([LANG(), I18.deep(title)]); if (word) q.push(["en", word]); if (q.length) say(q); }
-function reader(t){ return H && H.canSay && H.canSay(LANG()) ? ' <button class="rd" data-read="' + esc(t) + '" aria-label="🔊">🔊</button>' : ""; }
+function prompt(title, word, more){ var q = []; if (title && (S.age === "5-6" || S.age === "7-8") && LANG() !== "en") q.push([LANG(), I18.deep(title)]); if (word) q.push(["en", word]); if (more) q.push(more); if (q.length) say(q); }
+function reader(t){ return H && H.canSay && H.canSay(LANG(), I18.deep(t)) ? ' <button class="rd" data-read="' + esc(t) + '" aria-label="🔊">🔊</button>' : ""; }
+/* голоса подгружаются, пока ребёнок смотрит заставку */
+if (window.Vox){ Vox.load("snd"); if (Vox.own(S.lang)) Vox.load(S.lang); }
+/* до 4 класса Фокс хвалит и подсказывает вслух */
+function little(){ return S.snd && H && /^(5-6|7-8|9-10)$/.test(S.age); }
+/* задачу словами читаем вслух тем, кто ещё плохо читает */
+function readQ(t){ if (S.age === "5-6" || S.age === "7-8") later(function(){ if (S.snd && H && H.canSay(LANG(), I18.deep(t))) H.say([[LANG(), I18.deep(t)]]); }, 350); }
 /* отложенное действие отменяется, если экран уже сменился */
 var tok = 0; function later(f, ms){ var my = tok; setTimeout(function(){ if (my === tok) f(); }, ms); }
 var SUBJ = {kid: window.KID, eng: window.ISL, math: window.MATH, alg: window.ALG, geo: window.GEO, ment: window.MENT, chess: window.CHESS, logic: window.LOGIC, ola: window.OLA, olg: window.OLG, oly: window.OLY, ole: window.OLE, olr: window.OLR, olu: window.OLU, ielts: window.IELTS, ie6: window.IE6, ie7: window.IE7, ie8: window.IE8}, cur = SUBJ[S.subj] ? S.subj : S.subj === "sen" ? "alg" : "eng";
@@ -286,12 +293,13 @@ function cheer(first){
   if (first) combo++; else combo = 0; S.best = Math.max(S.best || 0, combo);
   Live.sfx("ok");
   var P = N("praise"), m = combo >= 3 ? N("combo").replace("{n}", combo) + " 🔥" : P[Math.floor(Math.random() * P.length)];
+  if (little()) H.praise(LANG(), combo >= 3 ? P[0] + " " + m : m);
   var h = app.querySelector(".hint"); if (h){ h.innerHTML = '<img src="img/' + (combo >= 5 ? "h_excited" : combo >= 3 ? "h_wow" : "h_laugh") + '.webp" alt="">' + m; h.className = "hint on yes"; }
   Live.act(app.querySelector(".buddy .pup"), combo >= 5 ? "spin" : "hop");
 }
 /* ошибка не провал: Fox наклоняет голову и помогает. msg: чем помочь, иначе общая фраза */
 function oops(quiet, msg){
-  if (!quiet){ Live.sfx("no"); Live.act(app.querySelector(".buddy .pup"), "nod"); }
+  if (!quiet){ Live.sfx("no"); Live.act(app.querySelector(".buddy .pup"), "nod"); if (little() && !/[<=]/.test(msg || "")) H.say([[LANG(), msg || T("tryAgain")]]); }
   var h = app.querySelector(".hint"); if (h){ h.innerHTML = '<img src="img/h_think.webp" alt=""><span>' + (msg || T("tryAgain")) + '</span>'; h.className = "hint on"; }
 }
 /* ---------- повторение слов через несколько дней ----------
@@ -317,6 +325,8 @@ function toast(m, img){ var o = document.querySelector(".toast"); if (o) o.remov
 function intro(id){
   var X = lessonById(id), l = X.l, n = 0, speak = l.k === "s"; Live.sky(X.I.id);
   function voice(){ var w = l.w[n], a = l.letters && l.letters[n]; return (a ? a.toUpperCase() + ". " : "") + w[1]; }
+  /* слово, а за ним настоящий голос животного */
+  function sound(){ var a = window.Vox && Vox.of(l.w[n][1].replace(/^an? /, "")); return [["en", voice()]].concat(a ? [["snd", a]] : []); }
   function card(w){
     var pron = LANG() === "en" ? "" : LANG() === "uz" ? w[6] : w[5], a = l.letters && l.letters[n];
     return '<div class="wcard">' + (a ? '<span class="ltr" style="background:' + X.I.c + '">' + a.toUpperCase() + a + '</span>' : "") + '<span class="em"><span class="' + Live.move(w[0]) + '">' + w[0] + '</span></span><b class="' + (speak ? "ph" : "") + '">' + esc(w[1]) + ' <span class="spk">🔊</span></b>' + (wTr(w) ? '<span class="tr">' + esc(wTr(w)) + '</span>' : "") + (pron ? '<span class="pr">[' + esc(pron) + ']</span>' : "") + '</div>';
@@ -327,10 +337,10 @@ function intro(id){
       card(w) + '<div class="dots">' + l.w.map(function(_, i){ return '<i class="' + (i === n ? "on" : i < n ? "was" : "") + '"></i>'; }).join("") + '</div>' +
       '<button class="cta" id="nx">' + (n < l.w.length - 1 ? T("next") + " →" : T("startL")) + '</button>' + (n ? '<button class="link" id="pv">←</button>' : ""), n > 0);
     app.querySelector("[data-back]").onclick = function(){ islScr(X.i); };
-    app.querySelector(".wcard").onclick = function(){ say(voice()); Live.act(this.querySelector(".em"), "hop"); Live.burstAt(this.querySelector(".em"), [w[0], "✨"], 8, 110); };
+    app.querySelector(".wcard").onclick = function(){ say(sound()); Live.act(this.querySelector(".em"), "hop"); Live.burstAt(this.querySelector(".em"), [w[0], "✨"], 8, 110); };
     document.getElementById("nx").onclick = function(){ if (n < l.w.length - 1){ Live.sfx("pop"); n++; draw(); } else { Live.sfx("open"); play(id); } };
     var pv = document.getElementById("pv"); if (pv) pv.onclick = function(){ Live.sfx("tap"); n--; draw(); };
-    pokes(); later(function(){ if (n) say(voice()); else prompt(T("learn"), voice()); }, 300);
+    pokes(); later(function(){ if (n) say(sound()); else prompt(T("learn"), voice(), sound()[1]); }, 300);
   }
   draw();
 }
@@ -370,7 +380,7 @@ function play(id){
     tried = true; miss++; count(false); if (w) review[w[1]] = 1; oops(false, msg());
     if (el && w && el.classList.contains("pic")){
       /* неверная картинка уходит; потом перевод; в третий раз Fox показывает ответ */
-      el.disabled = true; el.classList.add("off"); later(function(){ say(w[1]); }, 350);
+      el.disabled = true; el.classList.add("off"); later(function(){ say(w[1]); }, S.snd ? 3000 : 350);
       if (miss > 2) app.querySelectorAll(".t.pic").forEach(function(b){ if (b.dataset.k === w[1]) b.classList.add("tip"); });
     }
     if (el){ el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake", "bad"); setTimeout(function(){ el.classList.remove("bad"); }, 600); }
@@ -387,10 +397,11 @@ function play(id){
   function right(el, w, text){
     busy = true; if (el){ el.classList.add("good"); Live.burstAt(el, ["⭐","✨","💛"], 10, 80); } cheer(!tried);
     if (text) later(function(){ say(text); }, 260);
+    var ms = little() ? 1500 : 1000;
     count(true); W.track("okE"); mark();
     var k = w && w[1]; if (k) wordRes(k, !tried);
     app.querySelectorAll("button.t").forEach(function(b){ b.disabled = true; });
-    later(next, 1000);
+    later(next, text && ms > 1000 ? 2600 : ms);
   }
   function next(){ r++; tried = false; miss = 0; busy = false; if (r >= rounds.length) finish(); else draw(); }
   function tiles(opts){
@@ -462,7 +473,7 @@ function play(id){
       app.querySelectorAll(".mp").forEach(function(b){ b.onclick = function(){
         if (gone[b.dataset.k]) return; if (!sel){ Live.sfx("tap"); Live.act(b, "hop"); return; }
         if (sel.dataset.k === b.dataset.k){ Live.sfx("pop"); Live.burstAt(b, ["⭐","✨"], 7, 60); gone[b.dataset.k] = 1; sel.classList.add("gone"); b.classList.add("gone"); b.classList.remove("tip"); sel.classList.remove("sel"); sel = null;
-          if (Object.keys(gone).length === ws.length){ cheer(!tried); count(true); mark(); later(next, 800); } }
+          if (Object.keys(gone).length === ws.length){ cheer(!tried); count(true); mark(); later(next, little() ? 1500 : 800); } }
         else { wrong(b, null); if (miss > 1){ var k9 = sel.dataset.k; app.querySelectorAll(".mp").forEach(function(x){ x.classList.toggle("tip", x.dataset.k === k9); }); } }
       }; });
     }
@@ -494,9 +505,9 @@ function reward(X, firstOk, total, review, note, clean, score, helped){
     '<button class="cta" id="ok">' + T("cont") + '</button>' + (stars < 3 ? '<button class="link" id="ag">↻ ' + N("again") + '</button>' : ""));
   Live.sky(X.I.id); pokes();
   for (var i = 1; i <= stars; i++) (function(k){ later(function(){ Live.sfx("star", k - 1); Live.burstAt(app.querySelectorAll(".stars3 span")[k - 1], ["✨","⭐"], 8, 70); }, k * 350 + 100); })(i);
-  later(function(){ if (stars > 1){ Live.sfx("win"); Live.confetti(); } }, stars * 350 + 350);
+  later(function(){ if (stars > 1){ Live.sfx("win"); Live.confetti(); } if (little()) H.praise(LANG(), stars === 3 ? T("great") : stars === 2 ? T("good") : T("ok"), stars > 1); }, stars * 350 + 350);
   later(function(){ Live.sfx("coin"); app.querySelectorAll("[data-up]").forEach(function(e){ var to = +e.dataset.up, k = 0; if (!to) return; var iv = setInterval(function(){ k++; e.textContent = Math.round(to * k / 14); if (k >= 14 || !e.isConnected) clearInterval(iv); }, 45); }); }, 900);
-  later(function(){ say(stars === 3 ? "Excellent!" : stars === 2 ? "Well done!" : "Good job!"); }, 1700);
+  if (LANG() !== "en" || !little()) later(function(){ say(stars === 3 ? "Excellent!" : stars === 2 ? "Well done!" : "Good job!"); }, 1700);
   later(W.check, 2600);
   document.getElementById("ok").onclick = function(){ if (X.rev) W.daily(); else if (X.story) map(); else if (newIsland && !X.math){ Live.sfx("open"); map(); } else islScr(X.i); };
   var ag = document.getElementById("ag"); if (ag) ag.onclick = function(){ combo = 0; if (X.rev) play(X); else if (X.story) Story.play(); else if (X.ie) IE.play(l.id); else if (X.ch) (l.k === "game" ? CP.start : CP.play)(l.id); else if (X.math) mplay(l.id); else play(l.id); };
@@ -610,7 +621,7 @@ function mplay(id){
     /* ребёнок не застревает */
     if (miss >= 3) later(function(){ solve(false); }, 700);
   }
-  function right(el){ halt(); if (el){ el.classList.add("good"); Live.burstAt(el, ["⭐","✨","💛"], 10, 80); } cheer(!tried); count(true); W.track("okM"); if (!tried){ firstOk++; score++; } else if (miss < 3){ helped++; score += miss < 2 ? .6 : .4; } app.querySelectorAll(".kp button,.mopt").forEach(function(b){ b.disabled = true; }); if (tasks[r].s) solve(true); else later(next, 900); }
+  function right(el){ halt(); if (el){ el.classList.add("good"); Live.burstAt(el, ["⭐","✨","💛"], 10, 80); } cheer(!tried); count(true); W.track("okM"); if (!tried){ firstOk++; score++; } else if (miss < 3){ helped++; score += miss < 2 ? .6 : .4; } app.querySelectorAll(".kp button,.mopt").forEach(function(b){ b.disabled = true; }); if (tasks[r].s) solve(true); else later(next, little() ? 1500 : 900); }
   /* разбор олимпиадной задачи: после верного ответа или по просьбе */
   function solve(ok){
     halt(); var t = tasks[r], kp = app.querySelector(".kp,.mopts,.mcs,.abok"), sh = document.getElementById("shs"), why = t.s || t.h || ""; if (sh) sh.remove(); if (!kp) return;
@@ -644,16 +655,17 @@ function mplay(id){
       var val = "", ab = document.getElementById("ab"); wireHint(t);
       bindPad(function(){ return val; }, function(v){ val = v; ab.textContent = v; ab.classList.toggle("full", !!v); },
         function(v){ if (t.sr ? numEq(v, t.ans) : +v === +t.ans) right(ab); else { wrong(ab, v, t.ans); val = ""; later(function(){ if (!val){ ab.textContent = ""; ab.classList.remove("full"); } }, 500); } });
+      if (t.t === "word") readQ(qq);
     } else if (t.t === "mc"){
       var lng = t.o.some(function(o){ return o.length > 12; });
       html += '<div class="mq word"><p>' + esc(t.q) + (l.flat ? "" : reader(t.q)) + '</p>' + fig(t) + '</div>' + hintBox(t) + '<p class="hint"></p>' + '<div class="mcs' + (lng ? " long" : "") + '" aria-label="' + M("choose") + '">' + t.o.map(function(o){ return '<button class="mopt" data-v="' + esc(o) + '">' + esc(o) + '</button>'; }).join("") + '</div>' + hintBtn(t);
       screen("game mgame", html); common(); wire();
-      wireHint(t);
+      wireHint(t); if (!l.flat) readQ(t.q);
       app.querySelectorAll(".mopt").forEach(function(b){ b.onclick = function(){ if (b.dataset.v === String(t.ans)) right(b); else { wrong(b); b.disabled = true; b.classList.add("off"); } }; });
     } else if (t.t === "aba"){
       var beads = String(t.start || 0).padStart(t.n, "0").split("").map(Number);
       html += '<div class="mq word"><p>' + esc(t.q) + reader(t.q) + '</p><div class="fig aba-l"></div></div>' + hintBox(t) + '<p class="hint"></p>' + hintBtn(t) + '<button class="cta abok">✓ ' + M("check") + '</button>';
-      screen("game mgame", html); common(); wire(); wireHint(t);
+      screen("game mgame", html); common(); wire(); wireHint(t); readQ(t.q);
       var box9 = app.querySelector(".aba-l"), paint = function(first){
         if (first) box9.innerHTML = Abacus(+beads.join(""), t.n, 1);
         app.querySelectorAll(".aba-l .bead").forEach(function(g){ var c = +g.dataset.c, v = beads[c], up = g.dataset.r === "u"; var on = up ? v >= 5 : +g.dataset.i < v % 5, i = +g.dataset.i; g.classList.toggle("on", on); g.style.transform = "translateY(" + (up ? (on ? 44 : 23) : i * 25 + (on ? 78 : 103)) + "px)"; });
@@ -680,7 +692,7 @@ function mplay(id){
       app.querySelectorAll(".mopt").forEach(function(b){ b.onclick = function(){ if (b.dataset.v === t.ans){ app.querySelector(".abox.q").textContent = t.ans; right(b); } else wrong(b); }; });
     } else if (t.t === "yn"){
       html += '<div class="mq word"><p>' + esc(t.q) + reader(t.q) + '</p>' + fig(t) + '</div>' + hintBox(t) + '<p class="hint"></p><div class="mopts yn"><button class="mopt" data-v="y">✅ ' + M("yes") + '</button><button class="mopt" data-v="n">❌ ' + M("no") + '</button></div>' + hintBtn(t);
-      screen("game mgame", html); common(); wire(); wireHint(t);
+      screen("game mgame", html); common(); wire(); wireHint(t); readQ(t.q);
       app.querySelectorAll(".mopt").forEach(function(b){ b.onclick = function(){ if (b.dataset.v === t.ans) right(b); else wrong(b); }; });
     } else if (t.t === "ser"){
       var blanks = t.blanks.slice().sort(function(a, b){ return a - b; }), bi = 0, val2 = "", fresh = true;
@@ -707,13 +719,13 @@ function mplay(id){
 var NX = {
  ru:{hS:"Я поставил начало, дальше ты!", hR:"Смотри, вот ответ. Нажми, и запомним!", hH:"Почти! Вот подсказка.", hM:"Ответ больше, чем {a}.", hL:"Ответ меньше, чем {a}.", hB:"Ответ между {a} и {b}.", helped:"Разобрались вместе: {w}", rep:"Повторить слова", repS:"Пора вспомнить: {w}", remind:"{n}, вспомним слова, которые мы учили?", dayHi:"Загляни в задания дня, там подарок!", coinHi:"У тебя хватает монет! Украсим наш мир?", nightHi:"Уже поздно, {n}. Ещё один урок, и спать!", mornHi:"Доброе утро, {n}! Начнём день с приключения?",
      foxSay:["Хи-хи, щекотно!","Я умею махать хвостом!","Hello! Это значит «привет»!","Мои очки видят все острова!","{n}, ты мой лучший друг!"], hadSay:["Привет, {n}!","Вместе учиться веселее!","Я люблю математику!","Какой остров выберем?","У тебя всё получится!"],
-     praise:["Молодец!","Отлично!","Супер!","Точно!","Так держать!"], combo:"{n} подряд!", firstTry:"С первого раза: {a} из {b}", again:"Пройти ещё раз", pickLv:"Уровень можно выбрать"},
+     praise:["Ура!","Молодец!","Отлично!","Супер!","Точно!","Так держать!"], combo:"{n} подряд!", firstTry:"С первого раза: {a} из {b}", again:"Пройти ещё раз", pickLv:"Уровень можно выбрать"},
  uz:{hS:"Boshini men qo‘ydim, davomini sen!", hR:"Qara, mana javob. Bosgin, eslab qolamiz!", hH:"Oz qoldi! Mana maslahat.", hM:"Javob {a} dan katta.", hL:"Javob {a} dan kichik.", hB:"Javob {a} va {b} orasida.", helped:"Birga tushunib oldik: {w}", rep:"So‘zlarni takrorlash", repS:"Eslash vaqti keldi: {w}", remind:"{n}, o‘rgangan so‘zlarimizni eslaymizmi?", dayHi:"Kunlik vazifalarga qara, u yerda sovg‘a bor!", coinHi:"Tangalaring yetarli! Dunyomizni bezaymizmi?", nightHi:"Kech bo‘ldi, {n}. Yana bitta dars va uxlaymiz!", mornHi:"Xayrli tong, {n}! Kunni sarguzashtdan boshlaymizmi?",
      foxSay:["Hi-hi, qitig‘im keldi!","Men dumimni silkita olaman!","Hello! Bu «salom» degani!","Ko‘zoynagim hamma orollarni ko‘radi!","{n}, sen eng yaxshi do‘stimsan!"], hadSay:["Salom, {n}!","Birga o‘qish qiziqroq!","Men matematikani yaxshi ko‘raman!","Qaysi orolni tanlaymiz?","Sen albatta uddalaysan!"],
-     praise:["Barakalla!","Ajoyib!","Zo‘r!","To‘g‘ri!","Shunday davom et!"], combo:"Ketma-ket {n} ta!", firstTry:"Birinchi urinishda: {b} tadan {a} ta", again:"Yana bir marta", pickLv:"Darajani tanlash mumkin"},
+     praise:["Ura!","Barakalla!","Ajoyib!","Zo‘r!","To‘g‘ri!","Shunday davom et!"], combo:"Ketma-ket {n} ta!", firstTry:"Birinchi urinishda: {b} tadan {a} ta", again:"Yana bir marta", pickLv:"Darajani tanlash mumkin"},
  en:{hS:"I put the beginning, now you!", hR:"Look, here is the answer. Tap it and let’s remember!", hH:"Almost! Here is a hint.", hM:"The answer is more than {a}.", hL:"The answer is less than {a}.", hB:"The answer is between {a} and {b}.", helped:"Worked out together: {w}", rep:"Practise words", repS:"Time to remember: {w}", remind:"{n}, shall we remember the words we learned?", dayHi:"Look at the daily tasks, there is a gift!", coinHi:"You have enough coins! Shall we decorate our world?", nightHi:"It is late, {n}. One more lesson, then sleep!", mornHi:"Good morning, {n}! Shall we start with an adventure?",
      foxSay:["Hee-hee, that tickles!","I can wag my tail!","My goggles see every island!","{n}, you are my best friend!"], hadSay:["Hi, {n}!","Learning together is more fun!","I love maths!","Which island shall we pick?","You can do it!"],
-     praise:["Well done!","Great!","Super!","Exactly!","Keep it up!"], combo:"{n} in a row!", firstTry:"Right first time: {a} of {b}", again:"Play again", pickLv:"You can choose the level"}
+     praise:["Hooray!","Well done!","Great!","Super!","Exactly!","Keep it up!"], combo:"{n} in a row!", firstTry:"Right first time: {a} of {b}", again:"Play again", pickLv:"You can choose the level"}
 };
 function N(k){ return I18.deep((NX[LANG()] || NX.ru)[k]); }
 /* повторение: слова с ошибками, потом те, которым пришёл срок, потом знакомые */
@@ -745,5 +757,5 @@ if (window.Capacitor && Capacitor.getPlatform && Capacitor.getPlatform() === "an
     history.pushState({hf:1}, "");
   });
 }
-window.HFA = {IE:IE, CP:CP, mock:function(n){ MK(n); }, subj:subjScr, S:S, go:go, map:map, islScr:islScr, intro:intro, play:play, save:save, start:start, mplay:mplay, showWay:showWay, setSubj:setSubj, home:home, review:reviewPlay};
+window.HFA = {LANG:LANG, IE:IE, CP:CP, mock:function(n){ MK(n); }, subj:subjScr, S:S, go:go, map:map, islScr:islScr, intro:intro, play:play, save:save, start:start, mplay:mplay, showWay:showWay, setSubj:setSubj, home:home, review:reviewPlay};
 })();

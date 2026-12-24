@@ -39,7 +39,7 @@ var last = [], SPK = ' <i class="spkb" aria-hidden="true">🔊</i>';
 function own(){ return lang() !== "en" && A.H && A.H.canSay(lang()); }
 function speak(q){ last = q; if (q.length) A.say(q); }
 function tell(k, en){ speak([[lang(), u(k)]].concat(en ? [["en", en]] : [])); }
-function both(en, k){ A.say([["en", en]].concat(own() ? [[lang(), AN[k][2][li()]]] : [])); }
+function both(en, k){ A.say([["en", en]].concat(own() ? [[lang(), AN[k][2][li()]]] : [], [["snd", k]])); }
 
 function farm(eve){
   var a = eve ? "#5a4fae" : "#7fd0ff", b = eve ? "#ffb48a" : "#dff5ff";
@@ -95,7 +95,7 @@ function play(){
         all(".an em").forEach(function(e){ e.remove(); });
         [[40, 88], [50, 82], [60, 78], [69, 72], [77, 66]].forEach(function(p, i){ $("sb").closest("[data-nt]").querySelector(".stw").insertAdjacentHTML("beforeend", '<i class="paw" style="left:' + p[0] + '%;top:' + p[1] + '%;animation-delay:' + i * .25 + 's">🐾</i>'); });
         bub(u("s3e")); tell("s3e"); Live.sfx("star", 1); cta(u("next") + " →", s4);
-      }, 2600);
+      }, 4200);
     }; });
   }
   /* игра на слух: не угадал, животное называет себя, а нужное подпрыгивает */
@@ -110,8 +110,8 @@ function play(){
         miss++; A.wordRes(q[i], false); Live.sfx("no"); Live.act(A.app.querySelector(".fox-talk .pup"), "nod"); bub(u("s4h").replace("{a}", "<b>" + AN[k][1] + "</b>")); all(".an").forEach(function(x){ x.classList.toggle("tip", x.dataset.a === q[i]); });
         A.say((own() ? [[lang(), u("s4h").replace("{a}", AN[k][2][li()])]] : [["en", "This is " + AN[k][1] + "."]]).concat([["en", "Where is the " + q[i] + "?"]])); return;
       }
-      busy = true; if (!miss) A.wordRes(k, true); all(".an").forEach(function(x){ x.classList.remove("tip"); }); Live.sfx("ok"); Live.burstAt(b, ["⭐", "✨", "💛"], 10, 90); b.insertAdjacentHTML("beforeend", tag(k)); A.say("Here is the " + k + "!");
-      A.later(function(){ all(".an em").forEach(function(e){ e.remove(); }); if (++i < 4) ask(); else s5(); }, 1700);
+      busy = true; if (!miss) A.wordRes(k, true); all(".an").forEach(function(x){ x.classList.remove("tip"); }); Live.sfx("ok"); Live.burstAt(b, ["⭐", "✨", "💛"], 10, 90); b.insertAdjacentHTML("beforeend", tag(k)); A.say([["en", "Here is the " + k + "!"], ["snd", k]]);
+      A.later(function(){ all(".an em").forEach(function(e){ e.remove(); }); if (++i < 4) ask(); else s5(); }, S.snd ? 3000 : 1700);
     }; });
   }
   /* вопрос вслух; кто уже читает, ещё и собирает его из слов */
@@ -134,7 +134,7 @@ function play(){
   }
   function s6(){
     step = 6; draw(u("s6"), an("cat", 84, 40, "up") + FR.map(function(k){ return an(k, AT[k][0], AT[k][1]); }).join(""), "", true);
-    A.later(function(){ A.say("Here is the cat!"); }, 400);
+    A.later(function(){ A.say([["en", "Here is the cat!"], ["snd", "cat"]]); }, 400);
     A.later(function(){ var c = all('[data-a="cat"]')[0]; c.style.transition = "left 1.2s ease-in-out,top 1.2s ease-in"; c.style.left = "50%"; c.style.top = "97%"; }, 1500);
     A.later(function(){ var c = all('[data-a="cat"]')[0]; c.insertAdjacentHTML("beforeend", tag("cat")); Live.sfx("win"); Live.confetti(); tell("s6"); }, 2900);
     $("sf").innerHTML = '<div class="stwd">' + ["cat"].concat(FR).map(function(k){ return '<button data-w="' + AN[k][1] + '">' + AN[k][0] + ' ' + AN[k][1] + '</button>'; }).join("") + '</div><div class="card stof">🏠 ' + u("off") + '</div><button class="cta" id="nx">🎁 ' + u("end") + '</button>';

@@ -45,31 +45,58 @@ function voiceFor(lang){
   function rank(v){ return (GOOD.test(v.name) ? 0 : ODD.test(v.name) ? 9 : 3) + (/^en.(US|GB)|^ru|^uz|^kk|^tg/i.test(v.lang) ? 0 : 2) + (v.default ? -.5 : 0); }
   return all.sort(function(a, b){ return rank(a) - rank(b); })[0] || null;
 }
-function canSay(lang){ return plug() ? lang === "ru" || lang === "en" || !!sayOk[lang] : !!voiceFor(lang); }
+/* dev: умеет ли сам телефон; canSay: прозвучит ли эта фраза (без text: есть ли голос вообще) */
+function canSay(lang, text){ if (window.Vox && Vox.own(lang) && (!text || Vox.has(lang, text))) return true; return dev(lang); }
+function dev(lang){ return plug() ? lang === "ru" || lang === "en" || !!sayOk[lang] : !!voiceFor(lang); }
 function onTalk(on){ if (window.Live) Live.talk(on); }
-/* say("cat") или say([["ru","Выбери картинку"],["en","cat"]]) — фразы идут одна за другой */
+/* say("cat") или say([["ru","Выбери картинку"],["en","cat"],["snd","cow"]]): фразы идут одна за другой.
+   Узбекский, таджикский и казахский звучат из записей приложения, русский и английский говорит телефон,
+   "snd" играет настоящий звук */
+var hold = 0, pend = 0;
 function say(list, done){
-  var fin = function(){ if (done){ var f = done; done = null; f(); } };
   if (!Array.isArray(list)) list = [["en", list]];
-  list = list.map(function(x){ var s = String(x[1] || ""); if (x[0] === "en") s = s.replace(/[^\x20-\x7E’']/g, " "); return [x[0], s.replace(/\s+/g, " ").trim(), x[2] || 1.05]; }).filter(function(x){ return /[A-Za-z\u0400-\u04FF0-9]/.test(x[1]); });
-  hush(); if (!list.length){ fin(); return; }
-  var my = turn, P = plug();
+  /* похвалу не перебиваем: следующая фраза ждёт */
+  var rest = hold - Date.now(); if (rest > 0){ var w = ++pend; setTimeout(function(){ if (w === pend) say(list, done); }, rest); return; }
+  hush(); talk(list, done);
+}
+function talk(list, done){
+  var my = turn, V = window.Vox, i = 0;
+  list = list.map(function(x){ if (x[0] === "snd") return x; var s = V ? V.clean(x[1] || "") : String(x[1] || ""); if (x[0] === "en") s = s.replace(/[^\x20-\x7E’']/g, " "); return [x[0], s.replace(/\s+/g, " ").trim(), x[2] || 1.05]; }).filter(function(x){ return x[0] === "snd" || /[A-Za-z\u0400-\u04FF0-9]/.test(x[1]); });
+  function ours(x){ return V && (x[0] === "snd" || V.has(x[0], x[1])); }
+  (function next(){
+    if (my !== turn){ if (done) done(); return; }
+    if (i >= list.length){ onTalk(false); if (done) done(); return; }
+    var x = list[i];
+    if (ours(x)){ i++; onTalk(x[0] !== "snd"); (x[0] === "snd" ? V.snd(x[1]) : V.say(x[0], x[1])).then(next); return; }
+    var g = []; while (i < list.length && !ours(list[i])) g.push(list[i++]); phone(g, my, next);
+  })();
+}
+/* голос телефона */
+function phone(list, my, done){
+  var fin = function(){ if (done){ var f = done; done = null; f(); } }, P = plug();
   if (P){
     onTalk(true);
-    list.reduce(function(p, x){ return p.then(function(){ if (my !== turn || !canSay(x[0])) return; return P.speak({text:x[1], lang:TAG[x[0]], rate:x[0] === "en" ? .85 : .95, pitch:x[2], volume:1}).catch(function(){}); }); }, Promise.resolve()).then(function(){ if (my === turn) onTalk(false); fin(); });
+    list.reduce(function(p, x){ return p.then(function(){ if (my !== turn || !dev(x[0])) return; return P.speak({text:x[1], lang:TAG[x[0]], rate:x[0] === "en" ? .85 : .95, pitch:x[2], volume:1}).catch(function(){}); }); }, Promise.resolve()).then(fin);
     return;
   }
-  if (!window.speechSynthesis){ fin(); return; }
+  list = list.filter(function(x){ return x[0] === "en" || voiceFor(x[0]); });
+  if (!window.speechSynthesis || !list.length){ fin(); return; }
   try {
     list.forEach(function(x, i){
-      var v = voiceFor(x[0]); if (!v && x[0] !== "en") return;
-      var u = new SpeechSynthesisUtterance(x[1]); u.lang = v ? v.lang : TAG[x[0]]; if (v) u.voice = v; u.rate = x[0] === "en" ? .85 : .95; u.pitch = x[2];
-      u.onstart = function(){ if (my === turn) onTalk(true); }; u.onend = u.onerror = function(){ if (i !== list.length - 1) return; if (my === turn) onTalk(false); fin(); };
+      var v = voiceFor(x[0]), u = new SpeechSynthesisUtterance(x[1]); u.lang = v ? v.lang : TAG[x[0]]; if (v) u.voice = v; u.rate = x[0] === "en" ? .85 : .95; u.pitch = x[2];
+      u.onstart = function(){ if (my === turn) onTalk(true); }; u.onend = u.onerror = function(){ if (i === list.length - 1) fin(); };
       speechSynthesis.speak(u);
     });
-  } catch(e){}
+  } catch(e){ fin(); }
 }
-function hush(){ turn++; onTalk(false); try { var P = plug(); if (P) P.stop().catch(function(){}); else if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){} }
+function hush(){ turn++; pend++; hold = 0; onTalk(false); if (window.Vox) Vox.stop(); try { var P = plug(); if (P) P.stop().catch(function(){}); else if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){} }
+/* дети кричат «ура!», и Фокс хвалит вслух. big: длинное «ура» в конце урока */
+var yn = 0;
+function praise(lang, text, big){
+  hush(); if (window.Vox) Vox.snd(big ? "cheer" : ["yeah1", "yeah2"][yn++ % 2], .55, true);
+  var my = turn, d = big ? 700 : 350; if (!text || !canSay(lang, text)) { hold = Date.now() + 900; return; }
+  hold = Date.now() + d + 400 + text.length * 75; setTimeout(function(){ if (my === turn) talk([[lang, text, 1.15]]); }, d);
+}
 /* iPhone разрешает голос только после первого касания */
 document.addEventListener("pointerdown", function un(){ document.removeEventListener("pointerdown", un, true); try { if (!plug() && window.speechSynthesis){ speechSynthesis.getVoices(); var u = new SpeechSynthesisUtterance(" "); u.volume = 0; speechSynthesis.speak(u); } } catch(e){} }, true);
 function ov(html){ var d = document.createElement("div"); d.className = "hj-ov"; d.innerHTML = '<div class="hj-box">' + html + '</div>'; d.onclick = function(e){ if (e.target === d) d.remove(); }; document.body.appendChild(d); return d; }
@@ -102,5 +129,5 @@ function paywall(){
   d.querySelector(".hj-g").onclick = function(){ d.remove(); };
 }
 window.Hadija = {S:S, save:save, t:t, gate:gate, full:full, paywall:paywall,
-  parents:function(next){ gate(next); }, say:say, hush:hush, canSay:canSay};
+  parents:function(next){ gate(next); }, say:say, hush:hush, canSay:canSay, praise:praise, busy:function(){ return Math.max(0, hold - Date.now()); }};
 })();

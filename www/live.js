@@ -310,5 +310,5 @@ function backdrop(t, garden){
 }
 /* поле слова: какая буква какого цвета */
 function calmMap(box){ if (!window.IntersectionObserver || !box) return; var o = new IntersectionObserver(function(L){ L.forEach(function(e){ e.target.classList.toggle("far", !e.isIntersecting); }); }, {rootMargin:"120px"}); box.querySelectorAll(".mrow").forEach(function(r){ o.observe(r); }); }
-window.Live = {ready:ready, calmMap:calmMap, opt:opt, sfx:sfx, music:music, pup:pup, act:act, talk:talk, burst:burst, burstAt:burstAt, confetti:confetti, sky:sky, hour:hour, move:move, isle:isle, boat:boat, backdrop:backdrop, rnd:rnd};
+window.Live = {ctx:audio, ready:ready, calmMap:calmMap, opt:opt, sfx:sfx, music:music, pup:pup, act:act, talk:talk, burst:burst, burstAt:burstAt, confetti:confetti, sky:sky, hour:hour, move:move, isle:isle, boat:boat, backdrop:backdrop, rnd:rnd};
 })();
