@@ -38,13 +38,15 @@ function clip(l, k){
   var id = l + ":" + k; if (buf[id]) return Promise.resolve(buf[id]);
   return new Promise(function(ok){ try {
     var a = P[l].k[k], c = atob(P[l].b.substr(a[0], a[1])), u = new Uint8Array(c.length); for (var i = 0; i < c.length; i++) u[i] = c.charCodeAt(i);
-    ctx().decodeAudioData(u.buffer, function(b){ buf[id] = b; ok(b); }, function(){ ok(null); });
+    ctx().decodeAudioData(u.buffer, function(b){ even(b); buf[id] = b; ok(b); }, function(){ ok(null); });
   } catch(e){ ok(null); } });
 }
 /* пока звучит запись, iPhone играет её и с выключенным звонком; потом всё как было, чтобы не мешать микрофону */
 var loud = 0; function session(on){ loud = Math.max(0, loud + (on ? 1 : -1)); try { if (navigator.audioSession) navigator.audioSession.type = loud ? "playback" : "auto"; } catch(e){} }
 /* все записи одинаково громкие: усиление и мягкий ограничитель */
 var out = null; function bus(c){ if (!out){ var g = c.createGain(), e = c.createGain(), k = c.createDynamicsCompressor(); e.gain.value = .89; g.gain.value = 1.9; k.threshold.value = -9; k.ratio.value = 12; k.knee.value = 6; k.attack.value = .002; k.release.value = .12; g.connect(k); k.connect(e); e.connect(c.destination); out = g; } return out; }
+/* тихую запись подтягиваем к остальным, громкую чуть убавляем */
+function even(b){ var x = b.getChannelData(0), e = 0, n = 0; for (var i = 0; i < x.length; i++) if (x[i] > .02 || x[i] < -.02){ e += x[i] * x[i]; n++; } b.lift = n > 400 ? Math.min(1.9, Math.max(.8, .14 / Math.sqrt(e / n))) : 1; }
 function awake(c){ return new Promise(function(ok){ if (c.state === "running") return ok(true); var t = setTimeout(function(){ ok(c.state === "running"); }, 700); c.resume().then(function(){ clearTimeout(t); ok(true); }).catch(function(){}); }); }
 /* сыграть кусочки подряд; ответ true, если прозвучало */
 function run(l, keys, vol, free){
@@ -54,8 +56,10 @@ function run(l, keys, vol, free){
   return awake(c).then(function(on){ return on && Promise.all(keys.map(function(k){ return k === null ? null : clip(l, k); })); }).then(function(bs){
     if (!bs || !me || me.off || bs.every(function(b){ return !b; })) return fin(false);
     return new Promise(function(ok){
-      var t = c.currentTime + .03, g = c.createGain(); g.gain.value = vol || 1; g.connect(bus(c));
-      bs.forEach(function(b){ if (!b){ t += .22; return; } var s = c.createBufferSource(); s.buffer = b; s.connect(g); s.start(t); t += b.duration + .02; me.src.push(s); });
+      var t = c.currentTime + .03, g = c.createGain(); g.gain.value = vol || 1;
+      /* узбекский и казахский голоса глуховаты: добавляем звонкости */
+      if (l === "uz" || l === "kk"){ var h = c.createBiquadFilter(); h.type = "highshelf"; h.frequency.value = 2600; h.gain.value = 5; g.connect(h); h.connect(bus(c)); } else g.connect(bus(c));
+      bs.forEach(function(b){ if (!b){ t += .22; return; } var s = c.createBufferSource(), v = c.createGain(); s.buffer = b; v.gain.value = b.lift || 1; s.connect(v); v.connect(g); s.start(t); t += b.duration + .02; me.src.push(s); });
       var tm = setTimeout(function(){ ok(fin(true)); }, (t - c.currentTime) * 1000 + 30); me.end = function(){ clearTimeout(tm); ok(fin(false)); };
     });
   });
