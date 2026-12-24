@@ -50,11 +50,11 @@ function even(b){ var x = b.getChannelData(0), e = 0, n = 0; for (var i = 0; i <
 function awake(c){ return new Promise(function(ok){ if (c.state === "running") return ok(true); var t = setTimeout(function(){ ok(c.state === "running"); }, 700); c.resume().then(function(){ clearTimeout(t); ok(true); }).catch(function(){}); }); }
 /* сыграть кусочки подряд; ответ true, если прозвучало */
 function run(l, keys, vol, free){
-  var c = ctx(); if (!c) return Promise.resolve(false);
+  var c = ctx(); if (!c || Away.on) return Promise.resolve(false);
   var me = {src:[], off:false, end:null}; if (!free) cur.push(me); session(true);
   function fin(v){ if (!me) return v; session(false); cur = cur.filter(function(x){ return x !== me; }); me = null; return v; }
   return awake(c).then(function(on){ return on && Promise.all(keys.map(function(k){ return k === null ? null : clip(l, k); })); }).then(function(bs){
-    if (!bs || !me || me.off || bs.every(function(b){ return !b; })) return fin(false);
+    if (!bs || !me || me.off || Away.on || bs.every(function(b){ return !b; })) return fin(false);
     return new Promise(function(ok){
       var t = c.currentTime + .03, g = c.createGain(); g.gain.value = vol || 1;
       /* узбекский и казахский голоса глуховаты: добавляем звонкости */
@@ -69,5 +69,6 @@ function say(l, s){ var p = plan(l, s); return p ? run(l, p) : Promise.resolve(f
 function snd(n, vol, free){ return new Promise(function(ok){ load("snd", function(){ ok(P.snd && P.snd.k[n] ? run("snd", [n], vol, free) : false); }); }); }
 /* английское слово или значок -> голос животного */
 var AN = {cow:"cow", horse:"horse", dog:"dog", puppy:"dog", cat:"cat", kitten:"cat", duck:"duck", sheep:"sheep", pig:"pig", frog:"frog", chicken:"hen", hen:"hen", rooster:"rooster", bee:"bee", snake:"snake", bird:"bird", lion:"lion", elephant:"elephant", goat:"goat", "🐮":"cow", "🐴":"horse", "🐶":"dog", "🐱":"cat", "🦆":"duck", "🐑":"sheep", "🐷":"pig", "🐸":"frog", "🐔":"hen", "🐓":"rooster", "🐝":"bee", "🐍":"snake", "🐦":"bird", "🦁":"lion", "🐘":"elephant", "🚗":"car", "🚂":"train", "⏰":"clock", "💧":"drip", "🔔":"bell", "🥁":"drum", "🎈":"pop", "✈️":"plane", "⚽":"ball"};
+Away.hide(stop);
 window.Vox = {load:load, own:own, has:has, say:say, snd:snd, stop:stop, split:split, clean:clean, norm:norm, of:function(x){ return AN.hasOwnProperty(x) ? AN[x] : ""; }};
 })();

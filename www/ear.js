@@ -71,6 +71,7 @@ function native(){
     go();
   });
 }
+Away.hide(function(){ if (on) Ear.stop(); });
 window.Ear = {mode:mode, canRec:canRec, any:function(){ return mode() !== "none" || canRec(); }, native:function(){ return !!plug(); }, clip:function(){ return url; }, has:function(u){ return urls.indexOf(u) >= 0; }, forget:function(){ urls.forEach(function(u){ URL.revokeObjectURL(u); }); urls = []; url = ""; }, ask:ask,
   start:function(h){ cb = h; base = cur = ""; got = false; on = true; t0 = Date.now(); if (url) url = ""; if (plug()){ level(null); native(); return; } if (WR && !denied) web(); if (h.level) record(); if (!WR) denied = true; },
   stop:function(){ if (!on && !rec) return; on = false; if (mr && mr.state !== "inactive") try { mr.stop(); } catch(e){} else free(); var P = plug(); if (P){ P.stop().catch(function(){}); return; } if (rec){ var r = rec; try { r.stop(); } catch(e){} } },

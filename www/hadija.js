@@ -65,18 +65,22 @@ function talk(list, done){
   function ours(x){ return V && (x[0] === "snd" || V.has(x[0], x[1])); }
   (function next(){
     if (my !== turn){ if (done) done(); return; }
+    if (Away.on){ onTalk(false); Away.back(next); return; }
     if (i >= list.length){ onTalk(false); if (done) done(); return; }
-    var x = list[i];
-    if (ours(x)){ i++; onTalk(x[0] !== "snd"); (x[0] === "snd" ? V.snd(x[1]) : V.say(x[0], x[1])).then(next); return; }
-    var g = []; while (i < list.length && !ours(list[i])) g.push(list[i++]); phone(g, my, next);
+    /* вышли из приложения посреди фразы: когда вернутся, скажем её ещё раз */
+    var x = list[i], n = Away.n, j = i;
+    if (ours(x)){ i++; onTalk(x[0] !== "snd"); (x[0] === "snd" ? V.snd(x[1]) : V.say(x[0], x[1])).then(function(){ if (Away.n !== n) i = j; next(); }); return; }
+    var g = []; while (i < list.length && !ours(list[i])) g.push(list[i++]); phone(g, my, function(k){ if (Away.n !== n) i = j + k; next(); });
   })();
 }
-/* голос телефона */
+/* голос телефона; done(k): сколько фраз успели сказать */
+var cutPhone = null;
+Away.hide(function(){ var f = cutPhone; onTalk(false); if (f) f(); try { var P = plug(); if (P) P.stop().catch(function(){}); else if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){} });
 function phone(list, my, done){
-  var fin = function(){ if (done){ var f = done; done = null; f(); } }, P = plug();
+  var k = 0, fin = function(){ if (done){ var f = done; done = null; if (cutPhone === fin) cutPhone = null; f(k); } }, P = plug(); cutPhone = fin;
   if (P){
     onTalk(true);
-    list.reduce(function(p, x){ return p.then(function(){ if (my !== turn || !dev(x[0])) return; return P.speak({text:x[1], lang:TAG[x[0]], rate:x[0] === "en" ? .85 : .95, pitch:x[2], volume:1}).catch(function(){}); }); }, Promise.resolve()).then(fin);
+    list.reduce(function(p, x){ return p.then(function(){ if (my !== turn || !done) return; if (!dev(x[0])){ k++; return; } return P.speak({text:x[1], lang:TAG[x[0]], rate:x[0] === "en" ? .85 : .95, pitch:x[2], volume:1}).catch(function(){}).then(function(){ if (done) k++; }); }); }, Promise.resolve()).then(fin);
     return;
   }
   list = list.filter(function(x){ return x[0] === "en" || voiceFor(x[0]); });
@@ -84,7 +88,7 @@ function phone(list, my, done){
   try {
     list.forEach(function(x, i){
       var v = voiceFor(x[0]), u = new SpeechSynthesisUtterance(x[1]); u.lang = v ? v.lang : TAG[x[0]]; if (v) u.voice = v; u.rate = x[0] === "en" ? .85 : .95; u.pitch = x[2];
-      u.onstart = function(){ if (my === turn) onTalk(true); }; u.onend = u.onerror = function(){ if (i === list.length - 1) fin(); };
+      u.onstart = function(){ if (my === turn) onTalk(true); }; u.onend = u.onerror = function(){ if (done) k = i + 1; if (i === list.length - 1) fin(); };
       speechSynthesis.speak(u);
     });
   } catch(e){ fin(); }

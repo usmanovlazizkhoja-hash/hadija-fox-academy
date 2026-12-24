@@ -68,12 +68,12 @@ var TIPS = [
 function u(k){ return U[k][L()]; }
 function w(x){ return x[1 + L()]; }
 function g(id){ return id === BOARD[0] ? BOARD : G.filter(function(x){ return x[0] === id; })[0]; }
-function wait(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+function wait(ms){ return new Promise(function(r){ setTimeout(function(){ Away.back(r); }, ms); }); }
 function mix(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 
 /* ---------- голос взрослого: записи в IndexedDB, проигрываем через AudioContext ---------- */
 var AC = null, V = {}, db = null, src = null;
-function ctx(){ if (!AC){ var X = window.AudioContext || window.webkitAudioContext; if (X) AC = new X(); } if (AC && AC.state !== "running") AC.resume().catch(function(){}); return AC; }
+function ctx(){ if (!AC){ var X = window.AudioContext || window.webkitAudioContext; if (X) AC = Away.ctx(new X()); } if (AC && AC.state !== "running") AC.resume().catch(function(){}); return AC; }
 document.addEventListener("pointerdown", function(){ if (app && /kid/.test(app.className)) ctx(); }, true);
 function open(){ try { var r = indexedDB.open("hfkid", 1); r.onupgradeneeded = function(){ r.result.createObjectStore("v"); }; r.onsuccess = function(){ db = r.result; var c = db.transaction("v").objectStore("v").openCursor(); c.onsuccess = function(){ var k = c.result; if (k){ V[k.key] = k.value; k.continue(); } }; }; r.onerror = function(e){ e.preventDefault(); }; } catch(e){} }
 function put(k, b){ if (b) V[k] = b; else delete V[k]; try { var s = db.transaction("v", "readwrite").objectStore("v"); if (b) s.put(b, k); else s.delete(k); } catch(e){} }
@@ -105,6 +105,7 @@ function micCan(){ return !!(navigator.mediaDevices && navigator.mediaDevices.ge
 /* ждёт до t мс; lev(0..1) для кружка; ответ true, если малыш подал голос. alive() прерывает ожидание */
 function listen(t, lev, alive, hold){
   if (S.kmic !== 1 || !micCan()) return wait(t).then(function(){ return false; });
+  if (Away.on) return wait(0).then(function(){ return listen(t, lev, alive, hold); });
   return navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true, noiseSuppression:false, autoGainControl:true}}).then(function(s){
     micOff(); ms = s; if (!alive()){ micOff(); return false; }
     var c = ctx(), an = c.createAnalyser(), b = new Float32Array(an.fftSize = 1024), n = c.createMediaStreamSource(s), t0 = Date.now(), fl = .008, on = 0, last = t0; n.connect(an);
@@ -313,7 +314,7 @@ function record(tab){
 }
 /* «Сбросить прогресс» стирает дневник слов и записи голоса */
 function forget(){ ["kw","kd","kmic"].forEach(function(k){ delete S[k]; }); V = {}; try { db.transaction("v", "readwrite").objectStore("v").clear(); } catch(e){} }
-addEventListener("visibilitychange", function(){ if (document.hidden) micOff(); });
+Away.hide(micOff);
 window.KID = [{id:"kid", ic:"🧸", c:"#ff8a5c", t:{ru:"Малыши", uz:"Kichkintoylar", en:"Little ones"}, s:{ru:"Первые звуки и слова", uz:"Birinchi tovush va so‘zlar", en:"First sounds and words"}, L:G.map(function(x){ return {id:x[0], k:"kid", t:{ru:x[5][0], uz:x[5][1], en:x[5][2]}}; })}];
 window.Kid = {li:L, init:function(a){ A = a; S = a.S; app = a.app; open(); }, home:home, play:play, tips:tips, forget:forget, D:D, G:G, U:U, TIPS:TIPS, LIM:LIM};
 })();

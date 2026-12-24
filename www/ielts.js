@@ -412,7 +412,7 @@ window.IEPlay = function(A){
     draw(); if (lim) big = setInterval(total, 500);
   }
   /* «послушать себя»: одна запись за раз, повторное нажатие останавливает */
-  var au = null; app.addEventListener("click", function(e){ var b = e.target.closest && e.target.closest(".clipb"); if (!b) return; hush(); if (au && !au.paused){ au.pause(); au = null; b.textContent = "▶ " + U("hearMe"); return; } au = new Audio(b.dataset.u); b.textContent = "■ " + U("hearMe"); au.onended = au.onerror = function(){ b.textContent = "▶ " + U("hearMe"); }; au.play().catch(au.onerror); });
+  var au = null; Away.hide(function(){ if (au && !au.paused){ au.pause(); if (au.onended) au.onended(); au = null; } }); app.addEventListener("click", function(e){ var b = e.target.closest && e.target.closest(".clipb"); if (!b) return; hush(); if (au && !au.paused){ au.pause(); au = null; b.textContent = "▶ " + U("hearMe"); return; } au = new Audio(b.dataset.u); b.textContent = "■ " + U("hearMe"); au.onended = au.onerror = function(){ b.textContent = "▶ " + U("hearMe"); }; au.play().catch(au.onerror); });
   return {needMic:needMic, askMic:askMic, clip:function(u){ return u && Ear.has(u) ? '<button class="abtn wide2 clipb" data-u="' + u + '">▶ ' + U("hearMe") + '</button>' : ""; }, U:U, canEn:canEn, voice:voice, hush:hush, mmss:mmss, sample:function(q){ return '<div class="card smp"><b>' + U("sample") + '</b><p>' + esc(q.m) + '</p></div>'; }, intro:intro, play:play, note:function(){ return '<div class="card olyn"><b>' + U("how") + '</b><p>' + U("note") + '</p></div>'; }};
 };
 })();

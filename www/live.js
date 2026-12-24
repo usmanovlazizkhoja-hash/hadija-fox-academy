@@ -11,7 +11,7 @@ function audio(){
   if (AC) return AC;
   var C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
   try {
-    AC = new C(); master = AC.createGain(); master.gain.value = .5; master.connect(AC.destination);
+    AC = Away.ctx(new C()); master = AC.createGain(); master.gain.value = .5; master.connect(AC.destination);
     musGain = AC.createGain(); musGain.gain.value = 0; musGain.connect(AC.destination);
   } catch(e){ AC = null; }
   return AC;
@@ -75,7 +75,7 @@ function sched(){
   }
 }
 function music(on){
-  musWant = on; on = on && opt.mus && !document.hidden;
+  musWant = on; on = on && opt.mus && !Away.on;
   if (!AC || AC.state !== "running"){ return; }
   if (on === musOn) return;
   musOn = on; clearInterval(musTimer);
@@ -85,7 +85,9 @@ function music(on){
 var musWant = false;
 function wake(){ if (!audio()) return; if (AC.state !== "running") AC.resume().then(function(){ music(musWant); }).catch(function(){}); else music(musWant); }
 ["pointerdown", "touchend", "click"].forEach(function(e){ document.addEventListener(e, wake, {capture:true, passive:true}); });
-document.addEventListener("visibilitychange", function(){ music(musWant); if (AC && document.hidden) AC.suspend(); else if (AC) wake(); });
+/* свернули приложение: музыку выключаем (сам звук останавливает away.js), вернулись: включаем */
+function pause(){ var m = musWant; music(false); musWant = m; }
+Away.hide(function(){ pause(); Away.back(function(){ if (AC) wake(); }); });
 
 /* ---------- персонажи из слоёв: хвост, лапа, веки ---------- */
 var LAY = {fh:["tail","arm","body","lid"], fr:["tail","arm","body","lid"], fw:["tail","arm","arm2","body"], fx:["body","lid"], hd:["pony","body","lid"]};
