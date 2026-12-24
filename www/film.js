@@ -170,7 +170,7 @@ function tick(now){
   if (over) return;
   if (last) t += Math.min(.05, (now - last) / 1000); else if (window.Live) Live.sfx("intro"); last = now;
   /* герои здороваются голосом телефона, когда появилось название */
-  if (t > 5.7 && !said){ said = true; if (window.Hadija && (!window.Live || Live.opt.snd)) Hadija.say([["en", "Hello! Welcome to Hadija and Fox Academy!", 1.25]]); }
+  if (t > 5.7 && !said){ said = true; if (window.Hadija && (!window.Live || Live.opt.snd)) Hadija.say([["snd", "hello"], ["snd", "yeah1"]]); }
   if (t >= LEN){ end(); return; }
   frame(); requestAnimationFrame(tick);
 }

@@ -31,3 +31,6 @@ SOFTWARE.
      SSE_Library_SPORTS, SSE_Library_CARTOON, GOLD_TAPE_12_Animals, Red_Library_Animals_Birds, Red_Library_Animals_Farm,
      Red_Library_Bells_Horns_Whistles, Red_Library_Music.
    - freesound.org, записи с пометкой CC0 (номера): 163727, 133047, 118072, 187201, 187549, 260640, 187769, 48413, 156907, 74361.
+
+3. Приветствие в мультике (snd.js, hello) создано моделью Kokoro-82M (https://github.com/hexgrad/kokoro), лицензия Apache 2.0
+   (https://www.apache.org/licenses/LICENSE-2.0).
