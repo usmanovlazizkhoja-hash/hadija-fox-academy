@@ -59,8 +59,8 @@ function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&
 function shuffle(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 function wTr(w){ return LANG() === "uz" ? w[3] : LANG() === "en" ? "" : I18.deep(w[2]); }
 function say(t){ if (!S.snd) return; if (H && H.say) H.say(t); }
-/* подсказку на своём языке слышат малыши 5–6 лет, которые ещё не читают */
-function prompt(title, word){ var q = []; if (title && S.age === "5-6" && LANG() !== "en") q.push([LANG(), I18.deep(title)]); if (word) q.push(["en", word]); if (q.length) say(q); }
+/* задание на своём языке слышат дошкольники и 1–2 класс: они ещё плохо читают */
+function prompt(title, word){ var q = []; if (title && (S.age === "5-6" || S.age === "7-8") && LANG() !== "en") q.push([LANG(), I18.deep(title)]); if (word) q.push(["en", word]); if (q.length) say(q); }
 function reader(t){ return H && H.canSay && H.canSay(LANG()) ? ' <button class="rd" data-read="' + esc(t) + '" aria-label="🔊">🔊</button>' : ""; }
 /* отложенное действие отменяется, если экран уже сменился */
 var tok = 0; function later(f, ms){ var my = tok; setTimeout(function(){ if (my === tok) f(); }, ms); }

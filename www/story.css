@@ -31,3 +31,4 @@
 .s-home .scene{height:min(290px,33vh)}.s-home .scene .p-hd{--h:min(250px,28.5vh)}.s-home .scene .p-fh{--h:min(182px,21vh)}
 .an em{pointer-events:none}.sp8~.an,.an:has(~.sp8){pointer-events:none}
 .s-home .menu button{font-size:12.5px}
+.spkb{position:absolute;right:-6px;top:-10px;width:32px;height:32px;border-radius:50%;background:#fff;box-shadow:0 2px 8px #0003;font:16px/32px system-ui;text-align:center}.sty .bubble{position:relative}
