@@ -755,6 +755,8 @@ var WA = {S:S, langScr:langScr, langName:langName, H:H, T:T, M:M, LANG:LANG, tr:
 Pets.init(WA); Acc.init(WA); Pin.init(WA); Errs.init(WA); W.init(WA); Kid.init(WA); Story.init(WA); Toon.init(WA); if (window.I18) I18.start(S);
 save();
 function begin(){ if (!S.lang || (!S.started && !S.splash)) langScr(); else if (!S.splash) splash(); else if (!S.age) ageScr(); else if (!S.started || !S.name) nameScr(); else if (S.res && Date.now() - S.res.at < 40000){ var id = S.res.id; S.res = null; save(); if (id === "mock") MK("back"); else IE.intro(id); } else home(); }
+/* до первого экрана: по HFA.S герои узнают класс и выбирают одежду */
+window.HFA = {LANG:LANG, IE:IE, CP:CP, mock:function(n){ MK(n); }, subj:subjScr, S:S, go:go, map:map, islScr:islScr, intro:intro, play:play, save:save, start:start, mplay:mplay, showWay:showWay, setSubj:setSubj, home:home, review:reviewPlay};
 restore(begin);
 /* кнопка «Назад» на Android */
 if (window.Capacitor && Capacitor.getPlatform && Capacitor.getPlatform() === "android"){
@@ -765,5 +767,4 @@ if (window.Capacitor && Capacitor.getPlatform && Capacitor.getPlatform() === "an
     history.pushState({hf:1}, "");
   });
 }
-window.HFA = {LANG:LANG, IE:IE, CP:CP, mock:function(n){ MK(n); }, subj:subjScr, S:S, go:go, map:map, islScr:islScr, intro:intro, play:play, save:save, start:start, mplay:mplay, showWay:showWay, setSubj:setSubj, home:home, review:reviewPlay};
 })();
