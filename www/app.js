@@ -273,7 +273,7 @@ function islScr(i){
     I.L.map(function(l, j){
       var st = S.done[l.id], open = lessonOpen(I, j), pr = premium(), dl = ' style="animation-delay:' + Math.min(j, 8) * 45 + 'ms"';
       var mark = st ? '<span class="ok">' + "⭐".repeat(st.stars) + '</span>' : pr ? '<span class="lk">👑</span>' : open ? '<span class="play">▶</span>' : '<span class="lk">🔒</span>';
-      if (l.ie || l.ch) return '<button class="les' + (st ? " done" : "") + '" data-j="' + j + '"' + dl + '><span class="ic" style="background:' + I.c + '22">' + l.ic + '</span><span class="tx"><b>' + tr(l.t) + '</b><small>' + tr(l.s) + '</small></span>' + mark + '</button>';
+      if (l.ie || l.ch || l.toon) return '<button class="les' + (st ? " done" : "") + '" data-j="' + j + '"' + dl + '><span class="ic" style="background:' + I.c + '22">' + l.ic + '</span><span class="tx"><b>' + tr(l.t) + '</b><small>' + tr(l.s) + '</small></span>' + mark + '</button>';
       if (l.g){ var lv = mLevel(l.id); mark = pr ? '<span class="lk">👑</span>' : '<span class="play">▶</span>';
         return '<button class="les' + (st ? " done" : "") + '" data-j="' + j + '"' + dl + '><span class="ic" style="background:' + I.c + '22">' + l.ic + '</span><span class="tx"><b>' + tr(l.t) + '</b><small>' + tr(l.s) + '</small><small class="lv">' + (l.flat ? "" : T("lvl") + ' ' + lv + ' / 5 ') + (st ? "⭐".repeat(st.stars) : "") + '</small></span>' + mark + '</button>'; }
       return '<button class="les' + (st ? " done" : open ? " cur" : "") + '" data-j="' + j + '"' + dl + '><span class="ic" style="background:' + I.c + '22">' + l.w[0][0] + '</span><span class="tx"><b>' + tr(l.t) + '</b><small>' + T("lesson") + ' ' + (j + 1) + '</small><small class="mini">' + l.w.slice(1).map(function(w){ return w[0]; }).join(" ") + '</small></span>' + mark + '</button>';
@@ -511,9 +511,9 @@ function reward(X, firstOk, total, review, note, clean, score, helped){
   if (LANG() !== "en" || !little()) later(function(){ say(stars === 3 ? "Excellent!" : stars === 2 ? "Well done!" : "Good job!"); }, 1700);
   later(W.check, 2600);
   document.getElementById("ok").onclick = function(){ if (X.rev) W.daily(); else if (X.story) map(); else if (newIsland && !X.math){ Live.sfx("open"); map(); } else islScr(X.i); };
-  var ag = document.getElementById("ag"); if (ag) ag.onclick = function(){ combo = 0; if (X.rev) play(X); else if (X.story) Story.play(); else if (X.ie) IE.play(l.id); else if (X.ch) (l.k === "game" ? CP.start : CP.play)(l.id); else if (X.math) mplay(l.id); else play(l.id); };
+  var ag = document.getElementById("ag"); if (ag) ag.onclick = function(){ combo = 0; if (X.rev) play(X); else if (X.story) Story.play(); else if (l.toon) Toon.play(l.id); else if (X.ie) IE.play(l.id); else if (X.ch) (l.k === "game" ? CP.start : CP.play)(l.id); else if (X.math) mplay(l.id); else play(l.id); };
 }
-function start(id){ combo = 0; if (/^k-/.test(id)){ Kid.play(id); return; } var X = lessonById(id); if (premium()){ H.paywall(); map(); return; } save(); if (X.ie) IE.intro(id); else if (X.ch) CP.start(id); else if (X.math) mintro(id); else intro(id); }
+function start(id){ combo = 0; if (/^k-/.test(id)){ Kid.play(id); return; } var X = lessonById(id); if (premium()){ H.paywall(); map(); return; } save(); if (X.l.toon) Toon.play(id); else if (X.ie) IE.intro(id); else if (X.ch) CP.start(id); else if (X.math) mintro(id); else intro(id); }
 
 /* ---------- Математика: уровень темы ---------- */
 var LVN = {ru:["Разминка","Лёгкий","Средний","Сложный","Мастер"], uz:["Mashq","Oson","O‘rtacha","Qiyin","Usta"], en:["Warm-up","Easy","Medium","Hard","Master"]};
@@ -744,8 +744,8 @@ var _go = go; go = function(w){ if (/^isl:/.test(w)) islScr(+w.split(":")[1]); e
 var IE = window.IEPlay({S:S, T:T, LANG:LANG, tr:tr, esc:esc, screen:screen, top:top, app:app, save:save, H:H, shuffle:shuffle, pokes:pokes, islScr:islScr, lessonById:lessonById, reward:reward, cheer:cheer, oops:oops, count:count, track:function(k){ W.track(k); }, toast:toast, mock:function(){ MK("back"); }}), MK = window.IEMock({S:S, T:T, LANG:LANG, esc:esc, screen:screen, top:top, app:app, save:save, wire:wire, shuffle:shuffle, IE:IE, toast:toast, track:function(k){ W.track(k); }});
 var CP = window.ChessPlay({S:S, T:T, tr:tr, esc:esc, screen:screen, top:top, wire:wire, app:app, save:save, pokes:pokes, islScr:islScr, lessonById:lessonById, reward:reward, cheer:cheer, count:count, toast:toast, later:later, reader:reader, praise:function(){ var P = N("praise"); return P[Math.floor(Math.random() * P.length)]; }});
 /* ---------- старт ---------- */
-var WA = {S:S, langScr:langScr, langName:langName, H:H, T:T, M:M, LANG:LANG, tr:tr, esc:esc, screen:screen, top:top, wire:wire, save:save, app:app, toast:toast, home:function(){ home(); }, review:reviewPlay, pokes:pokes, level:level, mLevel:mLevel, clsGrid:clsGrid, setCls:setCls, C:C, SUBJ:SUBJ, askExit:askExit, dayN:dayN, toRepeat:toRepeat, later:later, say:say, reward:reward, wordRes:wordRes, shuffle:shuffle, map:map, setSubj:setSubj};
-Pets.init(WA); Acc.init(WA); Pin.init(WA); W.init(WA); Kid.init(WA); Story.init(WA); if (window.I18) I18.start(S);
+var WA = {S:S, langScr:langScr, langName:langName, H:H, T:T, M:M, LANG:LANG, tr:tr, esc:esc, screen:screen, top:top, wire:wire, save:save, app:app, toast:toast, home:function(){ home(); }, review:reviewPlay, pokes:pokes, level:level, mLevel:mLevel, clsGrid:clsGrid, setCls:setCls, C:C, SUBJ:SUBJ, askExit:askExit, dayN:dayN, toRepeat:toRepeat, later:later, say:say, reward:reward, wordRes:wordRes, shuffle:shuffle, map:map, setSubj:setSubj, lesson:lessonById, isl:function(id){ LIST().forEach(function(I, i){ if (I.id === id) islScr(i); }); }};
+Pets.init(WA); Acc.init(WA); Pin.init(WA); W.init(WA); Kid.init(WA); Story.init(WA); Toon.init(WA); if (window.I18) I18.start(S);
 save();
 function begin(){ if (!S.lang || (!S.started && !S.splash)) langScr(); else if (!S.splash) splash(); else if (!S.age) ageScr(); else if (!S.started || !S.name) nameScr(); else if (S.res && Date.now() - S.res.at < 40000){ var id = S.res.id; S.res = null; save(); if (id === "mock") MK("back"); else IE.intro(id); } else home(); }
 restore(begin);

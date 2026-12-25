@@ -185,7 +185,7 @@ button:focus-visible{outline:4px solid #7b4fd6;outline-offset:2px}
 .tmr{text-align:center;margin:12px 0}.tmr[hidden]{display:none}.tmr b{display:block;font-size:54px;line-height:1.1}.tmr small{font-size:16px;font-weight:800}.tmr.on b{color:#e0559a}
 
 /* ===== кнопка мультика ===== */
-#skip{position:absolute;right:14px;top:calc(env(safe-area-inset-top) + 10px);min-height:44px;border:0;border-radius:99px;padding:8px 18px;background:#0b3d7580;color:#fff;font-family:inherit;font-weight:900;font-size:16px}#mute{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 26px);transform:translateX(-50%);white-space:nowrap;border-radius:99px;padding:14px 24px;background:#ffd84a;color:#4a2a00;font-weight:900;font-size:19px;box-shadow:0 8px 24px #0b3d7566;animation:mutp 1.4s ease-in-out infinite;pointer-events:none}@keyframes mutp{50%{transform:translateX(-50%) scale(1.05)}}
+#skip{position:absolute;right:14px;bottom:calc(env(safe-area-inset-bottom) + 14px);min-height:44px;border:0;border-radius:99px;padding:8px 18px;background:#0b3d7580;color:#fff;font-family:inherit;font-weight:900;font-size:16px}#mute{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 84px);transform:translateX(-50%);white-space:nowrap;border-radius:99px;padding:14px 24px;background:#ffd84a;color:#4a2a00;font-weight:900;font-size:19px;box-shadow:0 8px 24px #0b3d7566;animation:mutp 1.4s ease-in-out infinite;pointer-events:none}@keyframes mutp{50%{transform:translateX(-50%) scale(1.05)}}
 @keyframes pls{50%{transform:scale(1.08)}}
 /* ===== выбор раздела ===== */
 .sgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0 20px}
