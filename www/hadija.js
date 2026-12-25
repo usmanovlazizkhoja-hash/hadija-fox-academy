@@ -116,7 +116,7 @@ function quiz(next, no, note){
   if (no) d.onclick = null;
 }
 function full(){
-  var shop = window.Pay && Pay.provider, d = ov('<img class="hj-pic" src="img/h_joy.webp" alt=""><h3>' + t("fullT") + '</h3><p>' + t("fullP") + '</p>' +
+  var shop = window.Pay && Pay.provider, d = ov('<img class="hj-pic" src="' + Live.hpic("h_joy") + '" alt=""><h3>' + t("fullT") + '</h3><p>' + t("fullP") + '</p>' +
     ["month", "year"].map(function(k){ var x = shop ? "…" : t(k === "month" ? "m" : "y"); return '<button class="hj-plan" data-k="' + k + '"' + (shop ? "" : " disabled") + '><span>' + x + '</span>' + (k === "year" ? '<em>' + t("best") + '</em>' : "") + '</button>'; }).join("") +
     '<p class="hj-note">' + (shop ? t("auto") : t("soon")) + '</p>' + (shop ? '<button class="hj-b hj-s">' + t("restore") + '</button>' : "") +
     '<button class="hj-b hj-g">' + t("close") + '</button>'), note = d.querySelector(".hj-note"), rs = d.querySelector(".hj-s");
@@ -129,7 +129,7 @@ function full(){
   d.querySelector(".hj-g").onclick = function(){ d.remove(); };
 }
 function paywall(){
-  var d = ov('<img class="hj-pic" src="img/h_think.webp" alt=""><h3>' + t("lockT") + '</h3><p>' + t("lockP") + '</p><button class="hj-b hj-p">' + t("ask") + '</button><button class="hj-b hj-g">' + t("close") + '</button>');
+  var d = ov('<img class="hj-pic" src="' + Live.hpic("h_think") + '" alt=""><h3>' + t("lockT") + '</h3><p>' + t("lockP") + '</p><button class="hj-b hj-p">' + t("ask") + '</button><button class="hj-b hj-g">' + t("close") + '</button>');
   d.querySelector(".hj-p").onclick = function(){ d.remove(); gate(full); };
   d.querySelector(".hj-g").onclick = function(){ d.remove(); };
 }

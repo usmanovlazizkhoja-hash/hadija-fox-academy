@@ -80,7 +80,7 @@ function forgot(next, no){
 function offer(next, first){
   if (has() || (!first && (S.pinN || 0) >= 3)){ next(); return; } if (!first){ S.pinN = (S.pinN || 0) + 1; save(); }
   function show(){
-    var d = over('<img class="hj-pic" src="img/h_wave.webp" alt=""><h3>' + u("t0") + '</h3><p>' + u("p0") + '</p><button class="hj-b hj-p">' + u("make") + '</button><button class="hj-b hj-g">' + u("later") + '</button>', next);
+    var d = over('<img class="hj-pic" src="' + Live.hpic("h_wave") + '" alt=""><h3>' + u("t0") + '</h3><p>' + u("p0") + '</p><button class="hj-b hj-p">' + u("make") + '</button><button class="hj-b hj-g">' + u("later") + '</button>', next);
     d.querySelector(".hj-p").onclick = function(){ d.shut(); make(next, show); }; d.querySelector(".hj-g").onclick = function(){ d.shut(); next(); };
   }
   show();

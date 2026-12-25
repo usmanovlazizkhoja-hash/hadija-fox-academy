@@ -260,7 +260,7 @@ window.IEPlay = function(A){
     function head(){ return '<div class="gbar"><button class="x" id="ex">✕</button><button class="snd" id="snd">' + (S.snd ? "🔊" : "🔇") + '</button><span class="gprog"><i style="width:' + Math.round(r / Q.length * 100) + '%"></i></span><small>' + (r + 1) + '/' + Q.length + '</small></div>' + (lim ? '<div class="tleft" id="tleft"></div>' : ""); }
     function common(){
       document.getElementById("ex").onclick = function(){
-        var d = document.createElement("div"); d.className = "modal"; d.innerHTML = '<div class="mbox"><img src="img/h_sad.webp" alt=""><p>' + A.T("exitQ") + '</p><button class="cta" id="stay">' + A.T("no") + '</button><button class="link" id="lv">' + A.T("yes") + '</button></div>';
+        var d = document.createElement("div"); d.className = "modal"; d.innerHTML = '<div class="mbox"><img src="' + Live.hpic("h_sad") + '" alt=""><p>' + A.T("exitQ") + '</p><button class="cta" id="stay">' + A.T("no") + '</button><button class="link" id="lv">' + A.T("yes") + '</button></div>';
         document.body.appendChild(d); d.querySelector("#stay").onclick = function(){ d.remove(); }; d.querySelector("#lv").onclick = function(){ d.remove(); leave(); if (l.mock) A.mock(); else A.islScr(X.i); };
       };
       document.getElementById("snd").onclick = function(){ S.snd = !S.snd; A.save(); this.textContent = S.snd ? "🔊" : "🔇"; };

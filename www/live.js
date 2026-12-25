@@ -90,11 +90,14 @@ function pause(){ var m = musWant; music(false); musWant = m; }
 Away.hide(function(){ pause(); Away.back(function(){ if (AC) wake(); }); });
 
 /* ---------- персонажи из слоёв: хвост, лапа, веки ---------- */
+/* Одежда Хадиджи растёт вместе с классом: до 4 класса розовая толстовка, 5–8 бирюзовая, 9–11 куртка с белыми рукавами, после школы мантия */
+function look(){ var c = window.HFA && HFA.S ? HFA.S.cls : undefined; return typeof c !== "number" || c < 5 ? "" : c < 9 ? "_a" : c < 12 ? "_b" : "_g"; }
+function hpic(n){ return "img/" + n + look() + ".webp"; }
 var LAY = {fh:["tail","arm","body","lid"], fr:["tail","arm","body","lid"], fw:["tail","arm","arm2","body"], fx:["body","lid"], hd:["pony","body","lid"]};
 var NAME = {fh:"Fox", fr:"Fox", fw:"Fox", fx:"Fox", hd:"Hadija"};
 function pup(k, cls){
   return '<span class="pup p-' + k + ' ' + (cls || "") + '" role="img" aria-label="' + NAME[k] + '" style="--d:' + (-rnd(0, 4)).toFixed(2) + 's"><span class="pin-b">' +
-    LAY[k].map(function(l){ return '<img class="l-' + l + '" src="img/' + k + '_' + l + '.webp" alt="" draggable="false">'; }).join("") + '</span></span>';
+    LAY[k].map(function(l){ var o = k === "hd" ? look() : ""; if (l === "lid" && o !== "_g") o = ""; return '<img class="l-' + l + '" src="img/' + k + '_' + l + o + '.webp" alt="" draggable="false">'; }).join("") + '</span></span>';
 }
 function act(el, name, ms){ if (!el) return; el.classList.remove("a-hop", "a-shy", "a-spin", "a-nod"); void el.offsetWidth; el.classList.add("a-" + name); setTimeout(function(){ el.classList.remove("a-" + name); }, ms || 900); }
 function talk(on){ document.querySelectorAll(".pup").forEach(function(p){ p.classList.toggle("talk", on); }); }
@@ -301,17 +304,19 @@ function boat(){
   return '<span class="boat"><svg viewBox="0 0 100 86" aria-hidden="true"><path d="M50 8V56" stroke="#8a5426" stroke-width="3.4"/><path class="flag" d="M50 8h24l-6 7l6 7H50z" fill="#ff5f9e"/><image href="img/face_hadija.webp" x="12" y="24" width="38" height="38"/><image href="img/face_fox.webp" x="50" y="26" width="37" height="37"/><path d="M4 54H96C93 72 82 80 66 80H34C18 80 7 72 4 54Z" fill="#c97a35"/><path d="M4 54H96L95 60H5Z" fill="#ffd84a"/><path d="M16 69H84" stroke="#a45e22" stroke-width="2"/></svg></span>';
 }
 /* большая сцена: небо по времени суток, море, холмы */
-function backdrop(t, garden){
+/* вдали: у малышей острова с замком, у старших университет */
+var UNI = '<g transform="translate(16 112)"><path d="M0 60V26H34V60ZM86 60V26H120V60Z" fill="#f3e7d2"/><path d="M34 60V16H86V60Z" fill="#fff6e6"/><path d="M28 18L60 -4L92 18Z" fill="#c9674f"/><path d="M-3 28L17 14L37 28ZM83 28L103 14L123 28Z" fill="#d97a5e"/><path d="M40 22h5v38h-5zM52 22h5v38h-5zM64 22h5v38h-5zM76 22h5v38h-5z" fill="#e3cfae"/><path d="M8 34h8v9H8zM20 34h8v9h-8zM94 34h8v9h-8zM106 34h8v9h-8z" fill="#7fa9d8"/><path d="M60 -4V-26" stroke="#8a6a4a" stroke-width="2.4"/><path class="flag" d="M60 -26h18l-5 6l5 6H60z" fill="#ffc93d"/><circle cx="60" cy="9" r="5" fill="#ffe08a"/></g><path d="M-10 172H150Q140 184 70 184T-10 178Z" fill="#6cc25f"/>';
+function backdrop(t, garden, k){
   var st = ""; if (t === "night") for (var i = 0; i < 16; i++) st += '<circle class="tw" style="animation-delay:-' + (i * .37).toFixed(1) + 's" cx="' + (i * 53 + 17) % 400 + '" cy="' + (i * 37 + 9) % 130 + '" r="' + (1 + i % 3 * .6) + '" fill="#fff"/>';
   return '<svg class="bd" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">' + st +
     (t === "night" ? '<circle cx="330" cy="48" r="24" fill="#fff6cf"/><circle cx="340" cy="42" r="21" fill="#24306b"/>' : '<g class="sun"><circle cx="330" cy="' + (t === "day" ? 46 : 92) + '" r="42" fill="#fff" opacity=".22"/><circle cx="330" cy="' + (t === "day" ? 46 : 92) + '" r="26" fill="' + (t === "evening" ? "#ff9a5a" : "#ffe27a") + '"/></g>') +
     '<g class="cla" fill="#fff" opacity="' + (t === "night" ? .18 : .9) + '"><path d="M30 70a15 15 0 0 1 27 -10a20 20 0 0 1 36 4a13 13 0 0 1 4 26H36a11 11 0 0 1 -6 -20z"/></g><g class="cla k2" fill="#fff" opacity="' + (t === "night" ? .14 : .75) + '"><path d="M210 40a11 11 0 0 1 20 -7a15 15 0 0 1 27 3a10 10 0 0 1 3 19H215a8 8 0 0 1 -5 -15z"/></g>' +
     '<rect y="168" width="400" height="80" fill="var(--sea,#3fb4e8)"/><path class="wv" d="M-40 184q20 -8 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0" stroke="#fff" stroke-width="3" fill="none" opacity=".45"/><path class="wv w2" d="M-40 200q20 -8 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0" stroke="#fff" stroke-width="2.4" fill="none" opacity=".3"/>' +
-    '<g transform="translate(64 166) scale(.42)">' + land("mcount") + '</g><g transform="translate(214 160) scale(.3)">' + land("adv") + '</g>' +
+    (k === "k9" || k === "k12" ? UNI : '<g transform="translate(64 166) scale(.42)">' + land("mcount") + '</g>') + '<g transform="translate(214 160) scale(.3)">' + land("adv") + '</g>' +
     '<path d="M0 236C70 196 150 206 220 220C300 236 350 214 400 212V300H0Z" fill="#5fc257"/><path d="M0 256C90 222 190 236 260 246C320 254 370 244 400 238V300H0Z" fill="#7fd36b"/>' +
     (garden ? "" : fl(40, 268, "#ff8fc0") + fl(364, 262, "#fff") + fl(208, 284, "#ffd0e4") + fl(24, 288, "#fff") + fl(384, 286, "#ff8fc0")) + '</svg>' + (t === "night" ? "" : '<span class="bfly" aria-hidden="true">🦋</span>');
 }
 /* поле слова: какая буква какого цвета */
 function calmMap(box){ if (!window.IntersectionObserver || !box) return; var o = new IntersectionObserver(function(L){ L.forEach(function(e){ e.target.classList.toggle("far", !e.isIntersecting); }); }, {rootMargin:"120px"}); box.querySelectorAll(".mrow").forEach(function(r){ o.observe(r); }); }
-window.Live = {ctx:audio, ready:ready, calmMap:calmMap, opt:opt, sfx:sfx, music:music, pup:pup, act:act, talk:talk, burst:burst, burstAt:burstAt, confetti:confetti, sky:sky, hour:hour, move:move, isle:isle, boat:boat, backdrop:backdrop, rnd:rnd};
+window.Live = {look:look, hpic:hpic, ctx:audio, ready:ready, calmMap:calmMap, opt:opt, sfx:sfx, music:music, pup:pup, act:act, talk:talk, burst:burst, burstAt:burstAt, confetti:confetti, sky:sky, hour:hour, move:move, isle:isle, boat:boat, backdrop:backdrop, rnd:rnd};
 })();

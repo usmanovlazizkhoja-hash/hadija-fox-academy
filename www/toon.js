@@ -80,7 +80,7 @@ var STORY = {
   min:[3], wmin:[5, 3.4]}
 };
 function minOf(s, v, n, N){
-  if (n >= N){ n -= N; if (s === STORY.snail && n === 1) return v.f * (v.d - 2) + .8; return s === STORY.bus && v.ask === "ride" ? 3.6 : s.wmin[n]; }
+  if (n >= N){ n -= N; if (s.wm) return s.wm(v, n); if (s === STORY.snail && n === 1) return v.f * (v.d - 2) + .8; return s === STORY.bus && v.ask === "ride" ? 3.6 : s.wmin[n]; }
   if (s === STORY.bus && n > 0 && n < N - 1){ var x = v.go[n - 1]; return Math.max(1.9 + x[0] * .55 + 1.1, 1.8 + x[0] * .55 + (x[0] ? .5 : 0) + (x[1] ? x[1] * .6 + 1 : 0)); }
   return s.min[n] || 2.4;
 }
@@ -256,8 +256,9 @@ function tile(t){ box(-27, -30, 54, 60, 15, "#2f7de0"); box(-22, -25, 44, 50, 11
 
 /* ---------- показ ---------- */
 var CUR = 0;
-function play(id){
-  var key = id.replace("t-", ""), s = STORY[key], X = s.v, at = 0, ok = 0, v, T, n = 0, k = 0, last = 0, busy = false, est = 3, mode = "", my = ++CUR, turn = 0;
+/* one: только эта задача (мультик дня), done: что сделать в конце */
+function play(id, one, done){
+  var key = id.replace("t-", ""), s = STORY[key], X = one === undefined ? s.v : [s.v[one]], at = 0, ok = 0, v, T, n = 0, k = 0, last = 0, busy = false, est = 3, mode = "", my = ++CUR, turn = 0;
   A.screen("game trd", '<div data-nt="1"><canvas id="tcv"></canvas><div class="trbar"><button id="ex" aria-label="✕">✕</button><div class="trpr"></div><button id="snd" aria-label="🔊">' + (S.snd ? "🔊" : "🔇") + '</button></div>' +
     '<div class="trlow"><p id="tcap"></p><div id="topt" hidden></div><div id="tend" hidden><button id="tag2">' + w("again") + '</button><button id="tnx"></button></div></div></div>');
   function $(i){ return document.getElementById(i); }
@@ -290,7 +291,7 @@ function play(id){
   }
   function ask(){
     mode = "ask"; Live.sfx("open"); var o = $("topt"), done = false; o.hidden = false;
-    o.innerHTML = A.shuffle(v.o).map(function(x){ return '<button data-v="' + x + '">' + x + (key === "snail" ? w("ord") : "") + (s.u ? '<small>' + w(s.u) + '</small>' : "") + '</button>'; }).join("");
+    o.innerHTML = A.shuffle(v.o).map(function(x){ return '<button data-v="' + x + '">' + x + (key === "snail" ? w("ord") : "") + (s.u ? '<small>' + w(typeof s.u === "function" ? s.u(v) : s.u) + '</small>' : "") + '</button>'; }).join("");
     o.querySelectorAll("button").forEach(function(b){ b.onclick = function(){
       if (done || mode !== "ask") return; done = true; var good = +b.dataset.v === v.a, t = w(good ? "yes" : "no"); b.className = good ? "yes" : "no"; if (good) ok++; else o.querySelector('[data-v="' + v.a + '"]').className = "yes";
       Live.sfx(good ? "ok" : "no"); if (good) Live.burstAt(b, ["⭐", "✨", "💛"], 9, 90); $("tcap").innerHTML = '<span class="on n">' + t + '</span>'; say(t);
@@ -298,11 +299,11 @@ function play(id){
     }; });
   }
   function finish(){ mode = "end"; $("tend").hidden = false; $("tnx").textContent = w(at < X.length - 1 ? "next" : "end") + (at < X.length - 1 ? " ›" : ""); }
-  $("ex").onclick = function(){ quit(); A.isl("toon"); };
+  $("ex").onclick = function(){ quit(); if (done) done(-1); else A.isl("toon"); };
   $("snd").onclick = function(){ S.snd = !S.snd; A.save(); this.textContent = S.snd ? "🔊" : "🔇"; if (!S.snd){ turn++; busy = false; if (A.H) A.H.hush(); } };
   /* посмотреть ещё раз можно сколько угодно: ответ уже засчитан */
   $("tag2").onclick = function(){ $("tend").hidden = true; mode = "why"; beat(T.say.length); };
-  $("tnx").onclick = function(){ this.disabled = true; if (at < X.length - 1){ this.disabled = false; Live.sfx("open"); open(at + 1); return; } quit(); A.reward(A.lesson(id), ok, X.length, null, ""); };
+  $("tnx").onclick = function(){ this.disabled = true; if (at < X.length - 1){ this.disabled = false; Live.sfx("open"); open(at + 1); return; } quit(); if (done){ done(ok); return; } A.reward(A.lesson(id), ok, X.length, null, ""); };
   window.addEventListener("resize", size); size(); D.T = 0;
   D.load().then(function(){ if (!live()) return; open(0); requestAnimationFrame(tick); });
   window.Toon.now = {go:open, still:function(i, a, b){ quit(); v = X[i]; T = TX[key][li()](v); n = a; k = b; D.T = 1 + b; $("tcap").textContent = ""; cv.width = cv.clientWidth * 1; cv.height = cv.clientHeight * 1; paint(); return cv.toDataURL("image/jpeg", .85); }, state:function(){ return [mode, at, n, k, ok]; }};
@@ -313,7 +314,15 @@ if (window.LOGIC) LOGIC.unshift({id:"toon", ic:"🎬", c:"#f08a24", t:{ru:"Му�
   L("note", "💵", ["Фальшивые деньги", "Soxta pul", "The fake note"], ["Сколько потерял Фокс?", "Fox qancha yo‘qotdi?", "How much did Fox lose?"]),
   L("snail", "🐌", ["Улитка на столбе", "Ustundagi shilliqqurt", "The snail on the pole"], ["На какой день она доползёт?", "U nechanchi kuni yetadi?", "On which day will it get there?"]),
   L("bus", "🚌", ["Хитрый автобус", "Ayyor avtobus", "The tricky bus"], ["Слушай очень внимательно", "Juda diqqat bilan tingla", "Listen very carefully"])]});
-window.Toon = {init:function(a){ A = a; S = a.S; }, play:play, STORY:STORY,
+/* мультик дня: каждый день другая задача. 1 класс видит только лёгкие, 2 класс лёгкие и средние */
+function today(){
+  var m = S.cls === 1 ? 1 : S.cls === 2 ? 2 : 3, K = Object.keys(STORY), n = A.dayN(), i = n % (K.length * m);
+  return [K[i % K.length], Math.floor(i / K.length)];
+}
+window.Toon = {init:function(a){ A = a; S = a.S; }, play:play, STORY:STORY, up1:up1, ru:ru, today:today,
+  fits:function(){ return S.cls !== 0; }, day:function(done){ var t = today(); play("t-" + t[0], t[1], done); },
+  /* новая история из другого файла: рисунок и числа, тексты на пяти языках, слова на рисунках, строка на острове */
+  add:function(q, s, tx, w, ic, t, d){ STORY[q] = s; TX[q] = tx; Object.keys(w || {}).forEach(function(x){ W[x] = w[x]; }); if (window.LOGIC) LOGIC[0].L.push(L(q, ic, t, d)); },
   /* все фразы языка: для записи голоса и для проверки */
   lines:function(l){ var o = [], i = LG.indexOf(l); Object.keys(STORY).forEach(function(q){ STORY[q].v.forEach(function(v){ var t = TX[q][i](v); t.say.concat(t.why).forEach(function(x){ x = x.replace(/\*/g, ""); if (o.indexOf(x) < 0) o.push(x); }); }); }); return o.concat(W.yes[i], W.no[i]); }};
 })();

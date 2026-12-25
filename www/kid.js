@@ -272,7 +272,7 @@ function board(){
 /* ---------- конец игры: занятие без телефона ---------- */
 function fin(x){
   gen++; var nw = !S.done[x[0]]; S.done[x[0]] = {stars:3, pct:100, at:Date.now()}; S.stars += nw ? 10 : 3; S.coins += 5; W.track("lesson"); if (nw) W.track("fresh"); A.save();
-  A.screen("reward kidf", '<div data-nt="1"><div class="duo win"><img class="em big" src="img/h_excited.webp" alt="">' + Live.pup("fw") + '</div><h1 class="ribbon">' + w(D.say[2]) + '</h1><p class="big">⭐ +' + (nw ? 10 : 3) + ' &nbsp; 🪙 +5</p><div class="card koff"><b>🏡 ' + u("off") + '</b><p>' + x[6][L()] + '</p></div><button class="cta" id="ok">' + u("fin") + '</button><button class="link" id="ag">↻ ' + u("more") + '</button></div>');
+  A.screen("reward kidf", '<div data-nt="1"><div class="duo win"><img class="em big" src="' + Live.hpic("h_excited") + '" alt="">' + Live.pup("fw") + '</div><h1 class="ribbon">' + w(D.say[2]) + '</h1><p class="big">⭐ +' + (nw ? 10 : 3) + ' &nbsp; 🪙 +5</p><div class="card koff"><b>🏡 ' + u("off") + '</b><p>' + x[6][L()] + '</p></div><button class="cta" id="ok">' + u("fin") + '</button><button class="link" id="ag">↻ ' + u("more") + '</button></div>');
   Live.sfx("win"); Live.confetti(); if (S.snd) A.H.praise(lang(), w(D.say[2]), true); $("ok").onclick = home; $("ag").onclick = function(){ play(x[0]); };
 }
 

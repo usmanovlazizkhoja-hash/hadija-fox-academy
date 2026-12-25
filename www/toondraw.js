@@ -49,7 +49,7 @@ var KIND = {
  raccoon:{c:"#8b93a8", c2:"#5d6478", m:"#f3f0ea", sh:"#3aa7a0"}, bear:{c:"#a86b3c", c2:"#7f4b25", m:"#e9c79b", sh:"#d8504d"},
  hare:{c:"#e9e4ee", c2:"#c6bdd2", m:"#ffffff", sh:"#5b8def"}, cat:{c:"#f3a64b", c2:"#d37f22", m:"#fff1dc", sh:"#7b4fd6"},
  pig:{c:"#ffb3c1", c2:"#f08aa0", m:"#ff97ac", sh:"#3f9fd0"}, frog:{c:"#7cc95a", c2:"#549a38", m:"#c9efa5", sh:"#e07a3a"},
- panda:{c:"#ffffff", c2:"#34313f", m:"#ffffff", sh:"#e0559a"}, hog:{c:"#d9b18a", c2:"#6d4a35", m:"#f6ddc0", sh:"#2fa06a"}
+ panda:{c:"#ffffff", c2:"#34313f", m:"#ffffff", sh:"#e0559a"}, beaver:{c:"#a56a3e", c2:"#6f4224", m:"#e7c49c", sh:"#f2b02e"}, hog:{c:"#d9b18a", c2:"#6d4a35", m:"#f6ddc0", sh:"#2fa06a"}
 };
 D.KIND = KIND;
 function ears(k, z){
@@ -78,6 +78,7 @@ var head = D.head = function(k, mood){
   if (mood === "mad") path("#3a2016", function(c){ c.moveTo(-9, my + 5); c.quadraticCurveTo(0, my - 4, 9, my + 5); }, 3.4);
   else if (mood === "wow") ell(0, my + 2, 5, 7, "#7a2430");
   else if (mood === "sly") path("#2b2136", function(c){ c.moveTo(-8, my + 1); c.quadraticCurveTo(4, my + 7, 13, my - 4); }, 3);
+  else if (k === "beaver"){ path("#2b2136", function(c){ c.moveTo(-10, my - 3); c.quadraticCurveTo(0, my + 4, 10, my - 3); }, 3); box(-6, my, 12, 10, 2, "#fff"); path("#cbbfae", function(c){ c.moveTo(0, my + 1); c.lineTo(0, my + 9); }, 1.5); }
   else path("#8a2b36", function(c){ c.moveTo(-10, my - 2); c.quadraticCurveTo(0, my + 1, 10, my - 2); c.quadraticCurveTo(6, my + 10, 0, my + 10); c.quadraticCurveTo(-6, my + 10, -10, my - 2); });
 };
 function limb(x, y, a, len, w, c, hand){ var hx = x + Math.sin(a) * len, hy = y + Math.cos(a) * len; path(c, function(q){ q.moveTo(x, y); q.lineTo(hx, hy); }, w); ell(hx, hy, w * .62, w * .62, hand); return [hx, hy]; }
@@ -87,6 +88,7 @@ D.beast = function(o){
   D.shadow(o.x, o.y, 40 * s);
   q.save(); q.translate(o.x, o.y); q.scale(s * d, s);
   if (o.k === "raccoon") at(-24, -40, 1, -.5 + .12 * sn(.9), function(){ [0, 1, 2, 3, 4].forEach(function(i){ ell(-10 - i * 11, -i * 5, 14 - i, 13 - i, i % 2 ? "#3d4356" : "#9aa2b6"); }); });
+  if (o.k === "beaver") at(-34, -26, 1, -.5 + .1 * sn(1), function(){ ell(-14, 0, 27, 14, "#5b3620"); path("#7d4f30", function(c){ for (var i = -30; i < 10; i += 9){ c.moveTo(i, -8); c.lineTo(i + 6, 8); } }, 2); });
   if (o.k === "cat") path(z.c, function(c){ c.moveTo(-24, -36); c.quadraticCurveTo(-62, -36, -52, -74 + 6 * sn(.9)); }, 11);
   limb(-13, -24, w * .5, 18, 17, z.c2, z.c2); limb(13, -24, -w * .5, 18, 17, z.c2, z.c2);
   q.translate(0, -up);

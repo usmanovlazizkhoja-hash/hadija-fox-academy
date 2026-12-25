@@ -66,7 +66,7 @@ function use(){
   S.hin.n++; A.save(); return true;
 }
 function out(){
-  Live.sfx("no"); var d = document.createElement("div"); d.className = "modal"; d.innerHTML = '<div class="mbox"><img src="img/h_think.webp" alt=""><h3>' + u("outT") + '</h3><p>' + u("outP") + '</p><button class="cta" id="oh">' + u("outB") + '</button></div>';
+  Live.sfx("no"); var d = document.createElement("div"); d.className = "modal"; d.innerHTML = '<div class="mbox"><img src="' + Live.hpic("h_think") + '" alt=""><h3>' + u("outT") + '</h3><p>' + u("outP") + '</p><button class="cta" id="oh">' + u("outB") + '</button></div>';
   document.body.appendChild(d); d.querySelector("#oh").onclick = function(){ d.remove(); };
 }
 function btn(id){ return '<button class="link hnt" id="' + id + '">💡 ' + u("hint") + ' <em>' + (cap() > 99 ? "∞" : left()) + '</em></button>'; }

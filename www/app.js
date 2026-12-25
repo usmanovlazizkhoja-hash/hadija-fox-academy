@@ -182,7 +182,7 @@ function ageScr(back){
 /* ---------- Э4 Имя ---------- */
 var AVS = ["🦊","🐱","🐰","🐼","🦄","🐯"];
 function nameScr(){
-  screen("setup", top("", "age") + '<div class="duo sm"><img class="em" src="img/h_wave.webp" alt="">' + Live.pup("fh") + '</div><h1>' + T("nameQ") + '</h1>' +
+  screen("setup", top("", "age") + '<div class="duo sm"><img class="em" src="' + Live.hpic("h_wave") + '" alt="">' + Live.pup("fh") + '</div><h1>' + T("nameQ") + '</h1>' +
     '<input id="nm" maxlength="20" autocomplete="off" placeholder="' + T("namePh") + '" value="' + esc(S.name) + '">' +
     '<p class="lbl">' + T("avQ") + '</p><div class="avs">' + AVS.map(function(a){ return '<button class="av' + (a === S.av ? " on" : "") + '" data-av="' + a + '">' + a + '</button>'; }).join("") + '</div>' +
     '<button class="cta" id="ok">' + T("go") + '</button>');
@@ -205,12 +205,13 @@ function home(){
   var nx = nextLesson(), nxt = nx ? tr(LIST()[nx.i].L[nx.j].t) : "", t = Live.hour();
   /* под главной кнопкой одна строка: новая история, а если её уже прошли, слова на повторение */
   var rp = toRepeat().length, extra = Story.fits() && !Story.done() ? Story.card("hst") : rp > 4 && cur !== "kid" ? '<button class="stcd" id="hrp"><span>🔁</span><b>' + N("rep") + '</b><small>' + N("repS").replace("{w}", rp) + '</small></button>' : "";
-  screen("home", '<div class="hud"><button class="me" id="me"><span class="avb">' + S.av + '</span><span><b>' + esc(S.name) + '</b><small>' + T("lvl") + ' ' + level() + '</small></span><i class="lvb"><i style="width:' + (S.stars % 100) + '%"></i></i></button>' +
+  var c = hasCls() ? S.cls : 0, k = c < 5 ? "k0" : c < 9 ? "k5" : c < 12 ? "k9" : "k12";
+  screen("home " + k, '<div class="hud"><button class="me" id="me"><span class="avb">' + S.av + '</span><span><b>' + esc(S.name) + '</b><small>' + T("lvl") + ' ' + level() + '</small></span><i class="lvb"><i style="width:' + (S.stars % 100) + '%"></i></i></button>' +
     '<button class="pill" id="st" aria-label="' + T("ach") + '">⭐ ' + S.stars + '</button></div>' +
-    '<div class="stage"><div class="bubble" id="bub">' + esc(greet()) + '</div><div class="scene t-' + t + '">' + Live.backdrop(t) + Live.pup("hd") + Live.pup("fh") + '</div></div>' +
-    '<button class="cta big" id="adv">▶ ' + T("adv") + (nxt ? '<small>' + esc(nxt) + '</small>' : "") + '</button>' + extra +
+    '<div class="stage"><div class="bubble" id="bub">' + esc(greet()) + '</div><div class="scene t-' + t + '">' + Live.backdrop(t, false, k) + Live.pup("hd") + Live.pup("fh") + '</div></div>' +
+    '<div class="hsheet"><button class="cta big" id="adv"><i aria-hidden="true">▶</i><b>' + T("adv") + '</b>' + (nxt ? '<small>' + esc(nxt) + '</small>' : "") + '</button>' + extra +
     '<nav class="menu"><button id="mp"><span>🗺️</span>' + T("islands") + '</button><button id="m1"><span>🏠</span>' + T("world") + '</button><button id="m3"><span>📅</span>' + T("daily") +  '</button></nav>' +
-    '<div class="langs"><button id="m4">👨‍👩‍👧 ' + T("parents") + '</button><button id="lng" data-nt="1">🌐 ' + langName() + '</button>' + '<button id="mus" aria-label="music">' + (S.mus ? "🎵" : "🔇") + '</button></div>');
+    '<div class="langs"><button id="m4">👨‍👩‍👧 ' + T("parents") + '</button><button id="lng" data-nt="1">🌐 ' + langName() + '</button>' + '<button id="mus" aria-label="music">' + (S.mus ? "🎵" : "🔇") + '</button></div></div>');
   app.querySelectorAll(".scene .pup").forEach(function(p){ p.onclick = function(){
     var hd = p.classList.contains("p-hd"); Live.act(p, hd ? "shy" : "hop"); Live.sfx("giggle"); Live.burstAt(p, hd ? ["💜","✨","🌸"] : ["🧡","✨","⭐"], 9, 100);
     var b = document.getElementById("bub"), L = N(hd ? "hadSay" : "foxSay"); b.textContent = L[Math.floor(Math.random() * L.length)].replace("{n}", S.name); b.className = "bubble pop" + (hd ? "" : " fxs");
@@ -227,7 +228,7 @@ function home(){
   W.check();
 }
 function askExit(){
-  var d = document.createElement("div"); d.className = "modal"; d.innerHTML = '<div class="mbox"><img src="img/h_sad.webp" alt=""><p>' + T("exitApp") + '</p><button class="cta" id="stay">' + T("no") + '</button><button class="link" id="lv">' + T("yes") + '</button></div>';
+  var d = document.createElement("div"); d.className = "modal"; d.innerHTML = '<div class="mbox"><img src="' + Live.hpic("h_sad") + '" alt=""><p>' + T("exitApp") + '</p><button class="cta" id="stay">' + T("no") + '</button><button class="link" id="lv">' + T("yes") + '</button></div>';
   document.body.appendChild(d); d.querySelector("#stay").onclick = function(){ d.remove(); };
   d.querySelector("#lv").onclick = function(){ d.remove(); S.started = false; S.splash = false; save(); langScr(); };
 }
@@ -295,13 +296,13 @@ function cheer(first){
   Live.sfx("ok");
   var P = N("praise"), m = combo >= 3 ? N("combo").replace("{n}", combo) + " 🔥" : P[Math.floor(Math.random() * P.length)];
   if (little()) H.praise(LANG(), combo >= 3 ? P[0] + " " + m : m);
-  var h = app.querySelector(".hint"); if (h){ h.innerHTML = '<img src="img/' + (combo >= 5 ? "h_excited" : combo >= 3 ? "h_wow" : "h_laugh") + '.webp" alt="">' + m; h.className = "hint on yes"; }
+  var h = app.querySelector(".hint"); if (h){ h.innerHTML = '<img src="' + Live.hpic(combo >= 5 ? "h_excited" : combo >= 3 ? "h_wow" : "h_laugh") + '" alt="">' + m; h.className = "hint on yes"; }
   Live.act(app.querySelector(".buddy .pup"), combo >= 5 ? "spin" : "hop");
 }
 /* ошибка не провал: Fox наклоняет голову и помогает. msg: чем помочь, иначе общая фраза */
 function oops(quiet, msg){
   if (!quiet){ Live.sfx("no"); Live.act(app.querySelector(".buddy .pup"), "nod"); if (little() && !/[<=]/.test(msg || "")) H.say([[LANG(), msg || T("tryAgain")]]); }
-  var h = app.querySelector(".hint"); if (h){ h.innerHTML = '<img src="img/h_think.webp" alt=""><span>' + (msg || T("tryAgain")) + '</span>'; h.className = "hint on"; }
+  var h = app.querySelector(".hint"); if (h){ h.innerHTML = '<img src="' + Live.hpic("h_think") + '" alt=""><span>' + (msg || T("tryAgain")) + '</span>'; h.className = "hint on"; }
 }
 /* ---------- повторение слов через несколько дней ----------
    n: в сколько разных дней ребёнок вспомнил слово, nx: день, когда спросить снова.
@@ -320,7 +321,7 @@ function due(){ var d = dayN(); return Object.keys(S.words).filter(function(k){ 
 function toRepeat(){ var m = {}; S.review.concat(due()).forEach(function(k){ if (allWords()[k]) m[k] = 1; }); return Object.keys(m); }
 var AW = null;
 function allWords(){ if (!AW){ AW = {}; window.ISL.forEach(function(I){ I.L.forEach(function(l){ if (l.k !== "s") l.w.forEach(function(w){ AW[w[1]] = AW[w[1]] || w; }); }); }); } return AW; }
-function toast(m, img){ var o = document.querySelector(".toast"); if (o) o.remove(); var t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); t.innerHTML = '<img src="img/' + (img || "h_think") + '.webp" alt="">' + esc(m); document.body.appendChild(t); setTimeout(function(){ t.remove(); }, 2800); }
+function toast(m, img){ var o = document.querySelector(".toast"); if (o) o.remove(); var t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); t.innerHTML = '<img src="' + Live.hpic(img || "h_think") + '" alt="">' + esc(m); document.body.appendChild(t); setTimeout(function(){ t.remove(); }, 2800); }
 
 /* ---------- Э8 Начало урока: знакомство с 5 словами ---------- */
 function intro(id){
@@ -371,7 +372,7 @@ function play(id){
   }
   function common(){
     document.getElementById("ex").onclick = function(){
-      var d = document.createElement("div"); d.className = "modal"; d.innerHTML = '<div class="mbox"><img src="img/h_sad.webp" alt=""><p>' + T("exitQ") + '</p><button class="cta" id="stay">' + T("no") + '</button><button class="link" id="lv">' + T("yes") + '</button></div>';
+      var d = document.createElement("div"); d.className = "modal"; d.innerHTML = '<div class="mbox"><img src="' + Live.hpic("h_sad") + '" alt=""><p>' + T("exitQ") + '</p><button class="cta" id="stay">' + T("no") + '</button><button class="link" id="lv">' + T("yes") + '</button></div>';
       document.body.appendChild(d); d.querySelector("#stay").onclick = function(){ d.remove(); }; d.querySelector("#lv").onclick = function(){ d.remove(); if (X.rev) W.daily(); else islScr(X.i); };
     };
     document.getElementById("snd").onclick = function(){ S.snd = !S.snd; save(); this.textContent = S.snd ? "🔊" : "🔇"; };
@@ -501,7 +502,7 @@ function reward(X, firstOk, total, review, note, clean, score, helped){
   save();
   screen("reward", '<div class="stars3">' + [1,2,3].map(function(i){ return '<span class="' + (i <= stars ? "on" : "") + '" style="animation-delay:' + (i * .35) + 's">★</span>'; }).join("") + '</div>' +
     '<h1 class="ribbon">' + (stars === 3 ? T("great") : stars === 2 ? T("good") : T("ok")) + '</h1>' +
-    '<div class="duo win"><img class="em big" src="img/' + (stars === 3 ? "h_excited" : stars === 2 ? "h_joy" : "h_wink") + '.webp" alt="">' + Live.pup("fw") + '</div>' +
+    '<div class="duo win"><img class="em big" src="' + Live.hpic(stars === 3 ? "h_excited" : stars === 2 ? "h_joy" : "h_wink") + '" alt="">' + Live.pup("fw") + '</div>' +
     '<div class="card c"><p>' + T("got") + '</p><p class="big">⭐ +<span data-up="' + gainS + '">0</span> &nbsp; 🪙 +<span data-up="' + (gainC + (newIsland ? 50 : 0)) + '">0</span></p>' + (X.noAcc ? "" : '<p class="acc">' + N("firstTry").replace("{a}", firstOk).replace("{b}", total) + (helped ? '<br>🦊 ' + N("helped").replace("{w}", helped) : "") + '</p>') + (note ? '<p class="new">' + note + '</p>' : "") + (newIsland && !X.math && X.i + 1 < LIST().length ? '<p class="new">🏝️ ' + T("newIsl") + '</p>' : "") + '</div>' +
     '<button class="cta" id="ok">' + T("cont") + '</button>' + (stars < 3 ? '<button class="link" id="ag">↻ ' + N("again") + '</button>' : ""));
   Live.sky(X.I.id); pokes();
@@ -585,7 +586,7 @@ function mplay(id){
   }
   function common(){
     document.getElementById("ex").onclick = function(){
-      var d = document.createElement("div"); d.className = "modal"; d.innerHTML = '<div class="mbox"><img src="img/h_sad.webp" alt=""><p>' + T("exitQ") + '</p><button class="cta" id="stay">' + T("no") + '</button><button class="link" id="lv">' + T("yes") + '</button></div>';
+      var d = document.createElement("div"); d.className = "modal"; d.innerHTML = '<div class="mbox"><img src="' + Live.hpic("h_sad") + '" alt=""><p>' + T("exitQ") + '</p><button class="cta" id="stay">' + T("no") + '</button><button class="link" id="lv">' + T("yes") + '</button></div>';
       document.body.appendChild(d); d.querySelector("#stay").onclick = function(){ d.remove(); }; d.querySelector("#lv").onclick = function(){ d.remove(); if (X.rev) W.daily(); else islScr(X.i); };
     };
     document.getElementById("snd").onclick = function(){ S.snd = !S.snd; save(); this.textContent = S.snd ? "🔊" : "🔇"; };
