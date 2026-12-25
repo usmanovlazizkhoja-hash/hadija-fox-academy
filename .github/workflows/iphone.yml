@@ -47,6 +47,9 @@ jobs:
             Z=$(stat -f%z "$RUNNER_TEMP/out/start-1.png"); echo "снимок $n: $Z"; [ "$Z" -gt 250000 ] && break
           done
           sleep 20 && xcrun simctl io "$ID" screenshot "$RUNNER_TEMP/out/start-2.png"
+          # мультик должен начаться сам: снимаем первые секунды второго запуска
+          xcrun simctl terminate "$ID" uz.hadija.app; xcrun simctl launch "$ID" uz.hadija.app
+          for n in 1 2 3 4 5; do sleep 1; xcrun simctl io "$ID" screenshot "$RUNNER_TEMP/out/film-$n.png" >/dev/null 2>&1 || true; done
           xcrun simctl spawn "$ID" log show --last 10m --style compact --predicate 'process == "App" AND (subsystem CONTAINS "WebKit" OR eventMessage CONTAINS "JS" OR eventMessage CONTAINS "⚡")' | tail -60 || true
           xcrun simctl spawn "$ID" launchctl list | grep uz.hadija.app
       - name: Сохранить

@@ -173,7 +173,10 @@ function kill(){
     }).then(function(){ off = false; out(); try { localStorage.removeItem("hfacc1"); } catch(e){} A.toast(u("gone")); W.parents(); }, function(e){ off = false; throw e; }));
   };
 }
-window.Acc = {on:function(){ return !!CFG.key && !/claude/.test(location.hostname); }, open:open, changed:changed, priv:function(){ return u("priv"); }, merge:merge, KEEP:KEEP,
+/* для «Забыли код?»: чья это почта, верен ли пароль, письмо для нового пароля */
+function pass(p){ return auth("signInWithPassword", {email:me.mail, password:p, returnSecureToken:true}).then(function(r){ if (r.localId !== me.uid) throw {code:"INVALID_LOGIN"}; me.rt = r.refreshToken; delete me.re; seen(r); keep(); }).catch(function(e){ throw u(err(e)); }); }
+function mailNew(){ return oob("PASSWORD_RESET", {email:me.mail}).then(function(){ return u("sent"); }, function(e){ throw u(err(e)); }); }
+window.Acc = {who:function(){ return me && me.ver ? me.mail : ""; }, pass:pass, mail:mailNew, on:function(){ return !!CFG.key && !/claude/.test(location.hostname); }, open:open, changed:changed, priv:function(){ return u("priv"); }, merge:merge, KEEP:KEEP,
   init:function(a){ A = a; S = a.S; if (!CFG.key){ me = null; return; } Away.hide(now); if (me && me.ver && !me.re && !me.ask) setTimeout(save, 4000); },
   button:function(){ return this.on() ? '<button class="opt acb" id="acc" data-nt="1">☁️ <span><b>' + u("card") + '</b><small>' + (me ? esc(me.mail) : u("cardP")) + '</small></span><span class="ck">→</span></button>' : ""; },
   /* «Сбросить прогресс» стирает и облачную копию */

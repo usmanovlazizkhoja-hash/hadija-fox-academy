@@ -191,7 +191,7 @@ function nameScr(){
   app.querySelectorAll("[data-av]").forEach(function(b){ b.onclick = function(){ S.av = b.dataset.av; app.querySelectorAll(".av").forEach(function(x){ x.classList.toggle("on", x === b); }); }; });
   document.getElementById("ok").onclick = function(){
     var v = nm.value.trim(); if (!v){ nm.classList.remove("shake"); void nm.offsetWidth; nm.classList.add("shake"); nm.focus(); return; }
-    S.name = v; S.started = true; save(); home();
+    S.name = v; S.started = true; save(); Pin.offer(home, true);
   };
 }
 /* ---------- Э5 Главный ---------- */
@@ -745,7 +745,7 @@ var IE = window.IEPlay({S:S, T:T, LANG:LANG, tr:tr, esc:esc, screen:screen, top:
 var CP = window.ChessPlay({S:S, T:T, tr:tr, esc:esc, screen:screen, top:top, wire:wire, app:app, save:save, pokes:pokes, islScr:islScr, lessonById:lessonById, reward:reward, cheer:cheer, count:count, toast:toast, later:later, reader:reader, praise:function(){ var P = N("praise"); return P[Math.floor(Math.random() * P.length)]; }});
 /* ---------- старт ---------- */
 var WA = {S:S, langScr:langScr, langName:langName, H:H, T:T, M:M, LANG:LANG, tr:tr, esc:esc, screen:screen, top:top, wire:wire, save:save, app:app, toast:toast, home:function(){ home(); }, review:reviewPlay, pokes:pokes, level:level, mLevel:mLevel, clsGrid:clsGrid, setCls:setCls, C:C, SUBJ:SUBJ, askExit:askExit, dayN:dayN, toRepeat:toRepeat, later:later, say:say, reward:reward, wordRes:wordRes, shuffle:shuffle, map:map, setSubj:setSubj};
-Pets.init(WA); Acc.init(WA); W.init(WA); Kid.init(WA); Story.init(WA); if (window.I18) I18.start(S);
+Pets.init(WA); Acc.init(WA); Pin.init(WA); W.init(WA); Kid.init(WA); Story.init(WA); if (window.I18) I18.start(S);
 save();
 function begin(){ if (!S.lang || (!S.started && !S.splash)) langScr(); else if (!S.splash) splash(); else if (!S.age) ageScr(); else if (!S.started || !S.name) nameScr(); else if (S.res && Date.now() - S.res.at < 40000){ var id = S.res.id; S.res = null; save(); if (id === "mock") MK("back"); else IE.intro(id); } else home(); }
 restore(begin);

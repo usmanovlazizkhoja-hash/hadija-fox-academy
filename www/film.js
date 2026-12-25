@@ -170,7 +170,7 @@ function tick(now){
   if (over) return;
   if (last) t += Math.min(.05, (now - last) / 1000); else if (window.Live) Live.sfx("intro"); last = now;
   /* герои здороваются голосом телефона, когда появилось название */
-  if (t > 5.7 && !said){ said = true; if (window.Hadija && (!window.Live || Live.opt.snd)) Hadija.say([["snd", "hello"], ["snd", "yeah1"]]); }
+  if (t > 5.7 && !said){ said = true; if (window.Hadija && loud() && (!window.Live || Live.opt.snd)) Hadija.say([["snd", "hello"], ["snd", "yeah1"]]); }
   if (t >= LEN){ end(); return; }
   frame(); requestAnimationFrame(tick);
 }
@@ -178,19 +178,32 @@ function begin(){ if (last || over) return; boot.classList.add("run"); size(); r
 function poster(){ if (last || over) return; boot.classList.add("still"); setTimeout(end, 2500); }
 window.addEventListener("resize", function(){ if (!over && last) size(); });
 boot.onclick = tapped;
-/* звук телефон разрешает только после касания, поэтому мультик начинается с кнопки */
+/* Мультик начинается сам. В приложении звук разрешён сразу; браузер включает его только после касания:
+   там мультик идёт без звука, а первое касание начинает его сначала уже со звуком. */
+var st = {}; try { st = JSON.parse(localStorage.getItem("hfa")) || {}; } catch(e){}
+function word(o){ return o[["ru","uz","en","tg","kk"].indexOf(st.lang)] || ""; }
+function loud(){ var c = window.Live && Live.ctx && Live.ctx(); return !c || st.snd === false || c.state === "running"; }
 function wait(){
-  if (last || over) return; boot.classList.add("run"); size(); t = .45; frame(); t = 0; ready = true;
-  var L = "", st = {}; try { st = JSON.parse(localStorage.getItem("hfa")) || {}; } catch(e){}
+  if (last || over || ready) return;
   if (st.res && Date.now() - st.res.at < 40000){ end(); return; }
-  L = {ru:"Нажми, чтобы начать", uz:"Boshlash uchun bos", en:"Tap to start"}[st.lang] || "Bos · Нажми · Tap";
-  var b = document.createElement("button"); b.id = "play"; b.innerHTML = '<i></i><span>' + L + '</span>'; boot.appendChild(b); b.focus({preventScroll:true});
+  ready = true; boot.classList.add("run"); size(); t = 0; frame();
+  if (st.snd === false && window.Live) Live.opt.snd = false;
+  Away.back(function(){ if (window.Live && Live.ready && st.snd !== false) Live.ready(go); else go(); });
 }
+function go(){
+  if (last || over) return;
+  var b = document.createElement("button"); b.id = "skip"; b.innerHTML = "<span>" + (word(["Пропустить","O‘tkazish","Skip","Гузаштан","Өткізу"]) || "Skip") + "</span> ›"; b.onclick = function(e){ e.stopPropagation(); end(); }; boot.appendChild(b);
+  if (!loud()){ mute = document.createElement("div"); mute.id = "mute"; mute.textContent = "🔇 " + (word(["Нажми, будет звук","Bos, ovoz chiqadi","Tap for sound","Пахш кун, садо мешавад","Бас, дыбыс шығады"]) || "Bos · Нажми · Tap"); boot.appendChild(mute); }
+  begin();
+}
+var mute = null;
 function tapped(){
-  if (!ready || last){ end(); return; }
-  ready = false; var b = document.getElementById("play"); if (b) b.remove();
-  if (window.Live && Live.ready) Live.ready(begin); else begin();
+  if (over) return;
+  if (!last){ if (window.Live && Live.ready) Live.ready(go); return; }
+  if (!mute){ end(); return; }
+  mute.remove(); mute = null;
+  Live.ready(function(){ if (over) return; t = 0; said = false; if (loud()) Live.sfx("intro"); });
 }
-im.onload = wait; im.onerror = poster; im.src = "img/film.webp"; setTimeout(function(){ if (!im.complete) poster(); }, 6000);
+im.onload = function(){ if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wait); else wait(); }; im.onerror = poster; im.src = "img/film.webp"; setTimeout(function(){ if (!im.complete) poster(); }, 6000);
 window.Film = {at:function(x){ over = true; t = x; size(); frame(); }, len:LEN};
 })();

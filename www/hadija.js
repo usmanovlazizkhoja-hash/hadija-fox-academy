@@ -105,7 +105,8 @@ function praise(lang, text, big){
 document.addEventListener("pointerdown", function un(){ document.removeEventListener("pointerdown", un, true); try { if (!plug() && window.speechSynthesis){ speechSynthesis.getVoices(); var u = new SpeechSynthesisUtterance(" "); u.volume = 0; speechSynthesis.speak(u); } } catch(e){} }, true);
 function ov(html){ var d = document.createElement("div"); d.className = "hj-ov"; d.innerHTML = '<div class="hj-box">' + html + '</div>'; d.onclick = function(e){ if (e.target === d) d.remove(); }; document.body.appendChild(d); return d; }
 /* no: если взрослый не ответил; note: пояснение, зачем нужен взрослый */
-function gate(next, no, note){
+function gate(next, no, note){ if (window.Pin && Pin.has()) Pin.ask(next, no, note); else quiz(next, no, note); }
+function quiz(next, no, note){
   var a = 2 + Math.floor(Math.random() * 8), b = 2 + Math.floor(Math.random() * 8);
   var d = ov('<div class="hj-big">🔐</div><h3>' + t("gateT") + '</h3>' + (note ? '<p class="hj-note">' + note + '</p>' : "") + '<p>' + t("gateP") + '<br><b>' + NUMW[S.lang][a] + ' ' + OP[S.lang] + ' ' + NUMW[S.lang][b] + '</b></p>' +
     '<input class="hj-in" inputmode="numeric" autocomplete="off"><div class="hj-err"></div><button class="hj-b hj-p">OK</button><button class="hj-b hj-g">' + t("close") + '</button>');
@@ -133,5 +134,5 @@ function paywall(){
   d.querySelector(".hj-g").onclick = function(){ d.remove(); };
 }
 window.Hadija = {S:S, save:save, t:t, gate:gate, full:full, paywall:paywall,
-  parents:function(next){ gate(next); }, say:say, hush:hush, canSay:canSay, praise:praise, busy:function(){ return Math.max(0, hold - Date.now()); }};
+  quiz:quiz, parents:function(next){ gate(function(){ if (window.Pin) Pin.offer(next); else next(); }); }, say:say, hush:hush, canSay:canSay, praise:praise, busy:function(){ return Math.max(0, hold - Date.now()); }};
 })();

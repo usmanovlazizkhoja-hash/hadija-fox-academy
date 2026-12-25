@@ -166,12 +166,13 @@ function parents(){
     '<div class="card"><b>' + N("hard") + '</b><p class="rw">' + (A.toRepeat().length ? A.toRepeat().slice(0, 24).map(function(w){ return '<span>' + A.esc(w) + '</span>'; }).join("") : N("none")) + '</p></div>' +
     Acc.button() + '<button class="opt lngb" id="lng">🌐 <span>' + A.T("lang") + '</span><b>' + A.langName() + '</b></button><div class="card"><b>' + N("age") + '</b>' + A.clsGrid(typeof S.cls === "number" ? S.cls : -1) +
     [["snd", S.snd], ["mus", S.mus]].map(function(x){ return '<button class="tog' + (x[1] ? " on" : "") + '" role="switch" aria-checked="' + !!x[1] + '" data-s="' + x[0] + '">' + N(x[0]) + '<i></i></button>'; }).join("") + '</div>' +
-    '<button class="opt" id="kdt" data-nt="1">🧸 ' + Kid.U.name[Kid.li()] + ': ' + Kid.U.tT[Kid.li()].toLowerCase() + '<span class="ck">→</span></button><p class="sub">' + (Acc.on() ? Acc.priv() + N("priv").replace(/^[^.]*\./, "") : N("priv")) + '</p><button class="opt" id="out">⎋ ' + A.T("exit") + '</button><button class="link red" id="rs">' + N("reset") + '</button>');
+    Pin.row() + '<button class="opt" id="kdt" data-nt="1">🧸 ' + Kid.U.name[Kid.li()] + ': ' + Kid.U.tT[Kid.li()].toLowerCase() + '<span class="ck">→</span></button><p class="sub">' + (Acc.on() ? Acc.priv() + N("priv").replace(/^[^.]*\./, "") : N("priv")) + '</p><button class="opt" id="out">⎋ ' + A.T("exit") + '</button><button class="link red" id="rs">' + N("reset") + '</button>');
   A.wire();
   A.app.querySelectorAll("[data-c]").forEach(function(b){ b.onclick = function(){ A.setCls(+b.dataset.c); A.save(); var y = scrollY; parents(); window.scrollTo(0, y); }; });
   A.app.querySelectorAll("[data-s]").forEach(function(b){ b.onclick = function(){ var k = b.dataset.s; S[k] = !S[k]; A.save(); b.classList.toggle("on", S[k]); b.setAttribute("aria-checked", S[k]); if (S[k]) Live.sfx("pop"); }; });
   document.getElementById("lng").onclick = function(){ A.langScr("par"); };
   var ac = document.getElementById("acc"); if (ac) ac.onclick = function(){ Live.sfx("pop"); Acc.open(); };
+  Pin.wire(function(){ var y = scrollY; parents(); window.scrollTo(0, y); });
   document.getElementById("out").onclick = A.askExit;
   document.getElementById("kdt").onclick = function(){ HFA.setSubj("kid"); Kid.tips(); };
   var sure = false; document.getElementById("rs").onclick = function(){
