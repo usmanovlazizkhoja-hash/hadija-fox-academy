@@ -97,7 +97,7 @@ var LAY = {fh:["tail","arm","body","lid"], fr:["tail","arm","body","lid"], fw:["
 var NAME = {fh:"Fox", fr:"Fox", fw:"Fox", fx:"Fox", hd:"Hadija"};
 function pup(k, cls){
   return '<span class="pup p-' + k + ' ' + (cls || "") + '" role="img" aria-label="' + NAME[k] + '" style="--d:' + (-rnd(0, 4)).toFixed(2) + 's"><span class="pin-b">' +
-    LAY[k].map(function(l){ var o = k === "hd" ? look() : ""; if (l === "lid" && o !== "_g") o = ""; return '<img class="l-' + l + '" src="img/' + k + '_' + l + o + '.webp" alt="" draggable="false">'; }).join("") + '</span></span>';
+    LAY[k].map(function(l){ var o = look(); if (k === "hd" ? l === "lid" && o !== "_g" : l === "lid" || l === "tail" || k + l === "frarm") o = ""; return '<img class="l-' + l + '" src="img/' + k + '_' + l + o + '.webp" alt="" draggable="false">'; }).join("") + '</span></span>';
 }
 function act(el, name, ms){ if (!el) return; el.classList.remove("a-hop", "a-shy", "a-spin", "a-nod"); void el.offsetWidth; el.classList.add("a-" + name); setTimeout(function(){ el.classList.remove("a-" + name); }, ms || 900); }
 function talk(on){ document.querySelectorAll(".pup").forEach(function(p){ p.classList.toggle("talk", on); }); }
