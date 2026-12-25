@@ -17,6 +17,7 @@ function restore(next){
   prefs.get({key:KEY}).then(function(r){ var v = r && r.value ? JSON.parse(r.value) : null; if (v){ localStorage.setItem(KEY, r.value); location.reload(); return; } fresh = false; next(); }).catch(function(){ fresh = false; next(); });
 }
 function save(){
+  if (window.Acc) Acc.changed();
   if (window.Live){ Live.opt.snd = S.snd; Live.opt.mus = S.mus; }
   if (window.Vox && Vox.own(S.lang)) Vox.load(S.lang);
   var js = JSON.stringify(S); try { localStorage.setItem(KEY, js); } catch(e){}
@@ -81,10 +82,10 @@ function sect(){ return isIE() ? "ielts" : isOl() ? "oly" : cur; }
 function LIST(){ return SUBJ[cur]; }
 function setSubj(x){ cur = x; S.subj = x; }
 function lessonById(id){ for (var sb in SUBJ){ var A = SUBJ[sb]; if (!A) continue; for (var i = 0; i < A.length; i++) for (var j = 0; j < A[i].L.length; j++) if (A[i].L[j].id === id){ setSubj(sb); return {I:A[i], i:i, j:j, l:A[i].L[j], math:sb !== "eng", oly:isOl(sb), sb:sb, ie:/^ie/.test(sb), ch:sb === "chess"}; } } }
-var FREE = {abc:99, words:3}, MFREE = {"m-addsub":1, "m-missing":1, "m-compare":1, "m-series":1, "m-multiply":1, "m-shopping":1, "m-clock":1};
-/* Оплаты пока нет, поэтому открыто всё. Чтобы вернуть платную часть: OPEN_ALL = false. */
+/* Платные разделы: олимпиады и IELTS. Все обычные уроки бесплатны.
+   Оплаты пока нет, поэтому открыто всё. Перед выпуском в магазины: OPEN_ALL = false. */
 var OPEN_ALL = true;
-function premium(I, j){ if (OPEN_ALL || cur === "kid" || (H && H.S.full)) return false; if (cur !== "eng") return !MFREE[I.L[j].id]; return !((FREE[I.id] || 0) > j); }
+function premium(){ return !OPEN_ALL && !(H && H.S.full) && (isOl() || isIE()); }
 function islandDone(I){ return I.L.every(function(l){ return S.done[l.id]; }); }
 function islandOpen(i){ return cur !== "eng" || i === 0 || islandDone(LIST()[i - 1]); }
 function lessonOpen(I, j){ return cur !== "eng" || j === 0 || !!S.done[I.L[j - 1].id]; }
@@ -214,7 +215,7 @@ function home(){
     var hd = p.classList.contains("p-hd"); Live.act(p, hd ? "shy" : "hop"); Live.sfx("giggle"); Live.burstAt(p, hd ? ["💜","✨","🌸"] : ["🧡","✨","⭐"], 9, 100);
     var b = document.getElementById("bub"), L = N(hd ? "hadSay" : "foxSay"); b.textContent = L[Math.floor(Math.random() * L.length)].replace("{n}", S.name); b.className = "bubble pop" + (hd ? "" : " fxs");
   }; });
-  document.getElementById("adv").onclick = function(){ var n = nextLesson(); if (!Object.keys(S.done).length || !n) map(); else { var I = LIST()[n.i]; if (premium(I, n.j)) islScr(n.i); else start(I.L[n.j].id); } };
+  document.getElementById("adv").onclick = function(){ var n = nextLesson(); if (!Object.keys(S.done).length || !n) map(); else { var I = LIST()[n.i]; if (premium()) islScr(n.i); else start(I.L[n.j].id); } };
   document.getElementById("me").onclick = document.getElementById("st").onclick = function(){ W.ach(); };
   document.getElementById("mp").onclick = subjScr;
   document.getElementById("mus").onclick = function(){ S.mus = !S.mus; save(); this.textContent = S.mus ? "🎵" : "🔇"; Live.music(true); };
@@ -249,7 +250,7 @@ function subjScr(){
 function map(){
   if (cur === "kid"){ Kid.home(); return; }
   var here = nextLesson(), hi = here ? here.i : -1, A = LIST();
-  var html = top(M("S")[sect()][0], "subj") + (isIE() ? '<button class="mockb" id="mock"><span>📝</span><b>' + M("mock") + '</b><small>' + M("mockS") + '</small></button><p class="lbl">' + IE.U("lvT") + '</p><div class="tabs t4">' + [["ielts","5"],["ie6","6"],["ie7","7"],["ie8","7,5+"]].map(function(x){ return '<button data-t="' + x[0] + '" class="' + (cur === x[0] ? "on" : "") + '">' + (LANG() === "en" ? x[1].replace(",", ".") : x[1]) + '</button>'; }).join("") + '</div>' : isOl() ? '<p class="lbl">' + M("olS") + '</p><div class="tabs t3 olt">' + [["ola","➗"],["olg","📐"],["oly","🏆"],["ole","🇬🇧"],["olr","🇷🇺"],["olu","🇺🇿"]].map(function(x){ return '<button data-t="' + x[0] + '" class="' + (cur === x[0] ? "on" : "") + '"><span>' + x[1] + '</span>' + M("olN")[x[0]] + '</button>'; }).join("") + '</div>' : "") + (A.some(function(_, i){ return !islandOpen(i); }) ? '<p class="tipc">☁️ ' + M("fogT") + '</p>' : "") + '<div class="sea"><span class="fish f1" aria-hidden="true">🐬</span><span class="fish f2" aria-hidden="true">🐟</span><span class="gull" aria-hidden="true">🕊️</span>';
+  var html = top(M("S")[sect()][0], "subj") + (isIE() ? '<button class="mockb" id="mock"><span>📝</span><b>' + M("mock") + (premium() ? " 👑" : "") + '</b><small>' + M("mockS") + '</small></button><p class="lbl">' + IE.U("lvT") + '</p><div class="tabs t4">' + [["ielts","5"],["ie6","6"],["ie7","7"],["ie8","7,5+"]].map(function(x){ return '<button data-t="' + x[0] + '" class="' + (cur === x[0] ? "on" : "") + '">' + (LANG() === "en" ? x[1].replace(",", ".") : x[1]) + '</button>'; }).join("") + '</div>' : isOl() ? '<p class="lbl">' + M("olS") + '</p><div class="tabs t3 olt">' + [["ola","➗"],["olg","📐"],["oly","🏆"],["ole","🇬🇧"],["olr","🇷🇺"],["olu","🇺🇿"]].map(function(x){ return '<button data-t="' + x[0] + '" class="' + (cur === x[0] ? "on" : "") + '"><span>' + x[1] + '</span>' + M("olN")[x[0]] + '</button>'; }).join("") + '</div>' : "") + (A.some(function(_, i){ return !islandOpen(i); }) ? '<p class="tipc">☁️ ' + M("fogT") + '</p>' : "") + '<div class="sea"><span class="fish f1" aria-hidden="true">🐬</span><span class="fish f2" aria-hidden="true">🐟</span><span class="gull" aria-hidden="true">🕊️</span>';
   html += A.map(function(I, i){
     var open = islandOpen(i), d = I.L.filter(function(l){ return S.done[l.id]; }).length, r = i % 2, full = d === I.L.length;
     return '<button class="mrow' + (r ? " r" : "") + (open ? "" : " lk") + '" data-i="' + i + '" style="--c:' + I.c + ';z-index:' + (i + 1) + '">' +
@@ -259,7 +260,7 @@ function map(){
   }).join("") + '</div>' + (isOl() ? '<div class="card olyn"><b>' + M("olyT") + '</b><p>' + M(/^ol[eru]$/.test(cur) ? "olyL" : "olyP") + '</p></div>' : isIE() ? IE.note() : "");
   if (cur === "eng" && Story.fits()) html = html.replace('<div class="sea">', function(x){ return Story.card("mst") + x; });
   screen("map", html); wire(); var ms = document.getElementById("mst"); if (ms) ms.onclick = function(){ Live.sfx("open"); Story.play(); }; Live.calmMap(app.querySelector(".sea"));
-  var mk = document.getElementById("mock"); if (mk) mk.onclick = function(){ Live.sfx("open"); MK(); };
+  var mk = document.getElementById("mock"); if (mk) mk.onclick = function(){ if (premium()){ H.paywall(); return; } Live.sfx("open"); MK(); };
   app.querySelectorAll("[data-t]").forEach(function(b){ b.onclick = function(){ if (cur === b.dataset.t) return; setSubj(b.dataset.t); save(); map(); }; });
   app.querySelectorAll("[data-i]").forEach(function(b){ b.onclick = function(){ var i = +b.dataset.i; if (islandOpen(i)){ Live.sfx("open"); islScr(i); } else { Live.sfx("no"); Live.act(b.querySelector(".isle"), "shy"); toast(T("islLocked").replace("{i}", tr(LIST()[i - 1].t))); } }; });
   if (hi > 1){ var el = app.querySelectorAll(".mrow")[hi]; window.scrollTo(0, Math.max(0, el.getBoundingClientRect().top + scrollY - innerHeight * .32)); }
@@ -270,7 +271,7 @@ function islScr(i){
   var I = LIST()[i], d = I.L.filter(function(l){ return S.done[l.id]; }).length; Live.sky(I.id);
   screen("isl", top(tr(I.t), "map") + '<div class="banner">' + Live.isle(I.id) + Live.boat() + '</div><div class="card slim"><b>' + tr(I.s) + '</b><div class="prog big"><i style="width:' + Math.round(d / I.L.length * 100) + '%;background:' + I.c + '"></i></div><small>' + d + ' ' + T("of") + ' ' + I.L.length + '</small></div>' +
     I.L.map(function(l, j){
-      var st = S.done[l.id], open = lessonOpen(I, j), pr = premium(I, j), dl = ' style="animation-delay:' + Math.min(j, 8) * 45 + 'ms"';
+      var st = S.done[l.id], open = lessonOpen(I, j), pr = premium(), dl = ' style="animation-delay:' + Math.min(j, 8) * 45 + 'ms"';
       var mark = st ? '<span class="ok">' + "⭐".repeat(st.stars) + '</span>' : pr ? '<span class="lk">👑</span>' : open ? '<span class="play">▶</span>' : '<span class="lk">🔒</span>';
       if (l.ie || l.ch) return '<button class="les' + (st ? " done" : "") + '" data-j="' + j + '"' + dl + '><span class="ic" style="background:' + I.c + '22">' + l.ic + '</span><span class="tx"><b>' + tr(l.t) + '</b><small>' + tr(l.s) + '</small></span>' + mark + '</button>';
       if (l.g){ var lv = mLevel(l.id); mark = pr ? '<span class="lk">👑</span>' : '<span class="play">▶</span>';
@@ -280,7 +281,7 @@ function islScr(i){
   wire();
   app.querySelectorAll("[data-j]").forEach(function(b){ b.onclick = function(){
     var j = +b.dataset.j;
-    if (premium(I, j)){ if (H) H.paywall(); return; }
+    if (premium()){ if (H) H.paywall(); return; }
     if (!lessonOpen(I, j) && !S.done[I.L[j].id]){ Live.sfx("no"); toast(T("locked")); return; }
     Live.sfx("pop"); start(I.L[j].id);
   }; });
@@ -512,7 +513,7 @@ function reward(X, firstOk, total, review, note, clean, score, helped){
   document.getElementById("ok").onclick = function(){ if (X.rev) W.daily(); else if (X.story) map(); else if (newIsland && !X.math){ Live.sfx("open"); map(); } else islScr(X.i); };
   var ag = document.getElementById("ag"); if (ag) ag.onclick = function(){ combo = 0; if (X.rev) play(X); else if (X.story) Story.play(); else if (X.ie) IE.play(l.id); else if (X.ch) (l.k === "game" ? CP.start : CP.play)(l.id); else if (X.math) mplay(l.id); else play(l.id); };
 }
-function start(id){ combo = 0; if (/^k-/.test(id)){ Kid.play(id); return; } var X = lessonById(id); save(); if (X.ie) IE.intro(id); else if (X.ch) CP.start(id); else if (X.math) mintro(id); else intro(id); }
+function start(id){ combo = 0; if (/^k-/.test(id)){ Kid.play(id); return; } var X = lessonById(id); if (premium()){ H.paywall(); map(); return; } save(); if (X.ie) IE.intro(id); else if (X.ch) CP.start(id); else if (X.math) mintro(id); else intro(id); }
 
 /* ---------- Математика: уровень темы ---------- */
 var LVN = {ru:["Разминка","Лёгкий","Средний","Сложный","Мастер"], uz:["Mashq","Oson","O‘rtacha","Qiyin","Usta"], en:["Warm-up","Easy","Medium","Hard","Master"]};
@@ -744,7 +745,7 @@ var IE = window.IEPlay({S:S, T:T, LANG:LANG, tr:tr, esc:esc, screen:screen, top:
 var CP = window.ChessPlay({S:S, T:T, tr:tr, esc:esc, screen:screen, top:top, wire:wire, app:app, save:save, pokes:pokes, islScr:islScr, lessonById:lessonById, reward:reward, cheer:cheer, count:count, toast:toast, later:later, reader:reader, praise:function(){ var P = N("praise"); return P[Math.floor(Math.random() * P.length)]; }});
 /* ---------- старт ---------- */
 var WA = {S:S, langScr:langScr, langName:langName, H:H, T:T, M:M, LANG:LANG, tr:tr, esc:esc, screen:screen, top:top, wire:wire, save:save, app:app, toast:toast, home:function(){ home(); }, review:reviewPlay, pokes:pokes, level:level, mLevel:mLevel, clsGrid:clsGrid, setCls:setCls, C:C, SUBJ:SUBJ, askExit:askExit, dayN:dayN, toRepeat:toRepeat, later:later, say:say, reward:reward, wordRes:wordRes, shuffle:shuffle, map:map, setSubj:setSubj};
-Pets.init(WA); W.init(WA); Kid.init(WA); Story.init(WA); if (window.I18) I18.start(S);
+Pets.init(WA); Acc.init(WA); W.init(WA); Kid.init(WA); Story.init(WA); if (window.I18) I18.start(S);
 save();
 function begin(){ if (!S.lang || (!S.started && !S.splash)) langScr(); else if (!S.splash) splash(); else if (!S.age) ageScr(); else if (!S.started || !S.name) nameScr(); else if (S.res && Date.now() - S.res.at < 40000){ var id = S.res.id; S.res = null; save(); if (id === "mock") MK("back"); else IE.intro(id); } else home(); }
 restore(begin);
