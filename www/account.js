@@ -62,7 +62,7 @@ function push(t, d, up){
 /* ---------- успехи ---------- */
 function mine(){ var o = {}; KEEP.forEach(function(k){ if (S[k] !== undefined && S[k] !== null) o[k] = S[k]; }); return JSON.parse(JSON.stringify(o)); }
 function put(d){ KEEP.forEach(function(k){ if (d[k] !== undefined) S[k] = d[k]; }); A.save(); }
-function wipe(){ KEEP.forEach(function(k){ if (/^(stars|coins|best|dn|chests)$/.test(k)) S[k] = 0; else if (k === "days") S[k] = []; else if (/^(done|words|world|ach|mlv)$/.test(k)) S[k] = {}; else delete S[k]; }); }
+function wipe(){ Errs.clear(); KEEP.forEach(function(k){ if (/^(stars|coins|best|dn|chests)$/.test(k)) S[k] = 0; else if (k === "days") S[k] = []; else if (/^(done|words|world|ach|mlv)$/.test(k)) S[k] = {}; else delete S[k]; }); }
 function count(d){ return Object.keys(d.done || {}).length; }
 function full(d){ return !!d && (count(d) > 0 || (d.stars || 0) > 0 || Object.keys(d.words || {}).length > 0); }
 function obj(a, b, f){ var o = {}; a = a || {}; b = b || {}; Object.keys(b).concat(Object.keys(a)).forEach(function(k){ o[k] = a[k] === undefined ? b[k] : b[k] === undefined ? a[k] : f ? f(a[k], b[k]) : a[k]; }); return o; }

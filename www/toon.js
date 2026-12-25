@@ -9,7 +9,7 @@ function li(){ return Math.max(0, LG.indexOf(A.LANG())); }
 /* ---------- слова на рисунках и кнопках ---------- */
 var W = {
  shop:["ЛАВКА ФОКСА", "FOX DO‘KONI", "FOX’S SHOP", "ДӮКОНИ ФОКС", "ФОКС ДҮКЕНІ"], honey:["мёд", "asal", "honey", "асал", "бал"], change:["сдача", "qaytim", "change", "бақия", "қайтарым"], real:["настоящие", "haqiqiy", "real money", "ҳақиқӣ", "нағыз"],
- gave:["дал", "berdi", "gave", "дод", "берді"], took:["взял", "oldi", "took", "гирифт", "алды"], m:["м", "m", "m", "м", "м"], morn:["утро", "tong", "day", "субҳи", "таң"], day:["День {n}", "{n}-kun", "Day {n}", "Рӯзи {n}", "{n}-күн"], riders:["Едут: {n}", "{n} ta", "{n} riders", "{n} ҳайвон", "{n} аң"],
+ till:["касса", "kassa", "till", "касса", "касса"], pock:["карман", "cho‘ntak", "pocket", "киса", "қалта"], m:["м", "m", "m", "м", "м"], morn:["утро", "tong", "day", "субҳи", "таң"], day:["День {n}", "{n}-kun", "Day {n}", "Рӯзи {n}", "{n}-күн"], riders:["Едут: {n}", "{n} ta", "{n} riders", "{n} ҳайвон", "{n} аң"],
  yes:["Верно! Смотри, почему так.", "To‘g‘ri! Qara, nega shunday.", "Right! Look why.", "Дуруст! Бин, чаро ин тавр.", "Дұрыс! Неге екенін қара."], no:["Почти! Давай разберёмся вместе.", "Oz qoldi! Kel, birga ko‘rib chiqamiz.", "Almost! Let’s work it out together.", "Қариб! Биё, якҷоя мебинем.", "Сәл қалды! Кел, бірге қарайық."],
  again:["Ещё раз", "Yana ko‘rish", "Watch again", "Боз як бор", "Тағы көру"], next:["Следующая", "Keyingisi", "Next one", "Баъдӣ", "Келесі"], end:["Забрать награду", "Mukofotni olish", "Take the reward", "Гирифтани мукофот", "Сыйлықты алу"],
  coin:["монет", "tanga", "coins", "танга", "тиын"], ord:["-й", "", "", "", ""], dayu:["день", "kun", "day", "рӯз", "күн"]
@@ -27,15 +27,15 @@ function outs(v, and){ var o = v.go.map(function(x){ return "*" + x[0] + "*"; })
 var TX = {
  note:[
   function(v){ return {say:["К Фоксу в лавку пришёл енот и дал бумажку в *" + v.N + "* монет.", "Енот купил мёд за *" + v.p + "* монет.", "Сдачи у Фокса не было. Он разменял бумажку у соседа медведя: " + KU[v.k] + " по *" + v.m + "*.", "Фокс отдал еноту мёд и *" + v.c + "* монет сдачи. Енот ушёл.", "Тут прибегает медведь: бумажка-то *фальшивая!*", "Пришлось Фоксу отдать медведю *настоящие " + v.N + "* монет.", v.w ? "Самому Фоксу этот мёд обошёлся в *" + v.w + "* монет. Сколько всего потерял Фокс?" : "Сколько всего потерял Фокс, если считать и мёд?"],
-    why:["Сначала медведь. Он *дал* Фоксу " + v.N + " и *взял* " + v.N + ". С медведем Фокс ничего не потерял.", v.w ? "А вот енот унёс мёд, за который Фокс сам отдал *" + v.w + "*, и ещё *" + v.c + "* монет сдачи." : "А вот енот унёс мёд за *" + v.p + "* и ещё *" + v.c + "* монет сдачи.", (v.w || v.p) + " и " + v.c + ", вместе *" + v.a + "*. Столько и потерял Фокс!"]}; },
+    why:["Медведь разменял бумажку, и в кассе стало *" + v.N + "*. Еноту Фокс дал *" + v.c + "* сдачи. В кассе осталось *" + v.p + "*.", "Медведю надо вернуть *" + v.N + "*. Фокс берёт *" + v.p + "* из кассы, а ещё *" + v.c + "* достаёт из своего кармана.", (v.w ? "Из кармана ушло *" + v.c + "*, а унесённый мёд стоил Фоксу *" + v.w + "*." : "Из кармана ушло *" + v.c + "*, и енот унёс мёд за *" + v.p + "*.") + " Вместе *" + v.a + "*!"]}; },
   function(v){ return {say:["Yenot Foxning do‘koniga kelib, *" + v.N + "* tangalik pul berdi.", "Yenot *" + v.p + "* tangaga asal sotib oldi.", "Foxda qaytim yo‘q edi. U pulni qo‘shnisi ayiqqa maydalatdi: *" + v.m + "* tangalikdan *" + v.k + "* ta.", "Fox yenotga asal va *" + v.c + "* tanga qaytim berdi. Yenot ketdi.", "Birdan ayiq yugurib keldi: bu pul *soxta* ekan!", "Fox ayiqqa *" + v.N + "* tanga *haqiqiy* pul berishga majbur bo‘ldi.", v.w ? "Bu asalni Foxning o‘zi *" + v.w + "* tangaga olgan. Fox jami qancha tanga yo‘qotdi?" : "Asalni ham hisoblasak, Fox jami qancha tanga yo‘qotdi?"],
-    why:["Avval ayiq. U Foxga " + v.N + " *berdi* va " + v.N + " *oldi*. Ayiq bilan Fox hech narsa yo‘qotmadi.", "Yenot esa *" + (v.w || v.p) + "* tangalik asal va yana *" + v.c + "* tanga qaytim olib ketdi.", (v.w || v.p) + " va " + v.c + ", jami *" + v.a + "*. Fox shuncha yo‘qotdi!"]}; },
+    why:["Ayiq pulni maydalab berdi, kassada *" + v.N + "* tanga bo‘ldi. Fox yenotga *" + v.c + "* tanga qaytim berdi. Kassada *" + v.p + "* tanga qoldi.", "Ayiqqa *" + v.N + "* tanga qaytarish kerak. Fox kassadan *" + v.p + "* tanga oladi, yana *" + v.c + "* tangani o‘z cho‘ntagidan beradi.", "Cho‘ntakdan *" + v.c + "* tanga ketdi. Yenot olib ketgan asal *" + (v.w || v.p) + "* tanga turadi. Jami *" + v.a + "* tanga!"]}; },
   function(v){ return {say:["A raccoon came to Fox’s shop and gave him a *" + v.N + "* coin note.", "The raccoon bought honey for *" + v.p + "* coins.", "Fox had no change. His neighbour, the bear, changed the note into *" + v.k + "* notes of *" + v.m + "*.", "Fox gave the raccoon the honey and *" + v.c + "* coins change. The raccoon left.", "Then the bear came running: the note is *fake!*", "Fox had to give the bear *" + v.N + " real* coins.", v.w ? "Fox himself had paid *" + v.w + "* coins for that honey. How much did Fox lose in total?" : "How much did Fox lose in total, counting the honey?"],
-    why:["First, the bear. He *gave* Fox " + v.N + " and *took* " + v.N + ". Fox lost nothing with the bear.", "But the raccoon took honey worth *" + (v.w || v.p) + "* and also *" + v.c + "* coins change.", (v.w || v.p) + " and " + v.c + " make *" + v.a + "*. That is what Fox lost!"]}; },
+    why:["The bear changed the note, so the till had *" + v.N + "* coins. Fox gave the raccoon *" + v.c + "* change. *" + v.p + "* stayed in the till.", "Fox must give the bear *" + v.N + "*. He takes *" + v.p + "* from the till and *" + v.c + "* more from his own pocket.", "*" + v.c + "* left his pocket, and the lost honey cost *" + (v.w || v.p) + "*. That makes *" + v.a + "*!"]}; },
   function(v){ return {say:["Енот ба дӯкони Фокс омаду пули *" + v.N + "* тангагӣ дод.", "Енот бо *" + v.p + "* танга асал харид.", "Фокс бақия надошт. Ӯ пулро назди ҳамсояаш хирс майда кард: *" + v.k + "* дона *" + v.m + "* тангагӣ.", "Фокс ба енот асал ва *" + v.c + "* танга бақия дод. Енот рафт.", "Ногаҳон хирс давида омад: ин пул *қалбакӣ* аст!", "Фокс маҷбур шуд, ки ба хирс *" + v.N + "* тангаи *ҳақиқӣ* диҳад.", v.w ? "Фокс ин асалро худаш ба *" + v.w + "* танга харида буд. Фокс ҳамагӣ чанд танга гум кард?" : "Агар асалро ҳам ҳисоб кунем, Фокс ҳамагӣ чанд танга гум кард?"],
-    why:["Аввал хирс. Ӯ ба Фокс " + v.N + " *дод* ва " + v.N + " *гирифт*. Аз хирс Фокс ҳеҷ зарар надид.", "Аммо енот асали *" + (v.w || v.p) + "* тангагӣ ва боз *" + v.c + "* танга бақия бурд.", (v.w || v.p) + " ва " + v.c + ", якҷоя *" + v.a + "*. Фокс ҳамин қадар гум кард!"]}; },
+    why:["Хирс пулро майда кард ва дар касса *" + v.N + "* танга шуд. Фокс ба енот *" + v.c + "* танга бақия дод. Дар касса *" + v.p + "* танга монд.", "Ба хирс *" + v.N + "* танга додан лозим. Фокс аз касса *" + v.p + "* танга мегирад ва боз *" + v.c + "* тангаро аз кисаи худ медиҳад.", "Аз киса *" + v.c + "* танга рафт. Асале, ки енот бурд, *" + (v.w || v.p) + "* танга меарзад. Ҳамагӣ *" + v.a + "* танга!"]}; },
   function(v){ return {say:["Жанат Фокстың дүкеніне келіп, *" + v.N + "* тиындық ақша берді.", "Жанат *" + v.p + "* тиынға бал сатып алды.", "Фокста қайтарым болмады. Ол ақшаны көршісі аюға ұсақтатты: *" + v.m + "* тиындықтан *" + v.k + "* дана.", "Фокс жанатқа бал мен *" + v.c + "* тиын қайтарым берді. Жанат кетті.", "Кенет аю жүгіріп келді: бұл ақша *жалған* екен!", "Фокс аюға *" + v.N + "* тиын *нағыз* ақша беруге мәжбүр болды.", v.w ? "Бұл балды Фокстың өзі *" + v.w + "* тиынға алған. Фокс барлығы қанша тиын жоғалтты?" : "Балды да есептесек, Фокс барлығы қанша тиын жоғалтты?"],
-    why:["Алдымен аю. Ол Фоксқа " + v.N + " *берді* және " + v.N + " *алды*. Аюдан Фокс ештеңе жоғалтпады.", "Ал жанат *" + (v.w || v.p) + "* тиындық бал мен тағы *" + v.c + "* тиын қайтарымды алып кетті.", (v.w || v.p) + " және " + v.c + ", барлығы *" + v.a + "*. Фокс дәл сонша жоғалтты!"]}; }
+    why:["Аю ақшаны ұсақтап берді, кассада *" + v.N + "* тиын болды. Фокс жанатқа *" + v.c + "* тиын қайтарым берді. Кассада *" + v.p + "* тиын қалды.", "Аюға *" + v.N + "* тиын қайтару керек. Фокс кассадан *" + v.p + "* тиын алады, тағы *" + v.c + "* тиынды өз қалтасынан береді.", "Қалтадан *" + v.c + "* тиын кетті. Жанат алып кеткен бал *" + (v.w || v.p) + "* тиын тұрады. Барлығы *" + v.a + "* тиын!"]}; }
  ],
  snail:[
   function(v){ var n = v.up - v.dn; return {say:["Улитка ползёт на столб высотой *" + v.top + "* метров. Там самый вкусный лист!", "За день она поднимается на *" + v.up + "* " + met(v.up) + ".", "А ночью спит и сползает на *" + v.dn + "* " + met(v.dn) + " вниз.", "На какой день улитка доберётся до листа?"],
@@ -71,7 +71,7 @@ var TX = {
 var STORY = {
  /* N бумажка, p цена мёда, k штук по m размен, c сдача, w сколько мёд стоил самому Фоксу */
  note:{draw:shop, u:"coin", v:[{N:50, p:30, k:5, m:10, c:20, a:50, o:[50, 80, 100]}, {N:150, p:100, k:3, m:50, c:50, a:150, o:[150, 250, 300]}, {N:500, p:300, k:5, m:100, c:200, w:200, a:400, o:[400, 500, 700]}],
-  min:[4.2, 2.6, 6.6, 5.2, 3.4, 4.8, 2], wmin:[5.4, 4, 3.6]},
+  min:[4.2, 2.6, 6.6, 5.2, 3.4, 4.8, 2], wmin:[8.4, 7, 4.6]},
  /* top высота, up вверх днём, dn вниз ночью, d день; f сколько секунд показываем день в решении */
  snail:{draw:pole, u:"dayu", v:[{top:5, up:3, dn:2, d:3, a:3, o:[3, 4, 5], f:3.6}, {top:10, up:4, dn:2, d:4, a:4, o:[4, 5, 6], f:2.4}, {top:20, up:5, dn:2, d:6, a:6, o:[4, 6, 7], f:1.6}],
   min:[3.4, 4, 4.4, 2], wmin:[6.2, 4, 5.2]},
@@ -116,15 +116,15 @@ function at2(x, y, i){ if (i % 3 === 0) D.honey(x, y - 14, .62, " "); else if (i
 /* ---------- 1. Фальшивые деньги ---------- */
 function shop(n, k, P, v){
   var w = D.w, G = D.G, cy = G - 96, W1 = 7, W2 = 8, W3 = 9;
-  /* енот: пришёл, купил, ушёл; в решении стоит с добычей */
-  var rx = mix(-60, 50, P(0, .2, 1.5)), away = P(3, 3.1, 1.6), rb = P(W2, 0, 1.2); rx = mix(rx, -70, away); if (n >= W2) rx = mix(-70, 50, rb);
-  var rw = n === 0 && k < 1.7 || n === 3 && k > 3.1 || n === W2 && k < 1.2;
-  var give = P(0, 1.8, .7) * (1 - P(1, 0, .5)), take = P(3, .5, .6); if (n >= W2) take = 1;
+  /* енот: пришёл, купил, ушёл; в решении стоит с добычей, потом уходит и возвращается к итогу */
+  var rx = mix(-60, 50, P(0, .2, 1.5)), away = P(3, 3.1, 1.6), rb = P(W3, 0, 1); rx = mix(rx, -70, away); if (n >= W1) rx = n === W1 ? 34 : n === W2 ? mix(34, -70, P(W2, 0, 1)) : mix(-70, 34, rb);
+  var rw = n === 0 && k < 1.7 || n === 3 && k > 3.1 || n >= W2 && k < 1;
+  var give = P(0, 1.8, .7) * (1 - P(1, 0, .5)), take = P(3, .5, .6); if (n >= W1) take = 1;
   var R = {k:"raccoon", x:rx, y:G + 22, d:n === 3 && k > 3.1 ? -1 : 1, s:.98, walk:rw, mood:"sly", ar:rw && !give && !take ? null : mix(.3, 1.35, Math.max(give, take))};
   /* медведь: разменял и ушёл; вернулся сердитый */
-  var b1 = P(2, .3, 1.3), b2 = P(2, 5, 1.3), b3 = P(4, .1, 1), bx = 470; if (n >= 2) bx = mix(470, 350, b1); if (n > 2 || b2 > 0) bx = mix(350, 480, b2); if (n >= 4) bx = mix(480, 350, b3); if (n >= W2) bx = mix(350, 480, P(W2, 0, 1));
-  var bw = n === 2 && (k < 1.6 || k > 5) || n === 4 && k < 1.1 || n === W2 && k < 1, back = P(5, 1.6, .8);
-  var B = {k:"bear", x:bx, y:G + 22, d:n === 2 && k > 5 ? 1 : -1, s:1, walk:bw, mood:n === 4 || n === 5 && back < 1 ? "mad" : "", ar:n === 2 ? mix(.3, 1.35, P(2, 1.7, .5) * (1 - P(2, 4.9, .2))) : n === 4 || n === 5 ? 1.35 : n === W1 ? 1.35 : .3, tilt:n === 4 ? .06 * sn(3) : 0};
+  var b1 = P(2, .3, 1.3), b2 = P(2, 5, 1.3), b3 = P(4, .1, 1), bx = 470; if (n >= 2) bx = mix(470, 350, b1); if (n > 2 || b2 > 0) bx = mix(350, 480, b2); if (n >= 4) bx = mix(480, 350, b3); if (n === W3) bx = mix(350, 480, P(W3, 0, 1));
+  var bw = n === 2 && (k < 1.6 || k > 5) || n === 4 && k < 1.1 || n === W3 && k < 1, back = P(5, 1.6, .8);
+  var B = {k:"bear", x:bx, y:G + 22, d:n === 2 && k > 5 ? 1 : -1, s:1, walk:bw, mood:n === 4 || n === 5 && back < 1 ? "mad" : "", ar:n === 2 ? mix(.3, 1.35, P(2, 1.7, .5) * (1 - P(2, 4.9, .2))) : n === 4 || n === 5 ? 1.35 : n === W1 || n === W2 ? 1.35 : .3, tilt:n === 4 ? .06 * sn(3) : 0};
   market(); stall(false);
   var sad = n === 4 || n === 5 || n === 6;
   D.fox(200, G + 3, 232, {al:n === 0 && k < 2 ? 1.9 + .3 * sn(2) : n === 3 ? mix(.1, .9, P(3, .3, .5)) : .15, ar:n === 2 ? mix(.1, .9, P(2, 1.9, .5)) : n === 5 ? mix(.1, 1, P(5, .8, .5)) : n === 6 ? 1.5 + .1 * sn(1) : .15, head:n === 6 ? .06 * sn(.4) : 0, mood:n === 4 && k < 2.2 ? "wow" : sad ? "sad" : ""});
@@ -149,16 +149,29 @@ function shop(n, k, P, v){
   if (n === 5){ if (k > .9) fly([232, cy], bp, P(5, 1.7, .9), function(x, y){ D.note(x, y, v.N, {big:1, s:1.1}); }); if (back >= .3) D.note(140, cy, v.N, {big:1, s:.85, fake:true, cross:1}); plate(w.real, "#8fe0a0", D.back(P(5, .9, .5)) * (1 - P(5, 4.4, .3))); }
   if (n === 6){ D.note(200, cy + 8, v.N, {big:1, s:.95, fake:true, cross:1}); D.text("?", 58, G - 150 + 6 * sn(.6), 84, "#ffd34d", "#2a1b52"); if (v.w) plate(w.honey + " " + v.w, "#ffd34d", D.back(P(6, .6, .5))); }
   /* решение */
+  if (n < W1) return;
+  /* касса слева, карман Фокса справа: видно, откуда берутся деньги для медведя */
+  var tx = 163, px = 245, ny = cy - 2, C = v.c / v.m, K = v.p / v.m, inTill = v.N, inPock = 0, bear = 0;
+  if (n === W1) inTill = k < 2 ? 0 : k < 5 ? v.N : v.p; else inTill = n === W2 && k < 2.2 ? v.p : 0;
+  if (n > W2 || k > 4.6 && n === W2) inPock = -v.c;
+  if (n === W2) bear = k < 3.2 ? 0 : k < 5.6 ? v.p : v.N;
+  till(tx, G - 88, w.till); pouch(px, G - 86, w.pock);
   if (n === W1){
-    fly(bp, [205, cy + 4], P(W1, 1, 1), function(x, y){ D.fan(x, y, v.k, .72, v.m); }); if (k > 3) fly([200, cy], bp, P(W1, 3.2, 1), function(x, y){ D.note(x, y, v.N, {big:1, s:1}); });
-    plate(w.gave + " " + v.N, "#9cc9ff", D.back(P(W1, .8, .4))); plate(w.took + " " + v.N, "#8fe0a0", D.back(P(W1, 3.8, .4)), -54); 
+    if (k < 2) fly(bp, [tx, ny - 22], P(W1, .9, 1), function(x, y){ D.fan(x, y, v.k, .66, v.m); }); else { D.fan(tx, ny - 22, k < 4 ? v.k : K, .66, v.m); }
+    D.honey(rp[0] - 4, rp[1] - 16, .95); if (k >= 4) fly([tx, ny - 22], [rp[0] + 10, rp[1] - 46], P(W1, 4, 1), function(x, y){ D.fan(x, y, C, .8, v.m); });
   }
-  if (n >= W2){
-    D.honey(rp[0] - 4, rp[1] - 16, .95); D.fan(rp[0] + 10, rp[1] - 46, v.c / v.m, .85, v.m);
-    if (n === W2){ plate(w.honey + " " + (v.w || v.p), "#ffd34d", D.back(P(W2, 1.2, .4))); plate(w.change + " " + v.c, "#9cc9ff", D.back(P(W2, 2.4, .4)), -54); }
-    else { D.confetti(D.cl((k - .8) / 2.4)); plate((v.w || v.p) + " + " + v.c + " = " + v.a, "#ffd34d", 1.2 * D.back(P(W3, .6, .5))); }
+  if (n === W2){
+    if (k < 1.1){ D.honey(rp[0] - 4, rp[1] - 16, .95); D.fan(rp[0] + 10, rp[1] - 46, C, .85, v.m); }
+    fly([tx, ny - 22], [bp[0] + 12, bp[1] - 14], P(W2, 2.2, 1), function(x, y){ D.fan(x, y, K, .66, v.m); });
+    if (k > 4.4) fly([px, ny - 18], [bp[0] + 12, bp[1] - 44], P(W2, 4.6, 1), function(x, y){ D.fan(x, y, C, .66, v.m); });
+    if (bear) D.sign(322, G - 214, bear + " / " + v.N, "", bear === v.N ? "#8fe0a0" : "#fff", 1);
   }
+  if (n === W3){ D.honey(rp[0] - 4, rp[1] - 16, .95); D.fan(rp[0] + 10, rp[1] - 46, C, .85, v.m); D.confetti(D.cl((k - 1.6) / 2.4)); plate(v.c + " + " + (v.w || v.p) + " = " + v.a, "#ffd34d", 1.2 * D.back(P(W3, 1.2, .5))); D.sign(62, G - 196, "−" + (v.w || v.p), "", "#ffb3c0", .82 * D.back(P(W3, 1, .4))); }
+  D.sign(tx, G - 42, "" + inTill, "", "#9cc9ff", .8); D.sign(px, G - 42, inPock ? "−" + v.c : "0", "", inPock ? "#ffb3c0" : "#fff", .8 * (inPock && n === W2 ? .7 + .3 * D.back(P(W2, 4.6, .4)) : 1));
 }
+/* ящик для денег и кошелёк Фокса */
+function till(x, y, t){ box(x - 42, y - 20, 84, 30, 7, "#3f2a7a"); box(x - 38, y - 16, 76, 22, 5, "#7b52d6"); D.text(t, x, y - 4, 13, "#fff"); }
+function pouch(x, y, t){ box(x - 34, y - 26, 68, 36, 14, "#a8431f"); box(x - 30, y - 22, 60, 28, 11, "#e8793a"); box(x - 30, y - 22, 60, 7, 3, "#ffb27a"); D.text(t, x, y - 3, t.length > 7 ? 10.5 : 12, "#fff"); }
 
 /* ---------- 2. Улитка ---------- */
 function snail(x, y, s, r, asleep){
@@ -293,11 +306,12 @@ function play(id, one, done){
     mode = "ask"; Live.sfx("open"); var o = $("topt"), done = false; o.hidden = false;
     o.innerHTML = A.shuffle(v.o).map(function(x){ return '<button data-v="' + x + '">' + x + (key === "snail" ? w("ord") : "") + (s.u ? '<small>' + w(typeof s.u === "function" ? s.u(v) : s.u) + '</small>' : "") + '</button>'; }).join("");
     o.querySelectorAll("button").forEach(function(b){ b.onclick = function(){
-      if (done || mode !== "ask") return; done = true; var good = +b.dataset.v === v.a, t = w(good ? "yes" : "no"); b.className = good ? "yes" : "no"; if (good) ok++; else o.querySelector('[data-v="' + v.a + '"]').className = "yes";
+      if (done || mode !== "ask") return; done = true; var good = +b.dataset.v === v.a, t = w(good ? "yes" : "no"); b.className = good ? "yes" : "no"; if (good) ok++; else Errs.add(id, T.say.join(" ").replace(/\*/g, ""), said(b), said(o.querySelector('[data-v="' + v.a + '"]')), true); if (!good) o.querySelector('[data-v="' + v.a + '"]').className = "yes";
       Live.sfx(good ? "ok" : "no"); if (good) Live.burstAt(b, ["⭐", "✨", "💛"], 9, 90); $("tcap").innerHTML = '<span class="on n">' + t + '</span>'; say(t);
       A.later(function(){ if (!live() || mode !== "ask") return; o.hidden = true; mode = "why"; beat(T.say.length); }, 2600);
     }; });
   }
+  function said(b){ var s = b.querySelector("small"); return b.dataset.v + (key === "snail" ? w("ord") : "") + (s ? " " + s.textContent : ""); }
   function finish(){ mode = "end"; $("tend").hidden = false; $("tnx").textContent = w(at < X.length - 1 ? "next" : "end") + (at < X.length - 1 ? " ›" : ""); }
   $("ex").onclick = function(){ quit(); if (done) done(-1); else A.isl("toon"); };
   $("snd").onclick = function(){ S.snd = !S.snd; A.save(); this.textContent = S.snd ? "🔊" : "🔇"; if (!S.snd){ turn++; busy = false; if (A.H) A.H.hush(); } };

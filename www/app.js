@@ -378,8 +378,10 @@ function play(id){
     document.getElementById("snd").onclick = function(){ S.snd = !S.snd; save(); this.textContent = S.snd ? "🔊" : "🔇"; };
   }
   var tried = false;
-  function wrong(el, w){
-    tried = true; miss++; count(false); if (w) review[w[1]] = 1; oops(false, msg());
+  /* запись в журнал ошибок: g что ответил ребёнок */
+  function quest(w){ var R = rounds[r], t = R.g === "sent" ? sentence(w, l) : w[1]; return w[0] + " " + t; }
+  function wrong(el, w, g){
+    tried = true; miss++; count(false); if (w) Errs.add(l.id, quest(w), g !== undefined ? g : el && el.dataset.k, rounds[r].g === "sent" ? sentence(w, l) : w[1]); if (w) review[w[1]] = 1; oops(false, msg());
     if (el && w && el.classList.contains("pic")){
       /* неверная картинка уходит; потом перевод; в третий раз Fox показывает ответ */
       el.disabled = true; el.classList.add("off"); later(function(){ say(w[1]); }, S.snd ? 3000 : 350);
@@ -400,7 +402,7 @@ function play(id){
     busy = true; if (el){ el.classList.add("good"); Live.burstAt(el, ["⭐","✨","💛"], 10, 80); } cheer(!tried);
     if (text) later(function(){ say(text); }, 260);
     var ms = little() ? 1500 : 1000;
-    count(true); W.track("okE"); mark();
+    count(true); W.track("okE"); mark(); if (w && tried) Errs.ok(l.id, quest(w));
     var k = w && w[1]; if (k) wordRes(k, !tried);
     app.querySelectorAll("button.t").forEach(function(b){ b.disabled = true; });
     later(next, text && ms > 1000 ? 2600 : ms);
@@ -443,7 +445,7 @@ function play(id){
           filled[s] = lastC = pool[p]; used.push(p); (slotFrom[s] = p);
           if (filled.indexOf(null) < 0){
             if (filled.join("") === word){ drawB(); var sl = app.querySelector(".slots"); sl.classList.add("good"); right(null, w, w[1]); }
-            else { drawB(); busy = true; wrong(app.querySelector(".slots"), w); later(function(){ busy = false; restart(); drawB(); oops(true, msg()); }, 700); }
+            else { drawB(); busy = true; wrong(app.querySelector(".slots"), w, filled.join("")); later(function(){ busy = false; restart(); drawB(); oops(true, msg()); }, 700); }
           } else drawB();
         }; });
         app.querySelectorAll(".slot.full:not(.fixed)").forEach(function(b){ b.onclick = function(){ if (busy) return; Live.sfx("tap"); var s = +b.dataset.s; var p = slotFrom[s]; filled[s] = null; used = used.filter(function(x){ return x !== p; }); delete slotFrom[s]; drawB(); }; });
@@ -461,7 +463,7 @@ function play(id){
         app.querySelectorAll(".letters .wtile").forEach(function(b){ b.onclick = function(){ var i = +b.dataset.i; if (busy || got.indexOf(i) >= 0) return; Live.sfx("pop"); got.push(i);
           if (got.length === sp.length){ var s2 = got.map(function(g){ return sp[g][0]; }).join(" "); drawS();
             if (s2 === parts.join(" ")){ app.querySelector(".sline").classList.add("good"); right(null, w, sen); }
-            else { busy = true; wrong(app.querySelector(".sline"), w); later(function(){ busy = false; got = []; keep = given(parts.length); for (var i = 0; i < keep; i++) for (var q = 0; q < sp.length; q++) if (sp[q][0] === parts[i] && got.indexOf(q) < 0){ got.push(q); break; } drawS(); oops(true, msg()); }, 700); }
+            else { busy = true; wrong(app.querySelector(".sline"), w, s2); later(function(){ busy = false; got = []; keep = given(parts.length); for (var i = 0; i < keep; i++) for (var q = 0; q < sp.length; q++) if (sp[q][0] === parts[i] && got.indexOf(q) < 0){ got.push(q); break; } drawS(); oops(true, msg()); }, 700); }
           } else drawS(); }; });
         app.querySelectorAll(".sline .wtile").forEach(function(b){ b.onclick = function(){ if (busy) return; var g = +b.dataset.g; if (got.indexOf(g) < keep) return; Live.sfx("tap"); got = got.filter(function(x){ return x !== g; }); drawS(); }; });
       };
@@ -474,9 +476,9 @@ function play(id){
       app.querySelectorAll(".mw").forEach(function(b){ b.onclick = function(){ if (gone[b.dataset.k]) return; app.querySelectorAll(".mw").forEach(function(x){ x.classList.remove("sel"); }); b.classList.add("sel"); sel = b; say(b.dataset.k); Live.act(b, "hop"); }; });
       app.querySelectorAll(".mp").forEach(function(b){ b.onclick = function(){
         if (gone[b.dataset.k]) return; if (!sel){ Live.sfx("tap"); Live.act(b, "hop"); return; }
-        if (sel.dataset.k === b.dataset.k){ Live.sfx("pop"); Live.burstAt(b, ["⭐","✨"], 7, 60); gone[b.dataset.k] = 1; sel.classList.add("gone"); b.classList.add("gone"); b.classList.remove("tip"); sel.classList.remove("sel"); sel = null;
+        if (sel.dataset.k === b.dataset.k){ Errs.ok(l.id, sel.dataset.k); Live.sfx("pop"); Live.burstAt(b, ["⭐","✨"], 7, 60); gone[b.dataset.k] = 1; sel.classList.add("gone"); b.classList.add("gone"); b.classList.remove("tip"); sel.classList.remove("sel"); sel = null;
           if (Object.keys(gone).length === ws.length){ cheer(!tried); count(true); mark(); later(next, little() ? 1500 : 800); } }
-        else { wrong(b, null); if (miss > 1){ var k9 = sel.dataset.k; app.querySelectorAll(".mp").forEach(function(x){ x.classList.toggle("tip", x.dataset.k === k9); }); } }
+        else { Errs.add(l.id, sel.dataset.k, b.textContent, (allWords()[sel.dataset.k] || [""])[0]); wrong(b, null); if (miss > 1){ var k9 = sel.dataset.k; app.querySelectorAll(".mp").forEach(function(x){ x.classList.toggle("tip", x.dataset.k === k9); }); } }
       }; });
     }
   }
@@ -581,7 +583,7 @@ function mplay(id){
     clk = setInterval(show, 200); show(); }
   function halt(){ clearInterval(clk); }
   function timeUp(){
-    var t = tasks[r]; Live.sfx("no"); toast("⏱ " + M("over")); if (!tried){ tried = true; count(false); } miss = 3;
+    var t = tasks[r]; Live.sfx("no"); toast("⏱ " + M("over")); if (!tried){ tried = true; count(false); } slip("⏱"); miss = 3;
     solve(false, true);
   }
   function common(){
@@ -609,8 +611,12 @@ function mplay(id){
   function hintBox(t){ return t.h ? '<div class="mhint" hidden><img src="img/face_fox.webp" alt=""><span><b>' + M("hint") + '</b><br>' + esc(t.h) + '</span></div>' : ""; }
   /* первая ошибка: подсказка, вторая: точнее, третья: разбор. После ошибки помощь бесплатная.
      v: ответ ребёнка, a: верный (если это числа) */
+  /* запись в журнал ошибок: вопрос словами и ответ так, как его видит ребёнок */
+  function quest(t){ return t.t === "ser" ? t.cells.map(function(v, i){ return t.blanks.indexOf(i) < 0 ? v : "?"; }).join("  ") : t.t === "cmp" ? t.a + " ? " + t.b : t.t === "flash" ? t.s2.map(function(v, i){ return v < 0 ? "− " + -v : i ? "+ " + v : v; }).join(" ") : String(t.q).trim() + (t.t !== "num" ? "" : /=$/.test(String(t.q).trim()) ? " ?" : " = ?"); }
+  function named(v){ var t = tasks[r]; return t.t === "yn" ? M(v === "y" ? "yes" : "no") : typeof v === "number" || /^-?\d+([.,]\d+)?$/.test(v) ? shown(v) + (t.u ? " " + t.u : "") : v; }
+  function slip(v, a){ var t = tasks[r]; Errs.add(l.id, quest(t), v === undefined ? "" : /^[⏱💡]/.test(v) ? v : named(v), named(a === undefined ? t.t === "ser" ? t.blanks.slice().sort(function(x, y){ return x - y; }).map(function(i){ return t.cells[i]; }).join(", ") : t.ans : a), !!(t.svg || t.pic && t.pic.length || t.chart)); }
   function wrong(el, v, a){
-    var t = tasks[r], first = !miss, m = ""; count(false); tried = true; miss++;
+    var t = tasks[r], first = !miss, m = ""; count(false); slip(v !== undefined ? v : el && el.dataset.v, t.t === "ser" ? undefined : a); tried = true; miss++;
     if (paid !== r){ paid = r; wireHint(t); }
     v = nn(v); a = nn(a);
     if (v !== null && a !== null && v !== a && (miss > 1 || !t.h)){
@@ -623,12 +629,12 @@ function mplay(id){
     /* ребёнок не застревает */
     if (miss >= 3) later(function(){ solve(false); }, 700);
   }
-  function right(el){ halt(); if (el){ el.classList.add("good"); Live.burstAt(el, ["⭐","✨","💛"], 10, 80); } cheer(!tried); count(true); W.track("okM"); if (!tried){ firstOk++; score++; } else if (miss < 3){ helped++; score += miss < 2 ? .6 : .4; } app.querySelectorAll(".kp button,.mopt").forEach(function(b){ b.disabled = true; }); if (tasks[r].s) solve(true); else later(next, little() ? 1500 : 900); }
+  function right(el){ halt(); if (el){ el.classList.add("good"); Live.burstAt(el, ["⭐","✨","💛"], 10, 80); } cheer(!tried); count(true); if (tried) Errs.ok(l.id, quest(tasks[r])); W.track("okM"); if (!tried){ firstOk++; score++; } else if (miss < 3){ helped++; score += miss < 2 ? .6 : .4; } app.querySelectorAll(".kp button,.mopt").forEach(function(b){ b.disabled = true; }); if (tasks[r].s) solve(true); else later(next, little() ? 1500 : 900); }
   /* разбор олимпиадной задачи: после верного ответа или по просьбе */
   function solve(ok){
     halt(); var t = tasks[r], kp = app.querySelector(".kp,.mopts,.mcs,.abok"), sh = document.getElementById("shs"), why = t.s || t.h || ""; if (sh) sh.remove(); if (!kp) return;
     app.querySelectorAll(".mhint").forEach(function(e){ e.remove(); });
-    if (!ok){ if (!tried){ tried = true; count(false); } var ab = document.getElementById("ab"); if (ab){ ab.textContent = shown(t.ans); ab.classList.add("full"); }
+    if (!ok){ if (!tried){ tried = true; count(false); slip("💡"); } var ab = document.getElementById("ab"); if (ab){ ab.textContent = shown(t.ans); ab.classList.add("full"); }
       if (t.t === "ser"){ var bl = app.querySelectorAll(".ser .sc"); t.cells.forEach(function(v, i){ bl[i].textContent = v; }); }
       if (t.t === "cmp") app.querySelector(".abox.q").textContent = t.ans;
       if (t.t === "aba"){ var fg = app.querySelector(".fig"); fg.innerHTML = Abacus(t.ans, t.n); }
@@ -746,7 +752,7 @@ var IE = window.IEPlay({S:S, T:T, LANG:LANG, tr:tr, esc:esc, screen:screen, top:
 var CP = window.ChessPlay({S:S, T:T, tr:tr, esc:esc, screen:screen, top:top, wire:wire, app:app, save:save, pokes:pokes, islScr:islScr, lessonById:lessonById, reward:reward, cheer:cheer, count:count, toast:toast, later:later, reader:reader, praise:function(){ var P = N("praise"); return P[Math.floor(Math.random() * P.length)]; }});
 /* ---------- старт ---------- */
 var WA = {S:S, langScr:langScr, langName:langName, H:H, T:T, M:M, LANG:LANG, tr:tr, esc:esc, screen:screen, top:top, wire:wire, save:save, app:app, toast:toast, home:function(){ home(); }, review:reviewPlay, pokes:pokes, level:level, mLevel:mLevel, clsGrid:clsGrid, setCls:setCls, C:C, SUBJ:SUBJ, askExit:askExit, dayN:dayN, toRepeat:toRepeat, later:later, say:say, reward:reward, wordRes:wordRes, shuffle:shuffle, map:map, setSubj:setSubj, lesson:lessonById, isl:function(id){ LIST().forEach(function(I, i){ if (I.id === id) islScr(i); }); }};
-Pets.init(WA); Acc.init(WA); Pin.init(WA); W.init(WA); Kid.init(WA); Story.init(WA); Toon.init(WA); if (window.I18) I18.start(S);
+Pets.init(WA); Acc.init(WA); Pin.init(WA); Errs.init(WA); W.init(WA); Kid.init(WA); Story.init(WA); Toon.init(WA); if (window.I18) I18.start(S);
 save();
 function begin(){ if (!S.lang || (!S.started && !S.splash)) langScr(); else if (!S.splash) splash(); else if (!S.age) ageScr(); else if (!S.started || !S.name) nameScr(); else if (S.res && Date.now() - S.res.at < 40000){ var id = S.res.id; S.res = null; save(); if (id === "mock") MK("back"); else IE.intro(id); } else home(); }
 restore(begin);

@@ -255,7 +255,7 @@ window.ChessPlay = function(a){
     function sol(){ var t = Q[r]; if (t.u && phase === 1) return uci(pos, t.u); return C.moves(pos).filter(function(m){ return accept(m); })[0]; }
     function mates(m){ var w = C.make(pos, m), y = C.check(pos) && !C.moves(pos).length; C.undo(pos, m, w); return y; }
     function accept(m){ var t = Q[r]; if (typeof t.ok === "function") return t.ok(m); if (t.ok === "mate" || phase === 2) return mates(m); var s = uci(pos, t.u); return m.f === s.f && m.t === s.t && m.q === s.q; }
-    function bad(b){ miss++; a.count(false); Live.sfx("no"); if (b){ b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); } }
+    function bad(b){ var t = Q[r]; miss++; a.count(false); Errs.add(l.id, qt(), t.k === "mc" ? t.o[+b.dataset.v] : "", t.k === "mc" ? t.o[t.a] : "", !!pos); Live.sfx("no"); if (b){ b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); } }
     function tapSq(i, b){
       var t = Q[r], m;
       if (t.k === "tap"){ if (i === t.a[0]){ busy = true; draw(false, " ", {g:[i]}); good(); } else { bad(b); app.querySelector(".chn").textContent = C.name(i); if (miss > 1) b.parentNode.querySelector('[data-q="' + t.a[0] + '"]').classList.add("gr"); } return; }

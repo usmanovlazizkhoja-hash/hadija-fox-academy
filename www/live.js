@@ -9,11 +9,11 @@ function rnd(a, b){ return a + Math.random() * (b - a); }
 var AC = null, master = null, musGain = null;
 function audio(){
   if (AC) return AC;
-  var C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
-  try {
-    AC = Away.ctx(new C()); master = AC.createGain(); master.gain.value = .5; master.connect(AC.destination);
+  try { Away.ctx(function(c){
+    AC = c; master = AC.createGain(); master.gain.value = .5; master.connect(AC.destination);
     musGain = AC.createGain(); musGain.gain.value = 0; musGain.connect(AC.destination);
-  } catch(e){ AC = null; }
+    musOn = false; musT = 0; clearInterval(musTimer);
+  }); } catch(e){ AC = null; }
   return AC;
 }
 function note(f, t, d, type, v, out, slide){
@@ -318,5 +318,7 @@ function backdrop(t, garden, k){
 }
 /* поле слова: какая буква какого цвета */
 function calmMap(box){ if (!window.IntersectionObserver || !box) return; var o = new IntersectionObserver(function(L){ L.forEach(function(e){ e.target.classList.toggle("far", !e.isIntersecting); }); }, {rootMargin:"120px"}); box.querySelectorAll(".mrow").forEach(function(r){ o.observe(r); }); }
+/* полоса под часами появляется, когда страницу прокрутили */
+window.addEventListener("scroll", function(){ document.body.classList.toggle("scd", scrollY > 6); }, {passive:true});
 window.Live = {look:look, hpic:hpic, ctx:audio, ready:ready, calmMap:calmMap, opt:opt, sfx:sfx, music:music, pup:pup, act:act, talk:talk, burst:burst, burstAt:burstAt, confetti:confetti, sky:sky, hour:hour, move:move, isle:isle, boat:boat, backdrop:backdrop, rnd:rnd};
 })();

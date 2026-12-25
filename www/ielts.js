@@ -276,10 +276,11 @@ window.IEPlay = function(A){
     }
     function pic(q){ var g = q.g || l.g; return g ? '<div class="fig ieg">' + g + '</div>' : ""; }
     function miss(el){
-      A.count(false); A.oops(); tried = true;
+      var q = Q[r]; A.count(false); A.oops(); tried = true;
+      Errs.add(l.id, tx(q.q || ""), el ? el.value || el.textContent : "", q.k === "gap" ? q.a[0] : q.k === "ord" ? q.o.join(" ") : q.k === "mc" ? tx(q.o[0]) : U({T:q.k === "tf" ? "t" : "y", F:q.k === "tf" ? "f" : "no", N:"n"}[q.a]));
       if (el){ el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake", "bad"); setTimeout(function(){ el.classList.remove("bad"); }, 600); }
     }
-    function hit(el){ if (el){ el.classList.add("good"); Live.burstAt(el, ["⭐","✨","💛"], 10, 80); } A.cheer(!tried); A.count(true); A.track("okE"); if (!tried) ok1++; after(); }
+    function hit(el){ if (el){ el.classList.add("good"); Live.burstAt(el, ["⭐","✨","💛"], 10, 80); } A.cheer(!tried); if (tried) Errs.ok(l.id, tx(Q[r].q || "")); A.count(true); A.track("okE"); if (!tried) ok1++; after(); }
     function next(){ stop(); r++; tried = false; if (r >= Q.length){ clearInterval(big); if (l.mock) l.mock(said, analyse); else A.reward(X, ok1, Q.length, null, ""); } else { if (l.part) l.part(r, said); draw(); } }
     /* пояснение после ответа */
     function after(giveUp){

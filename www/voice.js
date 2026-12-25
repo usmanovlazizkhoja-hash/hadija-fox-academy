@@ -44,7 +44,7 @@ function clip(l, k){
 /* пока звучит запись, iPhone играет её и с выключенным звонком; потом всё как было, чтобы не мешать микрофону */
 var loud = 0; function session(on){ loud = Math.max(0, loud + (on ? 1 : -1)); try { if (navigator.audioSession) navigator.audioSession.type = loud ? "playback" : "auto"; } catch(e){} }
 /* все записи одинаково громкие: усиление и мягкий ограничитель */
-var out = null; function bus(c){ if (!out){ var g = c.createGain(), e = c.createGain(), k = c.createDynamicsCompressor(); e.gain.value = .89; g.gain.value = 1.9; k.threshold.value = -9; k.ratio.value = 12; k.knee.value = 6; k.attack.value = .002; k.release.value = .12; g.connect(k); k.connect(e); e.connect(c.destination); out = g; } return out; }
+var out = null; function bus(c){ if (!out || out.context !== c){ var g = c.createGain(), e = c.createGain(), k = c.createDynamicsCompressor(); e.gain.value = .89; g.gain.value = 1.9; k.threshold.value = -9; k.ratio.value = 12; k.knee.value = 6; k.attack.value = .002; k.release.value = .12; g.connect(k); k.connect(e); e.connect(c.destination); out = g; } return out; }
 /* тихую запись подтягиваем к остальным, громкую чуть убавляем */
 function even(b){ var x = b.getChannelData(0), e = 0, n = 0; for (var i = 0; i < x.length; i++) if (x[i] > .02 || x[i] < -.02){ e += x[i] * x[i]; n++; } b.lift = n > 400 ? Math.min(1.9, Math.max(.8, .14 / Math.sqrt(e / n))) : 1; }
 function awake(c){ return new Promise(function(ok){ if (c.state === "running") return ok(true); var t = setTimeout(function(){ ok(c.state === "running"); }, 700); c.resume().then(function(){ clearTimeout(t); ok(true); }).catch(function(){}); }); }
@@ -53,7 +53,7 @@ function run(l, keys, vol, free){
   var c = ctx(); if (!c || Away.on) return Promise.resolve(false);
   var me = {src:[], off:false, end:null}; if (!free) cur.push(me); session(true);
   function fin(v){ if (!me) return v; session(false); cur = cur.filter(function(x){ return x !== me; }); me = null; return v; }
-  return awake(c).then(function(on){ return on && Promise.all(keys.map(function(k){ return k === null ? null : clip(l, k); })); }).then(function(bs){
+  return awake(c).then(function(on){ return on || Away.on ? on : Away.fix().then(function(ok){ c = ctx(); return ok; }); }).then(function(on){ return on && Promise.all(keys.map(function(k){ return k === null ? null : clip(l, k); })); }).then(function(bs){
     if (!bs || !me || me.off || Away.on || bs.every(function(b){ return !b; })) return fin(false);
     return new Promise(function(ok){
       var t = c.currentTime + .03, g = c.createGain(); g.gain.value = vol || 1;
@@ -69,6 +69,6 @@ function say(l, s){ var p = plan(l, s); return p ? run(l, p) : Promise.resolve(f
 function snd(n, vol, free){ return new Promise(function(ok){ load("snd", function(){ ok(P.snd && P.snd.k[n] ? run("snd", [n], vol, free) : false); }); }); }
 /* английское слово или значок -> голос животного */
 var AN = {cow:"cow", horse:"horse", dog:"dog", puppy:"dog", cat:"cat", kitten:"cat", duck:"duck", sheep:"sheep", pig:"pig", frog:"frog", chicken:"hen", hen:"hen", rooster:"rooster", bee:"bee", snake:"snake", bird:"bird", lion:"lion", elephant:"elephant", goat:"goat", "🐮":"cow", "🐴":"horse", "🐶":"dog", "🐱":"cat", "🦆":"duck", "🐑":"sheep", "🐷":"pig", "🐸":"frog", "🐔":"hen", "🐓":"rooster", "🐝":"bee", "🐍":"snake", "🐦":"bird", "🦁":"lion", "🐘":"elephant", "🚗":"car", "🚂":"train", "⏰":"clock", "💧":"drip", "🔔":"bell", "🥁":"drum", "🎈":"pop", "✈️":"plane", "⚽":"ball"};
-Away.hide(stop);
+Away.hide(function(){ stop(); loud = 0; session(false); });
 window.Vox = {load:load, own:own, has:has, say:say, snd:snd, stop:stop, split:split, clean:clean, norm:norm, of:function(x){ return AN.hasOwnProperty(x) ? AN[x] : ""; }};
 })();

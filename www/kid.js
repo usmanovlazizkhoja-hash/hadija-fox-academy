@@ -73,7 +73,7 @@ function mix(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--){ var j = 
 
 /* ---------- голос взрослого: записи в IndexedDB, проигрываем через AudioContext ---------- */
 var AC = null, V = {}, db = null, src = null;
-function ctx(){ if (!AC){ var X = window.AudioContext || window.webkitAudioContext; if (X) AC = Away.ctx(new X()); } if (AC && AC.state !== "running") AC.resume().catch(function(){}); return AC; }
+function ctx(){ if (!AC) Away.ctx(function(c){ AC = c; }); if (AC && AC.state !== "running") AC.resume().catch(function(){}); return AC; }
 document.addEventListener("pointerdown", function(){ if (app && /kid/.test(app.className)) ctx(); }, true);
 function open(){ try { var r = indexedDB.open("hfkid", 1); r.onupgradeneeded = function(){ r.result.createObjectStore("v"); }; r.onsuccess = function(){ db = r.result; var c = db.transaction("v").objectStore("v").openCursor(); c.onsuccess = function(){ var k = c.result; if (k){ V[k.key] = k.value; k.continue(); } }; }; r.onerror = function(e){ e.preventDefault(); }; } catch(e){} }
 function put(k, b){ if (b) V[k] = b; else delete V[k]; try { var s = db.transaction("v", "readwrite").objectStore("v"); if (b) s.put(b, k); else s.delete(k); } catch(e){} }
