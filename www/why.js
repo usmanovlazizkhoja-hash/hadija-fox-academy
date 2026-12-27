@@ -92,6 +92,14 @@ function find(q, v, a){
   if (!one && !(all("+") || all("-"))) return {k:"first", p:{e:c.first}};
   return null;
 }
+/* где в примере можно ошибиться так же: есть перенос, заём, порядок действий, таблица */
+function risk(q){
+  var t = read(q); if (!t) return ""; var n = t.filter(function(x){ return /\d/.test(x); }).map(Number), o = t.filter(function(x){ return /[+\-*\/]/.test(x); }), c = calc(t);
+  if (o.length > 1 && calc(t, true).v !== c.v) return "order"; if (o.length > 1) return "";
+  if (o[0] === "+") return dig(n[0]).some(function(d, i){ return d + (dig(n[1])[i] || 0) > 9; }) && Math.max(n[0], n[1]) > 9 ? "carry" : "";
+  if (o[0] === "-") return n[0] > 9 && dig(n[0]).some(function(d, i){ return d < (dig(n[1])[i] || 0); }) ? "borrow" : "";
+  return o[0] === "*" && n[0] < 11 && n[1] < 11 && n[0] > 2 && n[1] > 2 ? "table" : "";
+}
 function say(r, l){
   if (!r) return ""; var i = lang(l), s = (T[r.k] || (r.k === "first" ? T.order : T.table))[i], ar = l === "ar"; if (r.o) s = s.replace("{o}", O[r.o][i]);
   s = ar ? s.replace("{e} = {s}", "\u2066{e} = {s}\u2069").replace(/(^|[^\u2066])\{e\}/, "$1\u2066{e}\u2069") : s;
@@ -103,5 +111,5 @@ function top(L){
   var n = {}, q = {}; L.forEach(function(e){ var g = GRP[e.w]; if (g && Date.now() - e.t < 2592e6){ n[g] = (n[g] || 0) + 1; q[g] = e; } });
   return Object.keys(n).filter(function(k){ return n[k] > 1; }).sort(function(a, b){ return n[b] - n[a]; }).slice(0, 3).map(function(k){ return {k:k, n:n[k], e:q[k]}; });
 }
-window.Why = {find:find, say:say, top:top, grp:GRP, name:function(k, l){ return P[k][lang(l)]; }};
+window.Why = {find:find, risk:risk, say:say, top:top, grp:GRP, name:function(k, l){ return P[k][lang(l)]; }};
 })();

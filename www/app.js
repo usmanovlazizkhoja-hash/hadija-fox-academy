@@ -636,7 +636,7 @@ function mplay(id){
   function wrong(el, v, a){
     var t = tasks[r], first = !miss, m = ""; count(false); slip(v !== undefined ? v : el && el.dataset.v, t.t === "ser" ? undefined : a); tried = true; miss++;
     if (paid !== r){ paid = r; wireHint(t); }
-    v = nn(v); a = nn(a); var y9 = v === null || a === null || t.t === "word" ? null : Why.find(t.q, v, a), sure = y9 && Why.grp[y9.k]; if (y9 && sure) Errs.why(l.id, quest(t), y9.k);
+    v = nn(v); a = nn(a); var y9 = v === null || a === null || t.t === "word" ? null : Why.find(t.q, v, a), sure = y9 && Why.grp[y9.k]; if (y9 && sure) { Errs.why(l.id, quest(t), y9.k); if (first) again(y9.k); }
     if (v !== null && a !== null && v !== a && (miss > 1 || !t.h)){
       var sp = Math.max(3, Math.ceil(Math.abs(a) * .15)), rn = function(){ return 1 + Math.floor(Math.random() * sp); };
       m = miss > 1 && a > 3 && a % 1 === 0 ? N("hB").replace("{a}", Math.max(0, a - rn())).replace("{b}", a + rn()) : N(a > v ? "hM" : "hL").replace("{a}", shown(v));
@@ -648,6 +648,11 @@ function mplay(id){
     if (el){ el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake", "bad"); setTimeout(function(){ el.classList.remove("bad"); }, 600); }
     /* ребёнок не застревает */
     if (miss >= 3) later(function(){ solve(false); }, 700);
+  }
+  /* ошибся в переносе: через одну задачу придёт похожий пример, и ребёнок проверит себя. Урок длиннее не становится */
+  function again(k){
+    var i = Math.min(r + 2, tasks.length - 1), n = 0, t; if (!/^(carry|borrow|order|table)$/.test(k) || i <= r || l.flat || X.oly) return;
+    while (n++ < 120){ t = gen(lv); if (t.t === "num" && Why.risk(t.q) === k && !tasks.some(function(x){ return x.q === t.q; })){ tasks[i] = t; return; } }
   }
   function right(el){ halt(); if (el){ el.classList.add("good"); Live.burstAt(el, ["⭐","✨","💛"], 10, 80); } cheer(!tried); count(true); if (tried) Errs.ok(l.id, quest(tasks[r])); W.track("okM"); if (!tried){ firstOk++; score++; } else if (miss < 3){ helped++; score += miss < 2 ? .6 : .4; } app.querySelectorAll(".kp button,.mopt").forEach(function(b){ b.disabled = true; }); if (tasks[r].s) solve(true); else later(next, little() ? 1500 : 900); }
   /* разбор олимпиадной задачи: после верного ответа или по просьбе */
