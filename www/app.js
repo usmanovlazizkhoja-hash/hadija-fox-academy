@@ -636,12 +636,14 @@ function mplay(id){
   function wrong(el, v, a){
     var t = tasks[r], first = !miss, m = ""; count(false); slip(v !== undefined ? v : el && el.dataset.v, t.t === "ser" ? undefined : a); tried = true; miss++;
     if (paid !== r){ paid = r; wireHint(t); }
-    v = nn(v); a = nn(a);
+    v = nn(v); a = nn(a); var y9 = v === null || a === null || t.t === "word" ? null : Why.find(t.q, v, a), sure = y9 && Why.grp[y9.k]; if (y9 && sure) Errs.why(l.id, quest(t), y9.k);
     if (v !== null && a !== null && v !== a && (miss > 1 || !t.h)){
       var sp = Math.max(3, Math.ceil(Math.abs(a) * .15)), rn = function(){ return 1 + Math.floor(Math.random() * sp); };
       m = miss > 1 && a > 3 && a % 1 === 0 ? N("hB").replace("{a}", Math.max(0, a - rn())).replace("{b}", a + rn()) : N(a > v ? "hM" : "hL").replace("{a}", shown(v));
     } else if (first && t.h) m = N("hH");
-    oops(false, m);
+    /* знаем, где ошибка: говорим это вместо общей подсказки */
+    if (y9 && (first || sure)) m = Why.say(y9, LANG()); else y9 = null;
+    oops(false, m); var hp = app.querySelector(".hint"); if (hp){ if (y9) hp.dataset.nt = "1"; else delete hp.dataset.nt; hp.classList.toggle("why", !!y9); }
     var op = app.querySelectorAll(".mcs .mopt:not(.off)"); if (miss > 1 && op.length > 3){ var bad = [].filter.call(op, function(b){ return b !== el && b.dataset.v !== String(t.ans); })[0]; if (bad){ bad.disabled = true; bad.classList.add("off"); } }
     if (el){ el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake", "bad"); setTimeout(function(){ el.classList.remove("bad"); }, 600); }
     /* ребёнок не застревает */

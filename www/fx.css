@@ -29,9 +29,9 @@
 .fx .s-home .cta.big,.fx .s-reward .cta{position:relative;overflow:hidden}
 .fx .s-home .cta.big::after,.fx .s-reward .cta::after{content:"";position:absolute;top:-20%;bottom:-20%;width:34%;left:-60%;background:linear-gradient(100deg,#fff0,#ffffff8c,#fff0);transform:skewX(-14deg);animation:glint 5.2s ease-in-out infinite;pointer-events:none}
 @keyframes glint{0%,62%{left:-60%}86%,100%{left:130%}}
-/* экран назад приходит с другой стороны */
-.fx #app.go:not(.s-game):not(.s-intro){animation-name:infx}@keyframes infx{from{opacity:0;transform:translate3d(26px,0,0) scale(.985)}}
-.fx #app.go.bk:not(.s-game):not(.s-intro){animation-name:infb}@keyframes infb{from{opacity:0;transform:translate3d(-26px,0,0) scale(.985)}}
+/* вперёд экран поднимается, назад опускается. Вбок не двигаем: это растягивает страницу */
+.fx #app.go:not(.s-game):not(.s-intro){animation-name:infx}@keyframes infx{from{opacity:0;transform:translate3d(0,24px,0) scale(.965)}}
+.fx #app.go.bk:not(.s-game):not(.s-intro){animation-name:infb}@keyframes infb{from{opacity:0;transform:translate3d(0,-18px,0) scale(.985)}}
 /* награда */
 .fx .stars3 span{position:relative}.fx .stars3 span.on{text-shadow:0 0 22px #ffd84acc;animation:starin .62s cubic-bezier(.2,1.5,.4,1) backwards;transform:none}
 @keyframes starin{0%{opacity:0;transform:translateY(-90px) rotate(-150deg) scale(2.4)}60%{opacity:1;transform:translateY(6px) rotate(8deg) scale(.86)}100%{transform:none}}
@@ -44,4 +44,5 @@
 .bump{animation:bump .4s}@keyframes bump{40%{transform:scale(1.14)}}
 @media(prefers-reduced-motion:reduce){.rays,.motes,.halo{display:none}}
 .fx0 .rays,.fx0 .motes,.fx0 .halo{display:none}
-.fx[dir=rtl] #app.go:not(.bk):not(.s-game):not(.s-intro){animation-name:infb}.fx[dir=rtl] #app.go.bk:not(.s-game):not(.s-intro){animation-name:infx}
+.hint.why{align-items:flex-start;font-weight:800;line-height:1.35;color:#3b2a7a;background:#fff;border-radius:20px;padding:10px 14px 10px 8px;box-shadow:0 6px 16px rgba(40,80,160,.14);text-align:start}.hint.why img{height:46px;flex:none}
+.erw.rep small{display:block;color:var(--mut);font-weight:700}.erw.rep em{font-style:normal;font-weight:900;color:#b0482f;background:#ffeee6;border-radius:99px;padding:3px 10px;flex:none}

@@ -34,6 +34,7 @@ function add(l, q, v, a, pic){
   if (!e){ e = {t:Date.now(), l:l, q:q, v:[], a:cut(a, 120)}; if (pic) e.p = 1; list().push(e); if (S.errs.length > MAX) S.errs.splice(0, S.errs.length - MAX); }
   if (v && e.v.indexOf(v) < 0 && e.v.length < 4) e.v.push(v);
 }
+function why(l, q, w){ var e = find(l, cut(q, 420)); if (e) e.w = w; }
 function ok(l, q){ var e = find(l, cut(q, 420)); if (e) e.g = 1; }
 /* урок по его номеру, не меняя выбранный раздел */
 function lesson(id){ for (var k in A.SUBJ){ var T = A.SUBJ[k] || []; for (var i = 0; i < T.length; i++) for (var j = 0; j < T[i].L.length; j++) if (T[i].L[j].id === id) return {I:T[i], l:T[i].L[j]}; } return null; }
@@ -49,9 +50,10 @@ function weak(){
 }
 /* карточка на странице «Для родителей» */
 function card(){
-  var L = list(), w = L.filter(function(e){ return Date.now() - e.t < 7 * DAY; }), g = w.filter(function(e){ return e.g; }).length, k = weak();
+  var L = list(), w = L.filter(function(e){ return Date.now() - e.t < 7 * DAY; }), g = w.filter(function(e){ return e.g; }).length, k = weak(), top = Why.top(L);
   return '<div class="card ercard"><b data-nt="1">📒 ' + u("t") + '</b><p class="ern2" data-nt="1">' + (!L.length ? u("zero") : w.length ? u("sum", {n:w.length, g:g}) : u("week0")) + '</p>' +
     (k.length ? '<p class="ph" data-nt="1">' + u("weak") + '</p>' + k.map(function(id){ return '<div class="erw"><span>' + name(id) + '</span><button class="goB" data-er="' + id + '" data-nt="1">' + u("go") + '</button></div>'; }).join("") : "") +
+    top.map(function(x, i){ return (i ? "" : '<p class="ph" data-nt="1">' + Why.name("h", A.LANG()) + '</p>') + '<div class="erw rep" data-nt="1"><span><b>' + Why.name(x.k, A.LANG()) + '</b><small>' + A.esc(x.e.q) + (x.e.v.length ? " → " + ans(x.e.v[0]) : "") + '</small></span><em>' + x.n + '×</em></div>'; }).join("") +
     (L.length ? '<p class="ph" data-nt="1">' + u("last") + '</p>' + L.slice(-3).reverse().map(row).join("") + '<button class="opt" id="erall" data-nt="1">' + u("all") + '<span class="ck">→</span></button>' : "") + '</div>';
 }
 function wire(){
@@ -64,5 +66,5 @@ function all(){
   A.screen("par errs", A.top('<span data-nt="1">' + u("t") + '</span>', "par") + '<p class="sub" data-nt="1">' + u("keep", {n:MAX}) + '</p>' + h);
   A.wire(); A.app.querySelector("[data-back]").onclick = function(){ Live.sfx("tap"); W.parents(); };
 }
-window.Errs = {init:function(a){ A = a; S = a.S; }, add:add, ok:ok, card:card, wire:wire, clear:function(){ delete S.errs; }};
+window.Errs = {init:function(a){ A = a; S = a.S; }, add:add, ok:ok, why:why, card:card, wire:wire, clear:function(){ delete S.errs; }};
 })();

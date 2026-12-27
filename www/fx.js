@@ -152,7 +152,7 @@ function screen(cls, app){
   } else if (k === "reward") prize(app);
 }
 /* общие краски островов лежат один раз в начале страницы */
-var DEF = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>' +
+var DEF = '<svg width="0" height="0" style="position:absolute;left:0;top:0;overflow:hidden" aria-hidden="true"><defs>' +
   '<radialGradient id="fxS" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#fff4cf"/><stop offset=".6" stop-color="#fbe0a2"/><stop offset="1" stop-color="#e8bd74"/></radialGradient>' +
   '<radialGradient id="fxG" cx=".36" cy=".2" r=".95"><stop offset="0" stop-color="#b4f08c"/><stop offset=".45" stop-color="#7ed666"/><stop offset="1" stop-color="#4fb04f"/></radialGradient>' +
   '<radialGradient id="fxW"><stop offset=".55" stop-color="#d8fff4" stop-opacity=".95"/><stop offset=".8" stop-color="#8ff0e4" stop-opacity=".5"/><stop offset="1" stop-color="#6fdcf0" stop-opacity="0"/></radialGradient>' +
