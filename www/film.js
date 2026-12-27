@@ -181,7 +181,7 @@ boot.onclick = tapped;
 /* Мультик начинается сам. В приложении звук разрешён сразу; браузер включает его только после касания:
    там мультик идёт без звука, а первое касание начинает его сначала уже со звуком. */
 var st = {}; try { st = JSON.parse(localStorage.getItem("hfa")) || {}; } catch(e){}
-function word(o){ return o[["ru","uz","en","tg","kk"].indexOf(st.lang)] || ""; }
+function word(o){ I18.grow(o); return o[I18.ALL.indexOf(st.lang)] || ""; }
 function loud(){ var c = window.Live && Live.ctx && Live.ctx(); return !c || st.snd === false || c.state === "running"; }
 function wait(){
   if (last || over || ready) return;

@@ -18,7 +18,7 @@ var TX = {
      pT:"The toy “{t}”", p1:"You buy it once and keep it. There is no subscription.", p2:"With the toy your child gets 10 hints a day. Without it there are 2 hints a day, and every lesson is open anyway.", p3:"No random prizes and no repeat purchases: you see exactly what you get.", soon:"Payment will work once the app is in the App Store and Google Play. For now you can try the toy for free.", take:"Try it for free", p4:"A second toy is just for fun: it stays at 10 hints a day.", buy:"Buy for {p}", wait:"One second…", noshop:"The store is not available right now. Check the internet and try again later.", pend:"The purchase is waiting for approval. The toy will appear by itself.", fail:"The purchase did not go through. Please try again.", back:"Return the trial toy", got:"{t} now lives in your world!", gone:"The toy went back to the shop.",
      hint:"Hint", left:"Hints today: {n}", outT:"No more hints today", outP:"Try it yourself, you can do it! If you make a mistake, I will help for free. New hints come tomorrow.", outB:"I will try", see:"See the toys"}
 };
-function u(k){ var v = (TX[A.LANG()] || TX.ru)[k]; return window.I18 ? I18.deep(v) : v; }
+function u(k){ return I18.tb(TX, k); }
 
 /* ---------- рисунки ---------- */
 function fur(r, k, d){ var p = "", i, a, n = k * 2; for (i = 0; i < n; i++){ a = i / n * Math.PI * 2; var q = i % 2 ? r : r + d; p += (i ? "L" : "M") + (60 + q * Math.cos(a)).toFixed(1) + " " + (68 + q * .94 * Math.sin(a)).toFixed(1); } return p + "Z"; }

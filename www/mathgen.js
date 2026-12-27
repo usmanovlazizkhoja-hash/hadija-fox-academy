@@ -1,6 +1,6 @@
 var LANG = "ru";
 /* таджикский и казахский: задача составляется по-русски без падежей и родов, готовую фразу переводит i18n.js */
-function NEWL(){ return LANG === "tg" || LANG === "kk"; }
+function NEWL(){ return LANG !== "ru" && LANG !== "uz" && LANG !== "en"; }
 /* ===== помощники ===== */
 function R(a, b){ return a + Math.floor(Math.random() * (b - a + 1)); }
 function pick(a){ return a[Math.floor(Math.random() * a.length)]; }

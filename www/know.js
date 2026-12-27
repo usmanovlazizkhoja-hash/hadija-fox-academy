@@ -1,0 +1,174 @@
+/* Hadija & Fox Academy — разделы «География» и «История»: карточки с картой, флагом или старым снимком, потом вопросы.
+   Тексты, карта и флаги в earth.js, снимки в img/hi_*.webp. */
+(function(){
+"use strict";
+var D = window.KNOWD, A, CN = {};
+function o5(s){ s = (s || "").split("~"); return {ru:s[0], uz:s[1], en:s[2], tg:s[3], kk:s[4]}; }
+D.cn.trim().split("\n").forEach(function(l){ var p = l.split(";"), c = p[2].split(","); CN[p[0]] = {id:p[0], k:p[1], x:+c[0], y:+c[1], n:o5(p[3]), cap:o5(p[4]), f:o5(p[5])}; });
+/* @I остров, @L карточки, @C страны, @F флаги; остальные строки это карточки урока */
+function parse(t){
+  var R = [], I, L;
+  t.trim().split("\n").forEach(function(s){
+    var p = s.split("|");
+    if (p[0] === "@I"){ I = {id:p[1], ic:p[2], c:p[3], t:o5(p[4]), s:o5(p[5]), L:[]}; R.push(I); }
+    else if (s[0] === "@"){ L = {id:p[1], ic:p[2], t:o5(p[3]), s:o5(p.length > 5 || p[0] === "@L" ? p[4] : ""), kn:p[0][1]}; if (L.kn === "L") L.cards = []; else L.cc = p[p.length - 1].split(" "); if (!L.s.ru) L.s = L.kn === "F" ? o5("Узнай страну по флагу~Davlatni bayrog‘idan top~Guess the country by its flag~Кишварро аз парчамаш шинос~Елді туынан таны") : names(L.cc); I.L.push(L); }
+    else if (/^[cpem]:/.test(p[0])) L.cards.push({pic:p[0], n:o5(p[1]), x:o5(p[2]), q:p[3] && o5(p[3]), r:p[4] && o5(p[4]), w:[p[5], p[6]].filter(Boolean).map(o5)});
+    else L.cards.push({pic:/^e:/.test(p[0]) ? p[0] : "h:" + p[0], y:p[1], n:o5(p[2]), x:o5(p[3]), q:o5(p[4]), r:o5(p[5]), w:[o5(p[6]), o5(p[7])]});
+  });
+  return R;
+}
+function names(cc){ var r = {}; ["ru","uz","en","tg","kk"].forEach(function(l){ r[l] = cc.map(function(c){ return CN[c].n[l]; }).join(", "); }); return r; }
+/* в истории карточка начинается с картинки и года: год есть только там */
+function parseH(t){ return parse(t.split("\n").map(function(s){ return s[0] === "@" ? s : s.replace(/^e:/, "E:"); }).join("\n")).map(function(I){ I.L.forEach(function(l){ l.h = 1; l.cards.forEach(function(c){ c.pic = c.pic.replace("h:E:", "e:"); }); }); return I; }); }
+window.EARTH = parse(D.earth); window.HIST = parseH(D.hist);
+
+var U = {
+ hi:["Посмотри карточки, а потом отвечай на вопросы!", "Kartochkalarni ko‘r, keyin savollarga javob ber!", "Look at the cards, then answer the questions!", "Корточкаҳоро бин, баъд ба саволҳо ҷавоб деҳ!", "Карточкаларды қара, сосын сұрақтарға жауап бер!"],
+ nx:["Дальше", "Keyingi", "Next", "Дигар", "Келесі"],
+ go:["К вопросам", "Savollarga", "To the questions", "Ба саволҳо", "Сұрақтарға"],
+ cap:["Столица", "Poytaxti", "Capital", "Пойтахт", "Астанасы"],
+ qFlag:["Чей это флаг?", "Bu qaysi davlat bayrog‘i?", "Whose flag is this?", "Ин парчами кадом кишвар аст?", "Бұл қай елдің туы?"],
+ qFind:["{x}: найди флаг", "{x}: bayrog‘ini top", "{x}: find the flag", "{x}: парчамашро ёб", "{x}: туын тап"],
+ qCap:["{x}: какая столица?", "{x}: poytaxti qaysi?", "{x}: what is the capital?", "{x}: пойтахташ кадом аст?", "{x}: астанасы қай қала?"],
+ qCapOf:["{x} это столица. Какой страны?", "{x} poytaxt. Qaysi davlatniki?", "{x} is a capital. Of which country?", "{x} пойтахт аст. Пойтахти кадом кишвар?", "{x} бұл астана. Қай елдің?"],
+ qPin:["Какая страна отмечена на карте?", "Xaritada qaysi davlat belgilangan?", "Which country is marked on the map?", "Дар харита кадом кишвар нишон дода шудааст?", "Картада қай ел белгіленген?"],
+ qFact:["Какая это страна?", "Bu qaysi davlat?", "Which country is it?", "Ин кадом кишвар аст?", "Бұл қай ел?"],
+ qCont:["Что выделено на карте?", "Xaritada nima ajratilgan?", "What is highlighted on the map?", "Дар харита чӣ ҷудо шудааст?", "Картада не белгіленген?"],
+ qTap:["Найди на карте: {x}", "Xaritadan top: {x}", "Find on the map: {x}", "Аз харита ёб: {x}", "Картадан тап: {x}"],
+ qWhere:["Что отмечено на карте?", "Xaritada nima belgilangan?", "What is marked on the map?", "Дар харита чӣ нишон дода шудааст?", "Картада не белгіленген?"],
+ qAbout:["О чём это?", "Bu nima haqida?", "What is it about?", "Ин дар бораи чист?", "Бұл не туралы?"],
+ qPic:["Что на картинке?", "Rasmda nima?", "What is in the picture?", "Дар расм чист?", "Суретте не бар?"],
+ qOld:["Что было раньше?", "Qaysi biri oldin bo‘lgan?", "Which came first?", "Кадомаш пештар буд?", "Қайсысы бұрын болған?"],
+ hintT:["Подсказка", "Maslahat", "Hint", "Маслиҳат", "Кеңес"],
+ pic:["Открыть картинку", "Rasmni ochish", "Open the picture", "Расмро кушодан", "Суретті ашу"]
+};
+function lg(){ return I18.isX(A.LANG()) ? "en" : A.LANG(); }
+function u(k, x){ var s = U[k][["ru","uz","en","tg","kk"].indexOf(lg())] || U[k][2]; return x === undefined ? s : s.replace("{x}", x); }
+function t5(o){ return o[lg()] || o.ru; }
+function year(y){
+  var n = +y.replace("≈", ""), a = y[0] === "≈", bc = n < 0, l = lg(); n = Math.abs(n);
+  if (l === "uz") return (a ? "taxminan " : "") + (bc ? "miloddan avvalgi " : "") + n + "-yil";
+  if (l === "en") return (a ? "about " : "") + n + (bc ? " BC" : n < 1000 ? " AD" : "");
+  if (l === "tg") return (a ? "тақрибан " : "") + "соли " + n + (bc ? " то милод" : "");
+  if (l === "kk") return (a ? "шамамен " : "") + (bc ? "б.з.д. " : "") + n + " жыл";
+  return (a ? "около " + n + " года" : n + " год") + (bc ? " до нашей эры" : "");
+}
+
+/* ---------- карта: координаты те же, что в map.json ---------- */
+var CC = {as:"#ffb35c", eu:"#8ea6ff", af:"#ffd84a", na:"#7fd88f", sa:"#46c9a8", oc:"#ff8fb0", an:"#ffffff"};
+function P(lon, lat){ return [lon * 10, -1.25 * Math.log(Math.tan(Math.PI / 4 + .4 * lat * Math.PI / 180)) * 1800 / Math.PI]; }
+var AMU = [[73.9,37.2],[71.5,37.9],[69.4,37.2],[67.8,37.1],[66.5,37.4],[65.2,38],[63.6,39.1],[62.4,40],[61,41.3],[60,42.2],[59.2,43.6]], SYR = [[71.8,41],[69.7,40.2],[68.7,41],[68.2,42],[66.8,43.5],[64.5,44.6],[62.1,45.8],[61,46.2]];
+function river(R){ return '<path d="M' + R.map(function(p){ return P(p[0], p[1]).map(Math.round).join(" "); }).join("L") + '" fill="none" stroke="#4a8cff" stroke-width="2.2" stroke-linejoin="round"/>'; }
+/* o: hi выделенный материк, pin [долгота, широта, значок, вид], tap можно нажимать, eq экватор */
+function mapSvg(o){
+  var v = [-1760, -1010, 3600, 2110], s = "", p = o.pin, k;
+  if (p){ var c = P(p[0], p[1]); if (p[3] === "u") v = [530, -515, 236, 148]; else if (p[3] !== "w"){ var w = 1500, h = 940; v = [Math.max(-1800, Math.min(1840 - w, c[0] - w / 2)), Math.max(-1100, Math.min(1130 - h, c[1] - h / 2)), w, h]; } }
+  for (k in CC) s += '<path class="ct" data-k="' + k + '" d="' + D.map[k] + '" fill="' + (o.hi && o.hi !== k ? "#e4eaf4" : CC[k]) + '" stroke="#fff" stroke-width="' + (p && p[3] === "u" ? 0 : v[2] / 900) + '"/>';
+  if (p && p[3] === "u") s += '<path d="' + D.map.uz + '" fill="#2fbf71" stroke="#fff" stroke-width="1.4"/>' + river(AMU) + river(SYR);
+  if (o.eq) s += '<path d="M-1800 0H1900" stroke="#f0566a" stroke-width="16" stroke-dasharray="50 26"/>';
+  if (p){ var r = v[2] / 26; s += '<g transform="translate(' + c[0].toFixed(1) + ' ' + c[1].toFixed(1) + ') scale(' + (r / 10).toFixed(3) + ')"><g class="kpin"><path d="M0 0C-3 -8 -11 -12 -11 -21A11 11 0 0 1 11 -21C11 -12 3 -8 0 0Z" fill="#f0364f" stroke="#fff" stroke-width="1.6"/>' + (p[2] ? '<circle cy="-21" r="8.6" fill="#fff"/><text y="-17.2" font-size="11" text-anchor="middle">' + p[2] + '</text>' : '<circle cy="-21" r="4.4" fill="#fff"/>') + '</g></g>'; }
+  return '<div class="kmap' + (o.tap ? " tap" : "") + '" dir="ltr"><svg viewBox="' + v.join(" ") + '" role="img" aria-label="' + (o.al || "") + '">' + s + '</svg></div>';
+}
+function flag(c){ return '<img class="kflag" src="' + D.fl[c] + '" alt="">'; }
+function photo(k, al){ return '<button class="kimg" data-big="img/hi_' + k + '.webp" aria-label="' + A.esc(al || u("pic")) + '"><img src="img/hi_' + k + '.webp" alt=""></button>'; }
+function pinOf(s){ var p = s.slice(2).split(","); return [+p[0], +p[1], p[2], p[3]]; }
+function pic(c, al){
+  var s = c.pic, v = s.slice(2);
+  if (s[0] === "c") return mapSvg({hi:v}); if (s[0] === "p") return mapSvg({pin:pinOf(s)}); if (s[0] === "m") return mapSvg({eq:1});
+  return s[0] === "h" ? photo(v, al) : '<div class="kemo"><span class="m-beat">' + v + '</span></div>';
+}
+
+/* ---------- вопросы ---------- */
+function shuf(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+/* название не должно подсказывать само себя: сверяем начала слов */
+function leaks(x, n){ x = x.toLowerCase(); return n.toLowerCase().split(/[^\p{L}]+/u).some(function(w){ return w.length > 3 && x.indexOf(w.slice(0, Math.min(5, w.length - 1))) >= 0; }); }
+/* варианты: верный и три (два) неверных, без повторов */
+function mc(t, right, wrong, n){ var seen = {}, o = [right]; seen[right] = 1; shuf(wrong).forEach(function(w){ if (!seen[w] && o.length < (n || 4)){ seen[w] = 1; o.push(w); } }); t.o = shuf(o); t.a = t.o.indexOf(right); return t; }
+function near(c, cc){ var a = cc.filter(function(k){ return k !== c; }), b = Object.keys(CN).filter(function(k){ return CN[k].k === CN[c].k && k !== c && a.indexOf(k) < 0; }); return shuf(a).slice(0, 2).concat(shuf(b), Object.keys(CN).filter(function(k){ return k !== c; })); }
+function flags(t, c, cc){ var o = [c]; near(c, cc).forEach(function(k){ if (o.length < 4 && o.indexOf(k) < 0) o.push(k); }); t.fl = shuf(o); t.a = t.fl.indexOf(c); t.o = t.fl.map(function(k){ return t5(CN[k].n); }); return t; }
+function qC(c, cc, k){
+  var C = CN[c], n = t5(C.n), cp = t5(C.cap), W = near(c, cc), nn = W.slice(0, 6).map(function(x){ return t5(CN[x].n); });
+  if (k === "flag") return mc({q:u("qFlag"), h:flag(c)}, n, nn);
+  if (k === "find") return flags({q:u("qFind", n)}, c, cc);
+  if (k === "cap") return mc({q:u("qCap", n), h:flag(c)}, cp, W.slice(0, 6).map(function(x){ return t5(CN[x].cap); }));
+  if (k === "capof") return leaks(cp, n) || leaks(n, cp) ? null : mc({q:u("qCapOf", cp)}, n, nn);
+  if (k === "pin") return mc({q:u("qPin"), h:mapSvg({pin:[C.x, C.y]})}, n, nn);
+  if (k === "fact") return leaks(t5(C.f), n) ? null : mc({q:u("qFact"), x:t5(C.f)}, n, nn);
+}
+function tasksOf(l){
+  var T = [], add = function(t){ if (t) T.push(t); };
+  if (l.kn === "F"){
+    var all = Object.keys(CN).filter(function(c){ return l.cc.indexOf(CN[c].k) >= 0; });
+    shuf(all).slice(0, 10).forEach(function(c, i){ add(qC(c, all, i % 3 === 2 ? "find" : "flag")); }); return T;
+  }
+  if (l.kn === "C"){
+    ["flag", "cap", "pin", "fact", "find", "capof"].forEach(function(k){ shuf(l.cc).slice(0, k === "capof" ? 2 : 3).forEach(function(c){ add(qC(c, l.cc, k)); }); });
+    /* сначала узнавание, потом столицы; десять вопросов без двух одинаковых подряд */
+    return shuf(T).slice(0, 10);
+  }
+  var K = l.cards, N = K.map(function(c){ return t5(c.n); });
+  if (l.h){
+    K.forEach(function(c, i){ add(mc({q:t5(c.q), h:pic(c)}, t5(c.r), c.w.map(t5))); if (c.pic[0] === "h") add(mc({q:u("qPic"), h:pic(c)}, N[i], N.concat(others(l)))); else if (!leaks(t5(c.x), N[i])) add(mc({q:u("qAbout"), x:t5(c.x)}, N[i], N.concat(others(l)))); });
+    var o = K.slice().sort(function(a, b){ return yr(a) - yr(b); });
+    [[0, 1], [1, 2]].forEach(function(p){ var a = o[p[0]], b = o[p[1]]; if (yr(b) > yr(a)) add(mc({q:u("qOld"), w:t5(a.n) + ": " + year(a.y) + ". " + t5(b.n) + ": " + year(b.y) + "."}, t5(a.n), [t5(b.n)])); });
+    return T.filter(function(t){ return t.q !== u("qOld"); }).sort(function(){ return Math.random() - .5; }).concat(T.filter(function(t){ return t.q === u("qOld"); }));
+  }
+  K.forEach(function(c, i){
+    var z = c.pic[0], W = N.filter(function(n){ return n !== N[i]; });
+    if (z === "c"){ add(mc({q:u("qCont"), h:pic(c)}, N[i], W)); add({q:u("qTap", N[i]), tap:c.pic.slice(2)}); return; }
+    if (c.q) add(mc({q:t5(c.q), h:z === "e" ? pic(c) : ""}, c.r ? t5(c.r) : N[i], c.r ? c.w.map(t5) : W));
+    if (z === "p" && !/[^,\d.p:-]/.test(c.pic.replace(/,[uw]$/, ""))) add(mc({q:u("qWhere"), h:pic(c)}, N[i], W));
+    else if (/,w$/.test(c.pic)){ var p = pinOf(c.pic); p[2] = ""; add(mc({q:u("qWhere"), h:mapSvg({pin:p})}, N[i], W)); }
+    else if (!leaks(t5(c.x), N[i])) add(mc({q:u("qAbout"), x:t5(c.x)}, N[i], W));
+  });
+  return shuf(T).slice(0, 10);
+}
+function yr(c){ return +c.y.replace("≈", ""); }
+/* чужие названия из соседнего урока, чтобы вариантов было четыре */
+function others(l){ var r = []; window.HIST.forEach(function(I){ if (I.L.indexOf(l) >= 0) I.L.forEach(function(x){ if (x !== l) x.cards.forEach(function(c){ r.push(t5(c.n)); }); }); }); return r; }
+
+/* ---------- экраны ---------- */
+window.KnowPlay = function(a){
+  A = a; var app = a.app, esc = a.esc;
+  function $(id){ return document.getElementById(id); }
+  function lang(){ window.LANG = lg(); }
+  function bigs(){ app.querySelectorAll("[data-big]").forEach(function(b){ b.onclick = function(){ Live.sfx("pop"); var d = document.createElement("div"); d.className = "modal kbig"; d.innerHTML = '<img src="' + b.dataset.big + '" alt=""><button class="x" aria-label="✕">✕</button>'; d.onclick = function(){ d.remove(); }; document.body.appendChild(d); }; }); }
+  function theory(id, n){
+    var X = a.lessonById(id), l = X.l, K = l.kn === "C" ? l.cc : l.kn === "F" ? [] : l.cards, s = K[n], last = n >= K.length - 1, h, x; lang(); Live.sky(X.I.id);
+    if (!s){ play(id); return; }
+    if (l.kn === "C"){ var c = CN[s]; x = t5(c.f); h = '<div class="kcn">' + flag(s) + '<div><b>' + esc(t5(c.n)) + '</b><span>' + u("cap") + ': ' + esc(t5(c.cap)) + '</span></div></div>' + mapSvg({pin:[c.x, c.y]}); }
+    else { x = t5(s.x); h = pic(s, t5(s.n)) + '<div class="knt"><b>' + esc(t5(s.n)) + '</b>' + (s.y ? '<span>' + year(s.y) + '</span>' : "") + '</div>'; }
+    a.screen("intro way know", a.top(esc(a.tr(l.t)), "isl:" + X.i) + '<div data-nt="1">' + h + '</div><div class="fox-talk" data-nt="1">' + Live.pup("fr") + '<div class="bubble">' + (n ? "" : '<small>' + u("hi") + '</small><br>') + esc(x) + a.reader(x) + '</div></div>' +
+      (K.length > 1 ? '<div class="dots">' + K.map(function(_, i){ return '<i class="' + (i === n ? "on" : i < n ? "was" : "") + '"></i>'; }).join("") + '</div>' : "") +
+      '<div data-nt="1"><button class="cta" id="nx">' + (last ? u("go") : u("nx") + " →") + '</button><div class="wayl">' + (n ? '<button class="link" id="pv">←</button>' : "") + (last ? "" : '<button class="link" id="sk">' + u("go") + '</button>') + '</div></div>', n > 0);
+    a.wire(); a.pokes(); bigs(); app.querySelector("[data-back]").onclick = function(){ a.islScr(X.i); };
+    $("nx").onclick = function(){ if (last){ Live.sfx("open"); play(id); } else { Live.sfx("pop"); theory(id, n + 1); } };
+    if ($("pv")) $("pv").onclick = function(){ Live.sfx("tap"); theory(id, n - 1); }; if ($("sk")) $("sk").onclick = function(){ Live.sfx("open"); play(id); };
+  }
+  function play(id){
+    var X = a.lessonById(id), l = X.l, r = 0, ok1 = 0, sco = 0, hlp = 0, miss, busy, Q; lang(); Q = tasksOf(l);
+    function draw(){
+      var t = Q[r], h; miss = 0; busy = false; window.__kn = t; lang();
+      h = '<div class="gbar"><button class="x" id="ex" aria-label="✕">✕</button><span class="gprog"><i style="width:' + r / Q.length * 100 + '%"></i></span><small>' + (r + 1) + '/' + Q.length + '</small></div><div data-nt="1">' + (t.x ? '<div class="kx">' + esc(t.x) + a.reader(t.x) + '</div>' : "") + (t.tap ? "" : t.h || "") + '<div class="chq"><b>' + esc(t.q) + '</b>' + a.reader(t.q) + '</div>' + (t.tap ? mapSvg({tap:1}) : "") + '<p class="chn">&nbsp;</p>';
+      if (t.fl) h += '<div class="mcs kfl">' + t.fl.map(function(c, i){ return '<button class="mopt" data-v="' + i + '" aria-label="' + (i + 1) + '">' + flag(c) + '</button>'; }).join("") + '</div>';
+      else if (!t.tap) h += '<div class="mcs' + (t.o.length % 2 || t.o.some(function(x){ return x.length > 11; }) ? " long" : "") + '">' + t.o.map(function(x, i){ return '<button class="mopt" data-v="' + i + '">' + esc(x) + '</button>'; }).join("") + '</div>';
+      a.screen("game mgame chs know", h + '</div>', r > 0); a.wire(); bigs(); Live.sky(X.I.id); if (r) window.scrollTo(0, 0);
+      $("ex").onclick = function(){ a.islScr(X.i); };
+      app.querySelectorAll(".mopt").forEach(function(b){ b.onclick = function(){ if (busy) return; if (+b.dataset.v === t.a) good(b); else { b.disabled = true; b.classList.add("off"); bad(b, t.o[+b.dataset.v], t.o[t.a]); } }; });
+      if (t.tap) app.querySelectorAll(".ct").forEach(function(p){ p.onclick = function(){ if (busy) return; if (p.dataset.k === t.tap) good(p); else { bad(p, contName(p.dataset.k), contName(t.tap)); app.querySelector(".chn").textContent = contName(p.dataset.k); if (miss > 1) app.querySelector('.ct[data-k="' + t.tap + '"]').classList.add("glow"); } }; });
+    }
+    function contName(k){ var n = ""; l.cards.forEach(function(c){ if (c.pic === "c:" + k) n = t5(c.n); }); return n; }
+    function bad(b, v, right){ miss++; a.count(false); Errs.add(l.id, (Q[r].x ? Q[r].x + " " : "") + Q[r].q, v, right, !!Q[r].h); Live.sfx("no"); b.classList.remove("shake"); void b.getBoundingClientRect(); b.classList.add("shake"); }
+    function good(b){
+      var t = Q[r]; busy = true; if (!miss){ ok1++; sco++; } else if (miss < 3){ hlp++; sco += miss < 2 ? .6 : .4; Errs.ok && Errs.ok(l.id, (t.x ? t.x + " " : "") + t.q); } a.count(!miss); a.cheer(!miss); if (!miss) Live.burstAt(b, ["⭐", "✨", "💛"], 10, 100);
+      app.querySelectorAll(".mopt").forEach(function(m){ m.disabled = true; }); b.classList.add(t.tap ? "glow" : "good");
+      var n = app.querySelector(".chn"); n.className = "chn yes"; n.textContent = t.w || a.praise();
+      var c = document.createElement("button"); c.className = "cta"; c.id = "nq"; c.dataset.nt = "1"; c.textContent = u("nx") + " →"; app.appendChild(c); if (c.getBoundingClientRect().bottom > innerHeight) c.scrollIntoView({block:"end", behavior:"smooth"});
+      c.onclick = function(){ c.disabled = true; r++; if (r >= Q.length) a.reward(X, ok1, Q.length, null, "", null, sco, hlp); else draw(); };
+    }
+    draw();
+  }
+  return {start:function(id){ theory(id, 0); }, play:play};
+};
+window.KNT = {tasksOf:tasksOf, CN:CN, setA:function(x){ A = x; }, U:U};
+})();

@@ -3,8 +3,8 @@
    Новая задача: добавить строку чисел в STORY. Для uz, tg, kk её фразы нужно ещё записать в voice/ (список даёт Toon.lines). */
 (function(){
 "use strict";
-var A, S, LG = ["ru", "uz", "en", "tg", "kk"];
-function li(){ return Math.max(0, LG.indexOf(A.LANG())); }
+var A, S, LG = I18.ALL;
+function li(){ I18.grow(W); I18.grow(TX); return Math.max(0, LG.indexOf(A.LANG())); }
 
 /* ---------- слова на рисунках и кнопках ---------- */
 var W = {
@@ -286,7 +286,7 @@ function play(id, one, done){
     s.draw(n, k, function(a, b, d){ return n < a ? 0 : n > a ? 1 : D.ease((k - b) / d); }, v);
   }
   /* голос: Hadija.say сама останавливается, когда приложение свернули, и повторяет фразу потом */
-  function say(t){ var q = ++turn; t = t.replace(/\*/g, ""); est = 1 + t.length * .066; busy = false; if (A.H) A.H.hush(); if (!S.snd || !A.H || !A.H.canSay(A.LANG(), t)) return; busy = true; A.H.say([[A.LANG(), t]], function(){ if (q === turn) busy = false; }); }
+  function say(t){ var q = ++turn; t = t.replace(/\*/g, ""); est = 1 + t.length * .066; busy = false; if (A.H) A.H.hush(); var l = I18.isX(A.LANG()) ? "en" : A.LANG(); if (!S.snd || !A.H || !A.H.canSay(l, t)) return; busy = true; A.H.say([[l, t]], function(){ if (q === turn) busy = false; }); }
   function caption(t){ $("tcap").innerHTML = t.split(/(\*[^*]+\*)/).map(function(p){ var b = p[0] === "*"; return p.replace(/\*/g, "").split(" ").map(function(x){ return x ? '<span' + (b ? ' class="n"' : "") + '>' + A.esc(x) + '</span>' : ""; }).join(" "); }).join(""); }
   function beat(x){ n = x; k = 0; var t = x < T.say.length ? T.say[x] : T.why[x - T.say.length]; caption(t); say(t); if (x) Live.sfx("pop"); }
   function open(i){ at = i; v = X[i]; T = TX[key][li()](v); mode = "say"; $("topt").hidden = $("tend").hidden = true; app().querySelector(".trpr").innerHTML = X.map(function(_, j){ return '<i><b style="width:' + (j < i ? 100 : 0) + '%"></b></i>'; }).join(""); beat(0); }

@@ -30,8 +30,8 @@ var AN = {
 }, FR = ["dog", "cow", "duck", "horse"];
 /* где кто стоит: x, y в процентах */
 var AT = {dog:[17, 97], cow:[50, 72], duck:[83, 92], horse:[24, 71]};
-function li(){ return Math.max(0, ["ru", "uz", "en", "tg", "kk"].indexOf(A.LANG())); }
-function lang(){ return ["ru", "uz", "en", "tg", "kk"][li()]; }
+function li(){ I18.grow(U); I18.grow(AN); return I18.ix(A.LANG()); }
+function lang(){ return I18.ALL[li()]; }
 function u(k){ return U[k][li()]; }
 /* Fox сначала говорит на языке ребёнка, потом по-английски. Нет голоса для языка: остаётся текст в пузыре.
    Нажатие на пузырь повторяет сказанное */

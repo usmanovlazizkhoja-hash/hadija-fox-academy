@@ -17,9 +17,9 @@ var TX = {
      fullT:"Hadija &amp; Fox Academy — full version", fullP:"All olympiads, all of IELTS with mock exams, and unlimited hints. Regular lessons are always free.", m:"$2.99 a month", y:"$14.99 a year", best:"best value",
      soon:"Payment will work once the app is in the App Store and Google Play.", restore:"Restore purchases", month:"month", year:"year", auto:"The subscription renews by itself. You can turn it off at any time in the store settings.", none:"No purchases were found on this account.", noshop:"The store is not available right now. Please try later.", pend:"The purchase is waiting for approval.", test:"Test: unlock all", testOff:"Test: back to free version", ok:"Done! Everything is open."}
 };
-var NUMW = {ru:["","один","два","три","четыре","пять","шесть","семь","восемь","девять"], uz:["","bir","ikki","uch","to‘rt","besh","olti","yetti","sakkiz","to‘qqiz"], tg:["","як","ду","се","чор","панҷ","шаш","ҳафт","ҳашт","нуҳ"], kk:["","бір","екі","үш","төрт","бес","алты","жеті","сегіз","тоғыз"], en:["","one","two","three","four","five","six","seven","eight","nine"]};
-var OP = {ru:"умножить на", uz:"ko‘paytirilsin", en:"times", tg:"зарб ба", kk:"көбейту"};
-function t(k){ var v = (TX[S.lang] || TX.ru)[k]; return window.I18 ? I18.deep(v) : v; }
+var NUMW = {ru:["","один","два","три","четыре","пять","шесть","семь","восемь","девять"], uz:["","bir","ikki","uch","to‘rt","besh","olti","yetti","sakkiz","to‘qqiz"], tg:["","як","ду","се","чор","панҷ","шаш","ҳафт","ҳашт","нуҳ"], kk:["","бір","екі","үш","төрт","бес","алты","жеті","сегіз","тоғыз"], ar:["","واحد","اثنان","ثلاثة","أربعة","خمسة","ستة","سبعة","ثمانية","تسعة"], fr:["","un","deux","trois","quatre","cinq","six","sept","huit","neuf"], es:["","uno","dos","tres","cuatro","cinco","seis","siete","ocho","nueve"], pt:["","um","dois","três","quatro","cinco","seis","sete","oito","nove"], en:["","one","two","three","four","five","six","seven","eight","nine"]};
+var OP = {ru:"умножить на", uz:"ko‘paytirilsin", en:"times", tg:"зарб ба", kk:"көбейту", ar:"ضرب", fr:"fois", es:"por", pt:"vezes"};
+function t(k){ return I18.tb(TX, k); }
 var css = document.createElement("style");
 css.textContent = '.hj-home{position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;border:0;border-radius:999px;padding:9px 14px;font:700 14px system-ui;color:#fff;background:#7b4fd6;box-shadow:0 4px 14px rgba(70,30,140,.3)}' +
  '.hj-ov{position:fixed;inset:0;z-index:100;background:rgba(30,20,60,.55);display:flex;align-items:center;justify-content:center;padding:18px}' +
@@ -35,14 +35,20 @@ css.textContent = '.hj-home{position:fixed;left:10px;bottom:calc(10px + env(safe
 document.head.appendChild(css);
 
 /* ---------- голос: английские слова и подсказки на языке ребёнка ---------- */
-var TAG = {en:"en-US", ru:"ru-RU", uz:"uz-UZ", tg:"tg-TJ", kk:"kk-KZ"}, turn = 0, sayOk = {};
+var TAG = {en:"en-US", ru:"ru-RU", uz:"uz-UZ", tg:"tg-TJ", kk:"kk-KZ", ar:"ar-SA", fr:"fr-FR", es:"es-ES", pt:"pt-BR"}, turn = 0, sayOk = {};
 function plug(){ return window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.TextToSpeech; }
 ["uz", "tg", "kk"].forEach(function(l){ try { if (plug()) plug().isLanguageSupported({lang:TAG[l]}).then(function(r){ sayOk[l] = !!(r && r.supported); }).catch(function(){}); } catch(e){} });
 var GOOD = /Samantha|Ava|Allison|Google US English|Karen|Daniel|Milena|Google русский|Katya|Yuri/i;
 var ODD = /Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Ralph|Kathy|Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley/i;
+/* языки отдельных разделов: у каждого несколько вариантов, берём первый, который есть в телефоне */
+["ar", "fr", "es", "pt"].forEach(function(l){
+  var T = ({ar:["ar-SA","ar-001","ar-AE","ar-EG"], fr:["fr-FR","fr-CA"], es:["es-ES","es-MX","es-US"], pt:["pt-BR","pt-PT"]})[l];
+  (function next(i){ try { if (plug() && T[i]) plug().isLanguageSupported({lang:T[i]}).then(function(r){ if (r && r.supported){ TAG[l] = T[i]; sayOk[l] = true; } else next(i + 1); }).catch(function(){ next(i + 1); }); } catch(e){} })(0);
+});
+function study(l){ return /^(en|ar|fr|es|pt)$/.test(l); }
 function voiceFor(lang){
   var all = []; try { all = speechSynthesis.getVoices().filter(function(v){ return v.lang.replace("_", "-").toLowerCase().indexOf(lang) === 0; }); } catch(e){}
-  function rank(v){ return (GOOD.test(v.name) ? 0 : ODD.test(v.name) ? 9 : 3) + (/^en.(US|GB)|^ru|^uz|^kk|^tg/i.test(v.lang) ? 0 : 2) + (v.default ? -.5 : 0); }
+  function rank(v){ return (GOOD.test(v.name) || !/^(en|ru)/.test(lang) && v.lang.replace("_", "-") === TAG[lang] ? 0 : ODD.test(v.name) ? 9 : 3) + (/^en.(US|GB)|^ru|^uz|^kk|^tg/i.test(v.lang) ? 0 : 2) + (v.default ? -.5 : 0); }
   return all.sort(function(a, b){ return rank(a) - rank(b); })[0] || null;
 }
 /* dev: умеет ли сам телефон; canSay: прозвучит ли эта фраза (без text: есть ли голос вообще) */
@@ -61,7 +67,7 @@ function say(list, done){
 }
 function talk(list, done){
   var my = turn, V = window.Vox, i = 0;
-  list = list.map(function(x){ if (x[0] === "snd") return x; var s = V ? V.clean(x[1] || "") : String(x[1] || ""); if (x[0] === "en") s = s.replace(/[^\x20-\x7E’']/g, " "); return [x[0], s.replace(/\s+/g, " ").trim(), x[2] || 1.05]; }).filter(function(x){ return x[0] === "snd" || /[A-Za-z\u0400-\u04FF0-9]/.test(x[1]); });
+  list = list.map(function(x){ if (x[0] === "snd") return x; var s = V ? V.clean(x[1] || "") : String(x[1] || ""); if (x[0] === "en") s = s.replace(/[^\x20-\x7E’']/g, " "); return [x[0], s.replace(/\s+/g, " ").trim(), x[2] || 1.05]; }).filter(function(x){ return x[0] === "snd" || /[A-Za-z\u00C0-\u04FF\u0620-\u064A0-9]/.test(x[1]); });
   function ours(x){ return V && (x[0] === "snd" || V.has(x[0], x[1])); }
   (function next(){
     if (my !== turn){ if (done) done(); return; }
@@ -80,14 +86,14 @@ function phone(list, my, done){
   var k = 0, fin = function(){ if (done){ var f = done; done = null; if (cutPhone === fin) cutPhone = null; f(k); } }, P = plug(); cutPhone = fin;
   if (P){
     onTalk(true);
-    list.reduce(function(p, x){ return p.then(function(){ if (my !== turn || !done) return; if (!dev(x[0])){ k++; return; } return P.speak({text:x[1], lang:TAG[x[0]], rate:x[0] === "en" ? .85 : .95, pitch:x[2], volume:1}).catch(function(){}).then(function(){ if (done) k++; }); }); }, Promise.resolve()).then(fin);
+    list.reduce(function(p, x){ return p.then(function(){ if (my !== turn || !done) return; if (!dev(x[0])){ k++; return; } return P.speak({text:x[1], lang:TAG[x[0]], rate:study(x[0]) ? .85 : .95, pitch:x[2], volume:1}).catch(function(){}).then(function(){ if (done) k++; }); }); }, Promise.resolve()).then(fin);
     return;
   }
   list = list.filter(function(x){ return x[0] === "en" || voiceFor(x[0]); });
   if (!window.speechSynthesis || !list.length){ fin(); return; }
   try {
     list.forEach(function(x, i){
-      var v = voiceFor(x[0]), u = new SpeechSynthesisUtterance(x[1]); u.lang = v ? v.lang : TAG[x[0]]; if (v) u.voice = v; u.rate = x[0] === "en" ? .85 : .95; u.pitch = x[2];
+      var v = voiceFor(x[0]), u = new SpeechSynthesisUtterance(x[1]); u.lang = v ? v.lang : TAG[x[0]]; if (v) u.voice = v; u.rate = study(x[0]) ? .85 : .95; u.pitch = x[2];
       u.onstart = function(){ if (my === turn) onTalk(true); }; u.onend = u.onerror = function(){ if (done) k = i + 1; if (i === list.length - 1) fin(); };
       speechSynthesis.speak(u);
     });

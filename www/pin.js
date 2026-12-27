@@ -18,7 +18,7 @@ var U = {
  row:["Код для этого раздела","Bu bo‘lim uchun kod","Code for this section","Рамз барои ин бахш","Осы бөлімнің коды"], set:["поставить","qo‘yish","set","гузоштан","қою"], chg:["сменить","almashtirish","change","иваз кардан","ауыстыру"],
  log:["Код меняли через «Забыли код?»: {d}","Kod «Kodni unutdingizmi?» orqali almashtirilgan: {d}","The code was changed through “Forgot the code?”: {d}","Рамз тавассути «Рамзро фаромӯш кардед?» иваз шудааст: {d}","Код «Кодты ұмыттыңыз ба?» арқылы ауыстырылған: {d}"], del:["Стереть","O‘chirish","Delete","Нест кардан","Өшіру"]
 };
-function li(){ return Math.max(0, ["ru","uz","en","tg","kk"].indexOf(A.LANG())); }
+function li(){ I18.grow(U); return I18.ix(A.LANG()); }
 function u(k, o){ var s = U[k][li()]; for (var x in o) s = s.replace("{" + x + "}", o[x]); return s; }
 function has(){ return !!(S && /^\d{4}$/.test(S.pin || "")); }
 function save(){ A.save(); }

@@ -4,8 +4,8 @@
    Все тексты здесь сразу на пяти языках: русский, узбекский, английский, таджикский, казахский. */
 (function(){
 "use strict";
-var A, S, LG = ["ru","uz","en","tg","kk"], app;
-function L(){ var i = LG.indexOf(S.lang); return i < 0 ? 0 : i; }
+var A, S, LG = I18.ALL, app;
+function L(){ I18.grow(D); I18.grow(G); I18.grow(U); I18.grow(BOARD); I18.grow(TIPS); var i = LG.indexOf(S.lang); return i < 0 ? 0 : i; }
 function lang(){ return LG[L()]; }
 function $(id){ return document.getElementById(id); }
 
@@ -215,8 +215,8 @@ function fly(x){
 }
 
 /* ---------- «покажи, где» ---------- */
-var QS = [function(a){ return "Где " + a + "?"; }, function(a){ return a + " qani?"; }, function(a, c){ return "Where is the " + a + (c ? " one" : "") + "?"; }, function(a){ return a + " куҷост?"; }, function(a){ return a + " қайда?"; }],
-    IS = [function(a){ return "Это " + a + "."; }, function(a){ return "Bu " + a.toLowerCase() + "."; }, function(a, c){ return "This is the " + a + (c ? " one" : "") + "."; }, function(a){ return "Ин " + a.toLowerCase() + "."; }, function(a){ return "Бұл " + a.toLowerCase() + "."; }];
+var QS = [function(a){ return "Где " + a + "?"; }, function(a){ return a + " qani?"; }, function(a, c){ return "Where is the " + a + (c ? " one" : "") + "?"; }, function(a){ return a + " куҷост?"; }, function(a){ return a + " қайда?"; }, function(a){ return "أين " + a + "؟"; }, function(a){ return "Où est " + a + " ?"; }, function(a){ return "¿Dónde está " + a + "?"; }, function(a){ return "Onde está " + a + "?"; }],
+    IS = [function(a){ return "Это " + a + "."; }, function(a){ return "Bu " + a.toLowerCase() + "."; }, function(a, c){ return "This is the " + a + (c ? " one" : "") + "."; }, function(a){ return "Ин " + a.toLowerCase() + "."; }, function(a){ return "Бұл " + a.toLowerCase() + "."; }, function(a){ return "هذا " + a + "."; }, function(a){ return "C’est " + a + "."; }, function(a){ return "Es " + a + "."; }, function(a){ return "É " + a + "."; }];
 var BIG = ["🐻","⚽","🐘","🎁","🐰","🍩","🚌"];
 function ball(c){ return '<svg viewBox="0 0 60 78" class="kbl"><path d="M30 60q-5 8 0 16" fill="none" stroke="#7a86a8" stroke-width="2"/><path d="M30 3C48 3 57 16 57 30C57 46 42 58 30 60C18 58 3 46 3 30C3 16 12 3 30 3Z" fill="' + c + '" stroke="#0002" stroke-width="1.5"/><path d="M25 60h10l-5 -6z" fill="' + c + '" stroke="#0002"/><ellipse cx="20" cy="20" rx="6" ry="9" fill="#fff" opacity=".5" transform="rotate(24 20 20)"/></svg>'; }
 function pick(x){

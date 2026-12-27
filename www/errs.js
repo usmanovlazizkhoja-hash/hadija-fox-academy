@@ -24,7 +24,7 @@ var U = {
  day:["Сегодня", "Bugun", "Today", "Имрӯз", "Бүгін"], yest:["Вчера", "Kecha", "Yesterday", "Дирӯз", "Кеше"],
  keep:["Ошибаться нормально, так и учатся. Журнал хранится только на этом устройстве, последние {n} записей.", "Xato qilish tabiiy, shunday o‘rganiladi. Jurnal faqat shu qurilmada saqlanadi, oxirgi {n} ta yozuv.", "Mistakes are normal, that is how we learn. The journal stays only on this device, the latest {n} entries.", "Хато кардан муқаррарӣ аст, ҳамин тавр меомӯзанд. Дафтар танҳо дар ҳамин дастгоҳ аст, {n} навишти охирин.", "Қателесу қалыпты, адам солай үйренеді. Журнал тек осы құрылғыда сақталады, соңғы {n} жазба."]
 };
-function u(k, o){ var s = U[k][Math.max(0, ["ru", "uz", "en", "tg", "kk"].indexOf(A.LANG()))]; for (var x in o) s = s.replace("{" + x + "}", o[x]); return s; }
+function u(k, o){ var s = I18.grow(U[k])[I18.ix(A.LANG())]; for (var x in o) s = s.replace("{" + x + "}", o[x]); return s; }
 function list(){ return S.errs || (S.errs = []); }
 function cut(x, n){ x = String(x === undefined || x === null ? "" : x).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim(); return x.length > n ? x.slice(0, n - 1) + "…" : x; }
 /* та же задача ещё раз: дописываем ответ в ту же запись */

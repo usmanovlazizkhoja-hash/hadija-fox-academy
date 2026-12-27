@@ -293,3 +293,23 @@ button:focus-visible{outline:4px solid #7b4fd6;outline-offset:2px}
 .ercard{text-align:left}.ern2{margin:6px 0 0;line-height:1.45}.erw{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 0;font-weight:800;line-height:1.25}.erw .goB{flex:none}
 .erow{background:#fff;border:1px solid #e3e9f7;border-left:6px solid #f0a13a;border-radius:16px;padding:10px 14px;margin:8px 0;text-align:left;line-height:1.4}.erow.g{border-left-color:#2fbf71}.erow p{margin:3px 0 5px;font-weight:700;overflow-wrap:anywhere}.erow small{color:#4b5f88;font-weight:700}.erow i{font-style:normal}.erv b{color:#b3261e}.era b{color:#13703b}.erow em{font-style:normal;font-weight:800;color:#13703b;font-size:14px}.erd{margin:16px 4px 2px;font-weight:900;text-align:left}
 .ercard .erow p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+/* арабский раздел: слова справа налево и крупнее */
+.arl .slots,.arl .letters,.arl .sline{direction:rtl}.arl .wcard b,.arl .chip,.arl .mw,.arl .wtile,.arl .slot,.arl .t.lt,.arl .ltr{font-family:"Geeza Pro","Noto Naskh Arabic","Noto Sans Arabic",sans-serif;font-weight:700;line-height:1.5}.arl .wtile{font-size:25px;padding:8px 14px}.arl .mw,.arl .chip{font-size:27px}.arl .wcard b{font-size:40px}.arl .wcard b.ph{font-size:31px}
+
+/* арабский: справа налево; доска, счёты, примеры и цифры остаются как в учебнике */
+[dir=rtl] :is(p,h1,h2,h3,b,small,em,span,label,.bubble,.q,.mopt,.link,.cta,.toast){unicode-bidi:plaintext}
+[dir=rtl] :is(.cb,.kp,.mq:not(.word),.slots,.wayb,.dots,.gprog,.fig,svg,.cmpq,.mchess,.chcap,.lng-ltr){direction:ltr}
+[dir=rtl] .back{transform:scaleX(-1)}
+[dir=rtl] .fox-talk .bubble::after{left:auto;right:-10px;border:10px solid transparent;border-left-color:#fff;border-right:0}
+[dir=rtl] .lngb b{margin-left:0;margin-right:auto}
+.f-ar{background:#0b7a4b;font-size:15px}.f-fr{background:linear-gradient(90deg,#2a5bd7 33%,#fff 33% 66%,#e2343f 66%);color:#24305e}.f-es{background:linear-gradient(180deg,#d8232f 26%,#ffce2e 26% 74%,#d8232f 74%);color:#24305e}.f-pt{background:linear-gradient(90deg,#0b7a35 40%,#e2343f 40%)}
+/* ---------- География и история ---------- */
+.kmap{border-radius:20px;overflow:hidden;background:linear-gradient(180deg,#bfe6ff,#8fd0ff);box-shadow:0 6px 16px #24305e22;margin:8px 0}.kmap svg{display:block;width:100%;height:auto;max-height:36vh}.kmap .ct{transition:fill .25s}.kmap.tap .ct{cursor:pointer}.kmap .glow{fill:#ff5f7e;animation:kgl .7s ease-in-out 3 alternate}@keyframes kgl{to{fill:#ffb21e}}.kpin{animation:kpn .6s cubic-bezier(.2,1.6,.4,1) backwards}@keyframes kpn{from{transform:translateY(-60px);opacity:0}}
+.kimg{display:block;width:100%;border:0;padding:8px;background:#fff;border-radius:20px;box-shadow:0 6px 16px #24305e22;margin:8px 0;font-size:0}.kimg img{width:100%;height:32vh;max-height:300px;min-height:170px;object-fit:contain;border-radius:14px}
+.kemo{text-align:center;font-size:92px;line-height:1.15;margin:6px 0}.kflag{display:block;width:min(56%,200px);aspect-ratio:4/3;margin:10px auto;border-radius:12px;box-shadow:0 4px 12px #24305e44;object-fit:cover}
+.knt{text-align:center;margin:4px 0 8px}.knt b{display:block;font-size:22px;line-height:1.2}.knt span{display:inline-block;margin-top:4px;padding:2px 12px;border-radius:12px;background:#fff;font-weight:800;color:var(--mut);font-size:14px}
+.kcn{display:flex;align-items:center;gap:14px;background:#fff;border-radius:20px;padding:12px 14px;box-shadow:0 6px 16px #24305e22}.kcn .kflag{width:92px;margin:0;flex:none}.kcn b{display:block;font-size:22px;line-height:1.2}.kcn span{color:var(--mut);font-weight:700}
+.kx{background:#fff;border-radius:20px;padding:14px 16px;margin:10px 0;font-size:18px;line-height:1.4;box-shadow:0 6px 16px #24305e22}
+.kfl .mopt{padding:8px!important}.kfl .kflag{width:min(100%,130px);margin:0 auto}.s-intro.know .bubble{font-size:16px;line-height:1.42}.s-intro.know .fox-talk .pup{--h:104px}
+.kbig{padding:8px;background:rgba(15,20,45,.9)}.kbig img{max-width:100%;max-height:92vh;border-radius:12px}.kbig .x{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;font-weight:900;font-size:18px}
+[dir=rtl] .kmap{direction:ltr}
