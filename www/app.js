@@ -111,6 +111,7 @@ var NT = false; /* олимпиады по языкам: сами задания
 function screen(cls, html, keep){
   if (!/intro|game/.test(cls)) NT = false; if (NT) document.body.dataset.nt = "1"; else delete document.body.dataset.nt;
   tok++; app.className = "scr s-" + cls + (keep ? "" : " go") + (VL === "ar" && /intro|game/.test(cls) ? " arl" : ""); app.innerHTML = html;
+  if (window.Fx) Fx.screen(cls, app);
   if (!keep){ window.scrollTo(0, 0); app.style.animation = "none"; void app.offsetWidth; app.style.animation = ""; }
   if (!/intro|game/.test(cls)){ if (H && H.hush && cls !== "reward") H.hush(); }
   Live.music(!/intro|game|reward|par/.test(cls)); if (!/isl|intro|game|reward/.test(cls)) Live.sky("");
@@ -774,7 +775,7 @@ Pets.init(WA); Acc.init(WA); Pin.init(WA); Errs.init(WA); W.init(WA); Kid.init(W
 save();
 function begin(){ if (!S.lang || (!S.started && !S.splash)) langScr(); else if (!S.splash) splash(); else if (!S.age) ageScr(); else if (!S.started || !S.name) nameScr(); else if (S.res && Date.now() - S.res.at < 40000){ var id = S.res.id; S.res = null; save(); if (id === "mock") MK("back"); else IE.intro(id); } else home(); }
 /* до первого экрана: по HFA.S герои узнают класс и выбирают одежду */
-window.HFA = {LANG:LANG, IE:IE, CP:CP, mock:function(n){ MK(n); }, subj:subjScr, S:S, go:go, map:map, islScr:islScr, intro:intro, play:play, save:save, start:start, mplay:mplay, showWay:showWay, setSubj:setSubj, home:home, review:reviewPlay};
+window.HFA = {LANG:LANG, IE:IE, CP:CP, mock:function(n){ MK(n); }, subj:subjScr, S:S, go:go, map:map, islScr:islScr, intro:intro, play:play, save:save, start:start, mplay:mplay, showWay:showWay, setSubj:setSubj, home:home, review:reviewPlay, reward:reward, byId:lessonById};
 restore(begin);
 /* кнопка «Назад» на Android */
 if (window.Capacitor && Capacitor.getPlatform && Capacitor.getPlatform() === "android"){
