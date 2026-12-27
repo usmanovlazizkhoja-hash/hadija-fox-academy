@@ -114,7 +114,7 @@ I18.addx(`
 Шахматы|الشطرنج|Échecs|Ajedrez|Xadrez
 Уроки, задачи и игра|دروس ومسائل ولعب|Leçons, problèmes et parties|Lecciones, problemas y partidas|Lições, problemas e partidas
 Слова, фразы, предложения|كلمات وعبارات وجمل|Mots, expressions, phrases|Palabras, expresiones, frases|Palavras, expressões, frases
-Математика #|الرياضيات #|Mathématiques #|Matemáticas #|Matemática #
+Математика #|الرياضيات #|Maths #|Matemáticas #|Matemática #
 Счёт, задачи, фигуры|العد والمسائل والأشكال|Calcul, problèmes, figures|Cuentas, problemas, figuras|Contas, problemas, figuras
 Ментальная арифметика|الحساب الذهني|Calcul mental|Aritmética mental|Aritmética mental
 Абакус и счёт в уме|المعداد والحساب في الذهن|Boulier et calcul de tête|Ábaco y cálculo mental|Ábaco e contas de cabeça
@@ -900,170 +900,1191 @@ $# в год|$# سنويًا|$# par an|$# al año|$# por ano
 Я задумал число, прибавил # и получил #.|فكرت في عدد وأضفت إليه # فحصلت على #.|J’ai pensé à un nombre, ajouté # et obtenu #.|Pensé un número, le sumé # y obtuve #.|Pensei em um número, somei # e obtive #.
 Я задумал число, отнял # и получил #.|فكرت في عدد وأنقصت منه # فحصلت على #.|J’ai pensé à un nombre, retiré # et obtenu #.|Pensé un número, le quité # y obtuve #.|Pensei em um número, retirei # e obtive #.
 Какое число я задумал?|في أي عدد فكرت؟|À quel nombre ai-je pensé ?|¿Qué número pensé?|Em que número pensei?
+Сделай обратное действие: прибавь.|قم بالعملية العكسية: اجمع.|Fais l’opération inverse : ajoute.|Haz la operación inversa: suma.|Faça a operação inversa: some.
+Сделай обратное действие: вычти.|قم بالعملية العكسية: اطرح.|Fais l’opération inverse : soustrais.|Haz la operación inversa: resta.|Faça a operação inversa: subtraia.
+Я задумал число, прибавил #, потом умножил на # и получил #.|فكرت في عدد، أضفت #، ثم ضربت في # فحصلت على #.|J’ai pensé à un nombre, ajouté #, puis multiplié par # et obtenu #.|Pensé un número, sumé #, luego multipliqué por # y obtuve #.|Pensei em um número, somei #, depois multipliquei por # e obtive #.
+Иди с конца: раздели на #, потом вычти #.|ابدأ من النهاية: اقسم على #، ثم اطرح #.|Pars de la fin : divise par #, puis soustrais #.|Empieza por el final: divide entre # y luego resta #.|Comece pelo fim: divida por # e depois subtraia #.
+У @ и @ вместе # ~.|لدى @ و@ معًا # من ~.|@ et @ ont ensemble # ~.|@ y @ tienen juntos # ~.|@ e @ têm juntos # ~.
+У @ на # больше.|لدى @ أكثر بـ#.|@ en a # de plus.|@ tiene # más.|@ tem # a mais.
+Сколько ~ у @?|كم عدد ~ لدى @؟|Combien de ~ a @ ?|¿Qué cantidad de ~ tiene @?|Que quantidade de ~ tem @?
+Убери лишние #, остальное раздели пополам.|احذف الزائد وهو #، واقسم الباقي على اثنين.|Enlève les # en trop et partage le reste en deux.|Quita los # de más y divide el resto por la mitad.|Tire os # a mais e divida o resto ao meio.
+Сейчас #.|الساعة الآن #.|Il est #.|Ahora son las #.|Agora são #.
+Который час будет через # часов?|كم ستكون الساعة بعد # ساعات؟|Quelle heure sera-t-il dans # heures ?|¿Qué hora será dentro de # horas?|Que horas serão daqui a # horas?
+часов|ساعات|heures|horas|horas
+Который час был # часов назад?|كم كانت الساعة قبل # ساعات؟|Quelle heure était-il il y a # heures ?|¿Qué hora era hace # horas?|Que horas eram há # horas?
+Вычти часы.|اطرح الساعات.|Soustrais les heures.|Resta las horas.|Subtraia as horas.
+(после # счёт начинается с #)|(بعد # يبدأ العد من #)|(après #, on recommence à #)|(después de # se vuelve a empezar en #)|(depois de # recomeça em #)
+В сутках # часа.|في اليوم # ساعة.|Un jour a # heures.|Un día tiene # horas.|Um dia tem # horas.
+Мультфильм начался в # и шёл # минут.|بدأ الرسوم المتحركة عند # واستمر # دقيقة.|Le dessin animé a commencé à # et a duré # minutes.|Los dibujos empezaron a las # y duraron # minutos.|O desenho começou às # e durou # minutos.
+Во сколько он закончился?|متى انتهى؟|À quelle heure s’est-il terminé ?|¿A qué hora terminaron?|A que horas terminou?
+Напиши минуты.|اكتب الدقائق.|Écris les minutes.|Escribe los minutos.|Escreva os minutos.
+Прибавь минуты.|اجمع الدقائق.|Ajoute les minutes.|Suma los minutos.|Some os minutos.
+# минут — это новый час.|# دقيقة تعني ساعة جديدة.|# minutes font une nouvelle heure.|# minutos son una hora nueva.|# minutos são uma nova hora.
+минут (в #??)|دقيقة (في #??)|minutes (à #??)|minutos (a las #??)|minutos (às #??)
+минут (в #:??)|دقيقة (في #:??)|minutes (à #:??)|minutos (a las #:??)|minutos (às #:??)
+Сколько минут осталось до #?|كم دقيقة بقي حتى #؟|Combien de minutes reste-t-il jusqu’à # ?|¿Cuántos minutos faltan para las #?|Quantos minutos faltam para as #?
+В часе # минут: #.|في الساعة # دقيقة: #.|Une heure a # minutes : #.|Una hora tiene # minutos: #.|Uma hora tem # minutos: #.
+минут|دقيقة|minutes|minutos|minutos
+Сколько минут в # часах?|كم دقيقة في # ساعات؟|Combien de minutes y a-t-il dans # heures ?|¿Cuántos minutos hay en # horas?|Quantos minutos há em # horas?
+# час = # минут.|# ساعة = # دقيقة.|# heure = # minutes.|# hora = # minutos.|# hora = # minutos.
+Урок начался в # и закончился в #.|بدأ الدرس عند # وانتهى عند #.|La leçon a commencé à # et s’est terminée à #.|La clase empezó a las # y terminó a las #.|A aula começou às # e terminou às #.
+Сколько минут длился урок?|كم دقيقة استمر الدرس؟|Combien de minutes a duré la leçon ?|¿Cuántos minutos duró la clase?|Quantos minutos durou a aula?
+До # — # мин, потом до #.|حتى # هناك # دقيقة، ثم حتى #.|Jusqu’à #, il y a # min, puis jusqu’à #.|Hasta las # hay # min, luego hasta las #.|Até # são # min, depois até #.
+От # до # — посчитай часы и минуты.|من # إلى #: احسب الساعات والدقائق.|De # à # : compte les heures et les minutes.|De # a #: cuenta las horas y los minutos.|De # a #: conte as horas e os minutos.
+Сколько дней в # неделях?|كم يومًا في # أسابيع؟|Combien de jours y a-t-il dans # semaines ?|¿Cuántos días hay en # semanas?|Quantos dias há em # semanas?
+В неделе # дней.|في الأسبوع # أيام.|Une semaine a # jours.|Una semana tiene # días.|Uma semana tem # dias.
+Сколько суток в # часах?|كم يومًا كاملًا في # ساعة؟|Combien de jours entiers y a-t-il dans # heures ?|¿Cuántos días completos hay en # horas?|Quantos dias completos há em # horas?
+суток|أيام|jours|días|dias
+Сколько минут в # ч # мин?|كم دقيقة في # س و# د؟|Combien de minutes y a-t-il dans # h # min ?|¿Cuántos minutos hay en # h # min?|Quantos minutos há em # h # min?
+Часы умножь на # и прибавь минуты.|اضرب الساعات في # وأضف الدقائق.|Multiplie les heures par # et ajoute les minutes.|Multiplica las horas por # y suma los minutos.|Multiplique as horas por # e some os minutos.
+# ч|# س|# h|# h|# h
+# мин|# د|# min|# min|# min
+ч|س|h|h|h
+мин|د|min|min|min
+Сколько сантиметров в # дм?|كم سنتيمترًا في # دسم؟|Combien de centimètres y a-t-il dans # dm ?|¿Cuántos centímetros hay en # dm?|Quantos centímetros há em # dm?
+Сколько сантиметров в # м?|كم سنتيمترًا في # م؟|Combien de centimètres y a-t-il dans # m ?|¿Cuántos centímetros hay en # m?|Quantos centímetros há em # m?
+Сколько дециметров в # м?|كم ديسيمترًا في # م؟|Combien de décimètres y a-t-il dans # m ?|¿Cuántos decímetros hay en # m?|Quantos decímetros há em # m?
+Сколько граммов в # кг?|كم غرامًا في # كغ؟|Combien de grammes y a-t-il dans # kg ?|¿Cuántos gramos hay en # kg?|Quantos gramas há em # kg?
+Сколько сантиметров в # м # см?|كم سنتيمترًا في # م و# سم؟|Combien de centimètres y a-t-il dans # m # cm ?|¿Cuántos centímetros hay en # m # cm?|Quantos centímetros há em # m # cm?
+Сколько метров в # см?|كم مترًا في # سم؟|Combien de mètres y a-t-il dans # cm ?|¿Cuántos metros hay en # cm?|Quantos metros há em # cm?
+Сколько граммов в # кг # г?|كم غرامًا في # كغ و# غ؟|Combien de grammes y a-t-il dans # kg # g ?|¿Cuántos gramos hay en # kg # g?|Quantos gramas há em # kg # g?
+Сколько метров в # км # м?|كم مترًا في # كم و# م؟|Combien de mètres y a-t-il dans # km # m ?|¿Cuántos metros hay en # km # m?|Quantos metros há em # km # m?
+Метры переведи в сантиметры и прибавь.|حوّل الأمتار إلى سنتيمترات واجمع.|Convertis les mètres en centimètres et ajoute.|Pasa los metros a centímetros y suma.|Converta os metros em centímetros e some.
+Килограммы переведи в граммы и прибавь.|حوّل الكيلوغرامات إلى غرامات واجمع.|Convertis les kilogrammes en grammes et ajoute.|Pasa los kilogramos a gramos y suma.|Converta os quilogramas em gramas e some.
+Раздели на #.|اقسم على #.|Divise par #.|Divide entre #.|Divida por #.
+Доска длиной # м # см.|لوح طوله # م و# سم.|Une planche mesure # m # cm.|Una tabla mide # m # cm.|Uma tábua mede # m # cm.
+От неё отпилили # см.|قُطع منه # سم.|On en a scié # cm.|Le cortaron # cm.|Foram cortados # cm.
+Сколько сантиметров осталось?|كم سنتيمترًا بقي؟|Combien de centimètres reste-t-il ?|¿Cuántos centímetros quedan?|Quantos centímetros restam?
+Переведи всё в сантиметры.|حوّل كل شيء إلى سنتيمترات.|Convertis tout en centimètres.|Pasa todo a centímetros.|Converta tudo em centímetros.
+# дм = # см.|# دسم = # سم.|# dm = # cm.|# dm = # cm.|# dm = # cm.
+# м = # см.|# م = # سم.|# m = # cm.|# m = # cm.|# m = # cm.
+# м = # дм.|# م = # دسم.|# m = # dm.|# m = # dm.|# m = # dm.
+# кг = # г.|# كغ = # غ.|# kg = # g.|# kg = # g.|# kg = # g.
+# см = # м|# سم = # م|# cm = # m|# cm = # m|# cm = # m
+# км = # м.|# كم = # م.|# km = # m.|# km = # m.|# km = # m.
+см|سم|cm|cm|cm
+дм|دسم|dm|dm|dm
+м|م|m|m|m
+км|كم|km|km|km
+г|غ|g|g|g
+кг|كغ|kg|kg|kg
+л|ل|l|l|l
+см#|سم#|cm#|cm#|cm#
+км/ч|كم/س|km/h|km/h|km/h
+# км/мин|# كم/د|# km/min|# km/min|# km/min
+Сколько углов у квадрата?|كم زاوية للمربع؟|Combien d’angles a un carré ?|¿Cuántos ángulos tiene un cuadrado?|Quantos ângulos tem um quadrado?
+Сколько углов у шестиугольника?|كم زاوية للشكل السداسي؟|Combien d’angles a un hexagone ?|¿Cuántos ángulos tiene un hexágono?|Quantos ângulos tem um hexágono?
+Сколько углов у треугольника?|كم زاوية للمثلث؟|Combien d’angles a un triangle ?|¿Cuántos ángulos tiene un triángulo?|Quantos ângulos tem um triângulo?
+Сколько углов у пятиугольника?|كم زاوية للشكل الخماسي؟|Combien d’angles a un pentagone ?|¿Cuántos ángulos tiene un pentágono?|Quantos ângulos tem um pentágono?
+Посчитай стороны — углов столько же.|عُدّ الأضلاع، فعدد الزوايا مثلها.|Compte les côtés : il y a autant d’angles.|Cuenta los lados: hay los mismos ángulos.|Conte os lados: há o mesmo número de ângulos.
+Сторона квадрата # см.|طول ضلع المربع # سم.|Le côté du carré mesure # cm.|El lado del cuadrado mide # cm.|O lado do quadrado mede # cm.
+Найди его периметр.|أوجد محيطه.|Trouve son périmètre.|Halla su perímetro.|Ache o seu perímetro.
+У квадрата # равные стороны: #.|للمربع # أضلاع متساوية: #.|Le carré a # côtés égaux : #.|El cuadrado tiene # lados iguales: #.|O quadrado tem # lados iguais: #.
+Длина прямоугольника # см, ширина # см.|طول المستطيل # سم وعرضه # سم.|Un rectangle a # cm de long et # cm de large.|Un rectángulo mide # cm de largo y # cm de ancho.|Um retângulo tem # cm de comprimento e # cm de largura.
+Найди периметр.|أوجد المحيط.|Trouve le périmètre.|Halla el perímetro.|Ache o perímetro.
+Периметр = #.|المحيط = #.|Périmètre = #.|Perímetro = #.|Perímetro = #.
+Найди площадь.|أوجد المساحة.|Trouve l’aire.|Halla el área.|Ache a área.
+Площадь = #.|المساحة = #.|Aire = #.|Área = #.|Área = #.
+Можно посчитать клеточки.|يمكنك عدّ المربعات الصغيرة.|Tu peux compter les carreaux.|Puedes contar los cuadritos.|Você pode contar os quadradinhos.
+Периметр прямоугольника # см, длина # см.|محيط المستطيل # سم وطوله # سم.|Le périmètre du rectangle est de # cm, sa longueur de # cm.|El perímetro del rectángulo es # cm y el largo, # cm.|O perímetro do retângulo é # cm e o comprimento, # cm.
+Найди ширину.|أوجد العرض.|Trouve la largeur.|Halla el ancho.|Ache a largura.
+#, потом #.|#، ثم #.|#, puis #.|#, luego #.|#, depois #.
+Периметр квадрата # см.|محيط المربع # سم.|Le périmètre du carré est de # cm.|El perímetro del cuadrado es # cm.|O perímetro do quadrado é # cm.
+Найди его сторону.|أوجد طول ضلعه.|Trouve son côté.|Halla su lado.|Ache o seu lado.
+Площадь прямоугольника # см#, длина # см.|مساحة المستطيل # سم# وطوله # سم.|L’aire du rectangle est de # cm#, sa longueur de # cm.|El área del rectángulo es # cm# y el largo, # cm.|A área do retângulo é # cm# e o comprimento, # cm.
+Найди его площадь.|أوجد مساحته.|Trouve son aire.|Halla su área.|Ache a sua área.
+Площадь квадрата = #.|مساحة المربع = #.|Aire du carré = #.|Área del cuadrado = #.|Área do quadrado = #.
+Сколько фруктов в столбике «~»?|كم فاكهة في عمود «~»؟|Combien de fruits dans la colonne « ~ » ?|¿Cuántas frutas hay en la columna «~»?|Quantas frutas há na coluna “~”?
+Найди столбик и прочитай число.|ابحث عن العمود واقرأ العدد.|Trouve la colonne et lis le nombre.|Busca la columna y lee el número.|Ache a coluna e leia o número.
+Сколько всего фруктов на диаграмме?|كم فاكهة في الرسم البياني كله؟|Combien de fruits y a-t-il en tout sur le diagramme ?|¿Cuántas frutas hay en total en el gráfico?|Quantas frutas há ao todo no gráfico?
+Сложи все числа.|اجمع كل الأعداد.|Additionne tous les nombres.|Suma todos los números.|Some todos os números.
+На сколько фруктов в столбике «~» больше, чем в столбике «~»?|بكم يزيد عدد الفواكه في عمود «~» على عمود «~»؟|Combien de fruits de plus y a-t-il dans la colonne « ~ » que dans la colonne « ~ » ?|¿Cuántas frutas más hay en la columna «~» que en la columna «~»?|Quantas frutas a mais há na coluna “~” do que na coluna “~”?
+Из большего вычти меньшее.|اطرح الأصغر من الأكبر.|Soustrais le plus petit du plus grand.|Resta el menor del mayor.|Subtraia o menor do maior.
+Сколько фруктов в самом высоком столбике?|كم فاكهة في أعلى عمود؟|Combien de fruits dans la colonne la plus haute ?|¿Cuántas frutas hay en la columna más alta?|Quantas frutas há na coluna mais alta?
+Найди самый высокий столбик.|ابحث عن أعلى عمود.|Trouve la colonne la plus haute.|Busca la columna más alta.|Ache a coluna mais alta.
+Одна клеточка = #.|المربع الواحد = #.|Un carreau = #.|Un cuadrito = #.|Um quadradinho = #.
+Сколько фруктов в столбиках «~» и «~» вместе?|كم فاكهة في عمودي «~» و«~» معًا؟|Combien de fruits dans les colonnes « ~ » et « ~ » ensemble ?|¿Cuántas frutas hay en las columnas «~» y «~» juntas?|Quantas frutas há nas colunas “~” e “~” juntas?
+Посчитай клеточки и умножь на #.|عُدّ المربعات واضرب في #.|Compte les carreaux et multiplie par #.|Cuenta los cuadritos y multiplica por #.|Conte os quadradinhos e multiplique por #.
+Ракета стоит в точке (#; #).|يقف الصاروخ عند النقطة (#; #).|La fusée se trouve au point (#; #).|El cohete está en el punto (#; #).|O foguete está no ponto (#; #).
+Ракета в точке (#; #).|الصاروخ عند النقطة (#; #).|La fusée est au point (#; #).|El cohete está en el punto (#; #).|O foguete está no ponto (#; #).
+Она сдвинулась на # клеток вправо.|تحرك # مربعات إلى اليمين.|Elle avance de # cases vers la droite.|Se movió # casillas a la derecha.|Ele andou # casas para a direita.
+Она сдвинулась на # клеток влево.|تحرك # مربعات إلى اليسار.|Elle avance de # cases vers la gauche.|Se movió # casillas a la izquierda.|Ele andou # casas para a esquerda.
+Она сдвинулась на # клеток вверх.|تحرك # مربعات إلى الأعلى.|Elle avance de # cases vers le haut.|Se movió # casillas hacia arriba.|Ele andou # casas para cima.
+Она сдвинулась на # клеток вниз.|تحرك # مربعات إلى الأسفل.|Elle avance de # cases vers le bas.|Se movió # casillas hacia abajo.|Ele andou # casas para baixo.
+Она сдвинулась на # клеток вправо и на # клеток вверх.|تحرك # مربعات إلى اليمين و# مربعات إلى الأعلى.|Elle avance de # cases vers la droite et de # cases vers le haut.|Se movió # casillas a la derecha y # hacia arriba.|Ele andou # casas para a direita e # para cima.
+Какой стала первая координата?|كم أصبح الإحداثي الأول؟|Quelle est maintenant la première coordonnée ?|¿Cuál es ahora la primera coordenada?|Qual é agora a primeira coordenada?
+Какой стала вторая координата?|كم أصبح الإحداثي الثاني؟|Quelle est maintenant la deuxième coordonnée ?|¿Cuál es ahora la segunda coordenada?|Qual é agora a segunda coordenada?
+Вправо — прибавляем, влево — вычитаем.|إلى اليمين نجمع، وإلى اليسار نطرح.|À droite on ajoute, à gauche on soustrait.|A la derecha se suma, a la izquierda se resta.|Para a direita somamos, para a esquerda subtraímos.
+Вверх — прибавляем, вниз — вычитаем.|إلى الأعلى نجمع، وإلى الأسفل نطرح.|Vers le haut on ajoute, vers le bas on soustrait.|Hacia arriba se suma, hacia abajo se resta.|Para cima somamos, para baixo subtraímos.
+Первая координата — вправо/влево, вторая — вверх/вниз.|الإحداثي الأول: يمين أو يسار، والثاني: أعلى أو أسفل.|La première coordonnée : droite/gauche, la deuxième : haut/bas.|La primera coordenada es derecha/izquierda, la segunda, arriba/abajo.|A primeira coordenada é direita/esquerda, a segunda, cima/baixo.
+Сколько клеток между точками (#; #) и (#; #)?|كم مربعًا بين النقطتين (#; #) و(#; #)؟|Combien de cases entre les points (#; #) et (#; #) ?|¿Cuántas casillas hay entre los puntos (#; #) y (#; #)?|Quantas casas há entre os pontos (#; #) e (#; #)?
+Вычти меньшую координату из большей.|اطرح الإحداثي الأصغر من الأكبر.|Soustrais la plus petite coordonnée de la plus grande.|Resta la coordenada menor de la mayor.|Subtraia a coordenada menor da maior.
+клеток|مربعات|cases|casillas|casas
+Ракета пролетает # км за минуту.|يقطع الصاروخ # كم في الدقيقة.|La fusée parcourt # km par minute.|El cohete recorre # km por minuto.|O foguete percorre # km por minuto.
+Сколько километров она пролетит за # минут?|كم كيلومترًا سيقطع في # دقائق؟|Combien de kilomètres parcourt-elle en # minutes ?|¿Cuántos kilómetros recorre en # minutos?|Quantos quilômetros ele percorre em # minutos?
+Скорость × время.|السرعة × الزمن.|Vitesse × temps.|Velocidad × tiempo.|Velocidade × tempo.
+Ракете нужно пролететь # км.|على الصاروخ أن يقطع # كم.|La fusée doit parcourir # km.|El cohete debe recorrer # km.|O foguete precisa percorrer # km.
+Она летит # км в минуту.|يطير # كم في الدقيقة.|Elle parcourt # km par minute.|Vuela # km por minuto.|Ele voa # km por minuto.
+Сколько минут займёт полёт?|كم دقيقة ستستغرق الرحلة؟|Combien de minutes dure le vol ?|¿Cuántos minutos dura el vuelo?|Quantos minutos dura o voo?
+Расстояние : скорость.|المسافة : السرعة.|Distance : vitesse.|Distancia : velocidad.|Distância : velocidade.
+В копилке # сум и # сум.|في الحصالة # سوم و# سوم.|Dans la tirelire, il y a # soums et # soums.|En la hucha hay # sums y # sums.|No cofrinho há # sums e # sums.
+Сколько всего?|كم المجموع؟|Combien en tout ?|¿Cuánto hay en total?|Quanto há ao todo?
+Сложи сотни.|اجمع المئات.|Additionne les centaines.|Suma las centenas.|Some as centenas.
+сум|سوم|soums|sums|sums
+~ стоит # сум.|ثمن ~ # سوم.|1 ~ coûte # soums.|1 ~ cuesta # sums.|1 ~ custa # sums.
+Одна ~ стоит # сум.|ثمن ~ واحدة # سوم.|1 ~ coûte # soums.|1 ~ cuesta # sums.|1 ~ custa # sums.
+Дали # сум.|دفعنا # سوم.|On a donné # soums.|Pagaron con # sums.|Pagaram com # sums.
+Сколько сдачи?|كم الباقي؟|Combien rend-on de monnaie ?|¿Cuánto es el cambio?|Quanto é o troco?
+Из # вычти цену.|اطرح الثمن من #.|Soustrais le prix de #.|Resta el precio de #.|Subtraia o preço de #.
+Купили # ~ и дали # сум.|اشترينا # من ~ ودفعنا # سوم.|On a acheté # ~ et donné # soums.|Compraron # ~ y pagaron con # sums.|Compraram # ~ e pagaram com # sums.
+Найди стоимость, потом вычти из данных денег.|أوجد الثمن، ثم اطرحه من المال المدفوع.|Trouve le prix total, puis soustrais-le de l’argent donné.|Halla el coste y luego réstalo del dinero entregado.|Ache o custo e depois subtraia do dinheiro entregue.
+Нужно накопить # сум, откладывая по # сум в день.|يجب ادخار # سوم، بتوفير # سوم كل يوم.|Il faut économiser # soums en mettant de côté # soums par jour.|Hay que ahorrar # sums, guardando # sums al día.|É preciso juntar # sums, guardando # sums por dia.
+Сколько дней понадобится?|كم يومًا يلزم؟|Combien de jours faut-il ?|¿Cuántos días hacen falta?|Quantos dias são necessários?
+Раздели сумму на дневной вклад.|اقسم المبلغ على التوفير اليومي.|Divise la somme par l’épargne de chaque jour.|Divide la cantidad entre el ahorro diario.|Divida a quantia pela economia diária.
+дней|أيام|jours|días|dias
+Каждый день @ откладывает # сум.|@ يوفر # سوم كل يوم.|Chaque jour, @ met de côté # soums.|Cada día @ guarda # sums.|Todo dia @ guarda # sums.
+Сколько накопится за # дней?|كم سيُدّخر في # أيام؟|Combien aura-t-on économisé en # jours ?|¿Cuánto se ahorra en # días?|Quanto se junta em # dias?
+Умножь на число дней.|اضرب في عدد الأيام.|Multiplie par le nombre de jours.|Multiplica por el número de días.|Multiplique pelo número de dias.
+На счёте было # сум.|كان في الحساب # سوم.|Il y avait # soums sur le compte.|En la cuenta había # sums.|Na conta havia # sums.
+Сняли # сум, потом положили # сум.|سُحب # سوم ثم أُودع # سوم.|On a retiré # soums, puis déposé # soums.|Sacaron # sums y luego ingresaron # sums.|Sacaram # sums e depois depositaram # sums.
+Сколько стало?|كم أصبح؟|Combien y a-t-il maintenant ?|¿Cuánto hay ahora?|Quanto há agora?
+Сначала вычти, потом прибавь.|اطرح أولًا ثم اجمع.|Soustrais d’abord, puis ajoute.|Primero resta, luego suma.|Primeiro subtraia, depois some.
+Который час будет через # часов? (после # счёт начинается с #)|كم ستكون الساعة بعد # ساعات؟ (بعد # يبدأ العد من #)|Quelle heure sera-t-il dans # heures ? (après #, on recommence à #)|¿Qué hora será dentro de # horas? (después de # se vuelve a empezar en #)|Que horas serão daqui a # horas? (depois de # recomeça em #)
+# дм = # см|# دسم = # سم|# dm = # cm|# dm = # cm|# dm = # cm
+# м = # см|# م = # سم|# m = # cm|# m = # cm|# m = # cm
+# м = # дм|# م = # دسم|# m = # dm|# m = # dm|# m = # dm
+# кг = # г|# كغ = # غ|# kg = # g|# kg = # g|# kg = # g
+# км = # м|# كم = # م|# km = # m|# km = # m|# km = # m
+# м # см|# م # سم|# m # cm|# m # cm|# m # cm
+# дм|# دسم|# dm|# dm|# dm
+# см|# سم|# cm|# cm|# cm
+# кг|# كغ|# kg|# kg|# kg
+# км|# كم|# km|# km|# km
+# м|# م|# m|# m|# m
+# г|# غ|# g|# g|# g
+# л|# ل|# l|# l|# l
 Сад счёта|حديقة العدّ|Jardin des nombres|Jardín de contar|Jardim da contagem
 Сколько тут?|كم هنا؟|Combien y en a-t-il ?|¿Cuántos hay?|Quantos há?
 Считаем штуками и десятками|نعدّ بالآحاد والعشرات|On compte par unités et dizaines|Contamos de uno en uno y de diez en diez|Contamos de um em um e de dez em dez
+Сколько тут ~?|كم عدد ~ هنا؟|Combien de ~ y a-t-il ici ?|¿Qué cantidad de ~ hay aquí?|Que quantidade de ~ há aqui?
+В полном ряду # штук.|في الصف الكامل # قطع.|Une rangée complète en a #.|Una fila completa tiene #.|Uma fileira completa tem #.
+В каждой корзине #.|في كل سلة #.|Il y en a # dans chaque panier.|En cada cesta hay #.|Em cada cesta há #.
+Считай корзины десятками, потом добавь остальные.|عُدّ السلال بالعشرات، ثم أضف الباقي.|Compte les paniers par dizaines, puis ajoute le reste.|Cuenta las cestas de diez en diez y luego suma el resto.|Conte as cestas de dez em dez e depois some o resto.
 Чётные и нечётные|زوجي وفردي|Pairs et impairs|Pares e impares|Pares e ímpares
 Делится ли на пары|هل ينقسم إلى أزواج|Est-ce qu’on peut faire des paires|¿Se puede hacer parejas?|Dá para formar pares
+Число # чётное?|هل العدد # زوجي؟|Le nombre # est-il pair ?|¿El número # es par?|O número # é par?
+Число # нечётное?|هل العدد # فردي؟|Le nombre # est-il impair ?|¿El número # es impar?|O número # é ímpar?
+Чётные числа заканчиваются на #, #, #, #, #.|الأعداد الزوجية تنتهي بـ# أو # أو # أو # أو #.|Les nombres pairs se terminent par #, #, #, # ou #.|Los números pares terminan en #, #, #, # o #.|Os números pares terminam em #, #, #, # ou #.
+Какое чётное число идёт сразу после #?|ما العدد الزوجي الذي يلي # مباشرة؟|Quel nombre pair vient juste après # ?|¿Qué número par va justo después de #?|Que número par vem logo depois de #?
+Смотри только на последнюю цифру.|انظر إلى الرقم الأخير فقط.|Regarde seulement le dernier chiffre.|Mira solo la última cifra.|Olhe só para o último algarismo.
+Не считая, скажи: сумма # чётная?|قل دون حساب: هل المجموع # زوجي؟|Sans calculer : la somme # est-elle paire ?|Sin calcular: ¿la suma # es par?|Sem calcular: a soma # é par?
+Два нечётных вместе дают чётное.|عددان فرديان معًا يعطيان عددًا زوجيًا.|Deux nombres impairs ensemble donnent un nombre pair.|Dos números impares juntos dan un número par.|Dois números ímpares juntos dão um número par.
+Сколько чётных чисел от # до #?|كم عددًا زوجيًا من # إلى #؟|Combien de nombres pairs de # à # ?|¿Cuántos números pares hay de # a #?|Quantos números pares há de # a #?
+Крайние числа тоже считаются.|يُحسب العددان الطرفيان أيضًا.|Les nombres du début et de la fin comptent aussi.|Los números de los extremos también cuentan.|Os números das pontas também contam.
+Чётные идут через одно.|الأعداد الزوجية تأتي واحدًا بعد واحد.|Un nombre sur deux est pair.|Los pares van uno sí y uno no.|Os pares vêm um sim, um não.
 Остров разрядов|جزيرة المنازل|Île des rangs|Isla de las cifras|Ilha das casas decimais
 Десятки и сотни|العشرات والمئات|Dizaines et centaines|Decenas y centenas|Dezenas e centenas
 Округление|التقريب|Arrondir|Redondeo|Arredondamento
 Из чего состоит число|مم يتكوّن العدد|De quoi est fait un nombre|De qué está hecho un número|De que é feito um número
+Какое число: десятков #, единиц #?|ما العدد: عشراته # وآحاده #؟|Quel nombre a # dizaines et # unités ?|¿Qué número tiene # decenas y # unidades?|Que número tem # dezenas e # unidades?
+Десяток это #.|العشرة هي #.|Une dizaine, c’est #.|Una decena es #.|Uma dezena é #.
+Сколько полных десятков в числе #?|كم عشرة كاملة في العدد #؟|Combien de dizaines entières y a-t-il dans # ?|¿Cuántas decenas completas hay en #?|Quantas dezenas completas há em #?
+Посмотри на первую цифру.|انظر إلى الرقم الأول.|Regarde le premier chiffre.|Mira la primera cifra.|Olhe para o primeiro algarismo.
+Сотни, десятки, единицы: каждая цифра на своём месте.|المئات والعشرات والآحاد: كل رقم في مكانه.|Centaines, dizaines, unités : chaque chiffre à sa place.|Centenas, decenas, unidades: cada cifra en su lugar.|Centenas, dezenas, unidades: cada algarismo no seu lugar.
+Какая цифра стоит в числе # на месте десятков?|أي رقم في منزلة العشرات في العدد #؟|Quel est le chiffre des dizaines dans # ?|¿Qué cifra ocupa el lugar de las decenas en #?|Que algarismo está na casa das dezenas em #?
+Какая цифра стоит в числе # на месте единиц?|أي رقم في منزلة الآحاد في العدد #؟|Quel est le chiffre des unités dans # ?|¿Qué cifra ocupa el lugar de las unidades en #?|Que algarismo está na casa das unidades em #?
+Какая цифра стоит в числе # на месте сотен?|أي رقم في منزلة المئات في العدد #؟|Quel est le chiffre des centaines dans # ?|¿Qué cifra ocupa el lugar de las centenas en #?|Que algarismo está na casa das centenas em #?
+Какая цифра стоит в числе # на месте тысяч?|أي رقم في منزلة الآلاف في العدد #؟|Quel est le chiffre des milliers dans # ?|¿Qué cifra ocupa el lugar de los millares en #?|Que algarismo está na casa dos milhares em #?
+Справа налево: единицы, десятки, сотни, тысячи.|من اليمين إلى اليسار: آحاد، عشرات، مئات، آلاف.|De droite à gauche : unités, dizaines, centaines, milliers.|De derecha a izquierda: unidades, decenas, centenas, millares.|Da direita para a esquerda: unidades, dezenas, centenas, milhares.
+Запиши число: тысяч #, сотен #, единиц #.|اكتب العدد: آلافه # ومئاته # وآحاده #.|Écris le nombre : # milliers, # centaines, # unités.|Escribe el número: # millares, # centenas, # unidades.|Escreva o número: # milhares, # centenas, # unidades.
+На пустом месте десятков пиши #.|في منزلة العشرات الفارغة اكتب #.|À la place vide des dizaines, écris #.|En el lugar vacío de las decenas escribe #.|Na casa vazia das dezenas escreva #.
 До десятков, сотен и тысяч|إلى العشرات والمئات والآلاف|À la dizaine, à la centaine, au millier|A decenas, centenas y millares|Para dezenas, centenas e milhares
+Округли # до десятков.|قرّب # إلى أقرب عشرة.|Arrondis # à la dizaine.|Redondea # a la decena.|Arredonde # para a dezena.
+Округли # до сотен.|قرّب # إلى أقرب مئة.|Arrondis # à la centaine.|Redondea # a la centena.|Arredonde # para a centena.
+Округли # до тысяч.|قرّب # إلى أقرب ألف.|Arrondis # au millier.|Redondea # al millar.|Arredonde # para o milhar.
+Цифра # и больше округляется вверх, меньше # вниз.|الرقم # فأكثر يُقرَّب إلى الأعلى، والأقل من # إلى الأسفل.|# et plus : on arrondit au-dessus ; moins de # : au-dessous.|# o más se redondea hacia arriba, menos de #, hacia abajo.|# ou mais arredonda para cima, menos de #, para baixo.
+Округли # и # до сотен и сложи.|قرّب # و# إلى أقرب مئة واجمع.|Arrondis # et # à la centaine et additionne.|Redondea # y # a la centena y suma.|Arredonde # e # para a centena e some.
 Гоночный остров|جزيرة السباق|Île de la course|Isla de las carreras|Ilha da corrida
 Быстрый счёт|الحساب السريع|Calcul rapide|Cálculo rápido|Cálculo rápido
 Вдвое и пополам|الضعف والنصف|Double et moitié|Doble y mitad|Dobro e metade
 Через десяток|عبر العشرة|En passant par dix|Pasando por diez|Passando pelo dez
+Сколько не хватает до десяти?|كم ينقص للوصول إلى عشرة؟|Combien manque-t-il pour faire dix ?|¿Cuánto falta para diez?|Quanto falta para dez?
+Сначала дойди до #, потом добавь остаток.|صل أولًا إلى #، ثم أضف الباقي.|Va d’abord jusqu’à #, puis ajoute le reste.|Primero llega a # y luego suma el resto.|Primeiro chegue a # e depois some o resto.
+Сначала спустись до #, потом вычти остаток.|انزل أولًا إلى #، ثم اطرح الباقي.|Descends d’abord jusqu’à #, puis soustrais le reste.|Primero baja a # y luego resta lo que falta.|Primeiro desça até # e depois subtraia o resto.
+Десятки с десятками, единицы с единицами.|العشرات مع العشرات والآحاد مع الآحاد.|Les dizaines avec les dizaines, les unités avec les unités.|Decenas con decenas, unidades con unidades.|Dezenas com dezenas, unidades com unidades.
+Дойди от второго числа до первого.|انتقل من العدد الثاني إلى الأول.|Va du deuxième nombre jusqu’au premier.|Ve del segundo número al primero.|Vá do segundo número até o primeiro.
 Удвоение и половина|المضاعفة والتنصيف|Doubler et partager en deux|Doblar y partir a la mitad|Dobrar e dividir ao meio
+Удвой число #.|ضاعف العدد #.|Double le nombre #.|Duplica el número #.|Dobre o número #.
+Найди половину числа #.|أوجد نصف العدد #.|Trouve la moitié de #.|Halla la mitad de #.|Ache a metade de #.
+Раздели на две равные части.|اقسم إلى جزأين متساويين.|Partage en deux parts égales.|Divide en dos partes iguales.|Divida em duas partes iguais.
+Возьми число #.|خذ العدد #.|Prends le nombre #.|Toma el número #.|Pegue o número #.
+Удвой его, а потом удвой ещё раз.|ضاعفه، ثم ضاعفه مرة أخرى.|Double-le, puis double encore.|Duplícalo y luego duplícalo otra vez.|Dobre-o e depois dobre outra vez.
+Что получилось?|ما الناتج؟|Qu’obtiens-tu ?|¿Cuánto da?|Quanto deu?
+Два удвоения это умножить на #.|المضاعفة مرتين هي الضرب في #.|Doubler deux fois, c’est multiplier par #.|Duplicar dos veces es multiplicar por #.|Dobrar duas vezes é multiplicar por #.
 Остров больших чисел|جزيرة الأعداد الكبيرة|Île des grands nombres|Isla de los números grandes|Ilha dos números grandes
 Счёт столбиком|الحساب العمودي|Calcul posé|Cuentas en columna|Contas armadas
 Удобный счёт|حساب ذكي|Calcul malin|Cálculo ingenioso|Cálculo esperto
 Числа до #|الأعداد حتى #|Nombres jusqu’à #|Números hasta #|Números até #
+Считай столбиком справа налево и не забудь перенос.|احسب عموديًا من اليمين إلى اليسار ولا تنس الحمل.|Calcule en colonnes de droite à gauche et n’oublie pas la retenue.|Calcula en columna de derecha a izquierda y no olvides la llevada.|Calcule em coluna da direita para a esquerda e não esqueça o “vai um”.
 Ищем круглые пары|نبحث عن أزواج مدوّرة|On cherche des paires rondes|Buscamos parejas redondas|Procuramos pares redondos
+Найди пару, которая даёт круглое число.|ابحث عن زوج مجموعه عدد مستدير.|Trouve la paire qui donne un nombre rond.|Busca la pareja que da un número redondo.|Ache o par que dá um número redondo.
+Возьми на # больше, а в конце # вычти.|خذ أكثر بـ#، ثم اطرح # في النهاية.|Prends # de plus, puis enlève # à la fin.|Toma # más y al final resta #.|Pegue # a mais e no fim tire #.
 Горы таблицы|جبال جدول الضرب|Monts des tables|Montañas de las tablas|Montanhas da tabuada
 Таблица умножения|جدول الضرب|Tables de multiplication|Tablas de multiplicar|Tabuada
 Деление с остатком|القسمة مع باقٍ|Division avec reste|División con resto|Divisão com resto
 От # до #|من # إلى #|De # à #|De # a #|De # a #
+# взять # раз.|خذ # عدد # مرات.|# pris # fois.|# tomado # veces.|# tomado # vezes.
+Раздели ответ на #.|اقسم الناتج على #.|Divise le résultat par #.|Divide el resultado entre #.|Divida o resultado por #.
 Что останется?|كم يبقى؟|Que reste-t-il ?|¿Qué sobra?|O que sobra?
+Какой остаток?|ما الباقي؟|Quel est le reste ?|¿Cuál es el resto?|Qual é o resto?
+Найди самое большое число до #, которое делится на #.|أوجد أكبر عدد حتى # يقبل القسمة على #.|Trouve le plus grand nombre jusqu’à # qui se divise par #.|Halla el mayor número hasta # que se divide entre #.|Ache o maior número até # que se divide por #.
+В поход идут # детей.|يذهب في الرحلة # طفلًا.|# enfants partent en randonnée.|# niños van de excursión.|# crianças vão ao passeio.
+В одну лодку садятся #.|يجلس في القارب الواحد #.|Une barque prend # enfants.|En una barca caben #.|Em um barco cabem #.
+Сколько лодок нужно, чтобы поехали все?|كم قاربًا يلزم ليذهب الجميع؟|Combien de barques faut-il pour que tous partent ?|¿Cuántas barcas hacen falta para que vayan todos?|Quantos barcos são precisos para todos irem?
+Для оставшихся детей нужна ещё одна лодка.|الأطفال الباقون يحتاجون إلى قارب آخر.|Il faut encore une barque pour les enfants qui restent.|Los niños que sobran necesitan otra barca.|As crianças que sobram precisam de mais um barco.
 Кузница чисел|ورشة الأعداد|Forge des nombres|Forja de números|Forja dos números
 Умножаем большие числа|نضرب أعدادًا كبيرة|On multiplie de grands nombres|Multiplicamos números grandes|Multiplicamos números grandes
 Делим большие числа|نقسم أعدادًا كبيرة|On divise de grands nombres|Dividimos números grandes|Dividimos números grandes
 На однозначное и двузначное|على رقم واحد ورقمين|Par un et deux chiffres|Por una y dos cifras|Por um e dois algarismos
+Умножь по частям: сначала десятки, потом единицы.|اضرب بالأجزاء: العشرات أولًا ثم الآحاد.|Multiplie par parties : d’abord les dizaines, puis les unités.|Multiplica por partes: primero las decenas, luego las unidades.|Multiplique por partes: primeiro as dezenas, depois as unidades.
 Деление уголком|القسمة المطوّلة|Division posée|División larga|Divisão longa
+Проверь себя: ответ умножить на #.|تحقق: اضرب الناتج في #.|Vérifie : multiplie le résultat par #.|Comprueba: multiplica el resultado por #.|Confira: multiplique o resultado por #.
 Пекарня долей|مخبز الكسور|Boulangerie des fractions|Panadería de fracciones|Padaria das frações
 Часть числа|جزء من عدد|Une partie d’un nombre|Parte de un número|Parte de um número
 Дроби рядом|كسور متجاورة|Fractions côte à côte|Fracciones juntas|Frações lado a lado
 Половина, треть, три четверти|نصف وثلث وثلاثة أرباع|Un demi, un tiers, trois quarts|Medio, un tercio, tres cuartos|Metade, um terço, três quartos
+Найди # от числа #.|أوجد # من العدد #.|Trouve # du nombre #.|Halla # del número #.|Ache # do número #.
+В пекарне было # ~.|كان في المخبز # من ~.|À la boulangerie, il y avait # ~.|En la panadería había # ~.|Na padaria havia # ~.
+Продали # всех ~.|بيع # من كل ~.|On a vendu # de tous les ~.|Vendieron # de todos los ~.|Venderam # de todos os ~.
 Сколько осталось?|كم بقي؟|Combien en reste-t-il ?|¿Cuánto queda?|Quanto sobrou?
+Найди проданные ~ и вычти.|أوجد عدد ~ المباعة واطرحه.|Trouve combien de ~ sont vendus et soustrais.|Halla qué cantidad de ~ se vendieron y resta.|Ache que quantidade de ~ foram vendidos e subtraia.
+Найди одну долю, потом всё число.|أوجد جزءًا واحدًا، ثم العدد كله.|Trouve une part, puis le nombre entier.|Halla una parte y luego el número entero.|Ache uma parte e depois o número inteiro.
 Складываем и сравниваем|نجمع ونقارن|On additionne et on compare|Sumamos y comparamos|Somamos e comparamos
+Доли одинаковые, складывай только верхние числа.|الأجزاء متساوية، اجمع الأعداد العليا فقط.|Les parts sont égales : additionne seulement les nombres du haut.|Las partes son iguales: suma solo los números de arriba.|As partes são iguais: some só os números de cima.
+Вычитай только верхние числа.|اطرح الأعداد العليا فقط.|Soustrais seulement les nombres du haut.|Resta solo los números de arriba.|Subtraia só os números de cima.
+Единица это #.|الواحد هو #.|L’unité, c’est #.|La unidad es #.|A unidade é #.
+Чем на большее число частей делят, тем меньше часть.|كلما زاد عدد الأجزاء صغر الجزء.|Plus on partage en parts, plus la part est petite.|Cuantas más partes, más pequeña es cada parte.|Quanto mais partes, menor é cada parte.
+Доли одинаковые: смотри на верхние числа.|الأجزاء متساوية: انظر إلى الأعداد العليا.|Les parts sont égales : regarde les nombres du haut.|Las partes son iguales: mira los números de arriba.|As partes são iguais: olhe os números de cima.
+Во сколько раз вырос низ, во столько же растёт верх.|كم مرة كبر العدد الأسفل، يكبر الأعلى مثلها.|Le haut grandit autant de fois que le bas.|El de arriba crece tantas veces como el de abajo.|O de cima cresce tantas vezes quanto o de baixo.
 Остров ключей|جزيرة المفاتيح|Île des clés|Isla de las llaves|Ilha das chaves
 Делится или нет?|هل يقبل القسمة؟|Divisible ou non ?|¿Se divide o no?|Divide ou não?
 Общие числа|أعداد مشتركة|Nombres communs|Números comunes|Números comuns
 Признаки делимости|قواعد قابلية القسمة|Règles de divisibilité|Reglas de divisibilidad|Regras de divisibilidade
+Число # делится на # без остатка?|هل يقبل العدد # القسمة على # بلا باقٍ؟|Le nombre # se divise-t-il par # sans reste ?|¿El número # se divide entre # sin resto?|O número # se divide por # sem resto?
+Посмотри на последнюю цифру.|انظر إلى الرقم الأخير.|Regarde le dernier chiffre.|Mira la última cifra.|Olhe o último algarismo.
+Сложи цифры числа и проверь сумму.|اجمع أرقام العدد وافحص المجموع.|Additionne les chiffres et vérifie la somme.|Suma las cifras y comprueba la suma.|Some os algarismos e confira a soma.
+Посмотри на две последние цифры.|انظر إلى الرقمين الأخيرين.|Regarde les deux derniers chiffres.|Mira las dos últimas cifras.|Olhe os dois últimos algarismos.
+Сколько чисел от # до # делятся на #?|كم عددًا من # إلى # يقبل القسمة على #؟|Combien de nombres de # à # se divisent par # ?|¿Cuántos números de # a # se dividen entre #?|Quantos números de # a # se dividem por #?
+Раздели # на # и отбрось остаток.|اقسم # على # واترك الباقي.|Divise # par # et laisse le reste.|Divide # entre # y descarta el resto.|Divida # por # e despreze o resto.
 Общий делитель и общее кратное|القاسم المشترك والمضاعف المشترك|Diviseur et multiple communs|Divisor y múltiplo comunes|Divisor e múltiplo comuns
+На какое самое большое число делятся и #, и #?|ما أكبر عدد يقبل # و# القسمة عليه؟|Quel est le plus grand nombre qui divise à la fois # et # ?|¿Cuál es el mayor número que divide a # y a #?|Qual é o maior número que divide # e #?
+Проверь делители меньшего числа, начиная с большого.|جرّب قواسم العدد الأصغر بدءًا من الأكبر.|Essaie les diviseurs du plus petit nombre en commençant par le plus grand.|Prueba los divisores del número menor empezando por el mayor.|Teste os divisores do número menor, começando pelo maior.
+Какое самое маленькое число делится и на #, и на #?|ما أصغر عدد يقبل القسمة على # وعلى #؟|Quel est le plus petit nombre qui se divise par # et par # ?|¿Cuál es el menor número que se divide entre # y entre #?|Qual é o menor número que se divide por # e por #?
+Перебирай числа, кратные большему.|جرّب مضاعفات العدد الأكبر.|Essaie les multiples du plus grand nombre.|Prueba los múltiplos del número mayor.|Teste os múltiplos do número maior.
 Остров дорог|جزيرة الطرق|Île des routes|Isla de los caminos|Ilha das estradas
 Скорость и время|السرعة والزمن|Vitesse et temps|Velocidad y tiempo|Velocidade e tempo
 Автобус|الحافلة|Le bus|El autobús|O ônibus
 Сколько ехать?|كم تطول الرحلة؟|Combien de route ?|¿Cuánto se tarda?|Quanto tempo de viagem?
+Машина едет со скоростью # км в час.|تسير السيارة بسرعة # كم في الساعة.|Une voiture roule à # km à l’heure.|Un coche va a # km por hora.|Um carro anda a # km por hora.
+Сколько километров она проедет за # ч?|كم كيلومترًا ستقطع في # س؟|Combien de kilomètres fait-elle en # h ?|¿Cuántos kilómetros recorre en # h?|Quantos quilômetros ele percorre em # h?
+Скорость умножить на время.|اضرب السرعة في الزمن.|Multiplie la vitesse par le temps.|Multiplica la velocidad por el tiempo.|Multiplique a velocidade pelo tempo.
+Поезд проехал # км за # ч.|قطع القطار # كم في # س.|Un train a parcouru # km en # h.|Un tren recorrió # km en # h.|Um trem percorreu # km em # h.
+С какой скоростью он ехал?|بأي سرعة كان يسير؟|À quelle vitesse roulait-il ?|¿A qué velocidad iba?|A que velocidade ele ia?
+Расстояние разделить на время.|اقسم المسافة على الزمن.|Divise la distance par le temps.|Divide la distancia entre el tiempo.|Divida a distância pelo tempo.
+До города # км.|تبعد المدينة # كم.|La ville est à # km.|La ciudad está a # km.|A cidade fica a # km.
+Автобус едет со скоростью # км/ч.|تسير الحافلة بسرعة # كم/س.|Le bus roule à # km/h.|El autobús va a # km/h.|O ônibus anda a # km/h.
+Сколько часов он будет в пути?|كم ساعة ستستغرق في الطريق؟|Combien d’heures dure le trajet ?|¿Cuántas horas dura el viaje?|Quantas horas dura a viagem?
+Расстояние разделить на скорость.|اقسم المسافة على السرعة.|Divise la distance par la vitesse.|Divide la distancia entre la velocidad.|Divida a distância pela velocidade.
+Две машины выехали из одного места в разные стороны со скоростью # и # км/ч.|انطلقت سيارتان من مكان واحد في اتجاهين متعاكسين بسرعة # و# كم/س.|Deux voitures partent du même endroit en sens opposés à # et # km/h.|Dos coches salen del mismo lugar en sentidos opuestos a # y # km/h.|Dois carros saem do mesmo lugar em sentidos opostos a # e # km/h.
+Какое расстояние между ними будет через # ч?|كم ستكون المسافة بينهما بعد # س؟|Quelle distance les sépare après # h ?|¿Qué distancia habrá entre ellos después de # h?|Que distância haverá entre eles depois de # h?
+За час они удаляются на сумму скоростей.|في كل ساعة تتباعدان بمجموع السرعتين.|En une heure, elles s’éloignent de la somme des vitesses.|En una hora se alejan la suma de las velocidades.|Em uma hora eles se afastam a soma das velocidades.
+Машина (# км/ч) догоняет велосипедиста (# км/ч).|سيارة (# كم/س) تلحق بدراج (# كم/س).|Une voiture (# km/h) rattrape un cycliste (# km/h).|Un coche (# km/h) persigue a un ciclista (# km/h).|Um carro (# km/h) persegue um ciclista (# km/h).
+Сейчас между ними # км.|بينهما الآن # كم.|Il y a maintenant # km entre eux.|Ahora hay # km entre ellos.|Agora há # km entre eles.
+Через сколько часов она его догонит?|بعد كم ساعة ستلحق به؟|Dans combien d’heures le rattrape-t-elle ?|¿En cuántas horas lo alcanza?|Em quantas horas ele o alcança?
+За час расстояние сокращается на разность скоростей.|في كل ساعة تقل المسافة بمقدار فرق السرعتين.|En une heure, la distance diminue de la différence des vitesses.|En una hora la distancia disminuye la diferencia de velocidades.|Em uma hora a distância diminui a diferença das velocidades.
 Вошли и вышли|صعود ونزول|Montées et descentes|Suben y bajan|Sobem e descem
+В автобусе ехало # пассажиров.|كان في الحافلة # راكبًا.|Il y avait # passagers dans le bus.|En el autobús iban # pasajeros.|No ônibus havia # passageiros.
+На остановке вышли #, а вошли #.|في المحطة نزل # وصعد #.|À l’arrêt, # sont descendus et # sont montés.|En la parada bajaron # y subieron #.|Na parada desceram # e subiram #.
+На следующей вышли #, а вошли #.|في المحطة التالية نزل # وصعد #.|À l’arrêt suivant, # sont descendus et # sont montés.|En la siguiente bajaron # y subieron #.|Na seguinte desceram # e subiram #.
+Сколько пассажиров едет теперь?|كم راكبًا الآن؟|Combien de passagers y a-t-il maintenant ?|¿Cuántos pasajeros van ahora?|Quantos passageiros há agora?
+Вышли: вычитай.|نزلوا: اطرح.|Descendus : soustrais.|Bajaron: resta.|Desceram: subtraia.
+Вошли: прибавляй.|صعدوا: اجمع.|Montés : ajoute.|Subieron: suma.|Subiram: some.
 Семейный остров|جزيرة العائلة|Île de la famille|Isla de la familia|Ilha da família
 Сколько кому лет?|كم عمر كل واحد؟|Quel âge ont-ils ?|¿Cuántos años tienen?|Quantos anos têm?
 На сколько и во сколько раз|كم يزيد وكم مرة|De combien et combien de fois|Cuánto más y cuántas veces|Quanto a mais e quantas vezes
 Задачи про возраст|مسائل الأعمار|Problèmes d’âge|Problemas de edades|Problemas de idade
+Сестре # лет, а брат старше на #.|عمر الأخت # سنوات، والأخ أكبر منها بـ#.|La sœur a # ans, et le frère a # ans de plus.|La hermana tiene # años y el hermano es # años mayor.|A irmã tem # anos e o irmão é # anos mais velho.
+Сколько лет брату?|كم عمر الأخ؟|Quel âge a le frère ?|¿Cuántos años tiene el hermano?|Quantos anos tem o irmão?
+Старше значит прибавить.|أكبر يعني أن نجمع.|Plus âgé veut dire : on ajoute.|Mayor significa sumar.|Mais velho quer dizer somar.
+лет|سنوات|ans|años|anos
+Сейчас @ # лет.|عمر @ الآن # سنوات.|@ a maintenant # ans.|Ahora @ tiene # años.|Agora @ tem # anos.
+Сколько лет ему будет через # лет?|كم سيكون العمر بعد # سنوات؟|Quel sera son âge dans # ans ?|¿Cuántos años tendrá dentro de # años?|Quantos anos terá daqui a # anos?
+Прибавь годы.|أضف السنوات.|Ajoute les années.|Suma los años.|Some os anos.
+Дочери # лет, а мама старше в # раз.|عمر الابنة # سنوات، وعمر الأم # أضعافه.|La fille a # ans, la maman est # fois plus âgée.|La hija tiene # años y la madre, # veces más.|A filha tem # anos e a mãe, # vezes mais.
+Дочери # лет, а мама старше в # раза.|عمر الابنة # سنوات، وعمر الأم # أضعافه.|La fille a # ans, la maman est # fois plus âgée.|La hija tiene # años y la madre, # veces más.|A filha tem # anos e a mãe, # vezes mais.
+Сколько лет маме?|كم عمر الأم؟|Quel âge a la maman ?|¿Cuántos años tiene la madre?|Quantos anos tem a mãe?
+В несколько раз старше: умножай.|أكبر بعدة مرات: اضرب.|Plusieurs fois plus âgé : multiplie.|Varias veces mayor: multiplica.|Várias vezes mais velho: multiplique.
+Брату и сестре вместе # лет.|عمر الأخ والأخت معًا # سنة.|Le frère et la sœur ont # ans à eux deux.|El hermano y la hermana suman # años.|O irmão e a irmã somam # anos.
+Брат старше на #.|الأخ أكبر بـ#.|Le frère a # ans de plus.|El hermano es # años mayor.|O irmão é # anos mais velho.
+Сколько лет сестре?|كم عمر الأخت؟|Quel âge a la sœur ?|¿Cuántos años tiene la hermana?|Quantos anos tem a irmã?
+Вычти разницу и раздели пополам.|اطرح الفرق واقسم على اثنين.|Soustrais la différence et partage en deux.|Resta la diferencia y divide por la mitad.|Subtraia a diferença e divida ao meio.
+Папе # лет, детям # и #.|عمر الأب # سنة، وعمر الطفلين # و#.|Le papa a # ans, les enfants # et #.|El padre tiene # años y los hijos, # y #.|O pai tem # anos e os filhos, # e #.
+Сколько лет им будет всем вместе через # лет?|كم سيكون مجموع أعمارهم بعد # سنوات؟|Quel âge auront-ils tous ensemble dans # ans ?|¿Cuántos años sumarán todos dentro de # años?|Quantos anos somarão todos daqui a # anos?
+Каждый из троих станет старше на #.|كل واحد من الثلاثة سيكبر بـ#.|Chacun des trois aura # ans de plus.|Cada uno de los tres tendrá # años más.|Cada um dos três terá # anos a mais.
 Сравниваем числа|نقارن الأعداد|On compare les nombres|Comparamos números|Comparamos números
+На сколько # больше, чем #?|بكم يزيد # على #؟|De combien # est-il plus grand que # ?|¿Cuánto mayor es # que #?|Quanto # é maior que #?
+На сколько: вычитай.|«بكم»: اطرح.|« De combien » : soustrais.|«Cuánto más»: resta.|“Quanto a mais”: subtraia.
+Во сколько раз # больше, чем #?|كم مرة # أكبر من #؟|Combien de fois # est-il plus grand que # ?|¿Cuántas veces es mayor # que #?|Quantas vezes # é maior que #?
+Во сколько раз: дели.|«كم مرة»: اقسم.|« Combien de fois » : divise.|«Cuántas veces»: divide.|“Quantas vezes”: divida.
+У @ # марок, а у @ их больше в # раза.|لدى @ # طابعًا، ولدى @ أكثر بـ# مرات.|@ a # timbres et @ en a # fois plus.|@ tiene # sellos y @ tiene # veces más.|@ tem # selos e @ tem # vezes mais.
+У @ # марок, а у @ их больше в # раз.|لدى @ # طابعًا، ولدى @ أكثر بـ# مرات.|@ a # timbres et @ en a # fois plus.|@ tiene # sellos y @ tiene # veces más.|@ tem # selos e @ tem # vezes mais.
+Сколько марок у них вместе?|كم طابعًا لديهما معًا؟|Combien de timbres ont-ils ensemble ?|¿Cuántos sellos tienen juntos?|Quantos selos têm juntos?
+Сначала найди марки @, потом сложи.|أوجد أولًا طوابع @، ثم اجمع.|Trouve d’abord les timbres de @, puis additionne.|Primero halla los sellos de @ y luego suma.|Primeiro ache os selos de @ e depois some.
+Синих шаров #, а красных больше в # раза.|البالونات الزرقاء #، والحمراء أكثر بـ# مرات.|Il y a # ballons bleus et # fois plus de rouges.|Hay # globos azules y # veces más rojos.|Há # balões azuis e # vezes mais vermelhos.
+Синих шаров #, а красных больше в # раз.|البالونات الزرقاء #، والحمراء أكثر بـ# مرات.|Il y a # ballons bleus et # fois plus de rouges.|Hay # globos azules y # veces más rojos.|Há # balões azuis e # vezes mais vermelhos.
+На сколько красных шаров больше?|بكم تزيد البالونات الحمراء؟|Combien y a-t-il de ballons rouges de plus ?|¿Cuántos globos rojos más hay?|Quantos balões vermelhos há a mais?
+Найди красные шары и вычти синие.|أوجد البالونات الحمراء واطرح الزرقاء.|Trouve les ballons rouges et soustrais les bleus.|Halla los globos rojos y resta los azules.|Ache os balões vermelhos e subtraia os azuis.
+В двух корзинах # ~.|في سلتين # من ~.|Dans deux paniers, il y a # ~.|En dos cestas hay # ~.|Em duas cestas há # ~.
+В первой их больше в # раза, чем во второй.|في الأولى أكثر بـ# مرات من الثانية.|La première en a # fois plus que la deuxième.|En la primera hay # veces más que en la segunda.|Na primeira há # vezes mais do que na segunda.
+В первой их больше в # раз, чем во второй.|في الأولى أكثر بـ# مرات من الثانية.|La première en a # fois plus que la deuxième.|En la primera hay # veces más que en la segunda.|Na primeira há # vezes mais do que na segunda.
+Сколько ~ во второй?|كم عدد ~ في الثانية؟|Combien de ~ y a-t-il dans la deuxième ?|¿Qué cantidad de ~ hay en la segunda?|Que quantidade de ~ há na segunda?
+Всего одинаковых частей #.|عدد الأجزاء المتساوية #.|Il y a # parts égales en tout.|En total hay # partes iguales.|Ao todo há # partes iguais.
 Остров мастеров|جزيرة الحرفيين|Île des artisans|Isla de los artesanos|Ilha dos artesãos
 Сначала один|الواحد أولًا|D’abord un seul|Primero uno|Primeiro um
 Цена и работа|السعر والعمل|Prix et travail|Precio y trabajo|Preço e trabalho
+Одинаковых ~ #, они стоят # монет.|عدد ~ المتماثلة #، وثمنها # قطعة نقدية.|# ~ identiques coûtent # pièces.|# ~ iguales cuestan # monedas.|# ~ iguais custam # moedas.
+Сколько стоит одна?|كم ثمن الواحدة؟|Combien coûte l’unité ?|¿Cuánto cuesta cada unidad?|Quanto custa cada um?
+Раздели цену на количество.|اقسم الثمن على العدد.|Divise le prix par le nombre.|Divide el precio entre la cantidad.|Divida o preço pela quantidade.
+За # кг ~ заплатили # монет.|دُفع مقابل # كغ من ~ # قطعة نقدية.|On a payé # kg de ~ # pièces.|Por # kg de ~ pagaron # monedas.|Por # kg de ~ pagaram # moedas.
+Сколько монет стоят # кг?|كم قطعة نقدية ثمن # كغ؟|Combien de pièces coûtent # kg ?|¿Cuántas monedas cuestan # kg?|Quantas moedas custam # kg?
+Сначала узнай цену одного килограмма.|اعرف أولًا ثمن الكيلوغرام الواحد.|Trouve d’abord le prix d’un kilogramme.|Primero averigua el precio de un kilogramo.|Primeiro descubra o preço de um quilograma.
+Билетов купили # и заплатили # монет.|اشتروا # تذاكر ودفعوا # قطعة نقدية.|On a acheté # billets et payé # pièces.|Compraron # entradas y pagaron # monedas.|Compraram # ingressos e pagaram # moedas.
+Сколько таких билетов можно купить на # монет?|كم تذكرة كهذه يمكن شراؤها بـ# قطعة نقدية؟|Combien de ces billets peut-on acheter avec # pièces ?|¿Cuántas entradas así se pueden comprar con # monedas?|Quantos ingressos desses dá para comprar com # moedas?
+Узнай цену одного билета.|اعرف ثمن التذكرة الواحدة.|Trouve le prix d’un billet.|Averigua el precio de una entrada.|Descubra o preço de um ingresso.
+Одинаковых станков #, за # ч они делают # деталей.|عدد الآلات المتماثلة #، وفي # س تصنع # قطعة.|# machines identiques font en # h # pièces.|# máquinas iguales hacen en # h # piezas.|# máquinas iguais fazem em # h # peças.
+Сколько деталей сделают # станков за # ч?|كم قطعة تصنع # آلات في # س؟|Combien de pièces font # machines en # h ?|¿Cuántas piezas hacen # máquinas en # h?|Quantas peças fazem # máquinas em # h?
+Найди, сколько делает один станок за час.|أوجد كم تصنع آلة واحدة في الساعة.|Trouve combien fait une machine en une heure.|Halla cuánto hace una máquina en una hora.|Ache quanto uma máquina faz em uma hora.
+Первый мастер делает за час # ~, второй #.|يصنع العامل الأول في الساعة # من ~، والثاني #.|Le premier artisan fait en une heure # ~, le deuxième #.|El primer artesano hace en una hora # ~ y el segundo, #.|O primeiro artesão faz em uma hora # ~ e o segundo, #.
+За сколько часов вместе они сделают # ~?|في كم ساعة يصنعان معًا # من ~؟|En combien d’heures font-ils ensemble # ~ ?|¿En cuántas horas hacen juntos # ~?|Em quantas horas fazem juntos # ~?
+Сложи, сколько они делают вместе за час.|اجمع ما يصنعانه معًا في الساعة.|Additionne ce qu’ils font ensemble en une heure.|Suma lo que hacen juntos en una hora.|Some o que fazem juntos em uma hora.
 Дни, страницы, урожай|أيام وصفحات ومحصول|Jours, pages, récolte|Días, páginas, cosecha|Dias, páginas, colheita
+В книге # страниц.|في الكتاب # صفحة.|Un livre a # pages.|Un libro tiene # páginas.|Um livro tem # páginas.
+@ читала по # страниц в день.|قرأت @ # صفحة كل يوم.|@ lisait # pages par jour.|@ leía # páginas al día.|@ lia # páginas por dia.
+Сколько страниц осталось через # дней?|كم صفحة بقيت بعد # أيام؟|Combien de pages reste-t-il après # jours ?|¿Cuántas páginas quedan después de # días?|Quantas páginas restam depois de # dias?
+Найди прочитанное и вычти.|أوجد ما قُرئ واطرحه.|Trouve les pages lues et soustrais.|Halla lo leído y réstalo.|Ache o que foi lido e subtraia.
+Нужно собрать # кг хлопка.|يجب جمع # كغ من القطن.|Il faut récolter # kg de coton.|Hay que recoger # kg de algodón.|É preciso colher # kg de algodão.
+Первые # дней собирали по # кг.|في أول # أيام جمعوا # كغ كل يوم.|Les # premiers jours, on a récolté # kg par jour.|Los primeros # días recogieron # kg al día.|Nos primeiros # dias colheram # kg por dia.
+Остальное соберут за # дней поровну.|والباقي يُجمع في # أيام بالتساوي.|Le reste sera récolté en # jours, à parts égales.|El resto se recogerá en # días por igual.|O resto será colhido em # dias por igual.
+По сколько килограммов в день?|كم كيلوغرامًا في اليوم؟|Combien de kilogrammes par jour ?|¿Cuántos kilogramos al día?|Quantos quilogramas por dia?
+Вычти собранное, остаток раздели на дни.|اطرح ما جُمع واقسم الباقي على الأيام.|Soustrais ce qui est récolté et divise le reste par les jours.|Resta lo recogido y divide lo que queda entre los días.|Subtraia o que foi colhido e divida o resto pelos dias.
 Остров весов|جزيرة الموازين|Île des balances|Isla de las balanzas|Ilha das balanças
 Тайна коробки|سر الصندوق|Le secret de la boîte|El secreto de la caja|O segredo da caixa
 Фруктовые загадки|ألغاز الفواكه|Énigmes de fruits|Acertijos de frutas|Enigmas de frutas
 Первые уравнения|المعادلات الأولى|Premières équations|Primeras ecuaciones|Primeiras equações
+Весы в равновесии.|الميزان متوازن.|La balance est en équilibre.|La balanza está en equilibrio.|A balança está em equilíbrio.
+Сколько весит коробка 📦?|كم تزن العلبة 📦؟|Combien pèse la boîte 📦 ?|¿Cuánto pesa la caja 📦?|Quanto pesa a caixa 📦?
+Весы в равновесии: слева и справа поровну.|الميزان متوازن: اليمين يساوي اليسار.|La balance est en équilibre : autant à gauche qu’à droite.|La balanza está en equilibrio: a la izquierda hay lo mismo que a la derecha.|A balança está em equilíbrio: os dois lados são iguais.
+Убери одинаковое.|احذف المتشابه من الجهتين.|Enlève ce qui est pareil des deux côtés.|Quita lo que es igual en los dos lados.|Tire o que é igual dos dois lados.
 Какое число спряталось?|أي عدد يختبئ؟|Quel nombre se cache ?|¿Qué número se esconde?|Que número se escondeu?
+Одинаковые фрукты означают одинаковые числа.|الفواكه المتشابهة تعني أعدادًا متشابهة.|Les mêmes fruits veulent dire les mêmes nombres.|Frutas iguales significan números iguales.|Frutas iguais significam números iguais.
+Чему равен 🍎?|كم يساوي 🍎؟|Combien vaut 🍎 ?|¿Cuánto vale 🍎?|Quanto vale 🍎?
+Чему равен 🍋?|كم يساوي 🍋؟|Combien vaut 🍋 ?|¿Cuánto vale 🍋?|Quanto vale 🍋?
+Чему равен 🍓?|كم يساوي 🍓؟|Combien vaut 🍓 ?|¿Cuánto vale 🍓?|Quanto vale 🍓?
+Чему равен 🍇?|كم يساوي 🍇؟|Combien vaut 🍇 ?|¿Cuánto vale 🍇?|Quanto vale 🍇?
+Чему равен 🍐?|كم يساوي 🍐؟|Combien vaut 🍐 ?|¿Cuánto vale 🍐?|Quanto vale 🍐?
+Начни с первой строки: там один и тот же фрукт дважды.|ابدأ بالسطر الأول: فيه الفاكهة نفسها مرتين.|Commence par la première ligne : le même fruit y est deux fois.|Empieza por la primera línea: tiene la misma fruta dos veces.|Comece pela primeira linha: ela tem a mesma fruta duas vezes.
 Остров кубиков|جزيرة المكعبات|Île des cubes|Isla de los cubos|Ilha dos cubos
 Сколько кубиков?|كم مكعبًا؟|Combien de cubes ?|¿Cuántos cubos?|Quantos cubos?
 Стороны и углы|الأضلاع والزوايا|Côtés et angles|Lados y ángulos|Lados e ângulos
 Объём|الحجم|Volume|Volumen|Volume
+Сколько кубиков в этой фигуре?|كم مكعبًا في هذا الشكل؟|Combien de cubes y a-t-il dans cette figure ?|¿Cuántos cubos hay en esta figura?|Quantos cubos há nesta figura?
+Она сплошная: длина #, ширина #, высота #.|الشكل ممتلئ: الطول # والعرض # والارتفاع #.|Elle est pleine : longueur #, largeur #, hauteur #.|Está llena: largo #, ancho #, alto #.|Ela é cheia: comprimento #, largura #, altura #.
+Посчитай один слой и умножь на число слоёв.|عُدّ طبقة واحدة واضرب في عدد الطبقات.|Compte une couche et multiplie par le nombre de couches.|Cuenta una capa y multiplica por el número de capas.|Conte uma camada e multiplique pelo número de camadas.
+Коробка вмещает # кубиков.|تتسع العلبة لـ# مكعب.|Une boîte contient # cubes.|En la caja caben # cubos.|Na caixa cabem # cubos.
+В длину помещается #, в ширину #.|يدخل في الطول # وفي العرض #.|Il en entre # en longueur et # en largeur.|A lo largo caben # y a lo ancho, #.|No comprimento cabem # e na largura, #.
+Сколько слоёв в высоту?|كم طبقة في الارتفاع؟|Combien de couches en hauteur ?|¿Cuántas capas hay de alto?|Quantas camadas há de altura?
+Найди, сколько кубиков в одном слое.|أوجد عدد المكعبات في طبقة واحدة.|Trouve combien de cubes il y a dans une couche.|Halla cuántos cubos hay en una capa.|Ache quantos cubos há em uma camada.
 Многоугольники|المضلّعات|Polygones|Polígonos|Polígonos
+Сколько сторон у этой фигуры?|كم ضلعًا لهذا الشكل؟|Combien de côtés a cette figure ?|¿Cuántos lados tiene esta figura?|Quantos lados tem esta figura?
+Обведи фигуру пальцем и считай.|مرر إصبعك حول الشكل وعُدّ.|Suis la figure du doigt et compte.|Recorre la figura con el dedo y cuenta.|Contorne a figura com o dedo e conte.
+Нарисовали треугольников # и квадратов #.|رُسم # من المثلثات و# من المربعات.|On a dessiné # triangles et # carrés.|Dibujaron # triángulos y # cuadrados.|Desenharam # triângulos e # quadrados.
+Сколько у них всего сторон?|كم ضلعًا لها جميعًا؟|Combien ont-ils de côtés en tout ?|¿Cuántos lados tienen en total?|Quantos lados têm ao todo?
+У треугольника # стороны, у квадрата #.|للمثلث # أضلاع وللمربع #.|Un triangle a # côtés, un carré #.|Un triángulo tiene # lados y un cuadrado, #.|Um triângulo tem # lados e um quadrado, #.
+Все стороны треугольника по # см.|كل ضلع من أضلاع المثلث # سم.|Chaque côté du triangle mesure # cm.|Cada lado del triángulo mide # cm.|Cada lado do triângulo mede # cm.
+Все стороны квадрата по # см.|كل ضلع من أضلاع المربع # سم.|Chaque côté du carré mesure # cm.|Cada lado del cuadrado mide # cm.|Cada lado do quadrado mede # cm.
+Все стороны пятиугольника по # см.|كل ضلع من أضلاع الشكل الخماسي # سم.|Chaque côté du pentagone mesure # cm.|Cada lado del pentágono mide # cm.|Cada lado do pentágono mede # cm.
+Все стороны шестиугольника по # см.|كل ضلع من أضلاع الشكل السداسي # سم.|Chaque côté de l’hexagone mesure # cm.|Cada lado del hexágono mide # cm.|Cada lado do hexágono mede # cm.
+Все стороны восьмиугольника по # см.|كل ضلع من أضلاع الشكل الثماني # سم.|Chaque côté de l’octogone mesure # cm.|Cada lado del octógono mide # cm.|Cada lado do octógono mede # cm.
+Периметр это сумма всех сторон.|المحيط هو مجموع كل الأضلاع.|Le périmètre est la somme de tous les côtés.|El perímetro es la suma de todos los lados.|O perímetro é a soma de todos os lados.
+Периметр треугольника с равными сторонами # см.|محيط مثلث متساوي الأضلاع # سم.|Le périmètre d’un triangle à côtés égaux est de # cm.|El perímetro de un triángulo de lados iguales es # cm.|O perímetro de um triângulo de lados iguais é # cm.
+Периметр квадрата с равными сторонами # см.|محيط مربع متساوي الأضلاع # سم.|Le périmètre d’un carré est de # cm.|El perímetro de un cuadrado es # cm.|O perímetro de um quadrado é # cm.
+Периметр пятиугольника с равными сторонами # см.|محيط شكل خماسي متساوي الأضلاع # سم.|Le périmètre d’un pentagone à côtés égaux est de # cm.|El perímetro de un pentágono de lados iguales es # cm.|O perímetro de um pentágono de lados iguais é # cm.
+Периметр шестиугольника с равными сторонами # см.|محيط شكل سداسي متساوي الأضلاع # سم.|Le périmètre d’un hexagone à côtés égaux est de # cm.|El perímetro de un hexágono de lados iguales es # cm.|O perímetro de um hexágono de lados iguais é # cm.
+Периметр восьмиугольника с равными сторонами # см.|محيط شكل ثماني متساوي الأضلاع # سم.|Le périmètre d’un octogone à côtés égaux est de # cm.|El perímetro de un octógono de lados iguales es # cm.|O perímetro de um octógono de lados iguais é # cm.
+Найди сторону.|أوجد طول الضلع.|Trouve le côté.|Halla el lado.|Ache o lado.
+Раздели на число сторон.|اقسم على عدد الأضلاع.|Divise par le nombre de côtés.|Divide entre el número de lados.|Divida pelo número de lados.
+Каркас куба делают из проволоки.|يُصنع هيكل المكعب من السلك.|On fabrique un cube en fil de fer.|Hacen el armazón de un cubo con alambre.|Fazem a armação de um cubo com arame.
+Ребро куба # см.|حرف المكعب # سم.|L’arête du cube mesure # cm.|La arista del cubo mide # cm.|A aresta do cubo mede # cm.
+Сколько сантиметров проволоки нужно?|كم سنتيمترًا من السلك يلزم؟|Combien de centimètres de fil faut-il ?|¿Cuántos centímetros de alambre hacen falta?|Quantos centímetros de arame são precisos?
+У куба # рёбер.|للمكعب # حرفًا.|Un cube a # arêtes.|Un cubo tiene # aristas.|Um cubo tem # arestas.
 Остров шифров|جزيرة الشيفرات|Île des codes|Isla de los códigos|Ilha dos códigos
 Римские числа|الأرقام الرومانية|Chiffres romains|Números romanos|Números romanos
 Волшебная машина|الآلة السحرية|La machine magique|La máquina mágica|A máquina mágica
 Читаем древние числа|نقرأ أعدادًا قديمة|On lit des nombres anciens|Leemos números antiguos|Lemos números antigos
+Какое число записано римскими цифрами: #?|أي عدد مكتوب بالأرقام الرومانية: #؟|Quel nombre est écrit en chiffres romains : # ?|¿Qué número está escrito en números romanos: #?|Que número está escrito em algarismos romanos: #?
+Меньшая буква слева вычитается.|الحرف الأصغر على اليسار يُطرح.|Une lettre plus petite à gauche se soustrait.|Una letra menor a la izquierda se resta.|Uma letra menor à esquerda é subtraída.
+Прочитай и сложи: #.|اقرأ واجمع: #.|Lis et additionne : #.|Lee y suma: #.|Leia e some: #.
+Ответ напиши обычным числом.|اكتب الجواب بعدد عادي.|Écris la réponse en chiffres ordinaires.|Escribe la respuesta con un número normal.|Escreva a resposta com um número comum.
 Угадай правило|خمّن القاعدة|Devine la règle|Adivina la regla|Adivinhe a regra
+Машина делает с каждым числом одно и то же.|الآلة تفعل بكل عدد الشيء نفسه.|La machine fait la même chose avec chaque nombre.|La máquina hace lo mismo con cada número.|A máquina faz a mesma coisa com cada número.
+Что выйдет, если положить #?|ماذا يخرج إذا وضعنا #؟|Qu’obtient-on si on y met # ?|¿Qué sale si metemos #?|O que sai se colocarmos #?
+На сколько выросло каждое число?|بكم زاد كل عدد؟|De combien chaque nombre a-t-il augmenté ?|¿Cuánto ha aumentado cada número?|Quanto aumentou cada número?
+Во сколько раз выросло каждое число?|كم مرة كبر كل عدد؟|Par combien chaque nombre a-t-il été multiplié ?|¿Por cuánto se ha multiplicado cada número?|Por quanto cada número foi multiplicado?
+Числа умножают, а потом прибавляют одно и то же число.|تُضرب الأعداد ثم يُضاف إليها العدد نفسه.|On multiplie les nombres, puis on ajoute toujours le même nombre.|Los números se multiplican y luego se suma siempre el mismo número.|Os números são multiplicados e depois soma-se sempre o mesmo número.
 Остров вариантов|جزيرة الخيارات|Île des choix|Isla de las opciones|Ilha das opções
 Сколько вариантов?|كم خيارًا؟|Combien de choix ?|¿Cuántas opciones?|Quantas opções?
 Среднее число|المتوسط|La moyenne|El promedio|A média
 Наряды, дороги, турниры|ملابس وطرق وبطولات|Tenues, routes, tournois|Ropa, caminos, torneos|Roupas, caminhos, torneios
+Футболок #, штанов #.|لدينا # قمصان و# سراويل.|Il y a # t-shirts et # pantalons.|Hay # camisetas y # pantalones.|Há # camisetas e # calças.
+Сколько разных нарядов можно собрать?|كم زيًا مختلفًا يمكن تكوينه؟|Combien de tenues différentes peut-on composer ?|¿Cuántos conjuntos distintos se pueden formar?|Quantos conjuntos diferentes dá para montar?
+К каждой футболке подходят любые штаны.|كل سروال يناسب كل قميص.|Chaque t-shirt va avec tous les pantalons.|Cada camiseta combina con cualquier pantalón.|Cada camiseta combina com qualquer calça.
+В кафе # видов супа и # видов салата.|في المقهى # أنواع من الحساء و# أنواع من السلطة.|Au café, il y a # soupes et # salades différentes.|En la cafetería hay # tipos de sopa y # tipos de ensalada.|No café há # tipos de sopa e # tipos de salada.
+Сколькими способами можно выбрать один суп и один салат?|بكم طريقة يمكن اختيار حساء واحد وسلطة واحدة؟|De combien de façons peut-on choisir une soupe et une salade ?|¿De cuántas formas se puede elegir una sopa y una ensalada?|De quantas formas dá para escolher uma sopa e uma salada?
+Умножь варианты.|اضرب الخيارات.|Multiplie les possibilités.|Multiplica las opciones.|Multiplique as opções.
+Из города А в Б ведут # дорог, из Б в В #, из В в Г #.|من المدينة أ إلى ب # طرق، ومن ب إلى ج #، ومن ج إلى د #.|De la ville A à B, il y a # routes, de B à C #, de C à D #.|De la ciudad A a B hay # caminos, de B a C, # y de C a D, #.|Da cidade A a B há # estradas, de B a C, # e de C a D, #.
+Сколько разных путей из А в Г?|كم طريقًا مختلفًا من أ إلى د؟|Combien de chemins différents de A à D ?|¿Cuántos caminos distintos hay de A a D?|Quantos caminhos diferentes há de A a D?
+Умножь все варианты.|اضرب كل الخيارات.|Multiplie toutes les possibilités.|Multiplica todas las opciones.|Multiplique todas as opções.
+В турнире # команд.|في البطولة # فرق.|Dans un tournoi, il y a # équipes.|En el torneo hay # equipos.|No torneio há # times.
+Каждая сыграла с каждой один раз.|لعب كل فريق مع كل فريق مرة واحدة.|Chacune a joué une fois contre chaque autre.|Cada uno jugó una vez contra cada otro.|Cada um jogou uma vez contra cada outro.
+Сколько было игр?|كم مباراة كانت؟|Combien de matchs y a-t-il eu ?|¿Cuántos partidos hubo?|Quantos jogos houve?
+Каждая сыграла # игр, но каждая игра посчитана дважды.|لعب كل فريق # مباريات، لكن كل مباراة حُسبت مرتين.|Chacune a joué # matchs, mais chaque match est compté deux fois.|Cada uno jugó # partidos, pero cada partido se cuenta dos veces.|Cada um jogou # jogos, mas cada jogo é contado duas vezes.
+Цифры могут повторяться.|يمكن أن تتكرر الأرقام.|Les chiffres peuvent se répéter.|Las cifras se pueden repetir.|Os algarismos podem se repetir.
+Для каждой из двух цифр одинаковое число вариантов.|لكل من الرقمين العدد نفسه من الخيارات.|Chacun des deux chiffres a le même nombre de possibilités.|Cada una de las dos cifras tiene el mismo número de opciones.|Cada um dos dois algarismos tem o mesmo número de opções.
 Среднее и разница|المتوسط والفرق|Moyenne et écart|Promedio y diferencia|Média e diferença
+Температура за четыре дня: #, #, #, # градусов.|درجة الحرارة في أربعة أيام: # و# و# و# درجة.|Températures sur quatre jours : #, #, #, # degrés.|Temperatura de cuatro días: #, #, #, # grados.|Temperatura de quatro dias: #, #, #, # graus.
+На сколько самый тёплый день теплее самого холодного?|بكم يزيد أدفأ يوم على أبرد يوم؟|De combien le jour le plus chaud dépasse-t-il le plus froid ?|¿Cuánto más caluroso es el día más cálido que el más frío?|Quanto o dia mais quente é mais quente que o mais frio?
+Найди самое большое и самое маленькое число.|أوجد أكبر عدد وأصغر عدد.|Trouve le plus grand et le plus petit nombre.|Halla el número mayor y el menor.|Ache o maior e o menor número.
+Найди среднее арифметическое чисел #, #.|أوجد المتوسط الحسابي للعددين # و#.|Trouve la moyenne des nombres # et #.|Halla la media de los números # y #.|Ache a média dos números # e #.
+Найди среднее арифметическое чисел #, #, #.|أوجد المتوسط الحسابي للأعداد # و# و#.|Trouve la moyenne des nombres #, # et #.|Halla la media de los números #, # y #.|Ache a média dos números #, # e #.
+Найди среднее арифметическое чисел #, #, #, #.|أوجد المتوسط الحسابي للأعداد # و# و# و#.|Trouve la moyenne des nombres #, #, # et #.|Halla la media de los números #, #, # y #.|Ache a média dos números #, #, # e #.
+Сложи все числа и раздели на их количество.|اجمع كل الأعداد واقسم على عددها.|Additionne tous les nombres et divise par leur quantité.|Suma todos los números y divide entre cuántos son.|Some todos os números e divida pela quantidade.
+Среднее арифметическое трёх чисел #.|المتوسط الحسابي لثلاثة أعداد هو #.|La moyenne de trois nombres est #.|La media de tres números es #.|A média de três números é #.
+Два из них: # и #.|اثنان منها: # و#.|Deux d’entre eux : # et #.|Dos de ellos: # y #.|Dois deles: # e #.
+Найди третье.|أوجد الثالث.|Trouve le troisième.|Halla el tercero.|Ache o terceiro.
+Сумма трёх чисел втрое больше среднего.|مجموع ثلاثة أعداد يساوي ثلاثة أضعاف المتوسط.|La somme de trois nombres vaut trois fois la moyenne.|La suma de tres números es tres veces la media.|A soma de três números é três vezes a média.
 Остров соседей|جزيرة الجيران|Île des voisins|Isla de los vecinos|Ilha dos vizinhos
 Соседи числа|جيران العدد|Les voisins d’un nombre|Vecinos del número|Vizinhos do número
 лесенка|الدرج|l’escalier|la escalera|a escadinha
 Лесенка|الدرج|L’escalier|La escalera|A escadinha
+Соседи и лесенка|الجيران والسلم|Voisins et échelle|Vecinos y escalera|Vizinhos e escada
 Перед, после и между|قبل وبعد وبين|Avant, après et entre|Antes, después y entre|Antes, depois e entre
+Какое число идёт сразу после #?|أي عدد يلي # مباشرة؟|Quel nombre vient juste après # ?|¿Qué número va justo después de #?|Que número vem logo depois de #?
+Какое число стоит прямо перед #?|أي عدد يسبق # مباشرة؟|Quel nombre est juste avant # ?|¿Qué número está justo antes de #?|Que número vem logo antes de #?
+Прибавь #.|أضف #.|Ajoute #.|Suma #.|Some #.
+Отними #.|اطرح #.|Enlève #.|Resta #.|Tire #.
+Какое число стоит между # и #?|أي عدد يقع بين # و#؟|Quel nombre est entre # et # ?|¿Qué número está entre # y #?|Que número fica entre # e #?
+Оно на # больше первого.|هو أكبر من الأول بـ#.|Il a # de plus que le premier.|Es # más que el primero.|É # a mais que o primeiro.
+Сколько чисел стоит между # и #?|كم عددًا يقع بين # و#؟|Combien de nombres y a-t-il entre # et # ?|¿Cuántos números hay entre # y #?|Quantos números há entre # e #?
+Сами эти числа не считай.|لا تحسب هذين العددين.|Ne compte pas ces deux nombres.|No cuentes esos dos números.|Não conte esses dois números.
+Вычти и отними ещё #.|اطرح ثم أنقص # أيضًا.|Soustrais, puis enlève encore #.|Resta y quita # más.|Subtraia e tire mais #.
+После # идёт новая сотня.|بعد # تبدأ مئة جديدة.|Après #, une nouvelle centaine commence.|Después de # empieza una centena nueva.|Depois de # começa uma nova centena.
+Какой круглый десяток идёт сразу после #?|أي عشرة كاملة تلي # مباشرة؟|Quelle dizaine entière vient juste après # ?|¿Qué decena completa va justo después de #?|Que dezena completa vem logo depois de #?
+Он заканчивается на #.|تنتهي بـ#.|Elle se termine par #.|Termina en #.|Termina em #.
+Перед тысячей стоят девятки.|قبل الألف توجد التسعات.|Avant mille, il y a des neuf.|Antes del mil están los nueves.|Antes do mil estão os noves.
+Сумма двух соседних чисел равна #.|مجموع عددين متتاليين يساوي #.|La somme de deux nombres voisins est #.|La suma de dos números seguidos es #.|A soma de dois números vizinhos é #.
+Найди меньшее.|أوجد الأصغر.|Trouve le plus petit.|Halla el menor.|Ache o menor.
+Отними # и раздели пополам.|اطرح # واقسم على اثنين.|Enlève # et partage en deux.|Resta # y divide por la mitad.|Tire # e divida ao meio.
+Сумма трёх соседних чисел равна #.|مجموع ثلاثة أعداد متتالية يساوي #.|La somme de trois nombres voisins est #.|La suma de tres números seguidos es #.|A soma de três números vizinhos é #.
+Найди среднее из них.|أوجد الأوسط منها.|Trouve celui du milieu.|Halla el del medio.|Ache o do meio.
+Среднее число это сумма, делённая на #.|العدد الأوسط هو المجموع مقسومًا على #.|Le nombre du milieu est la somme divisée par #.|El número del medio es la suma dividida entre #.|O número do meio é a soma dividida por #.
 Считаем по шагам|نحسب خطوة خطوة|On calcule pas à pas|Calculamos paso a paso|Calculamos passo a passo
+Сначала сложи, потом отними.|اجمع أولًا ثم اطرح.|Ajoute d’abord, puis enlève.|Primero suma, luego resta.|Primeiro some, depois tire.
+Ищи пару, которая даёт #.|ابحث عن زوج مجموعه #.|Cherche la paire qui donne #.|Busca la pareja que da #.|Procure o par que dá #.
+Иди слева направо.|سر من اليسار إلى اليمين.|Va de gauche à droite.|Ve de izquierda a derecha.|Vá da esquerda para a direita.
+Я прыгаю от числа # три раза по # вперёд.|أقفز من العدد # ثلاث مرات، في كل مرة # إلى الأمام.|Je saute du nombre # trois fois de # en avant.|Salto desde el número # tres veces, # hacia delante cada vez.|Eu pulo do número # três vezes, # para a frente cada vez.
+Где я окажусь?|أين سأصل؟|Où est-ce que j’arrive ?|¿Dónde acabaré?|Onde vou parar?
+Три прыжка по # это #.|ثلاث قفزات بمقدار # هي #.|Trois sauts de #, c’est #.|Tres saltos de # son #.|Três pulos de # são #.
+Сначала умножь.|اضرب أولًا.|Multiplie d’abord.|Primero multiplica.|Primeiro multiplique.
+Сначала оба умножения.|عمليتا الضرب أولًا.|D’abord les deux multiplications.|Primero las dos multiplicaciones.|Primeiro as duas multiplicações.
+Деление идёт раньше вычитания.|القسمة تسبق الطرح.|La division se fait avant la soustraction.|La división va antes que la resta.|A divisão vem antes da subtração.
 Остров историй|جزيرة القصص|Île des histoires|Isla de los cuentos|Ilha das histórias
 Задачи в одно и два действия|مسائل بخطوة وخطوتين|Problèmes en une et deux étapes|Problemas de uno y dos pasos|Problemas de um e dois passos
 Маленькие истории|قصص صغيرة|Petites histoires|Pequeños cuentos|Pequenas histórias
 Прибавить или отнять?|نجمع أم نطرح؟|Ajouter ou enlever ?|¿Sumar o restar?|Somar ou tirar?
+На ветке сидело # птиц.|كان على الغصن # طائرًا.|Il y avait # oiseaux sur la branche.|En la rama había # pájaros.|No galho havia # pássaros.
+Улетело #.|طار #.|# se sont envolés.|Volaron #.|Voaram #.
+Улетели, значит, отнимаем.|طاروا، إذن نطرح.|Ils se sont envolés, donc on soustrait.|Se fueron volando, así que restamos.|Foram embora, então subtraímos.
+Было # машинок.|كانت هناك # سيارات لعبة.|Il y avait # petites voitures.|Había # cochecitos.|Havia # carrinhos.
+Подарили ещё #.|أُهدي # أخرى.|On en a offert encore #.|Regalaron # más.|Ganhou mais #.
+Стало больше, значит, складываем.|زاد العدد، إذن نجمع.|Il y en a plus, donc on ajoute.|Hay más, así que sumamos.|Ficou mais, então somamos.
+В саду # роз, а тюльпанов на # больше.|في الحديقة # وردة، والتوليب أكثر بـ#.|Dans le jardin, il y a # roses, et # tulipes de plus.|En el jardín hay # rosas y # tulipanes más que rosas.|No jardim há # rosas e # tulipas a mais.
+Сколько тюльпанов?|كم زهرة توليب؟|Combien de tulipes ?|¿Cuántos tulipanes hay?|Quantas tulipas há?
+«На столько больше» значит прибавить.|«أكثر بكذا» يعني أن نجمع.|« De plus » veut dire ajouter.|«Tantos más» significa sumar.|“Tantos a mais” significa somar.
+Утром в кассе было # билетов, вечером осталось #.|في الصباح كان في الشباك # تذكرة، وفي المساء بقي #.|Le matin, la caisse avait # billets, le soir il en restait #.|Por la mañana había en la taquilla # entradas y por la tarde quedaban #.|De manhã havia na bilheteria # ingressos e à noite restavam #.
+Сколько продали?|كم تذكرة بيعت؟|Combien en a-t-on vendu ?|¿Cuántas se vendieron?|Quantos foram vendidos?
+Из того, что было, вычти то, что осталось.|اطرح ما بقي مما كان.|De ce qu’il y avait, soustrais ce qui reste.|De lo que había resta lo que quedó.|Do que havia, subtraia o que restou.
+В каждой коробке # ~.|في كل علبة # من ~.|Dans chaque boîte, il y a # ~.|En cada caja hay # ~.|Em cada caixa há # ~.
+Сколько ~ в # таких коробках?|كم عدد ~ في # علب كهذه؟|Combien de ~ dans # boîtes comme celle-ci ?|¿Qué cantidad de ~ hay en # cajas así?|Que quantidade de ~ há em # caixas dessas?
+Одинаковых коробок несколько, значит, умножаем.|عدة علب متشابهة، إذن نضرب.|Il y a plusieurs boîtes pareilles, donc on multiplie.|Hay varias cajas iguales, así que multiplicamos.|Há várias caixas iguais, então multiplicamos.
+# ~ разложили поровну в # корзин.|وُزع # من ~ بالتساوي على # سلال.|# ~ sont répartis également dans # paniers.|Repartieron # ~ por igual en # cestas.|Repartiram # ~ por igual em # cestas.
+Сколько ~ в каждой?|كم عدد ~ في كل سلة؟|Combien de ~ dans chacun ?|¿Qué cantidad de ~ hay en cada una?|Que quantidade de ~ há em cada uma?
+Поровну значит делим.|بالتساوي يعني أن نقسم.|À parts égales veut dire diviser.|Por igual significa dividir.|Por igual significa dividir.
+Лента длиной # см в # раз длиннее верёвки.|شريط طوله # سم أطول من الحبل بـ# مرات.|Un ruban de # cm est # fois plus long qu’une corde.|Una cinta de # cm es # veces más larga que una cuerda.|Uma fita de # cm é # vezes mais longa que uma corda.
+Какой длины верёвка в сантиметрах?|ما طول الحبل بالسنتيمترات؟|Combien de centimètres mesure la corde ?|¿Cuántos centímetros mide la cuerda?|Quantos centímetros mede a corda?
+Верёвка короче, значит, делим.|الحبل أقصر، إذن نقسم.|La corde est plus courte, donc on divise.|La cuerda es más corta, así que dividimos.|A corda é mais curta, então dividimos.
+Брат собрал # марок, а сестра в # раз больше.|جمع الأخ # طابعًا، والأخت أكثر بـ# مرات.|Le frère a # timbres, la sœur # fois plus.|El hermano reunió # sellos y la hermana, # veces más.|O irmão juntou # selos e a irmã, # vezes mais.
+Сколько марок у сестры?|كم طابعًا لدى الأخت؟|Combien de timbres a la sœur ?|¿Cuántos sellos tiene la hermana?|Quantos selos tem a irmã?
+«Во столько раз больше» значит умножить.|«أكثر بكذا مرة» يعني أن نضرب.|« Tant de fois plus » veut dire multiplier.|«Tantas veces más» significa multiplicar.|“Tantas vezes mais” significa multiplicar.
+В двух школах вместе # учеников.|في مدرستين معًا # تلميذ.|Deux écoles ont ensemble # élèves.|En dos escuelas juntas hay # alumnos.|Em duas escolas juntas há # alunos.
+В первой на # больше, чем во второй.|في الأولى أكثر بـ# من الثانية.|La première en a # de plus que la deuxième.|En la primera hay # más que en la segunda.|Na primeira há # a mais que na segunda.
+Сколько учеников во второй?|كم تلميذًا في الثانية؟|Combien d’élèves dans la deuxième ?|¿Cuántos alumnos hay en la segunda?|Quantos alunos há na segunda?
+Убери лишних и раздели пополам.|احذف الزيادة واقسم على اثنين.|Enlève ceux en trop et partage en deux.|Quita los de más y divide por la mitad.|Tire os que estão a mais e divida ao meio.
+Вместе у отца и сына # монет.|مع الأب والابن معًا # قطعة نقدية.|Le père et le fils ont ensemble # pièces.|El padre y el hijo tienen juntos # monedas.|O pai e o filho têm juntos # moedas.
+У отца в # раз больше.|مع الأب أكثر بـ# مرات.|Le père en a # fois plus.|El padre tiene # veces más.|O pai tem # vezes mais.
+Сколько монет у сына?|كم قطعة نقدية مع الابن؟|Combien de pièces a le fils ?|¿Cuántas monedas tiene el hijo?|Quantas moedas tem o filho?
+Раздели всё на равные части: у сына одна такая часть.|اقسم الكل إلى أجزاء متساوية: للابن جزء واحد منها.|Partage tout en parts égales : le fils a une de ces parts.|Divide todo en partes iguales: el hijo tiene una de esas partes.|Divida tudo em partes iguais: o filho tem uma dessas partes.
 Задачи в два действия|مسائل بخطوتين|Problèmes en deux étapes|Problemas de dos pasos|Problemas de dois passos
 Сначала одно, потом другое|أولًا شيء ثم آخر|D’abord l’un, puis l’autre|Primero una cosa, luego otra|Primeiro uma coisa, depois outra
+В красной вазе # ~, в синей на # больше.|في المزهرية الحمراء # من ~، وفي الزرقاء أكثر بـ#.|Le vase rouge a # ~, le bleu en a # de plus.|En el jarrón rojo hay # ~ y en el azul, # más.|No vaso vermelho há # ~ e no azul, # a mais.
+Сколько ~ в двух вазах?|كم عدد ~ في المزهريتين؟|Combien de ~ dans les deux vases ?|¿Qué cantidad de ~ hay en los dos jarrones?|Que quantidade de ~ há nos dois vasos?
+Сначала узнай, сколько в синей.|اعرف أولًا كم في الزرقاء.|Trouve d’abord combien il y en a dans le bleu.|Primero averigua cuántos hay en el azul.|Primeiro descubra quantos há no azul.
+Было # шаров.|كان هناك # بالونًا.|Il y avait # ballons.|Había # globos.|Havia # balões.
+# лопнули, потом принесли ещё #.|انفجر # ثم جُلب # أخرى.|# ont éclaté, puis on en a apporté encore #.|# se reventaron y luego trajeron # más.|# estouraram e depois trouxeram mais #.
+Сколько шаров теперь?|كم بالونًا الآن؟|Combien de ballons y a-t-il maintenant ?|¿Cuántos globos hay ahora?|Quantos balões há agora?
+Сначала отними, потом прибавь.|اطرح أولًا ثم اجمع.|Enlève d’abord, puis ajoute.|Primero resta, luego suma.|Primeiro tire, depois some.
+В автобусе ехало # человек.|كان في الحافلة # شخصًا.|Il y avait # personnes dans le bus.|En el autobús iban # personas.|No ônibus havia # pessoas.
+Вышли #, вошли #.|نزل # وصعد #.|# descendent, # montent.|Bajaron # y subieron #.|Desceram # e subiram #.
+Сколько едет теперь?|كم شخصًا الآن؟|Combien sont-elles maintenant ?|¿Cuántas van ahora?|Quantas há agora?
+Вышли это минус, вошли это плюс.|النزول ناقص، والصعود زائد.|Descendre, c’est moins ; monter, c’est plus.|Bajar es menos, subir es más.|Descer é menos, subir é mais.
+На первой полке # книг, на второй на # больше.|على الرف الأول # كتابًا، وعلى الثاني أكثر بـ#.|Sur la première étagère, il y a # livres, sur la deuxième # de plus.|En el primer estante hay # libros y en el segundo, # más.|Na primeira prateleira há # livros e na segunda, # a mais.
+Сколько книг на двух полках?|كم كتابًا على الرفين؟|Combien de livres sur les deux étagères ?|¿Cuántos libros hay en los dos estantes?|Quantos livros há nas duas prateleiras?
+Сначала узнай, сколько на второй.|اعرف أولًا كم على الثاني.|Trouve d’abord combien il y en a sur la deuxième.|Primero averigua cuántos hay en el segundo.|Primeiro descubra quantos há na segunda.
+Испекли # ~.|خُبز # من ~.|On a fait cuire # ~.|Hornearon # ~.|Assaram # ~.
+# съели, остальные разложили поровну на # тарелок.|أُكل #، ووُزع الباقي بالتساوي على # أطباق.|# ont été mangés, le reste est réparti sur # assiettes.|Se comieron # y repartieron el resto por igual en # platos.|Comeram # e repartiram o resto por igual em # pratos.
+Сколько ~ на каждой?|كم عدد ~ في كل طبق؟|Combien de ~ sur chacune ?|¿Qué cantidad de ~ hay en cada uno?|Que quantidade de ~ há em cada um?
+Сначала отними съеденные.|اطرح أولًا ما أُكل.|Enlève d’abord ce qui a été mangé.|Primero resta los que se comieron.|Primeiro tire os que foram comidos.
+Купили # пачек по # ~ и ещё # отдельно.|اشتروا # علب، في كل منها # من ~، و# أخرى منفصلة.|On a acheté # paquets de # ~ et encore # à part.|Compraron # paquetes de # ~ y # más sueltos.|Compraram # pacotes de # ~ e mais # avulsos.
+Сколько всего ~?|كم المجموع من ~؟|Combien de ~ en tout ?|¿Qué cantidad de ~ hay en total?|Que quantidade de ~ há ao todo?
+Сначала посчитай пачки.|احسب العلب أولًا.|Compte d’abord les paquets.|Primero cuenta los paquetes.|Primeiro conte os pacotes.
+За # дней собрали # кг хлопка, каждый день поровну.|في # أيام جُمع # كغ من القطن، كل يوم بالتساوي.|En # jours, on a récolté # kg de coton, autant chaque jour.|En # días recogieron # kg de algodón, lo mismo cada día.|Em # dias colheram # kg de algodão, o mesmo cada dia.
+Сколько килограммов соберут за # дней?|كم كيلوغرامًا يُجمع في # أيام؟|Combien de kilogrammes récoltera-t-on en # jours ?|¿Cuántos kilogramos recogerán en # días?|Quantos quilogramas colherão em # dias?
+Сначала узнай, сколько за один день.|اعرف أولًا كم في يوم واحد.|Trouve d’abord combien en un jour.|Primero averigua cuánto en un día.|Primeiro descubra quanto em um dia.
+Привезли # ящиков по # кг ~ и # ящиков по # кг ~.|جُلب # صناديق في كل منها # كغ من ~ و# صناديق في كل منها # كغ من ~.|On a apporté # caisses de # kg de ~ et # caisses de # kg de ~.|Trajeron # cajas de # kg de ~ y # cajas de # kg de ~.|Trouxeram # caixas de # kg de ~ e # caixas de # kg de ~.
+Сколько килограммов фруктов привезли?|كم كيلوغرامًا من الفواكه جُلب؟|Combien de kilogrammes de fruits a-t-on apportés ?|¿Cuántos kilogramos de fruta trajeron?|Quantos quilogramas de fruta trouxeram?
+Посчитай отдельно ~ и ~.|احسب ~ و~ كلًا على حدة.|Compte séparément les ~ et les ~.|Cuenta por separado ~ y ~.|Conte separadamente ~ e ~.
+На складе было # мешков.|كان في المخزن # كيسًا.|Il y avait # sacs à l’entrepôt.|En el almacén había # sacos.|No depósito havia # sacos.
+# увезли сразу, остальные вывезли поровну, рейсов было #.|نُقل # فورًا، ونُقل الباقي بالتساوي في # رحلات.|# sont partis tout de suite, le reste en # voyages égaux.|# se llevaron enseguida y el resto, por igual en # viajes.|# foram levados logo e o resto, por igual em # viagens.
+Сколько мешков в одном рейсе?|كم كيسًا في الرحلة الواحدة؟|Combien de sacs par voyage ?|¿Cuántos sacos en cada viaje?|Quantos sacos em cada viagem?
+Сначала узнай, сколько осталось.|اعرف أولًا كم بقي.|Trouve d’abord combien il en reste.|Primero averigua cuántos quedaron.|Primeiro descubra quantos restaram.
+Купили # ~ по # монет и # ~ по # монет.|اشتروا # من ~ بسعر # قطعة نقدية و# من ~ بسعر # قطعة نقدية.|On a acheté # ~ à # pièces et # ~ à # pièces.|Compraron # ~ a # monedas y # ~ a # monedas.|Compraram # ~ a # moedas e # ~ a # moedas.
+Дали # монет.|دفعوا # قطعة نقدية.|On a donné # pièces.|Pagaron con # monedas.|Pagaram com # moedas.
+Сколько монет сдачи?|كم قطعة نقدية الباقي؟|Combien de pièces rend-on ?|¿Cuántas monedas de cambio?|Quantas moedas de troco?
+Сначала узнай, сколько стоит всё.|اعرف أولًا ثمن الكل.|Trouve d’abord le prix de tout.|Primero averigua cuánto cuesta todo.|Primeiro descubra quanto custa tudo.
 Остров дружбы|جزيرة الصداقة|Île de l’amitié|Isla de la amistad|Ilha da amizade
 Очередь|الطابور|La file|La fila|A fila
+Очередь и раздай поровну|الطابور والتوزيع بالتساوي|La file et le partage égal|La fila y el reparto igual|A fila e a divisão igual
 Кто за кем стоит?|من يقف خلف من؟|Qui est derrière qui ?|¿Quién está detrás de quién?|Quem está atrás de quem?
+@ в очереди.|@ في الطابور.|@ est dans la file.|@ está en la fila.|@ está na fila.
+Впереди # человек, позади #.|في الأمام # أشخاص وفي الخلف #.|Il y a # personnes devant et # derrière.|Delante hay # personas y detrás, #.|Na frente há # pessoas e atrás, #.
+Сколько всего в очереди?|كم شخصًا في الطابور؟|Combien sont-ils en tout dans la file ?|¿Cuántos hay en total en la fila?|Quantos há ao todo na fila?
+Не забудь посчитать и того, кто стоит посередине.|لا تنس من يقف في الوسط.|N’oublie pas de compter celui du milieu.|No olvides contar al que está en medio.|Não se esqueça de contar quem está no meio.
+Ты стоишь #-м в очереди.|ترتيبك في الطابور #.|Tu es le numéro # dans la file.|Eres el número # de la fila.|Você é o número # da fila.
+Сколько человек перед тобой?|كم شخصًا أمامك؟|Combien de personnes sont devant toi ?|¿Cuántas personas hay delante de ti?|Quantas pessoas estão na sua frente?
+Себя не считай.|لا تحسب نفسك.|Ne te compte pas.|No te cuentes a ti.|Não conte você.
+В очереди # человек.|في الطابور # شخصًا.|Il y a # personnes dans la file.|En la fila hay # personas.|Na fila há # pessoas.
+Перед @ стоит #.|أمام @ يقف #.|Devant @, il y en a #.|Delante de @ hay #.|Na frente de @ há #.
+Сколько стоит за ним?|كم شخصًا في الخلف؟|Combien y en a-t-il derrière ?|¿Cuántas hay detrás?|Quantas há atrás?
+Отними тех, кто впереди, и самого @.|اطرح من في الأمام و@ أيضًا.|Enlève ceux de devant et aussi @.|Resta los de delante y también a @.|Tire os da frente e também @.
+@ в ряду #-я слева и #-я справа.|ترتيب @ في الصف # من اليسار و# من اليمين.|Dans le rang, @ est en position # à partir de la gauche et # à partir de la droite.|En la fila @ tiene el puesto # por la izquierda y # por la derecha.|Na fila @ está na posição # pela esquerda e # pela direita.
+Сколько человек в ряду?|كم شخصًا في الصف؟|Combien de personnes dans le rang ?|¿Cuántas personas hay en la fila?|Quantas pessoas há na fila?
+@ посчитали два раза.|حُسب @ مرتين.|@ a été compté deux fois.|Se contó a @ dos veces.|Contaram @ duas vezes.
+@ стоит #-м, а @ #-й.|ترتيب @ هو # وترتيب @ هو #.|@ est en position #, et @ en position #.|@ tiene el puesto # y @, el #.|@ está na posição # e @, na #.
+Сколько человек между ними?|كم شخصًا بينهما؟|Combien de personnes entre eux ?|¿Cuántas personas hay entre ellos?|Quantas pessoas há entre eles?
+Вычти номера и отними ещё #.|اطرح الرقمين وأنقص # أيضًا.|Soustrais les numéros et enlève encore #.|Resta los números y quita # más.|Subtraia os números e tire mais #.
+Дети стоят рядами: # рядов по # человек.|يقف الأطفال في صفوف: # صفوف في كل منها # أشخاص.|Les enfants sont en rangs : # rangs de # personnes.|Los niños están en filas: # filas de # personas.|As crianças estão em fileiras: # fileiras de # pessoas.
+Сколько детей стоит?|كم طفلًا يقف؟|Combien d’enfants y a-t-il ?|¿Cuántos niños hay?|Quantas crianças há?
+Умножь ряды на людей в ряду.|اضرب الصفوف في عدد الأشخاص في الصف.|Multiplie les rangs par les personnes d’un rang.|Multiplica las filas por las personas de cada fila.|Multiplique as fileiras pelas pessoas de cada fileira.
+В колонне между каждыми двумя девочками стоит мальчик.|في الطابور يقف ولد بين كل بنتين.|Dans la colonne, il y a un garçon entre deux filles voisines.|En la columna hay un niño entre cada dos niñas.|Na coluna há um menino entre cada duas meninas.
+Девочек #.|عدد البنات #.|Il y a # filles.|Hay # niñas.|Há # meninas.
+Сколько мальчиков?|كم ولدًا؟|Combien de garçons ?|¿Cuántos niños hay?|Quantos meninos há?
+Промежутков на # меньше, чем девочек.|المسافات أقل من البنات بـ#.|Il y a # intervalle de moins que de filles.|Hay # hueco menos que niñas.|Há # espaço a menos que meninas.
+# детей едут на экскурсию.|# طفلًا يذهبون في رحلة.|# enfants partent en excursion.|# niños van de excursión.|# crianças vão a uma excursão.
+В один автобус садится # детей.|تتسع الحافلة الواحدة لـ# طفلًا.|Un bus prend # enfants.|En un autobús caben # niños.|Em um ônibus cabem # crianças.
+Сколько нужно автобусов?|كم حافلة تلزم؟|Combien de bus faut-il ?|¿Cuántos autobuses hacen falta?|Quantos ônibus são precisos?
+Раздели всех детей по автобусам.|وزّع كل الأطفال على الحافلات.|Répartis tous les enfants dans les bus.|Reparte a todos los niños en los autobuses.|Distribua todas as crianças nos ônibus.
+В ряду @ #-й слева, @ #-я справа.|في الصف ترتيب @ # من اليسار، وترتيب @ # من اليمين.|Dans le rang, @ est en position # à gauche, @ en position # à droite.|En la fila @ es el # por la izquierda y @, el # por la derecha.|Na fila @ é o # pela esquerda e @, o # pela direita.
+@ стоит левее @, между ними # человек.|@ يقف إلى يسار @، وبينهما # أشخاص.|@ est à gauche de @, il y a # personnes entre eux.|@ está a la izquierda de @ y entre ellos hay # personas.|@ está à esquerda de @ e entre eles há # pessoas.
+Сложи три части ряда.|اجمع أجزاء الصف الثلاثة.|Additionne les trois parties du rang.|Suma las tres partes de la fila.|Some as três partes da fila.
+# туристов переправляются в лодках.|# سائحًا يعبرون بالقوارب.|# touristes traversent en barque.|# turistas cruzan en barcas.|# turistas atravessam em barcos.
+В лодку входит не больше # человек.|لا يتسع القارب لأكثر من # أشخاص.|Une barque prend au plus # personnes.|En una barca no caben más de # personas.|Em um barco não cabem mais de # pessoas.
+Сколько лодок нужно?|كم قاربًا يلزم؟|Combien de barques faut-il ?|¿Cuántas barcas hacen falta?|Quantos barcos são precisos?
+Для оставшихся тоже нужна лодка.|الباقون يحتاجون إلى قارب أيضًا.|Il faut aussi une barque pour ceux qui restent.|Los que quedan también necesitan una barca.|Os que sobram também precisam de um barco.
 Раздай поровну|وزّع بالتساوي|Partage égal|Reparte por igual|Divida por igual
 Сколько каждому?|كم لكل واحد؟|Combien pour chacun ?|¿Cuánto a cada uno?|Quanto para cada um?
+# ~ разделили на двоих поровну.|قُسم # من ~ على اثنين بالتساوي.|# ~ sont partagés à deux, à parts égales.|Repartieron # ~ entre dos por igual.|Dividiram # ~ por igual entre dois.
+Раздавай по одной по очереди.|وزّع واحدة واحدة بالتناوب.|Distribue un par un, chacun son tour.|Reparte de uno en uno, por turnos.|Distribua um a um, cada um na sua vez.
+У каждого из двух котят по # мячей.|لكل من القطتين الصغيرتين # كرات.|Chacun des deux chatons a # balles.|Cada uno de los dos gatitos tiene # pelotas.|Cada um dos dois gatinhos tem # bolas.
+Сколько мячей у двоих?|كم كرة لديهما معًا؟|Combien de balles ont-ils à deux ?|¿Cuántas pelotas tienen los dos?|Quantas bolas têm os dois?
+Сложи два одинаковых числа.|اجمع عددين متساويين.|Additionne deux nombres égaux.|Suma dos números iguales.|Some dois números iguais.
+У @ # марок, у @ #.|لدى @ # طابعًا ولدى @ #.|@ a # timbres, @ en a #.|@ tiene # sellos y @, #.|@ tem # selos e @, #.
+Сколько марок @ должен отдать @, чтобы стало поровну?|كم طابعًا يجب أن يعطي @ لـ@ ليتساويا؟|Combien de timbres @ doit-il donner à @ pour en avoir autant ?|¿Cuántos sellos debe dar @ a @ para tener igual?|Quantos selos @ deve dar a @ para ficarem iguais?
+Раздели разницу пополам.|اقسم الفرق على اثنين.|Partage la différence en deux.|Divide la diferencia por la mitad.|Divida a diferença ao meio.
+# орехов разделили поровну на # белок.|قُسمت # جوزة بالتساوي على # سناجب.|# noix sont partagées également entre # écureuils.|Repartieron # nueces por igual entre # ardillas.|Dividiram # nozes por igual entre # esquilos.
+Сколько каждой?|كم لكل واحد؟|Combien pour chacun ?|¿Cuántas para cada una?|Quantas para cada um?
+Раздели.|اقسم.|Divise.|Divide.|Divida.
+В пакет кладут # ~.|يوضع في الكيس # من ~.|On met # ~ dans un sachet.|En una bolsa ponen # ~.|Em um saquinho colocam # ~.
+Сколько полных пакетов выйдет из # ~?|كم كيسًا ممتلئًا نحصل عليه من # من ~؟|Combien de sachets pleins fait-on avec # ~ ?|¿Cuántas bolsas llenas salen de # ~?|Quantos saquinhos cheios dá para fazer com # ~?
+Раздели и не считай неполный пакет.|اقسم ولا تحسب الكيس الناقص.|Divise et ne compte pas le sachet incomplet.|Divide y no cuentes la bolsa incompleta.|Divida e não conte o saquinho incompleto.
+# ~ раздали # детям поровну, сколько смогли.|وُزع # من ~ على # أطفال بالتساوي قدر الإمكان.|On a distribué # ~ à # enfants, autant à chacun que possible.|Repartieron # ~ entre # niños por igual, todos los posibles.|Distribuíram # ~ a # crianças por igual, o máximo possível.
+Сколько ~ осталось?|كم بقي من ~؟|Combien de ~ reste-t-il ?|¿Qué cantidad de ~ quedaron?|Que quantidade de ~ sobraram?
+Это остаток от деления.|هذا باقي القسمة.|C’est le reste de la division.|Es el resto de la división.|É o resto da divisão.
+Каждому из # детей дали по # наклеек, и ещё # осталось.|أُعطي كل من # أطفال # ملصقات، وبقي #.|Chacun des # enfants a reçu # autocollants, et il en reste #.|A cada uno de los # niños le dieron # pegatinas y sobraron #.|Cada uma das # crianças ganhou # adesivos e sobraram #.
+Сколько наклеек было?|كم ملصقًا كان؟|Combien d’autocollants y avait-il ?|¿Cuántas pegatinas había?|Quantos adesivos havia?
+Умножь и прибавь остаток.|اضرب وأضف الباقي.|Multiplie et ajoute le reste.|Multiplica y suma el resto.|Multiplique e some o resto.
+Остаток это ещё одна такая же часть.|الباقي جزء آخر مماثل.|Le reste fait encore une part pareille.|El resto es otra parte igual.|O resto é mais uma parte igual.
+# листов бумаги раздали # группам поровну.|وُزعت # ورقة على # مجموعات بالتساوي.|On a distribué # feuilles à # groupes à parts égales.|Repartieron # hojas entre # grupos por igual.|Distribuíram # folhas a # grupos por igual.
+Потом каждой группе дали ещё #.|ثم أُعطيت كل مجموعة # أخرى.|Puis chaque groupe en a reçu encore #.|Luego dieron a cada grupo # más.|Depois deram a cada grupo mais #.
+Сколько листов у каждой группы?|كم ورقة لدى كل مجموعة؟|Combien de feuilles a chaque groupe ?|¿Cuántas hojas tiene cada grupo?|Quantas folhas tem cada grupo?
+Сначала раздели, потом прибавь.|اقسم أولًا ثم اجمع.|Divise d’abord, puis ajoute.|Primero divide, luego suma.|Primeiro divida, depois some.
+Если дать детям по # ~, останется #.|إذا أعطينا كل طفل # من ~ يبقى #.|Si on donne # ~ à chaque enfant, il en reste #.|Si damos # ~ a cada niño, sobran #.|Se dermos # ~ a cada criança, sobram #.
+Если дать по #, останется #.|وإذا أعطينا # يبقى #.|Si on en donne #, il en reste #.|Si damos #, sobran #.|Se dermos #, sobram #.
+Сколько детей?|كم طفلًا؟|Combien d’enfants y a-t-il ?|¿Cuántos niños hay?|Quantas crianças há?
+Каждому дали на # больше, и остаток уменьшился на число детей.|أُعطي كل طفل # أكثر، فنقص الباقي بعدد الأطفال.|Chacun a reçu # de plus, et le reste a diminué du nombre d’enfants.|A cada uno le dieron # más y el resto bajó tanto como el número de niños.|Cada um ganhou # a mais e o resto diminuiu o número de crianças.
+# книг поставили на две полки, на первую на # больше.|وُضع # كتابًا على رفين، وعلى الأول أكثر بـ#.|On a rangé # livres sur deux étagères, # de plus sur la première.|Pusieron # libros en dos estantes, en el primero # más.|Puseram # livros em duas prateleiras, na primeira # a mais.
+Сколько книг на первой полке?|كم كتابًا على الرف الأول؟|Combien de livres sur la première étagère ?|¿Cuántos libros hay en el primer estante?|Quantos livros há na primeira prateleira?
+Найди меньшую полку и прибавь разницу.|أوجد الرف الأصغر وأضف الفرق.|Trouve la plus petite étagère et ajoute la différence.|Halla el estante menor y suma la diferencia.|Ache a prateleira menor e some a diferença.
 Остров календаря|جزيرة التقويم|Île du calendrier|Isla del calendario|Ilha do calendário
 Дни, месяцы, минуты|أيام وأشهر ودقائق|Jours, mois, minutes|Días, meses, minutos|Dias, meses, minutos
 Дни и месяцы|الأيام والأشهر|Jours et mois|Días y meses|Dias e meses
 Что будет послезавтра?|ماذا سيكون بعد غد؟|Quel jour après-demain ?|¿Qué día será pasado mañana?|Que dia será depois de amanhã?
+Сегодня ~.|اليوم ~.|Aujourd’hui, c’est ~.|Hoy es ~.|Hoje é ~.
+Какой день завтра?|ما اليوم غدًا؟|Quel jour sera-t-on demain ?|¿Qué día es mañana?|Que dia é amanhã?
+Назови дни по порядку.|اذكر الأيام بالترتيب.|Nomme les jours dans l’ordre.|Di los días en orden.|Diga os dias em ordem.
+Какой день был вчера?|ما اليوم الذي كان أمس؟|Quel jour était-on hier ?|¿Qué día fue ayer?|Que dia foi ontem?
+Какой месяц идёт после месяца «~»?|ما الشهر الذي يلي شهر «~»؟|Quel mois vient après « ~ » ?|¿Qué mes va después de «~»?|Que mês vem depois de “~”?
+После ~ снова ~.|بعد ~ يأتي ~ من جديد.|Après ~, c’est de nouveau ~.|Después de ~ vuelve ~.|Depois de ~ vem ~ de novo.
+Какой день будет через # дней?|ما اليوم بعد # أيام؟|Quel jour sera-t-on dans # jours ?|¿Qué día será dentro de # días?|Que dia será daqui a # dias?
+Через # дней будет тот же день.|بعد # أيام يعود اليوم نفسه.|Dans # jours, ce sera le même jour.|Dentro de # días será el mismo día.|Daqui a # dias será o mesmo dia.
+Сколько месяцев в # годах?|كم شهرًا في # سنوات؟|Combien de mois dans # ans ?|¿Cuántos meses hay en # años?|Quantos meses há em # anos?
+В году # месяцев.|في السنة # شهرًا.|Une année a # mois.|Un año tiene # meses.|Um ano tem # meses.
+Первая ~ месяца это #-е число.|أول يوم ~ في الشهر هو #.|Le premier ~ du mois est le #.|El primer ~ del mes es el #.|No mês, ~ cai pela primeira vez no dia #.
+Какое число будет в ~ через # недель?|ما تاريخ يوم ~ بعد # أسابيع؟|Quelle sera la date du ~ dans # semaines ?|¿Qué fecha será el ~ dentro de # semanas?|Que data será ~ daqui a # semanas?
+Прибавляй по #.|أضف # كل مرة.|Ajoute # à chaque fois.|Suma # cada vez.|Some # de cada vez.
+Каникулы идут с # по # ~, эти дни тоже входят.|العطلة من # إلى # ~، وهذان اليومان ضمنها.|Les vacances vont du # au # ~, ces deux jours compris.|Las vacaciones son del # al # de ~, ambos días incluidos.|As férias vão de # a # de ~, com esses dois dias incluídos.
+Сколько дней каникулы?|كم يومًا العطلة؟|Combien de jours durent les vacances ?|¿Cuántos días duran las vacaciones?|Quantos dias duram as férias?
+Вычти и прибавь #: первый день тоже считается.|اطرح وأضف #: اليوم الأول يُحسب أيضًا.|Soustrais et ajoute # : le premier jour compte aussi.|Resta y suma #: el primer día también cuenta.|Subtraia e some #: o primeiro dia também conta.
+Сегодня # ~.|اليوم # ~.|Aujourd’hui, on est le # ~.|Hoy es # de ~.|Hoje é # de ~.
+Какое число ~ будет через # дней?|ما التاريخ من ~ بعد # أيام؟|Quel jour de ~ sera-t-on dans # jours ?|¿Qué día de ~ será dentro de # días?|Que dia de ~ será daqui a # dias?
+В апреле # дней.|في أبريل # يومًا.|Avril a # jours.|Abril tiene # días.|Abril tem # dias.
+Раздели на # и посмотри на остаток.|اقسم على # وانظر إلى الباقي.|Divise par # et regarde le reste.|Divide entre # y mira el resto.|Divida por # e olhe o resto.
 Сколько прошло времени?|كم مضى من الوقت؟|Combien de temps a passé ?|¿Cuánto tiempo pasó?|Quanto tempo passou?
 Минуты и часы|الدقائق والساعات|Minutes et heures|Minutos y horas|Minutos e horas
+Сейчас # ч.|الساعة الآن #.|Il est # h.|Ahora son las #.|Agora são # h.
+Который час будет через # ч?|كم ستكون الساعة بعد # س؟|Quelle heure sera-t-il dans # h ?|¿Qué hora será dentro de # h?|Que horas serão daqui a # h?
+Прибавь часы.|أضف الساعات.|Ajoute les heures.|Suma las horas.|Some as horas.
+Мультик начался в # ч и закончился в # ч.|بدأ الرسوم المتحركة في الساعة # وانتهى في الساعة #.|Le dessin animé a commencé à # h et fini à # h.|Los dibujos empezaron a las # y terminaron a las #.|O desenho começou às # h e terminou às # h.
+Сколько часов он шёл?|كم ساعة استمر؟|Combien d’heures a-t-il duré ?|¿Cuántas horas duraron?|Quantas horas durou?
+Посчитай шаги от первого часа до второго.|عُدّ الخطوات من الساعة الأولى إلى الثانية.|Compte les pas de la première heure à la deuxième.|Cuenta los pasos de la primera hora a la segunda.|Conte os passos da primeira hora até a segunda.
+Сколько минут в # ч?|كم دقيقة في # س؟|Combien de minutes dans # h ?|¿Cuántos minutos hay en # h?|Quantos minutos há em # h?
+В часе # минут.|في الساعة # دقيقة.|Une heure a # minutes.|Una hora tiene # minutos.|Uma hora tem # minutos.
+Урок рисования начался в #, перемена началась в #.|بدأ درس الرسم عند # وبدأت الاستراحة عند #.|Le dessin a commencé à #, la récréation à #.|La clase de dibujo empezó a las # y el recreo, a las #.|A aula de desenho começou às # e o recreio, às #.
+Сколько минут прошло?|كم دقيقة مرت؟|Combien de minutes se sont écoulées ?|¿Cuántos minutos pasaron?|Quantos minutos se passaram?
+Вычти минуты.|اطرح الدقائق.|Soustrais les minutes.|Resta los minutos.|Subtraia os minutos.
+Сколько всего минут: # ч # мин?|كم المجموع بالدقائق: # س # د؟|Combien de minutes en tout : # h # min ?|¿Cuántos minutos en total: # h # min?|Quantos minutos ao todo: # h # min?
+Переведи часы в минуты и прибавь остальное.|حوّل الساعات إلى دقائق وأضف الباقي.|Convertis les heures en minutes et ajoute le reste.|Pasa las horas a minutos y suma lo demás.|Converta as horas em minutos e some o resto.
+Поезд вышел в #.|انطلق القطار عند #.|Le train est parti à #.|El tren salió a las #.|O trem saiu às #.
+Он ехал # минут и прибыл после восьми.|سار # دقيقة ووصل بعد الثامنة.|Il a roulé # minutes et est arrivé après huit heures.|Viajó # minutos y llegó después de las ocho.|Viajou # minutos e chegou depois das oito.
+Сколько минут было на часах после восьми?|كم دقيقة بعد الثامنة كانت على الساعة؟|Combien de minutes après huit heures était-il ?|¿Cuántos minutos marcaba el reloj después de las ocho?|Quantos minutos o relógio marcava depois das oito?
+До восьми дойди сначала, потом добавь остаток.|صل أولًا إلى الثامنة، ثم أضف الباقي.|Va d’abord jusqu’à huit heures, puis ajoute le reste.|Primero llega a las ocho y luego suma el resto.|Primeiro chegue às oito e depois some o resto.
+Уроков #, каждый по # минут, между уроками перемены по # минут.|عدد الدروس #، كل منها # دقيقة، وبينها استراحات مدتها # دقيقة.|Il y a # leçons de # minutes, avec des pauses de # minutes.|Hay # clases de # minutos con recreos de # minutos entre ellas.|Há # aulas de # minutos com intervalos de # minutos entre elas.
+Сколько минут от начала первого урока до конца последнего?|كم دقيقة من بداية أول درس إلى نهاية آخر درس؟|Combien de minutes du début de la première leçon à la fin de la dernière ?|¿Cuántos minutos hay del inicio de la primera clase al final de la última?|Quantos minutos há do início da primeira aula ao fim da última?
+Перемен на одну меньше, чем уроков.|الاستراحات أقل من الدروس بواحدة.|Il y a une pause de moins que de leçons.|Hay un recreo menos que clases.|Há um intervalo a menos que aulas.
+Сколько часов в # сутках?|كم ساعة في # أيام؟|Combien d’heures dans # jours ?|¿Cuántas horas hay en # días?|Quantas horas há em # dias?
+В сутках # часов.|في اليوم # ساعة.|Un jour a # heures.|Un día tiene # horas.|Um dia tem # horas.
+Сколько всего секунд: # мин # с?|كم المجموع بالثواني: # د # ث؟|Combien de secondes en tout : # min # s ?|¿Cuántos segundos en total: # min # s?|Quantos segundos ao todo: # min # s?
+В минуте # секунд.|في الدقيقة # ثانية.|Une minute a # secondes.|Un minuto tiene # segundos.|Um minuto tem # segundos.
+Ребёнок лёг спать в # ч, а встал в # ч утра.|نام الطفل في الساعة # واستيقظ في الساعة # صباحًا.|L’enfant s’est couché à # h et s’est levé à # h du matin.|El niño se acostó a las # y se levantó a las # de la mañana.|A criança foi dormir às # h e acordou às # h da manhã.
+Сколько часов он спал?|كم ساعة نام؟|Combien d’heures a-t-il dormi ?|¿Cuántas horas durmió?|Quantas horas dormiu?
+Сначала до полуночи, потом после неё.|حتى منتصف الليل أولًا، ثم بعده.|D’abord jusqu’à minuit, puis après.|Primero hasta la medianoche, luego después de ella.|Primeiro até a meia-noite, depois após ela.
 Остров линейки|جزيرة المسطرة|Île de la règle|Isla de la regla|Ilha da régua
 Длина, периметр, площадь|الطول والمحيط والمساحة|Longueur, périmètre, aire|Longitud, perímetro, área|Comprimento, perímetro, área
 Сантиметры и метры|السنتيمتر والمتر|Centimètres et mètres|Centímetros y metros|Centímetros e metros
 Меряем и сравниваем|نقيس ونقارن|On mesure et on compare|Medimos y comparamos|Medimos e comparamos
+Гусеница # см, червяк # см.|طول اليرقة # سم، وطول الدودة # سم.|La chenille mesure # cm, le ver # cm.|La oruga mide # cm y la lombriz, # cm.|A lagarta mede # cm e a minhoca, # cm.
+На сколько сантиметров гусеница длиннее?|بكم سنتيمترًا اليرقة أطول؟|De combien de centimètres la chenille est-elle plus longue ?|¿Cuántos centímetros más mide la oruga?|Quantos centímetros a lagarta mede a mais?
+Вычти меньшее.|اطرح الأصغر.|Soustrais le plus petit.|Resta el menor.|Subtraia o menor.
+Один ~ # см, второй # см.|طول ~ الأول # سم، والثاني # سم.|Le premier ~ mesure # cm, le deuxième # cm.|El primer ~ mide # cm y el segundo, # cm.|O primeiro ~ mede # cm e o segundo, # cm.
+Какой длины они вместе, если приложить их в линию?|ما طولهما معًا إذا وُضعا في خط واحد؟|Quelle longueur font-ils bout à bout ?|¿Cuánto miden juntos puestos en línea?|Quanto medem juntos, colocados em linha?
+Сложи длины.|اجمع الطولين.|Additionne les longueurs.|Suma las longitudes.|Some os comprimentos.
+В метре # сантиметров.|في المتر # سنتيمتر.|Un mètre a # centimètres.|Un metro tiene # centímetros.|Um metro tem # centímetros.
+Сколько всего сантиметров: # дм # см?|كم المجموع بالسنتيمترات: # دسم # سم؟|Combien de centimètres en tout : # dm # cm ?|¿Cuántos centímetros en total: # dm # cm?|Quantos centímetros ao todo: # dm # cm?
+В дециметре # сантиметров.|في الديسيمتر # سنتيمترات.|Un décimètre a # centimètres.|Un decímetro tiene # centímetros.|Um decímetro tem # centímetros.
+Сколько всего сантиметров: # м # см?|كم المجموع بالسنتيمترات: # م # سم؟|Combien de centimètres en tout : # m # cm ?|¿Cuántos centímetros en total: # m # cm?|Quantos centímetros ao todo: # m # cm?
+Переведи метры в сантиметры.|حوّل الأمتار إلى سنتيمترات.|Convertis les mètres en centimètres.|Pasa los metros a centímetros.|Converta os metros em centímetros.
+От верёвки длиной # м отрезали # см.|من حبل طوله # م قُطع # سم.|D’une corde de # m, on a coupé # cm.|De una cuerda de # m cortaron # cm.|De uma corda de # m cortaram # cm.
+Сначала переведи метры в сантиметры.|حوّل أولًا الأمتار إلى سنتيمترات.|Convertis d’abord les mètres en centimètres.|Primero pasa los metros a centímetros.|Primeiro converta os metros em centímetros.
+Шаг @ # см.|خطوة @ طولها # سم.|Le pas de @ mesure # cm.|El paso de @ mide # cm.|O passo de @ mede # cm.
+Сколько сантиметров она пройдёт за # шагов?|كم سنتيمترًا ستقطع في # خطوات؟|Combien de centimètres fait-elle en # pas ?|¿Cuántos centímetros recorre en # pasos?|Quantos centímetros ela anda em # passos?
+Умножь длину шага на число шагов.|اضرب طول الخطوة في عدد الخطوات.|Multiplie la longueur du pas par le nombre de pas.|Multiplica el largo del paso por el número de pasos.|Multiplique o comprimento do passo pelo número de passos.
+Сколько всего метров: # км # м?|كم المجموع بالأمتار: # كم # م؟|Combien de mètres en tout : # km # m ?|¿Cuántos metros en total: # km # m?|Quantos metros ao todo: # km # m?
+В километре # метров.|في الكيلومتر # متر.|Un kilomètre a # mètres.|Un kilómetro tiene # metros.|Um quilômetro tem # metros.
+Улитка ползёт на столб высотой # м.|يزحف حلزون على عمود ارتفاعه # م.|Un escargot grimpe sur un poteau de # m.|Un caracol sube por un poste de # m.|Um caracol sobe em um poste de # m.
+За день поднимается на # м, за ночь сползает на # м.|يصعد في النهار # م وينزلق في الليل # م.|Le jour, il monte de # m, la nuit il glisse de # m.|De día sube # m y de noche resbala # m.|De dia sobe # m e de noite escorrega # m.
+На какой день она доберётся до верха?|في أي يوم سيصل إلى القمة؟|Quel jour arrivera-t-il en haut ?|¿Qué día llegará arriba?|Em que dia chegará ao topo?
+В последний день улитка уже не сползает.|في اليوم الأخير لا ينزلق الحلزون.|Le dernier jour, l’escargot ne glisse plus.|El último día el caracol ya no resbala.|No último dia o caracol já não escorrega.
+Провод длиной # см разрезали поровну на # частей.|سلك طوله # سم قُطع بالتساوي إلى # أجزاء.|Un fil de # cm est coupé en # parts égales.|Un cable de # cm se cortó en # partes iguales.|Um fio de # cm foi cortado em # partes iguais.
+Сколько сантиметров в одной части?|كم سنتيمترًا في الجزء الواحد؟|Combien de centimètres dans une part ?|¿Cuántos centímetros mide cada parte?|Quantos centímetros tem cada parte?
 Вокруг и внутри|حول الشكل وداخله|Autour et à l’intérieur|Alrededor y dentro|Em volta e dentro
+Стороны треугольника #, # и # см.|أضلاع المثلث # و# و# سم.|Les côtés du triangle : #, # et # cm.|Los lados del triángulo: #, # y # cm.|Os lados do triângulo: #, # e # cm.
+Сколько сантиметров все стороны вместе?|كم سنتيمترًا كل الأضلاع معًا؟|Combien de centimètres font tous les côtés ensemble ?|¿Cuántos centímetros suman todos los lados?|Quantos centímetros somam todos os lados?
+Сложи три стороны.|اجمع الأضلاع الثلاثة.|Additionne les trois côtés.|Suma los tres lados.|Some os três lados.
+У квадрата все стороны по # см.|كل ضلع من أضلاع المربع # سم.|Chaque côté du carré mesure # cm.|Cada lado del cuadrado mide # cm.|Cada lado do quadrado mede # cm.
+Сколько сантиметров все # стороны вместе?|كم سنتيمترًا الأضلاع الـ# معًا؟|Combien de centimètres font les # côtés ensemble ?|¿Cuántos centímetros suman los # lados?|Quantos centímetros somam os # lados?
+Сложи четыре одинаковых числа.|اجمع أربعة أعداد متساوية.|Additionne quatre nombres égaux.|Suma cuatro números iguales.|Some quatro números iguais.
+Какая у него сторона в сантиметрах?|ما طول ضلعه بالسنتيمترات؟|Combien de centimètres mesure son côté ?|¿Cuántos centímetros mide su lado?|Quantos centímetros mede o seu lado?
+Найди периметр прямоугольника со сторонами # см и # см.|أوجد محيط مستطيل ضلعاه # سم و# سم.|Trouve le périmètre d’un rectangle de # cm sur # cm.|Halla el perímetro de un rectángulo de # cm y # cm.|Ache o perímetro de um retângulo de # cm e # cm.
+Сложи две разные стороны и удвой.|اجمع الضلعين المختلفين وضاعف.|Additionne les deux côtés différents et double.|Suma los dos lados distintos y duplica.|Some os dois lados diferentes e dobre.
+Периметр прямоугольника # см, одна сторона # см.|محيط المستطيل # سم وأحد أضلاعه # سم.|Le périmètre du rectangle est de # cm, un côté mesure # cm.|El perímetro del rectángulo es # cm y un lado, # cm.|O perímetro do retângulo é # cm e um lado, # cm.
+Найди другую сторону.|أوجد الضلع الآخر.|Trouve l’autre côté.|Halla el otro lado.|Ache o outro lado.
+Половина периметра это сумма двух сторон.|نصف المحيط هو مجموع ضلعين.|La moitié du périmètre est la somme de deux côtés.|La mitad del perímetro es la suma de dos lados.|A metade do perímetro é a soma de dois lados.
+Найди площадь прямоугольника # см на # см в квадратных сантиметрах.|أوجد مساحة مستطيل # سم في # سم بالسنتيمترات المربعة.|Trouve l’aire d’un rectangle de # cm sur # cm en centimètres carrés.|Halla el área de un rectángulo de # cm por # cm en centímetros cuadrados.|Ache a área de um retângulo de # cm por # cm em centímetros quadrados.
+Умножь длину на ширину.|اضرب الطول في العرض.|Multiplie la longueur par la largeur.|Multiplica el largo por el ancho.|Multiplique o comprimento pela largura.
+Найди его площадь в квадратных сантиметрах.|أوجد مساحته بالسنتيمترات المربعة.|Trouve son aire en centimètres carrés.|Halla su área en centímetros cuadrados.|Ache a sua área em centímetros quadrados.
+Сначала найди сторону.|أوجد أولًا طول الضلع.|Trouve d’abord le côté.|Primero halla el lado.|Primeiro ache o lado.
+Площадь прямоугольника # кв. см, ширина # см.|مساحة المستطيل # سم مربع وعرضه # سم.|L’aire du rectangle est de # cm², sa largeur de # cm.|El área del rectángulo es # cm² y el ancho, # cm.|A área do retângulo é # cm² e a largura, # cm.
+Найди длину в сантиметрах.|أوجد الطول بالسنتيمترات.|Trouve la longueur en centimètres.|Halla el largo en centímetros.|Ache o comprimento em centímetros.
+Раздели площадь на ширину.|اقسم المساحة على العرض.|Divise l’aire par la largeur.|Divide el área entre el ancho.|Divida a área pela largura.
+Пол # на # м покрывают квадратной плиткой со стороной # см.|أرضية # في # م تُغطى ببلاط مربع ضلعه # سم.|Un sol de # m sur # m est couvert de carreaux carrés de # cm de côté.|Un suelo de # por # m se cubre con baldosas cuadradas de # cm de lado.|Um piso de # por # m é coberto com lajotas quadradas de # cm de lado.
+Сколько нужно плиток?|كم بلاطة تلزم؟|Combien de carreaux faut-il ?|¿Cuántas baldosas hacen falta?|Quantas lajotas são precisas?
+Посчитай, сколько плиток ляжет вдоль каждой стороны.|احسب كم بلاطة توضع على طول كل ضلع.|Compte combien de carreaux tiennent le long de chaque côté.|Cuenta cuántas baldosas caben a lo largo de cada lado.|Conte quantas lajotas cabem ao longo de cada lado.
+Из листа # на # см вырезали прямоугольник # на # см.|من ورقة # في # سم قُص مستطيل # في # سم.|Dans une feuille de # cm sur # cm, on a découpé un rectangle de # cm sur # cm.|De una hoja de # por # cm recortaron un rectángulo de # por # cm.|De uma folha de # por # cm recortaram um retângulo de # por # cm.
+Какая площадь осталась, в кв. см?|ما المساحة الباقية بالسنتيمترات المربعة؟|Quelle aire reste-t-il, en cm² ?|¿Qué área quedó, en cm²?|Que área restou, em cm²?
+Из большой площади вычти маленькую.|اطرح المساحة الصغيرة من الكبيرة.|De la grande aire, soustrais la petite.|Resta el área pequeña de la grande.|Subtraia a área pequena da grande.
 Остров гирь и вёдер|جزيرة الأوزان والدلاء|Île des poids et des seaux|Isla de pesas y cubos de agua|Ilha dos pesos e baldes
 Килограммы и литры|الكيلوغرام واللتر|Kilogrammes et litres|Kilos y litros|Quilos e litros
 Килограммы и граммы|الكيلوغرام والغرام|Kilogrammes et grammes|Kilos y gramos|Quilos e gramas
 Взвешиваем|نزن الأشياء|On pèse|Pesamos|Pesamos
+Арбуз весит # кг, ~ # кг.|البطيخة تزن # كغ، و~ # كغ.|La pastèque pèse # kg, ~ # kg.|La sandía pesa # kg; ~, # kg.|A melancia pesa # kg; ~, # kg.
+Сколько килограммов они весят вместе?|كم كيلوغرامًا وزنهما معًا؟|Combien de kilogrammes pèsent-ils ensemble ?|¿Cuántos kilogramos pesan juntos?|Quantos quilogramas pesam juntos?
+Кот с корзиной весят # кг, корзина # кг.|القط مع السلة يزنان # كغ، والسلة # كغ.|Le chat et le panier pèsent # kg, le panier # kg.|El gato con la cesta pesan # kg; la cesta, # kg.|O gato com a cesta pesam # kg; a cesta, # kg.
+Сколько килограммов весит кот?|كم كيلوغرامًا يزن القط؟|Combien de kilogrammes pèse le chat ?|¿Cuántos kilogramos pesa el gato?|Quantos quilogramas pesa o gato?
+Убери вес корзины.|اطرح وزن السلة.|Enlève le poids du panier.|Quita el peso de la cesta.|Tire o peso da cesta.
+Один мешок весит # кг.|كيس واحد يزن # كغ.|Un sac pèse # kg.|Un saco pesa # kg.|Um saco pesa # kg.
+Сколько килограммов в # таких мешках?|كم كيلوغرامًا في # أكياس كهذه؟|Combien de kilogrammes dans # sacs pareils ?|¿Cuántos kilogramos hay en # sacos así?|Quantos quilogramas há em # sacos desses?
+Умножь.|اضرب.|Multiplie.|Multiplica.|Multiplique.
+В килограмме # граммов.|في الكيلوغرام # غرام.|Un kilogramme a # grammes.|Un kilogramo tiene # gramos.|Um quilograma tem # gramas.
+Сколько всего граммов: # кг # г?|كم المجموع بالغرامات: # كغ # غ؟|Combien de grammes en tout : # kg # g ?|¿Cuántos gramos en total: # kg # g?|Quantos gramas ao todo: # kg # g?
+Переведи килограммы в граммы.|حوّل الكيلوغرامات إلى غرامات.|Convertis les kilogrammes en grammes.|Pasa los kilogramos a gramos.|Converta os quilogramas em gramas.
+От килограмма сахара отсыпали # г.|أُخذ من كيلوغرام سكر # غ.|D’un kilogramme de sucre, on a pris # g.|De un kilogramo de azúcar sacaron # g.|De um quilograma de açúcar tiraram # g.
+Сколько граммов осталось?|كم غرامًا بقي؟|Combien de grammes reste-t-il ?|¿Cuántos gramos quedaron?|Quantos gramas restaram?
+Килограмм это # граммов.|الكيلوغرام هو # غرام.|Un kilogramme, c’est # grammes.|Un kilogramo son # gramos.|Um quilograma são # gramas.
+Ящик с # одинаковыми дынями весит # кг, пустой ящик # кг.|صندوق فيه # حبات شمام متماثلة يزن # كغ، والصندوق الفارغ # كغ.|Une caisse de # melons identiques pèse # kg, la caisse vide # kg.|Una caja con # melones iguales pesa # kg; la caja vacía, # kg.|Uma caixa com # melões iguais pesa # kg; a caixa vazia, # kg.
+Сколько килограммов весит одна ~?|كم كيلوغرامًا يزن ~ واحد؟|Combien de kilogrammes pèse un ~ ?|¿Cuántos kilogramos pesa un ~?|Quantos quilogramas pesa um ~?
+Сначала убери ящик, потом раздели.|اطرح الصندوق أولًا ثم اقسم.|Enlève d’abord la caisse, puis divise.|Primero quita la caja, luego divide.|Primeiro tire a caixa, depois divida.
+Сколько всего килограммов: # т # кг?|كم المجموع بالكيلوغرامات: # طن # كغ؟|Combien de kilogrammes en tout : # t # kg ?|¿Cuántos kilogramos en total: # t # kg?|Quantos quilogramas ao todo: # t # kg?
+В тонне # килограммов.|في الطن # كيلوغرام.|Une tonne a # kilogrammes.|Una tonelada tiene # kilogramos.|Uma tonelada tem # quilogramas.
+Полная банка мёда весит # кг, а наполовину полная # кг.|برطمان عسل ممتلئ يزن # كغ، ونصف ممتلئ # كغ.|Un pot de miel plein pèse # kg, à moitié plein # kg.|Un tarro lleno de miel pesa # kg; medio lleno, # kg.|Um pote cheio de mel pesa # kg; pela metade, # kg.
+Сколько килограммов весит пустая банка?|كم كيلوغرامًا يزن البرطمان الفارغ؟|Combien de kilogrammes pèse le pot vide ?|¿Cuántos kilogramos pesa el tarro vacío?|Quantos quilogramas pesa o pote vazio?
+Разница это половина мёда.|الفرق هو نصف العسل.|La différence, c’est la moitié du miel.|La diferencia es la mitad de la miel.|A diferença é a metade do mel.
+Два ананаса и ~ весят # кг, а ананас и две дыни # кг.|حبتا أناناس و~ تزن # كغ، وحبة أناناس مع حبتي شمام # كغ.|Deux ananas et un ~ pèsent # kg, un ananas et deux melons # kg.|Dos piñas y un ~ pesan # kg; una piña y dos melones, # kg.|Dois abacaxis e um ~ pesam # kg; um abacaxi e dois melões, # kg.
+Сколько килограммов весят вместе один ананас и одна ~?|كم كيلوغرامًا تزن معًا حبة أناناس واحدة و~ واحد؟|Combien de kilogrammes pèsent ensemble un ananas et un ~ ?|¿Cuántos kilogramos pesan juntos una piña y un ~?|Quantos quilogramas pesam juntos um abacaxi e um ~?
+Сложи оба взвешивания: получится по три каждого.|اجمع الوزنتين: تحصل على ثلاث من كل نوع.|Additionne les deux pesées : on obtient trois de chaque.|Suma los dos pesos: salen tres de cada.|Some as duas pesagens: dá três de cada.
 Литры и кружки|اللترات والأكواب|Litres et tasses|Litros y tazas|Litros e canecas
 Наливаем и делим|نصبّ ونقسم|On verse et on partage|Llenamos y repartimos|Enchemos e dividimos
+В одну бочку налили # л, в другую # л.|صُب في برميل # ل وفي آخر # ل.|On a versé # l dans un tonneau et # l dans un autre.|En un barril echaron # l y en otro, # l.|Em um barril puseram # l e em outro, # l.
+Сколько литров в двух?|كم لترًا في الاثنين؟|Combien de litres dans les deux ?|¿Cuántos litros hay en los dos?|Quantos litros há nos dois?
+В ведре # л воды.|في الدلو # ل من الماء.|Il y a # l d’eau dans le seau.|En el cubo hay # l de agua.|No balde há # l de água.
+Вылили # л.|سُكب منه # ل.|On a vidé # l.|Vaciaron # l.|Esvaziaram # l.
+Сколько литров осталось?|كم لترًا بقي؟|Combien de litres reste-t-il ?|¿Cuántos litros quedaron?|Quantos litros restaram?
+Вылили, значит, отнимаем.|سُكب، إذن نطرح.|On a vidé, donc on soustrait.|Vaciaron, así que restamos.|Esvaziaram, então subtraímos.
+В канистру входит # л.|تتسع العبوة لـ# ل.|Un bidon contient # l.|En un bidón caben # l.|Em um galão cabem # l.
+Сколько литров в # полных канистрах?|كم لترًا في # عبوات ممتلئة؟|Combien de litres dans # bidons pleins ?|¿Cuántos litros hay en # bidones llenos?|Quantos litros há em # galões cheios?
+Из # л выходит # стакана.|من # ل نملأ # أكواب.|Avec # l, on remplit # verres.|Con # l se llenan # vasos.|Com # l enchemos # copos.
+Сколько стаканов выйдет из # л?|كم كوبًا نملأ من # ل؟|Combien de verres remplit-on avec # l ?|¿Cuántos vasos se llenan con # l?|Quantos copos enchemos com # l?
+Умножь на #.|اضرب في #.|Multiplie par #.|Multiplica por #.|Multiplique por #.
+# л молока разлили по бидонам, в каждый по # л.|وُزع # ل من الحليب على أوعية، في كل منها # ل.|On a versé # l de lait dans des bidons de # l.|Repartieron # l de leche en bidones de # l.|Distribuíram # l de leite em galões de # l.
+Сколько бидонов?|كم وعاءً؟|Combien de bidons ?|¿Cuántos bidones?|Quantos galões?
+В баке # л.|في الخزان # ل.|Il y a # l dans le réservoir.|En el depósito hay # l.|No tanque há # l.
+Каждый день тратят # л.|كل يوم يُستهلك # ل.|On utilise # l par jour.|Cada día se gastan # l.|Por dia gastam-se # l.
+Сколько литров останется через # дней?|كم لترًا يبقى بعد # أيام؟|Combien de litres restera-t-il après # jours ?|¿Cuántos litros quedarán después de # días?|Quantos litros restarão depois de # dias?
+Найди расход и вычти.|أوجد المستهلك واطرحه.|Trouve ce qui est utilisé et soustrais.|Halla lo gastado y réstalo.|Ache o que foi gasto e subtraia.
+В литре # миллилитров.|في اللتر # ملليلتر.|Un litre a # millilitres.|Un litro tiene # mililitros.|Um litro tem # mililitros.
+Сколько стаканов по # мл можно налить из # л ~?|كم كوبًا سعته # مل يمكن ملؤه من # ل من ~؟|Combien de verres de # ml remplit-on avec # l de ~ ?|¿Cuántos vasos de # ml se llenan con # l de ~?|Quantos copos de # ml enchemos com # l de ~?
+Переведи литры в миллилитры и раздели.|حوّل اللترات إلى ملليلترات ثم اقسم.|Convertis les litres en millilitres et divise.|Pasa los litros a mililitros y divide.|Converta os litros em mililitros e divida.
+В двух вёдрах # л воды, в большом в # раз больше, чем в маленьком.|في دلوين # ل من الماء، في الكبير أكثر بـ# مرات من الصغير.|Deux seaux contiennent # l d’eau, le grand # fois plus que le petit.|En dos cubos hay # l de agua, en el grande # veces más que en el pequeño.|Em dois baldes há # l de água, no grande # vezes mais que no pequeno.
+Сколько литров в большом?|كم لترًا في الكبير؟|Combien de litres dans le grand ?|¿Cuántos litros hay en el grande?|Quantos litros há no grande?
+Маленькое ведро это одна часть.|الدلو الصغير جزء واحد.|Le petit seau, c’est une part.|El cubo pequeño es una parte.|O balde pequeno é uma parte.
+Каждую минуту в бак вливается # л, а вытекает # л.|كل دقيقة يدخل الخزان # ل ويخرج منه # ل.|Chaque minute, # l entrent dans le réservoir et # l en sortent.|Cada minuto entran en el depósito # l y salen # l.|A cada minuto entram no tanque # l e saem # l.
+Сколько литров прибавится за # минут?|كم لترًا سيزيد في # دقائق؟|Combien de litres en plus en # minutes ?|¿Cuántos litros habrá de más en # minutos?|Quantos litros haverá a mais em # minutos?
+Узнай, сколько прибавляется за одну минуту.|اعرف كم يزيد في دقيقة واحدة.|Trouve combien il y en a en plus en une minute.|Averigua cuánto aumenta en un minuto.|Descubra quanto aumenta em um minuto.
 Остров скобок|جزيرة الأقواس|Île des parenthèses|Isla de los paréntesis|Ilha dos parênteses
+Порядок действий и верно или нет|ترتيب العمليات وصحيح أم خطأ|Ordre des opérations et vrai ou faux|Orden de las operaciones y verdadero o falso|Ordem das operações e verdadeiro ou falso
 Что считать сначала?|ماذا نحسب أولًا؟|Que calcule-t-on d’abord ?|¿Qué se calcula primero?|O que calcular primeiro?
 Скобки и порядок действий|الأقواس وترتيب العمليات|Parenthèses et ordre des opérations|Paréntesis y orden de las operaciones|Parênteses e ordem das operações
+Сначала то, что в скобках.|أولًا ما بين القوسين.|D’abord ce qui est entre parenthèses.|Primero lo que está entre paréntesis.|Primeiro o que está entre parênteses.
+Сначала скобки, потом умножение.|القوسان أولًا ثم الضرب.|D’abord les parenthèses, puis la multiplication.|Primero los paréntesis, luego la multiplicación.|Primeiro os parênteses, depois a multiplicação.
+Сначала скобки.|القوسان أولًا.|D’abord les parenthèses.|Primero los paréntesis.|Primeiro os parênteses.
+Умножение раньше сложения.|الضرب قبل الجمع.|La multiplication avant l’addition.|La multiplicación va antes que la suma.|A multiplicação vem antes da soma.
+Сначала умножение, потом слева направо.|الضرب أولًا، ثم من اليسار إلى اليمين.|D’abord la multiplication, puis de gauche à droite.|Primero la multiplicación, luego de izquierda a derecha.|Primeiro a multiplicação, depois da esquerda para a direita.
+Скобки, умножение, потом остальное.|القوسان، ثم الضرب، ثم الباقي.|Les parenthèses, la multiplication, puis le reste.|Paréntesis, multiplicación y luego lo demás.|Parênteses, multiplicação e depois o resto.
 Верно или нет?|صح أم خطأ؟|Vrai ou faux ?|¿Verdadero o falso?|Certo ou errado?
 Проверь ответ друга|تحقق من إجابة صديقك|Vérifie la réponse d’un ami|Comprueba la respuesta de un amigo|Confira a resposta de um amigo
+Верно ли, что #?|هل صحيح أن #؟|Est-il vrai que # ?|¿Es verdad que #?|É verdade que #?
+Посчитай сам.|احسب بنفسك.|Calcule toi-même.|Calcúlalo tú.|Calcule você.
+Верно ли, что # больше, чем #?|هل صحيح أن # أكبر من #؟|Est-il vrai que # est plus grand que # ?|¿Es verdad que # es mayor que #?|É verdade que # é maior que #?
+Больше то число, которое дальше в счёте.|الأكبر هو الذي يأتي لاحقًا عند العد.|Le plus grand est celui qui vient plus loin quand on compte.|Es mayor el que va más lejos al contar.|É maior o que vem mais longe na contagem.
+Вспомни таблицу.|تذكر جدول الضرب.|Souviens-toi de la table.|Recuerda la tabla.|Lembre-se da tabuada.
+Проверь сложением.|تحقق بالجمع.|Vérifie avec une addition.|Comprueba con una suma.|Confira com uma soma.
+Делится ли # на # без остатка?|هل يقبل # القسمة على # بلا باقٍ؟|# se divise-t-il par # sans reste ?|¿Se divide # entre # sin resto?|# se divide por # sem resto?
+Есть ли такое число в таблице?|هل يوجد هذا العدد في الجدول؟|Ce nombre est-il dans la table ?|¿Está ese número en la tabla?|Esse número está na tabuada?
+Верно ли, что # км # м это # м?|هل صحيح أن # كم # م هي # م؟|Est-il vrai que # km # m font # m ?|¿Es verdad que # km # m son # m?|É verdade que # km # m são # m?
+Посчитай обе стороны.|احسب الجهتين.|Calcule les deux côtés.|Calcula los dos lados.|Calcule os dois lados.
+Проверь хотя бы последнюю цифру.|تحقق من الرقم الأخير على الأقل.|Vérifie au moins le dernier chiffre.|Comprueba al menos la última cifra.|Confira pelo menos o último algarismo.
+Перемножь последние цифры.|اضرب الرقمين الأخيرين.|Multiplie les derniers chiffres.|Multiplica las últimas cifras.|Multiplique os últimos algarismos.
+Два прямоугольника: # на # и # на #.|مستطيلان: # في # و# في #.|Deux rectangles : # sur # et # sur #.|Dos rectángulos: # por # y # por #.|Dois retângulos: # por # e # por #.
+Верно ли, что площадь первого больше?|هل صحيح أن مساحة الأول أكبر؟|Est-il vrai que l’aire du premier est plus grande ?|¿Es verdad que el área del primero es mayor?|É verdade que a área do primeiro é maior?
+Ширина одинаковая, сравни длину.|العرض متساوٍ، قارن الطول.|La largeur est la même, compare la longueur.|El ancho es igual, compara el largo.|A largura é igual, compare o comprimento.
 Остров строителей|جزيرة البنّائين|Île des bâtisseurs|Isla de los constructores|Ilha dos construtores
 Столбы, распилы, промежутки|أعمدة وقطع وفراغات|Poteaux, coupes, intervalles|Postes, cortes, huecos|Postes, cortes, intervalos
 Забор и столбы|السور والأعمدة|Clôture et poteaux|Valla y postes|Cerca e postes
 Сколько промежутков?|كم فراغًا؟|Combien d’intervalles ?|¿Cuántos huecos?|Quantos intervalos?
+В ряд стоят # деревьев.|في صف # أشجار.|# arbres sont en ligne.|Hay # árboles en fila.|Há # árvores em fila.
+Сколько промежутков между ними?|كم مسافة بينها؟|Combien d’intervalles entre eux ?|¿Cuántos huecos hay entre ellos?|Quantos espaços há entre elas?
+Промежутков на # меньше.|المسافات أقل بـ#.|Il y a # intervalle de moins.|Hay # hueco menos.|Há # espaço a menos.
+Между флажками # промежутков, флажки стоят и по краям.|بين الأعلام # مسافات، وتوجد أعلام على الطرفين أيضًا.|Il y a # intervalles entre les drapeaux, et des drapeaux aux deux bouts.|Entre las banderitas hay # huecos y también hay banderitas en los extremos.|Entre as bandeirinhas há # espaços e também há bandeirinhas nas pontas.
+Сколько флажков?|كم علمًا؟|Combien de drapeaux ?|¿Cuántas banderitas hay?|Quantas bandeirinhas há?
+Флажков на # больше.|الأعلام أكثر بـ#.|Il y a # drapeau de plus.|Hay # banderita más.|Há # bandeirinha a mais.
+Вокруг пруда посадили # ив.|زُرعت حول البركة # صفصافات.|On a planté # saules autour de l’étang.|Alrededor del estanque plantaron # sauces.|Em volta do lago plantaram # salgueiros.
+По кругу промежутков столько же, сколько деревьев.|في الدائرة عدد المسافات يساوي عدد الأشجار.|En cercle, il y a autant d’intervalles que d’arbres.|En círculo hay tantos huecos como árboles.|Em círculo há tantos espaços quanto árvores.
+# столбов стоят в ряд через # м.|# أعمدة في صف، بين كل عمودين # م.|# poteaux sont en ligne, tous les # m.|Hay # postes en fila, cada # m.|Há # postes em fila, a cada # m.
+Сколько метров от первого до последнего?|كم مترًا من الأول إلى الأخير؟|Combien de mètres du premier au dernier ?|¿Cuántos metros hay del primero al último?|Quantos metros há do primeiro ao último?
+Сначала узнай число промежутков.|اعرف أولًا عدد المسافات.|Trouve d’abord le nombre d’intervalles.|Primero averigua el número de huecos.|Primeiro descubra o número de espaços.
+Вокруг круглой клумбы стоят # столбиков через # м.|حول حوض زهور دائري # أعمدة صغيرة، بين كل اثنين # م.|Autour d’un massif rond, il y a # piquets, tous les # m.|Alrededor de un parterre redondo hay # postecitos, cada # m.|Em volta de um canteiro redondo há # estacas, a cada # m.
+Какой длины забор вокруг неё в метрах?|كم مترًا طول السور حوله؟|Quelle est la longueur de la clôture en mètres ?|¿Cuántos metros mide la valla que lo rodea?|Quantos metros mede a cerca em volta dele?
+По кругу промежутков столько же, сколько столбиков.|في الدائرة عدد المسافات يساوي عدد الأعمدة.|En cercle, il y a autant d’intervalles que de piquets.|En círculo hay tantos huecos como postecitos.|Em círculo há tantos espaços quanto estacas.
+Дорога # м.|الطريق # م.|La route mesure # m.|El camino mide # m.|A estrada mede # m.
+Фонари ставят через каждые # м, в начале и в конце тоже.|توضع المصابيح كل # م، في البداية والنهاية أيضًا.|On met des lampadaires tous les # m, au début et à la fin aussi.|Ponen farolas cada # m, también al principio y al final.|Colocam postes de luz a cada # m, também no começo e no fim.
+Сколько нужно фонарей?|كم مصباحًا يلزم؟|Combien de lampadaires faut-il ?|¿Cuántas farolas hacen falta?|Quantos postes de luz são precisos?
+Промежутки плюс один.|المسافات زائد واحد.|Les intervalles plus un.|Los huecos más uno.|Os espaços mais um.
+Часы ударили # раза за # секунд.|دقت الساعة # دقات في # ثوانٍ.|L’horloge a sonné # coups en # secondes.|El reloj dio # campanadas en # segundos.|O relógio deu # batidas em # segundos.
+За сколько секунд они пробьют # раз?|في كم ثانية تدق # دقات؟|En combien de secondes sonnera-t-elle # coups ?|¿En cuántos segundos dará # campanadas?|Em quantos segundos dará # batidas?
+Считай промежутки между ударами.|عُدّ المسافات بين الدقات.|Compte les intervalles entre les coups.|Cuenta los huecos entre campanadas.|Conte os espaços entre as batidas.
+Между двумя соседними этажами # ступенек.|بين كل طابقين متجاورين # درجة.|Entre deux étages voisins, il y a # marches.|Entre dos pisos seguidos hay # escalones.|Entre dois andares vizinhos há # degraus.
+Сколько ступенек с первого этажа до #-го?|كم درجة من الطابق الأول إلى الطابق #؟|Combien de marches du premier niveau au niveau # ?|¿Cuántos escalones hay del piso uno al piso #?|Quantos degraus há do primeiro andar ao andar #?
+Подъёмов на один меньше, чем номер этажа.|عدد مرات الصعود أقل من رقم الطابق بواحد.|Il y a une montée de moins que le numéro du niveau.|Las subidas son una menos que el número del piso.|As subidas são uma a menos que o número do andar.
+Аллея # м.|الممر # م.|L’allée mesure # m.|La alameda mide # m.|A alameda mede # m.
+Деревья сажают с двух сторон через каждые # м, по краям тоже.|تُزرع الأشجار على الجانبين كل # م، وعند الطرفين أيضًا.|On plante des arbres des deux côtés tous les # m, aux bouts aussi.|Plantan árboles a los dos lados cada # m, también en los extremos.|Plantam árvores dos dois lados a cada # m, também nas pontas.
+Сколько деревьев нужно?|كم شجرة تلزم؟|Combien d’arbres faut-il ?|¿Cuántos árboles hacen falta?|Quantas árvores são precisas?
+Посчитай одну сторону и удвой.|احسب جانبًا واحدًا ثم ضاعفه.|Compte un côté et double.|Cuenta un lado y duplica.|Conte um lado e dobre.
+Столбы стоят по краю прямоугольника: по # на длинных сторонах и по # на коротких, угловые входят в обе стороны.|أعمدة على حافة مستطيل: # على كل ضلع طويل و# على كل ضلع قصير، وأعمدة الزوايا محسوبة في الضلعين.|Des poteaux bordent un rectangle : # sur chaque grand côté et # sur chaque petit, ceux des coins comptent dans les deux côtés.|Hay postes en el borde de un rectángulo: # en cada lado largo y # en cada corto; los de las esquinas cuentan en los dos lados.|Há postes na borda de um retângulo: # em cada lado comprido e # em cada curto; os dos cantos contam nos dois lados.
+Сколько всего столбов?|كم عمودًا في المجموع؟|Combien de poteaux en tout ?|¿Cuántos postes hay en total?|Quantos postes há ao todo?
+Угловые столбы посчитали дважды.|حُسبت أعمدة الزوايا مرتين.|Les poteaux des coins sont comptés deux fois.|Los postes de las esquinas se contaron dos veces.|Os postes dos cantos foram contados duas vezes.
 Пилим и режем|ننشر ونقطع|On scie et on coupe|Serramos y cortamos|Serramos e cortamos
 Разрезы и части|القطع والأجزاء|Coupes et morceaux|Cortes y partes|Cortes e partes
+Ленту хотят разрезать на # частей.|نريد قص الشريط إلى # أجزاء.|On veut couper un ruban en # morceaux.|Quieren cortar una cinta en # partes.|Querem cortar uma fita em # partes.
+Сколько раз надо резать?|كم مرة يجب أن نقص؟|Combien de fois faut-il couper ?|¿Cuántas veces hay que cortar?|Quantas vezes é preciso cortar?
+Разрезов на # меньше.|القصات أقل بـ#.|Il y a # coupe de moins.|Los cortes son # menos.|Os cortes são # a menos.
+Палку распилили, сделав # распилов.|نُشرت العصا بـ# قطعات.|On a scié un bâton en # coups de scie.|Serraron un palo con # cortes.|Serraram uma vara com # cortes.
+Сколько частей получилось?|كم جزءًا نتج؟|Combien de morceaux a-t-on obtenus ?|¿Cuántas partes salieron?|Quantas partes saíram?
+Частей на # больше, чем распилов.|الأجزاء أكثر من القطعات بـ#.|Il y a # morceau de plus que de coupes.|Hay # parte más que cortes.|Há # parte a mais que cortes.
+Верёвок #, каждую разрезали на # частей.|عدد الحبال #، وقُص كل منها إلى # أجزاء.|Il y a # cordes, chacune coupée en # morceaux.|Hay # cuerdas y cada una se cortó en # partes.|Há # cordas e cada uma foi cortada em # partes.
+Сколько частей стало?|كم جزءًا صار؟|Combien de morceaux y a-t-il ?|¿Cuántas partes hay ahora?|Quantas partes há agora?
+Бревно пилят на # частей.|يُنشر جذع إلى # أجزاء.|On scie une bûche en # morceaux.|Sierran un tronco en # partes.|Serram um tronco em # partes.
+Один распил идёт # минут.|القطعة الواحدة تستغرق # دقائق.|Une coupe prend # minutes.|Un corte dura # minutos.|Um corte leva # minutos.
+Сколько минут уйдёт?|كم دقيقة يستغرق ذلك؟|Combien de minutes faudra-t-il ?|¿Cuántos minutos se tardará?|Quantos minutos vai levar?
+Сначала узнай число распилов.|اعرف أولًا عدد مرات النشر.|Trouve d’abord le nombre de coupes.|Primero averigua el número de cortes.|Primeiro descubra o número de cortes.
+Бублик разрезали в # местах.|قُطعت الكعكة الحلقية في # مواضع.|On a coupé un anneau de pain à # endroits.|Cortaron una rosquilla en # sitios.|Cortaram uma rosquinha em # lugares.
+Сколько кусков получилось?|كم قطعة نتجت؟|Combien de morceaux y a-t-il ?|¿Cuántos trozos salieron?|Quantos pedaços saíram?
+Первый разрез только размыкает кольцо.|القطع الأول يفتح الحلقة فقط.|La première coupe ouvre seulement l’anneau.|El primer corte solo abre el anillo.|O primeiro corte só abre o anel.
+Рейку # дм пилят на куски по # дм.|تُنشر عارضة طولها # دسم إلى قطع طولها # دسم.|On scie une latte de # dm en morceaux de # dm.|Sierran un listón de # dm en trozos de # dm.|Serram uma ripa de # dm em pedaços de # dm.
+Сколько понадобится распилов?|كم قطعة نشر تلزم؟|Combien de coupes faut-il ?|¿Cuántos cortes hacen falta?|Quantos cortes são precisos?
+Узнай число кусков и отними #.|اعرف عدد القطع واطرح #.|Trouve le nombre de morceaux et enlève #.|Averigua el número de trozos y resta #.|Descubra o número de pedaços e tire #.
+За # минут бревно распилили на # частей.|في # دقائق نُشر الجذع إلى # أجزاء.|En # minutes, on a scié une bûche en # morceaux.|En # minutos serraron un tronco en # partes.|Em # minutos serraram um tronco em # partes.
+За сколько минут его распилят на # частей?|في كم دقيقة يُنشر إلى # أجزاء؟|En combien de minutes la sciera-t-on en # morceaux ?|¿En cuántos minutos lo serrarán en # partes?|Em quantos minutos vão serrá-lo em # partes?
+Узнай время одного распила.|اعرف زمن القطعة الواحدة.|Trouve le temps d’une coupe.|Averigua el tiempo de un corte.|Descubra o tempo de um corte.
+В плитке шоколада # рядов по # долек.|في لوح الشوكولاتة # صفوف في كل منها # مربعات.|Une tablette de chocolat a # rangées de # carrés.|Una tableta de chocolate tiene # filas de # onzas.|Uma barra de chocolate tem # fileiras de # quadradinhos.
+Каждый раз ломают один кусок.|في كل مرة تُكسر قطعة واحدة.|Chaque fois, on casse un seul morceau.|Cada vez se parte un solo trozo.|A cada vez quebra-se um só pedaço.
+Сколько разломов нужно, чтобы получить отдельные дольки?|كم كسرة تلزم للحصول على مربعات منفصلة؟|Combien de cassures faut-il pour avoir des carrés séparés ?|¿Cuántas veces hay que partir para tener onzas sueltas?|Quantas quebras são precisas para ter quadradinhos soltos?
+Каждый разлом добавляет один кусок.|كل كسرة تضيف قطعة واحدة.|Chaque cassure ajoute un morceau.|Cada vez que se parte hay un trozo más.|Cada quebra acrescenta um pedaço.
+Кубик со стороной # см распилили на кубики со стороной # см.|نُشر مكعب ضلعه # سم إلى مكعبات ضلعها # سم.|On a scié un cube de # cm de côté en cubes de # cm de côté.|Serraron un cubo de # cm de lado en cubitos de # cm de lado.|Serraram um cubo de # cm de lado em cubinhos de # cm de lado.
+Сколько кубиков получилось?|كم مكعبًا نتج؟|Combien de petits cubes a-t-on obtenus ?|¿Cuántos cubitos salieron?|Quantos cubinhos saíram?
+Умножь сторону саму на себя три раза.|اضرب الضلع في نفسه ثلاث مرات.|Multiplie le côté par lui-même, trois fois le même nombre.|Multiplica el lado tres veces por sí mismo: tres números iguales.|Multiplique três números iguais ao lado.
+Брёвен было #.|كانت الجذوع #.|Il y avait # bûches.|Había # troncos.|Havia # troncos.
+Сделали всего # распилов.|أُجريت # قطعات فقط.|On a fait # coupes en tout.|Hicieron # cortes en total.|Fizeram # cortes ao todo.
+Сколько получилось кусков?|كم قطعة نتجت؟|Combien de morceaux a-t-on obtenus ?|¿Cuántos trozos resultaron?|Quantos pedaços resultaram?
+К числу распилов прибавь число брёвен.|أضف عدد الجذوع إلى عدد القطعات.|Au nombre de coupes, ajoute le nombre de bûches.|Al número de cortes súmale el de troncos.|Ao número de cortes some o de troncos.
 Остров волшебных чисел|جزيرة الأعداد السحرية|Île des nombres magiques|Isla de los números mágicos|Ilha dos números mágicos
 Пирамиды и загадки цифр|الأهرام وألغاز الأرقام|Pyramides et énigmes de chiffres|Pirámides y acertijos de cifras|Pirâmides e enigmas de números
 Числовая пирамида|هرم الأعداد|Pyramide de nombres|Pirámide de números|Pirâmide de números
 Каждый кирпич это сумма двух под ним|كل حجر هو مجموع الحجرين تحته|Chaque brique est la somme des deux d’en dessous|Cada ladrillo es la suma de los dos de abajo|Cada tijolo é a soma dos dois de baixo
+Какое число стоит на вершине?|أي عدد في القمة؟|Quel nombre est au sommet ?|¿Qué número está en la cima?|Que número está no topo?
+Сложи соседние кирпичи.|اجمع الطوب المتجاور.|Additionne les briques voisines.|Suma los ladrillos vecinos.|Some os tijolos vizinhos.
+Какое число спряталось под знаком вопроса?|أي عدد يختبئ تحت علامة الاستفهام؟|Quel nombre se cache sous le point d’interrogation ?|¿Qué número se esconde bajo el signo de interrogación?|Que número se esconde sob o ponto de interrogação?
+Сложи два кирпича под ним.|اجمع الطوبتين اللتين تحته.|Additionne les deux briques en dessous.|Suma los dos ladrillos de debajo.|Some os dois tijolos de baixo.
+Из верхнего вычти соседнее.|من العدد الأعلى اطرح المجاور.|Du nombre d’en haut, soustrais le voisin.|Al de arriba réstale el vecino.|Do de cima subtraia o vizinho.
+Сначала второй ряд.|الصف الثاني أولًا.|D’abord la deuxième rangée.|Primero la segunda fila.|Primeiro a segunda fileira.
+Иди сверху вниз и вычитай.|انزل من أعلى إلى أسفل واطرح.|Va de haut en bas et soustrais.|Ve de arriba abajo y resta.|Vá de cima para baixo e subtraia.
+Какое число спряталось посередине внизу?|أي عدد يختبئ في وسط الأسفل؟|Quel nombre se cache au milieu en bas ?|¿Qué número se esconde abajo en el medio?|Que número se esconde embaixo, no meio?
+Среднее число входит в вершину два раза.|العدد الأوسط يدخل في القمة مرتين.|Le nombre du milieu compte deux fois dans le sommet.|El número del medio entra dos veces en la cima.|O número do meio entra duas vezes no topo.
+Нужен только второй ряд.|نحتاج إلى الصف الثاني فقط.|Il faut seulement la deuxième rangée.|Solo hace falta la segunda fila.|Só é preciso a segunda fileira.
 Загадки цифр|ألغاز الأرقام|Énigmes de chiffres|Acertijos de cifras|Enigmas de números
+Что я задумал?|بماذا فكرت؟|À quoi ai-je pensé ?|¿Qué he pensado?|O que eu pensei?
+Сделай наоборот: отними.|افعل العكس: اطرح.|Fais l’inverse : enlève.|Haz lo contrario: resta.|Faça o contrário: tire.
+Сделай наоборот: прибавь.|افعل العكس: اجمع.|Fais l’inverse : ajoute.|Haz lo contrario: suma.|Faça o contrário: some.
+Составь из цифр # и # самое большое двузначное число.|كوّن من الرقمين # و# أكبر عدد من رقمين.|Avec les chiffres # et #, forme le plus grand nombre à deux chiffres.|Con las cifras # y # forma el mayor número de dos cifras.|Com os algarismos # e # forme o maior número de dois algarismos.
+Большую цифру поставь первой.|ضع الرقم الأكبر أولًا.|Mets le plus grand chiffre en premier.|Pon primero la cifra mayor.|Ponha primeiro o algarismo maior.
+Найди сумму цифр числа #.|أوجد مجموع أرقام العدد #.|Trouve la somme des chiffres du nombre #.|Halla la suma de las cifras del número #.|Ache a soma dos algarismos do número #.
+Сложи десятки и единицы как отдельные цифры.|اجمع رقم العشرات ورقم الآحاد كرقمين منفصلين.|Additionne les dizaines et les unités comme deux chiffres séparés.|Suma las decenas y las unidades como cifras sueltas.|Some as dezenas e as unidades como algarismos separados.
+Я задумал число, умножил на #, прибавил # и получил #.|فكرت في عدد، ضربته في # وأضفت # فحصلت على #.|J’ai pensé à un nombre, je l’ai multiplié par #, j’ai ajouté # et j’ai obtenu #.|Pensé un número, lo multipliqué por #, sumé # y obtuve #.|Pensei em um número, multipliquei por #, somei # e deu #.
+Иди назад: сначала отними, потом раздели.|ارجع إلى الوراء: اطرح أولًا ثم اقسم.|Reviens en arrière : enlève d’abord, puis divise.|Ve hacia atrás: primero resta, luego divide.|Volte para trás: primeiro tire, depois divida.
+Составь из цифр #, # и # самое маленькое трёхзначное число.|كوّن من الأرقام # و# و# أصغر عدد من ثلاثة أرقام.|Avec les chiffres #, # et #, forme le plus petit nombre à trois chiffres.|Con las cifras #, # y # forma el menor número de tres cifras.|Com os algarismos #, # e # forme o menor número de três algarismos.
+Каждую цифру бери один раз.|استعمل كل رقم مرة واحدة.|Prends chaque chiffre une seule fois.|Usa cada cifra una vez.|Use cada algarismo uma vez.
+Самую маленькую цифру поставь первой.|ضع أصغر رقم أولًا.|Mets le plus petit chiffre en premier.|Pon primero la cifra más pequeña.|Ponha primeiro o menor algarismo.
+Я задумал число, прибавил #, результат умножил на # и получил #.|فكرت في عدد، أضفت #، وضربت الناتج في # فحصلت على #.|J’ai pensé à un nombre, j’ai ajouté #, multiplié le résultat par # et obtenu #.|Pensé un número, sumé #, multipliqué el resultado por # y obtuve #.|Pensei em um número, somei #, multipliquei o resultado por # e deu #.
+Сначала раздели, потом отними.|اقسم أولًا ثم اطرح.|Divise d’abord, puis enlève.|Primero divide, luego resta.|Primeiro divida, depois tire.
+Из цифр #, # и # составили самое большое и самое маленькое трёхзначное число, каждую цифру брали один раз.|من الأرقام # و# و# كُوّن أكبر وأصغر عدد من ثلاثة أرقام، وكل رقم استُعمل مرة واحدة.|Avec les chiffres #, # et #, on a formé le plus grand et le plus petit nombre à trois chiffres, chaque chiffre pris une fois.|Con las cifras #, # y # formaron el mayor y el menor número de tres cifras, usando cada cifra una vez.|Com os algarismos #, # e # formaram o maior e o menor número de três algarismos, usando cada algarismo uma vez.
+Найди их разность.|أوجد الفرق بينهما.|Trouve leur différence.|Halla su diferencia.|Ache a diferença entre eles.
+Запиши оба числа и вычти.|اكتب العددين واطرح.|Écris les deux nombres et soustrais.|Escribe los dos números y resta.|Escreva os dois números e subtraia.
+Найди самое большое двузначное число с суммой цифр #.|أوجد أكبر عدد من رقمين مجموع رقميه #.|Trouve le plus grand nombre à deux chiffres dont la somme des chiffres est #.|Halla el mayor número de dos cifras cuya suma de cifras es #.|Ache o maior número de dois algarismos cuja soma dos algarismos é #.
+Сделай десятки как можно больше.|اجعل رقم العشرات أكبر ما يمكن.|Prends le plus de dizaines possible.|Haz las decenas lo más grandes posible.|Faça as dezenas o maior possível.
+В двузначном числе сумма цифр #, а цифра десятков больше цифры единиц на #.|في عدد من رقمين مجموع الرقمين #، ورقم العشرات أكبر من رقم الآحاد بـ#.|Dans un nombre à deux chiffres, la somme des chiffres est #, et celui des dizaines dépasse celui des unités de #.|En un número de dos cifras la suma de las cifras es # y la de las decenas es # mayor que la de las unidades.|Em um número de dois algarismos a soma deles é #, e o das dezenas é # a mais que o das unidades.
+Какое это число?|ما هذا العدد؟|Quel est ce nombre ?|¿Qué número es?|Que número é?
+Подбирай пары цифр с такой суммой.|جرّب أزواج أرقام لها هذا المجموع.|Essaie des paires de chiffres qui ont cette somme.|Prueba pares de cifras con esa suma.|Experimente pares de algarismos com essa soma.
 Остров чемпионов|جزيرة الأبطال|Île des champions|Isla de los campeones|Ilha dos campeões
 Цены, головы и ноги|أسعار ورؤوس وأرجل|Prix, têtes et pattes|Precios, cabezas y patas|Preços, cabeças e patas
 Цена, количество, стоимость|السعر والكمية والتكلفة|Prix, quantité, coût|Precio, cantidad, costo|Preço, quantidade, custo
 Как в настоящем магазине|كما في متجر حقيقي|Comme dans un vrai magasin|Como en una tienda real|Como em uma loja de verdade
+Значок стоит # монет.|ثمن الشارة # قطعة نقدية.|Un badge coûte # pièces.|Una chapa cuesta # monedas.|Um broche custa # moedas.
+Ты даёшь # монет.|تعطي # قطعة نقدية.|Tu donnes # pièces.|Das # monedas.|Você dá # moedas.
+Дополни до #.|أكمل حتى #.|Complète jusqu’à #.|Completa hasta #.|Complete até #.
+~ стоит # монет, чай # монет.|ثمن ~ # قطعة نقدية، والشاي # قطعة نقدية.|1 ~ coûte # pièces, le thé # pièces.|1 ~ cuesta # monedas y el té, # monedas.|1 ~ custa # moedas e o chá, # moedas.
+Сколько стоит всё вместе?|كم ثمن الكل معًا؟|Combien coûte le tout ?|¿Cuánto cuesta todo junto?|Quanto custa tudo junto?
+За # одинаковых мороженых заплатили # монет.|دُفع ثمن # مثلجات متماثلة # قطعة نقدية.|On a payé # glaces identiques # pièces.|Por # helados iguales pagaron # monedas.|Por # sorvetes iguais pagaram # moedas.
+Сколько стоит одно?|كم ثمن الواحدة منها؟|Combien coûte une seule ?|¿Cuánto cuesta uno?|Quanto custa um?
+~ стоит # монет.|ثمن ~ # قطعة نقدية.|1 ~ coûte # pièces.|1 ~ cuesta # monedas.|1 ~ custa # moedas.
+Сколько стоят # ~?|كم ثمن # من ~؟|Combien coûtent # ~ ?|¿Cuánto cuestan # ~?|Quanto custam # ~?
+Сколько альбомов по # монет она сможет купить?|كم ألبومًا بسعر # قطعة نقدية يمكنها أن تشتري؟|Combien d’albums à # pièces peut-elle acheter ?|¿Cuántos álbumes de # monedas puede comprar?|Quantos álbuns de # moedas ela pode comprar?
+Раздели и не считай остаток.|اقسم ولا تحسب الباقي.|Divise et ne compte pas le reste.|Divide y no cuentes el resto.|Divida e não conte o resto.
+# одинаковых открыток стоят # монет.|# بطاقات متماثلة ثمنها # قطعة نقدية.|# cartes identiques coûtent # pièces.|# postales iguales cuestan # monedas.|# cartões iguais custam # moedas.
+Сколько стоят # таких открыток?|كم ثمن # بطاقات كهذه؟|Combien coûtent # cartes comme celles-ci ?|¿Cuánto cuestan # postales así?|Quanto custam # cartões desses?
+Сначала цена одной.|ثمن الواحدة أولًا.|D’abord le prix d’une seule.|Primero el precio de una.|Primeiro o preço de um.
+Купили поровну кружек и тарелок, по #, и заплатили # монет.|اشتروا أكوابًا وأطباقًا بعدد متساوٍ، # من كل نوع، ودفعوا # قطعة نقدية.|On a acheté autant de tasses que d’assiettes, # de chaque, et payé # pièces.|Compraron tazas y platos por igual, # de cada, y pagaron # monedas.|Compraram canecas e pratos em número igual, # de cada, e pagaram # moedas.
+Тарелка дороже кружки на # монет.|الطبق أغلى من الكوب بـ# قطعة نقدية.|L’assiette coûte # pièces de plus que la tasse.|El plato cuesta # monedas más que la taza.|O prato custa # moedas a mais que a caneca.
+Сколько стоит кружка?|كم ثمن الكوب؟|Combien coûte la tasse ?|¿Cuánto cuesta la taza?|Quanto custa a caneca?
+Узнай, сколько стоит одна пара.|اعرف ثمن زوج واحد.|Trouve combien coûte une paire.|Averigua cuánto cuesta una pareja.|Descubra quanto custa um par.
+~ стоила # монет, цену снизили в # раз.|كان ثمن ~ # قطعة نقدية، ثم صار أقل بـ# مرات.|1 ~ coûtait # pièces, le prix a été divisé par #.|1 ~ costaba # monedas y el precio se dividió entre #.|1 ~ custava # moedas e o preço foi dividido por #.
+Сколько монет сэкономит покупатель?|كم قطعة نقدية يوفر المشتري؟|Combien de pièces l’acheteur économise-t-il ?|¿Cuántas monedas ahorra el comprador?|Quantas moedas o comprador economiza?
+Найди новую цену и вычти её из старой.|أوجد الثمن الجديد واطرحه من القديم.|Trouve le nouveau prix et soustrais-le de l’ancien.|Halla el precio nuevo y réstalo del antiguo.|Ache o preço novo e subtraia do antigo.
+# ~ и # линейки стоят # монет, а # ~ и # линейка # монет.|# من ~ و# مساطر ثمنها # قطعة نقدية، و# من ~ و# مسطرة ثمنها # قطعة نقدية.|# ~ et # règles coûtent # pièces, # ~ et # règle # pièces.|# ~ y # reglas cuestan # monedas; # ~ y # regla, # monedas.|# ~ e # réguas custam # moedas; # ~ e # régua, # moedas.
+Сколько стоит линейка?|كم ثمن المسطرة؟|Combien coûte la règle ?|¿Cuánto cuesta la regla?|Quanto custa a régua?
+Разница в цене это # линейки.|فرق الثمن هو # مساطر.|La différence de prix, c’est # règles.|La diferencia de precio son # reglas.|A diferença de preço são # réguas.
+Акция: за # купленных ~ третий бесплатно.|عرض: عند شراء # من ~ تكون القطعة الثالثة مجانًا.|Promotion : pour # ~ achetés, le troisième est gratuit.|Oferta: por # ~ comprados, el tercero es gratis.|Promoção: na compra de # ~, o terceiro é grátis.
+Сколько монет заплатят за # ~?|كم قطعة نقدية تُدفع مقابل # من ~؟|Combien de pièces paiera-t-on pour # ~ ?|¿Cuántas monedas se pagan por # ~?|Quantas moedas se pagam por # ~?
+Из каждых трёх платят за два.|من كل ثلاثة يُدفع ثمن اثنين.|Sur trois, on en paie deux.|De cada tres se pagan dos.|De cada três pagam-se dois.
 Головы и ноги|رؤوس وأرجل|Têtes et pattes|Cabezas y patas|Cabeças e patas
 Старинные задачи|مسائل قديمة|Problèmes d’autrefois|Problemas antiguos|Problemas antigos
+Сколько лап у # цыплят?|كم رجلًا لـ# كتاكيت؟|Combien de pattes ont # poussins ?|¿Cuántas patas tienen # pollitos?|Quantas patas têm # pintinhos?
+У цыплёнка # лапы.|للكتكوت # رجلان.|Un poussin a # pattes.|Un pollito tiene # patas.|Um pintinho tem # patas.
+Сколько лап у # котят?|كم رجلًا لـ# قطط صغيرة؟|Combien de pattes ont # chatons ?|¿Cuántas patas tienen # gatitos?|Quantas patas têm # gatinhos?
+У котёнка # лапы.|للقط الصغير # أرجل.|Un chaton a # pattes.|Un gatito tiene # patas.|Um gatinho tem # patas.
+Во дворе # кур и # ~.|في الفناء # دجاجات و# من ~.|Dans la cour, il y a # poules et # ~.|En el patio hay # gallinas y # ~.|No quintal há # galinhas e # ~.
+Сколько всего ног?|كم رجلًا في المجموع؟|Combien de pattes en tout ?|¿Cuántas patas hay en total?|Quantas patas há ao todo?
+Посчитай отдельно и сложи.|احسب كلًا على حدة ثم اجمع.|Compte séparément et additionne.|Cuenta por separado y suma.|Conte separadamente e some.
+У нескольких ~ # ног.|لعدد من ~ # رجلًا.|Quelques ~ ont # pattes.|En un grupo de ~ hay # patas.|Em um grupo de ~ há # patas.
+Сколько ~?|كم عدد ~؟|Combien de ~ ?|¿Qué cantidad de ~ hay?|Que quantidade de ~ há?
+Во дворе куры и кролики: # голов и # ног.|في الفناء دجاج وأرانب: # رأسًا و# رجلًا.|Dans la cour, des poules et des lapins : # têtes et # pattes.|En el patio hay gallinas y conejos: # cabezas y # patas.|No quintal há galinhas e coelhos: # cabeças e # patas.
+Сколько кроликов?|كم أرنبًا؟|Combien de lapins ?|¿Cuántos conejos hay?|Quantos coelhos há?
+Представь, что все куры.|تخيل أن الكل دجاج.|Imagine que ce sont toutes des poules.|Imagina que todas son gallinas.|Imagine que todas são galinhas.
+Лишние ноги у кроликов, по #.|الأرجل الزائدة للأرانب، # لكل منها.|Les pattes en trop sont aux lapins, # chacun.|Las patas de más son de los conejos, # cada uno.|As patas a mais são dos coelhos, # cada um.
+На стоянке # велосипедов и # машин.|في الموقف # دراجات و# سيارات.|Sur le parking, il y a # vélos et # voitures.|En el aparcamiento hay # bicicletas y # coches.|No estacionamento há # bicicletas e # carros.
+Сколько всего колёс?|كم عجلة في المجموع؟|Combien de roues en tout ?|¿Cuántas ruedas hay en total?|Quantas rodas há ao todo?
+У велосипеда # колеса, у машины #.|للدراجة # عجلات وللسيارة #.|Un vélo a # roues, une voiture #.|Una bicicleta tiene # ruedas y un coche, #.|Uma bicicleta tem # rodas e um carro, #.
+Во дворе # велосипедов, двухколёсных и трёхколёсных.|في الفناء # دراجات بعجلتين وبثلاث عجلات.|Dans la cour, il y a # vélos à deux et à trois roues.|En el patio hay # bicicletas de dos y de tres ruedas.|No pátio há # bicicletas de duas e de três rodas.
+Колёс всего #.|العجلات في المجموع #.|Il y a # roues en tout.|En total hay # ruedas.|Ao todo há # rodas.
+Сколько трёхколёсных?|كم دراجة بثلاث عجلات؟|Combien ont trois roues ?|¿Cuántas son de tres ruedas?|Quantas são de três rodas?
+Представь, что все двухколёсные.|تخيل أن كلها بعجلتين.|Imagine qu’ils ont tous deux roues.|Imagina que todas son de dos ruedas.|Imagine que todas são de duas rodas.
+В коробке жуки (# ног) и пауки (# ног).|في العلبة خنافس (# أرجل) وعناكب (# أرجل).|Dans une boîte, des scarabées (# pattes) et des araignées (# pattes).|En la caja hay escarabajos (# patas) y arañas (# patas).|Na caixa há besouros (# patas) e aranhas (# patas).
+Их #, а ног #.|عددها # والأرجل #.|Ils sont # et ont # pattes.|Son # y tienen # patas.|São # e têm # patas.
+Сколько пауков?|كم عنكبوتًا؟|Combien d’araignées ?|¿Cuántas arañas hay?|Quantas aranhas há?
+Представь, что все жуки.|تخيل أن الكل خنافس.|Imagine que ce sont tous des scarabées.|Imagina que todos son escarabajos.|Imagine que todos são besouros.
+Продали # билетов: детские по # монет и взрослые по # монет, всего на # монет.|بيعت # تذكرة: للأطفال بـ# قطعة نقدية وللكبار بـ# قطعة نقدية، والمجموع # قطعة نقدية.|On a vendu # billets : enfants à # pièces et adultes à # pièces, pour # pièces en tout.|Vendieron # entradas: infantiles a # monedas y de adulto a # monedas, en total # monedas.|Venderam # ingressos: infantis a # moedas e de adulto a # moedas, ao todo # moedas.
+Сколько взрослых билетов?|كم تذكرة للكبار؟|Combien de billets adultes ?|¿Cuántas entradas de adulto?|Quantos ingressos de adulto?
+Представь, что все билеты детские.|تخيل أن كل التذاكر للأطفال.|Imagine que ce sont tous des billets enfants.|Imagina que todas son infantiles.|Imagine que todos são infantis.
+Сколько двузначных чисел можно записать цифрами #, #, #?|كم عددًا من رقمين يمكن كتابته بالأرقام # و# و#؟|Combien de nombres à deux chiffres peut-on écrire avec #, #, # ?|¿Cuántos números de dos cifras se pueden escribir con #, #, #?|Quantos números de dois algarismos dá para escrever com #, #, #?
+Сколько двузначных чисел можно записать цифрами #, #, #, #?|كم عددًا من رقمين يمكن كتابته بالأرقام # و# و# و#؟|Combien de nombres à deux chiffres peut-on écrire avec #, #, #, # ?|¿Cuántos números de dos cifras se pueden escribir con #, #, #, #?|Quantos números de dois algarismos dá para escrever com #, #, #, #?
+Сколько двузначных чисел можно записать цифрами #, #, #, #, #?|كم عددًا من رقمين يمكن كتابته بالأرقام # و# و# و# و#؟|Combien de nombres à deux chiffres peut-on écrire avec #, #, #, #, # ?|¿Cuántos números de dos cifras se pueden escribir con #, #, #, #, #?|Quantos números de dois algarismos dá para escrever com #, #, #, #, #?
+Сколько двузначных чисел можно записать цифрами #, #, #, #, #, #?|كم عددًا من رقمين يمكن كتابته بالأرقام # و# و# و# و# و#؟|Combien de nombres à deux chiffres peut-on écrire avec #, #, #, #, #, # ?|¿Cuántos números de dos cifras se pueden escribir con #, #, #, #, #, #?|Quantos números de dois algarismos dá para escrever com #, #, #, #, #, #?
+Сколько двузначных чисел можно записать цифрами #, #, #, #, #, #, #?|كم عددًا من رقمين يمكن كتابته بالأرقام # و# و# و# و# و# و#؟|Combien de nombres à deux chiffres peut-on écrire avec #, #, #, #, #, #, # ?|¿Cuántos números de dos cifras se pueden escribir con #, #, #, #, #, #, #?|Quantos números de dois algarismos dá para escrever com #, #, #, #, #, #, #?
 Очередь, раздай поровну|الطابور، وزّع بالتساوي|La file, partage égal|La fila, reparte por igual|A fila, divida por igual
+Сначала узнай, сколько потратят за # дней.|اعرف أولًا كم يُستهلك في # أيام.|Trouve d’abord combien on utilise en # jours.|Primero averigua cuánto se gasta en # días.|Primeiro descubra quanto se gasta em # dias.
+Сколько всего миллилитров: # л # мл?|كم المجموع بالملليلترات: # ل # مل؟|Combien de millilitres en tout : # l # ml ?|¿Cuántos mililitros en total: # l # ml?|Quantos mililitros ao todo: # l # ml?
 Порядок действий, верно или нет|ترتيب العمليات، صح أم خطأ|Ordre des opérations, vrai ou faux|Orden de las operaciones, verdadero o falso|Ordem das operações, certo ou errado
+У @ # монет.|مع @ # قطعة نقدية.|@ a # pièces.|@ tiene # monedas.|@ tem # moedas.
 Ряды и узоры|متتاليات وأنماط|Suites et motifs|Series y patrones|Sequências e padrões
 Ряды, узоры, лишнее|متتاليات وأنماط والمختلف|Suites, motifs, l’intrus|Series, patrones, el intruso|Sequências, padrões, o intruso
 Узоры|الأنماط|Motifs|Patrones|Padrões
 Продолжи ряд картинок|أكمل صف الصور|Continue la suite d’images|Continúa la serie de dibujos|Continue a sequência de figuras
+Что дальше?|ماذا يأتي بعد ذلك؟|Qu’est-ce qui vient ensuite ?|¿Qué sigue?|O que vem depois?
+Картинки повторяются по кругу.|الصور تتكرر في دائرة.|Les images se répètent en boucle.|Los dibujos se repiten en círculo.|As figuras se repetem em círculo.
+Найди кусочек, который повторяется.|ابحث عن الجزء الذي يتكرر.|Trouve le morceau qui se répète.|Busca el trozo que se repite.|Ache o pedaço que se repete.
+Одна картинка стоит парами.|إحدى الصور تأتي أزواجًا.|Une image va par deux.|Uno de los dibujos va de dos en dos.|Uma das figuras vem aos pares.
+Куда повернётся стрелка?|إلى أين يدور السهم؟|Vers où tournera la flèche ?|¿Hacia dónde girará la flecha?|Para onde a seta vai girar?
+Стрелка каждый раз поворачивается на один и тот же угол.|يدور السهم كل مرة بالزاوية نفسها.|La flèche tourne chaque fois du même angle.|La flecha gira cada vez el mismo ángulo.|A seta gira sempre o mesmo ângulo.
+Ряд продолжается так же.|تستمر السلسلة بالطريقة نفسها.|La suite continue de la même façon.|La serie sigue igual.|A sequência continua do mesmo jeito.
+Что стоит на месте номер #?|ماذا يوجد في المكان رقم #؟|Qu’y a-t-il à la place numéro # ?|¿Qué hay en el lugar número #?|O que há no lugar número #?
+Раздели номер места на длину повтора и посмотри на остаток.|اقسم رقم المكان على طول التكرار وانظر إلى الباقي.|Divise le numéro de la place par la longueur du motif et regarde le reste.|Divide el número del lugar entre el largo de la repetición y mira el resto.|Divida o número do lugar pelo tamanho da repetição e olhe o resto.
 Какое число дальше?|ما العدد التالي؟|Quel nombre vient après ?|¿Qué número sigue?|Que número vem depois?
+Каждый шаг одинаковый.|كل خطوة متساوية.|Chaque pas est le même.|Todos los pasos son iguales.|Todos os passos são iguais.
+Здесь числа умножают или делят.|هنا تُضرب الأعداد أو تُقسم.|Ici, on multiplie ou on divise.|Aquí los números se multiplican o se dividen.|Aqui os números são multiplicados ou divididos.
+Шаги чередуются: один вверх, другой вниз.|الخطوات تتناوب: واحدة صعودًا وأخرى نزولًا.|Les pas alternent : un vers le haut, un vers le bas.|Los pasos se alternan: uno sube y otro baja.|Os passos se alternam: um sobe, outro desce.
+Шаг сам растёт.|الخطوة نفسها تكبر.|Le pas grandit lui aussi.|El paso también crece.|O próprio passo cresce.
+Выпиши разности соседних чисел.|اكتب الفروق بين الأعداد المتجاورة.|Écris les différences entre nombres voisins.|Escribe las diferencias entre números vecinos.|Escreva as diferenças entre números vizinhos.
+Сложи два соседних числа.|اجمع العددين المتجاورين.|Additionne deux nombres voisins.|Suma dos números vecinos.|Some dois números vizinhos.
+Удвой число и посмотри, чего не хватает.|ضاعف العدد وانظر ما الذي ينقص.|Double le nombre et regarde ce qui manque.|Duplica el número y mira qué falta.|Dobre o número e veja o que falta.
 Что лишнее?|ما المختلف؟|Cherche l’intrus|¿Cuál sobra?|Qual é o intruso?
 Картинки и числа|صور وأعداد|Images et nombres|Dibujos y números|Figuras e números
+Что здесь лишнее?|ما الشيء المختلف هنا؟|Quel est l’intrus ?|¿Cuál sobra aquí?|Qual é o intruso?
+Найди, что общего у трёх картинок.|ابحث عما يجمع ثلاث صور.|Trouve ce que trois images ont en commun.|Busca qué tienen en común tres dibujos.|Ache o que três figuras têm em comum.
+Предметы похожи.|الأشياء متشابهة.|Les objets se ressemblent.|Los objetos se parecen.|Os objetos são parecidos.
+Подумай, где они растут, живут или как движутся.|فكر أين تنمو أو تعيش أو كيف تتحرك.|Pense à où ils poussent, vivent ou comment ils bougent.|Piensa dónde crecen, viven o cómo se mueven.|Pense onde crescem, vivem ou como se movem.
+Три числа подчиняются одному правилу.|ثلاثة أعداد تتبع قاعدة واحدة.|Trois nombres suivent la même règle.|Tres números siguen la misma regla.|Três números seguem a mesma regra.
+Какое число лишнее?|أي عدد مختلف؟|Quel nombre est l’intrus ?|¿Qué número sobra?|Que número é o intruso?
+Посмотри на последнюю цифру: чётное или нет?|انظر إلى الرقم الأخير: زوجي أم لا؟|Regarde le dernier chiffre : pair ou non ?|Mira la última cifra: ¿es par o no?|Olhe o último algarismo: é par ou não?
+Проверь: числа делятся на #, на # или обе цифры одинаковые?|تحقق: هل تقبل الأعداد القسمة على # أو على # أو أن رقميها متشابهان؟|Vérifie : les nombres se divisent-ils par #, par #, ou ont-ils deux chiffres pareils ?|Comprueba: ¿los números se dividen entre #, entre # o tienen las dos cifras iguales?|Confira: os números se dividem por #, por # ou têm os dois algarismos iguais?
+Вспомни квадраты: #, #, #…|تذكر المربعات: # و# و#…|Souviens-toi des carrés : #, #, #…|Recuerda los cuadrados: #, #, #…|Lembre-se dos quadrados: #, #, #…
 Рассуждения|التفكير|Raisonnement|Razonamiento|Raciocínio
 Кто выше, кто с кем, все и некоторые|من أطول، من مع من، الكل والبعض|Qui est plus grand, qui a quoi, tous et certains|Quién es más alto, quién tiene qué, todos y algunos|Quem é mais alto, quem tem o quê, todos e alguns
 Кто выше?|من أطول؟|Qui est le plus grand ?|¿Quién es más alto?|Quem é mais alto?
 Расставь по порядку|رتّب بالتسلسل|Mets dans l’ordre|Ponlos en orden|Coloque em ordem
+@ бегает быстрее, чем @.|سرعة @ أكبر من سرعة @.|@ court plus vite que @.|@ corre más rápido que @.|@ corre mais rápido que @.
+Кто самый быстрый?|من الأسرع؟|Qui court le plus vite ?|¿Quién corre más rápido?|Quem corre mais rápido?
+Расставь имена в ряд по порядку.|رتّب الأسماء في صف.|Range les prénoms dans l’ordre.|Pon los nombres en orden.|Ponha os nomes em ordem.
+@ старше, чем @.|عمر @ أكبر من عمر @.|@ a plus d’années que @.|@ tiene más años que @.|@ tem mais anos que @.
+Кто самый старший?|من الأكبر عمرًا؟|Qui a le plus d’années ?|¿Quién tiene más años?|Quem tem mais anos?
+@ выше, чем @.|طول @ أكبر من طول @.|@ mesure plus que @.|@ mide más que @.|@ mede mais que @.
+Кто самый высокий?|من الأطول؟|Qui mesure le plus ?|¿Quién mide más?|Quem mede mais?
+Кто самый медленный?|من الأبطأ؟|Qui court le moins vite ?|¿Quién corre más despacio?|Quem corre mais devagar?
+Кто самый младший?|من الأصغر عمرًا؟|Qui a le moins d’années ?|¿Quién tiene menos años?|Quem tem menos anos?
+Кто самый низкий?|من الأقصر؟|Qui mesure le moins ?|¿Quién mide menos?|Quem mede menos?
+Кто второй по росту, если считать с самого высокого?|من الثاني في الطول بدءًا من الأطول؟|Qui est à la deuxième place, du plus grand au plus petit ?|¿Quién va en segundo lugar, de más alto a más bajo?|Quem fica em segundo lugar, do mais alto ao mais baixo?
+Кто второй по старшинству?|من الثاني في العمر بدءًا من الأكبر؟|Qui est à la deuxième place, du plus âgé au plus jeune ?|¿Quién va en segundo lugar, de mayor a menor edad?|Quem fica em segundo lugar, do mais velho ao mais novo?
+Кто прибежит вторым?|من سيصل في المركز الثاني؟|Qui arrivera à la deuxième place ?|¿Quién llegará en segundo lugar?|Quem vai chegar em segundo lugar?
 Кто с кем?|من مع ماذا؟|Qui a quoi ?|¿Quién tiene qué?|Quem tem o quê?
 Вычёркивай невозможное|اشطب المستحيل|Barre l’impossible|Tacha lo imposible|Risque o impossível
+Участники: @, @, @.|المشاركون: @ و@ و@.|Participants : @, @, @.|Participantes: @, @, @.|Participantes: @, @, @.
+Участники: @, @, @, @.|المشاركون: @ و@ و@ و@.|Participants : @, @, @, @.|Participantes: @, @, @, @.|Participantes: @, @, @, @.
+Предметы: ~, ~, ~.|الأشياء: ~، ~، ~.|Objets : ~, ~, ~.|Objetos: ~, ~, ~.|Objetos: ~, ~, ~.
+Предметы: ~, ~, ~, ~.|الأشياء: ~، ~، ~، ~.|Objets : ~, ~, ~, ~.|Objetos: ~, ~, ~, ~.|Objetos: ~, ~, ~, ~.
+У каждого свой.|لكل واحد شيء مختلف.|Chacun a le sien.|Cada uno tiene el suyo.|Cada um tem o seu.
+У @ не ~.|ليس مع @: ~.|@ n’a pas : ~.|@ no tiene: ~.|@ não tem: ~.
+У @ ~.|مع @: ~.|@ a : ~.|@ tiene: ~.|@ tem: ~.
+Что у @?|ماذا مع @؟|Qu’est-ce que @ a ?|¿Qué tiene @?|O que @ tem?
+Начерти таблицу и вычёркивай лишнее.|ارسم جدولًا واشطب الزائد.|Dessine un tableau et barre ce qui est impossible.|Dibuja una tabla y tacha lo que no puede ser.|Desenhe uma tabela e risque o que não pode ser.
 Все, некоторые, никто|الكل، البعض، لا أحد|Tous, certains, aucun|Todos, algunos, ninguno|Todos, alguns, nenhum
 Верный ли вывод?|هل الاستنتاج صحيح؟|La conclusion est-elle juste ?|¿Es correcta la conclusión?|A conclusão está certa?
+Все ~ это ~.|كل ~ هم ~.|Tous les ~ sont des ~.|Todos los ~ son ~.|Todos os ~ são ~.
+Верно ли, что все ~ это ~?|هل صحيح أن كل ~ هم ~؟|Est-il vrai que tous les ~ sont des ~ ?|¿Es verdad que todos los ~ son ~?|É verdade que todos os ~ são ~?
+Точно ли все ~ это ~?|هل من المؤكد أن كل ~ هم ~؟|Est-il certain que tous les ~ sont des ~ ?|¿Es seguro que todos los ~ son ~?|É certo que todos os ~ são ~?
+Нарисуй круг в круге.|ارسم دائرة داخل دائرة.|Dessine un cercle dans un cercle.|Dibuja un círculo dentro de otro.|Desenhe um círculo dentro de outro.
+Все коты это звери.|كل القطط حيوانات.|Tous les chats sont des animaux.|Todos los gatos son animales.|Todos os gatos são animais.
+Но все ли звери коты?|لكن هل كل الحيوانات قطط؟|Mais tous les animaux sont-ils des chats ?|Pero ¿todos los animales son gatos?|Mas todos os animais são gatos?
+Все ~ умеют петь.|كل ~ يعرفون الغناء.|Tous les ~ savent chanter.|Todos los ~ saben cantar.|Todos os ~ sabem cantar.
+Пип умеет петь.|بيب يعرف الغناء.|Pip sait chanter.|Pip sabe cantar.|Pip sabe cantar.
+Точно ли Пип один из них?|هل من المؤكد أن بيب واحد منهم؟|Est-il certain que Pip est l’un d’eux ?|¿Es seguro que Pip es uno de ellos?|É certo que Pip é um deles?
+Петь могут и другие существа.|يمكن لكائنات أخرى أن تغني أيضًا.|D’autres créatures peuvent chanter aussi.|Otras criaturas también pueden cantar.|Outras criaturas também podem cantar.
+Существо Пип не умеет петь.|الكائن بيب لا يعرف الغناء.|La créature Pip ne sait pas chanter.|La criatura Pip no sabe cantar.|A criatura Pip não sabe cantar.
+Может ли Пип быть одним из них?|هل يمكن أن يكون بيب واحدًا منهم؟|Pip peut-il être l’un d’eux ?|¿Puede Pip ser uno de ellos?|Pip pode ser um deles?
+Будь Пип одним из них, он бы пел.|لو كان بيب واحدًا منهم لغنّى.|Si Pip était l’un d’eux, il chanterait.|Si Pip fuera uno de ellos, cantaría.|Se Pip fosse um deles, cantaria.
+Среди ~ нет синих.|لا يوجد أزرق بين ~.|Parmi les ~, aucun n’est bleu.|Entre los ~ no hay ninguno azul.|Entre os ~ não há nenhum azul.
+Все ~ синие.|كل ~ لونهم أزرق.|Tous les ~ sont bleus.|Todos los ~ son azules.|Todos os ~ são azuis.
+Может ли кто-то быть сразу и ~, и ~?|هل يمكن لأحد أن يكون في الوقت نفسه من ~ ومن ~؟|Quelqu’un peut-il être à la fois l’un des ~ et l’un des ~ ?|¿Puede alguien ser a la vez uno de los ~ y uno de los ~?|Alguém pode ser ao mesmo tempo um dos ~ e um dos ~?
+Одно существо не может быть и синим, и не синим.|لا يمكن لكائن واحد أن يكون أزرق وغير أزرق معًا.|Une créature ne peut pas être bleue et non bleue à la fois.|Una criatura no puede ser azul y no azul a la vez.|Uma criatura não pode ser azul e não azul ao mesmo tempo.
+Некоторые ~ это ~.|بعض ~ هم ~.|Certains ~ sont des ~.|Algunos ~ son ~.|Alguns ~ são ~.
+Точно ли есть синие ~?|هل من المؤكد أن بين ~ من لونه أزرق؟|Est-il certain qu’il y a des ~ bleus ?|¿Es seguro que hay ~ azules?|É certo que há ~ azuis?
+Возьми тех самых некоторых: какого они цвета?|خذ هؤلاء البعض: ما لونهم؟|Prends ces « certains » : de quelle couleur sont-ils ?|Toma a esos algunos: ¿de qué color son?|Pegue esses alguns: de que cor são?
+Некоторые ~ синие.|بعض ~ لونهم أزرق.|Certains ~ sont bleus.|Algunos ~ son azules.|Alguns ~ são azuis.
+Синими могут оказаться другие.|قد يكون الزرق غيرهم.|Les bleus peuvent être d’autres.|Los azules pueden ser otros.|Os azuis podem ser outros.
+Проверь: можно ли придумать случай, где вывод неверен?|تحقق: هل يمكن تخيل حالة يكون فيها الاستنتاج خاطئًا؟|Vérifie : peut-on inventer un cas où la conclusion est fausse ?|Comprueba: ¿se puede inventar un caso en que la conclusión sea falsa?|Confira: dá para imaginar um caso em que a conclusão é falsa?
 Правда и ложь|الحقيقة والكذب|Vérité et mensonge|Verdad y mentira|Verdade e mentira
 Рыцари, шкатулки, «и» и «или»|فرسان وعلب، «و» و«أو»|Chevaliers, coffrets, « et » et « ou »|Caballeros, cofres, «y» y «o»|Cavaleiros, caixinhas, “e” e “ou”
 И, или, если|و، أو، إذا|Et, ou, si|Y, o, si|E, ou, se
 Верно ли высказывание?|هل العبارة صحيحة؟|L’énoncé est-il vrai ?|¿Es cierta la frase?|A frase é verdadeira?
+Верно ли, что число # чётное и больше #?|هل صحيح أن العدد # زوجي وأكبر من #؟|Est-il vrai que le nombre # est pair et plus grand que # ?|¿Es verdad que el número # es par y mayor que #?|É verdade que o número # é par e maior que #?
+«И» требует, чтобы верны были обе части.|«و» تعني أن الجزأين صحيحان.|« Et » demande que les deux parties soient vraies.|«Y» exige que las dos partes sean verdaderas.|“E” exige que as duas partes sejam verdadeiras.
+Верно ли, что число # делится на # или на #?|هل صحيح أن العدد # يقبل القسمة على # أو على #؟|Est-il vrai que le nombre # se divise par # ou par # ?|¿Es verdad que el número # se divide entre # o entre #?|É verdade que o número # se divide por # ou por #?
+Для «или» хватит одной верной части.|مع «أو» يكفي جزء واحد صحيح.|Pour « ou », une seule partie vraie suffit.|Para «o» basta una parte verdadera.|Para “ou” basta uma parte verdadeira.
+Верно ли, что число # не больше #?|هل صحيح أن العدد # ليس أكبر من #؟|Est-il vrai que le nombre # n’est pas plus grand que # ?|¿Es verdad que el número # no es mayor que #?|É verdade que o número # não é maior que #?
+«Не больше» значит меньше или равно.|«ليس أكبر» يعني أصغر أو يساوي.|« Pas plus grand » veut dire plus petit ou égal.|«No es mayor» significa menor o igual.|“Não é maior” significa menor ou igual.
+Если лампа горит, @ дома.|إذا كان المصباح مضاءً فإن @ في البيت.|Si la lampe est allumée, @ est à la maison.|Si la lámpara está encendida, @ está en casa.|Se a lâmpada está acesa, @ está em casa.
+Лампа не горит.|المصباح غير مضاء.|La lampe est éteinte.|La lámpara está apagada.|A lâmpada está apagada.
+Точно ли @ нет дома?|هل من المؤكد أن @ ليس في البيت؟|Est-il certain que @ n’est pas à la maison ?|¿Es seguro que @ no está en casa?|É certo que @ não está em casa?
+«Если А, то Б» не говорит, что без А не бывает Б.|«إذا أ فإن ب» لا تقول إن ب لا يحدث من دون أ.|« Si A, alors B » ne dit pas que B n’arrive jamais sans A.|«Si A, entonces B» no dice que B no ocurra sin A.|“Se A, então B” não diz que B não acontece sem A.
+Лампа горит.|المصباح مضاء.|La lampe est allumée.|La lámpara está encendida.|A lâmpada está acesa.
+Точно ли @ дома?|هل من المؤكد أن @ في البيت؟|Est-il certain que @ est à la maison ?|¿Es seguro que @ está en casa?|É certo que @ está em casa?
+Если торт готов, звенит таймер.|إذا نضجت الكعكة يرن المؤقت.|Si le gâteau est prêt, la minuterie sonne.|Si la tarta está lista, suena el temporizador.|Se o bolo está pronto, o alarme toca.
+Таймер звенит.|المؤقت يرن.|La minuterie sonne.|El temporizador suena.|O alarme toca.
+Точно ли готов торт?|هل من المؤكد أن الكعكة نضجت؟|Est-il certain que le gâteau est prêt ?|¿Es seguro que la tarta está lista?|É certo que o bolo está pronto?
+Если идёт дождь, @ берёт зонт.|إذا نزل المطر فمع @ مظلة.|S’il pleut, @ prend un parapluie.|Si llueve, @ lleva paraguas.|Se chove, @ leva guarda-chuva.
+Сегодня @ без зонта.|اليوم @ من دون مظلة.|Aujourd’hui, @ n’a pas de parapluie.|Hoy @ no lleva paraguas.|Hoje @ está sem guarda-chuva.
+Точно ли дождя нет?|هل من المؤكد أنه لا مطر؟|Est-il certain qu’il ne pleut pas ?|¿Es seguro que no llueve?|É certo que não chove?
+Сегодня @ с зонтом.|اليوم مع @ مظلة.|Aujourd’hui, @ a un parapluie.|Hoy @ lleva paraguas.|Hoje @ está com guarda-chuva.
+Точно ли идёт дождь?|هل من المؤكد أن المطر ينزل؟|Est-il certain qu’il pleut ?|¿Es seguro que llueve?|É certo que chove?
+@ нет дома.|@ خارج البيت.|@ n’est pas à la maison.|@ no está en casa.|@ não está em casa.
+Точно ли лампа не горит?|هل من المؤكد أن المصباح غير مضاء؟|Est-il certain que la lampe est éteinte ?|¿Es seguro que la lámpara está apagada?|É certo que a lâmpada está apagada?
+Неверно, что хотя бы один ученик опоздал.|غير صحيح أن تلميذًا واحدًا على الأقل تأخر.|Il est faux qu’au moins un élève soit en retard.|Es falso que al menos un alumno llegara tarde.|É falso que pelo menos um aluno se atrasou.
+Точно ли все пришли вовремя?|هل من المؤكد أن الجميع وصلوا في الموعد؟|Est-il certain que tous sont arrivés à l’heure ?|¿Es seguro que todos llegaron a tiempo?|É certo que todos chegaram na hora?
+Неверно, что @ купил и хлеб, и молоко.|غير صحيح أن @ اشترى الخبز والحليب معًا.|Il est faux que @ ait acheté et du pain et du lait.|Es falso que @ comprara pan y también leche.|É falso que @ comprou pão e também leite.
+Точно ли у @ нет ни хлеба, ни молока?|هل من المؤكد أنه ليس مع @ لا خبز ولا حليب؟|Est-il certain que @ n’a ni pain ni lait ?|¿Es seguro que @ no tiene ni pan ni leche?|É certo que @ não tem nem pão nem leite?
+Неверно, что все шары красные.|غير صحيح أن كل الكرات حمراء.|Il est faux que toutes les boules soient rouges.|Es falso que todas las bolas sean rojas.|É falso que todas as bolas são vermelhas.
+Точно ли красных шаров нет?|هل من المؤكد أنه لا توجد كرات حمراء؟|Est-il certain qu’il n’y a pas de boules rouges ?|¿Es seguro que no hay bolas rojas?|É certo que não há bolas vermelhas?
+Неверно, что @ любит чай или кофе.|غير صحيح أن @ يحب الشاي أو القهوة.|Il est faux que @ aime le thé ou le café.|Es falso que a @ le guste el té o el café.|É falso que @ gosta de chá ou café.
+Точно ли @ не любит чай?|هل من المؤكد أن @ لا يحب الشاي؟|Est-il certain que @ n’aime pas le thé ?|¿Es seguro que a @ no le gusta el té?|É certo que @ não gosta de chá?
+Точно ли есть шар другого цвета?|هل من المؤكد أن هناك كرة بلون آخر؟|Est-il certain qu’il y a une boule d’une autre couleur ?|¿Es seguro que hay una bola de otro color?|É certo que há uma bola de outra cor?
+Чтобы «все» стало неверным, хватит одного исключения.|لكي يصبح «الكل» غير صحيح يكفي استثناء واحد.|Pour que « tous » soit faux, une seule exception suffit.|Para que «todos» sea falso basta una excepción.|Para que “todos” seja falso basta uma exceção.
 Шкатулки с хитрыми надписями|علب بكتابات ماكرة|Coffrets aux étiquettes malignes|Cofres con letreros astutos|Caixinhas com rótulos espertos
 Где ключ?|أين المفتاح؟|Où est la clé ?|¿Dónde está la llave?|Onde está a chave?
+Представь, что ключ в первой шкатулке, и посчитай верные надписи.|تخيل أن المفتاح في الصندوق الأول وعُدّ العبارات الصحيحة.|Imagine que la clé est dans le premier coffret et compte les phrases vraies.|Imagina que la llave está en el primer cofre y cuenta las frases verdaderas.|Imagine que a chave está no primeiro cofre e conte as frases verdadeiras.
+Потом во второй.|ثم في الثاني.|Puis dans le deuxième.|Luego en el segundo.|Depois no segundo.
 Рыцари и лжецы|فرسان وكاذبون|Chevaliers et menteurs|Caballeros y mentirosos|Cavaleiros e mentirosos
 Кто говорит правду?|من يقول الحقيقة؟|Qui dit la vérité ?|¿Quién dice la verdad?|Quem diz a verdade?
+Рыцари всегда говорят правду, лжецы всегда лгут.|الفرسان يقولون الصدق دائمًا، والكاذبون يكذبون دائمًا.|Les chevaliers disent toujours la vérité, les menteurs mentent toujours.|Los caballeros siempre dicen la verdad, los mentirosos siempre mienten.|Os cavaleiros sempre dizem a verdade, os mentirosos sempre mentem.
+@: «среди нас нет рыцарей».|@: «لا فرسان بيننا».|@ : « il n’y a pas de chevalier parmi nous ».|@: «entre nosotros no hay caballeros».|@: “entre nós não há cavaleiros”.
+@: «@ лжец».|@: «@ كاذب».|@ : « @ est un menteur ».|@: «@ miente siempre».|@: “@ sempre mente”.
+Сколько здесь рыцарей?|كم فارسًا هنا؟|Combien de chevaliers y a-t-il ici ?|¿Cuántos caballeros hay aquí?|Quantos cavaleiros há aqui?
+Предположи, что первый рыцарь, и проверь всех.|افترض أن الأول فارس وتحقق من الجميع.|Suppose que le premier est un chevalier et vérifie tout le monde.|Supón que el primero es caballero y comprueba a todos.|Suponha que o primeiro é cavaleiro e confira todos.
+Не сошлось?|لم يتطابق؟|Ça ne marche pas ?|¿No cuadra?|Não deu certo?
+Значит, лжец.|إذن هو كاذب.|Alors c’est un menteur.|Entonces es mentiroso.|Então é mentiroso.
+@: «среди нас рыцарей ровно #».|@: «عدد الفرسان بيننا # بالضبط».|@ : « parmi nous, le nombre de chevaliers est exactement # ».|@: «entre nosotros el número de caballeros es exactamente #».|@: “entre nós o número de cavaleiros é exatamente #”.
+@: «@ рыцарь».|@: «@ فارس».|@ : « @ est un chevalier ».|@: «@ dice siempre la verdad».|@: “@ sempre diz a verdade”.
+@: «@ такой же, как я».|@: «@ مثلي تمامًا».|@ : « @ est comme moi ».|@: «@ es igual que yo».|@: “@ é igual a mim”.
 Коды и таблицы|رموز وجداول|Codes et tableaux|Códigos y tablas|Códigos e tabelas
 Судоку, шифры, магические квадраты|سودوكو وشيفرات ومربعات سحرية|Sudoku, codes, carrés magiques|Sudoku, códigos, cuadrados mágicos|Sudoku, códigos, quadrados mágicos
 Мини-судоку|سودوكو صغير|Mini-sudoku|Minisudoku|Minissudoku
 Каждое число один раз|كل عدد مرة واحدة|Chaque nombre une seule fois|Cada número una vez|Cada número uma vez
+В каждой строке, столбце и маленьком квадрате # на # стоят числа #, #, #, # по одному разу.|في كل صف وعمود ومربع صغير # في # توجد الأعداد # و# و# و# مرة واحدة لكل منها.|Dans chaque ligne, colonne et petit carré # sur #, les nombres #, #, #, # apparaissent une fois chacun.|En cada fila, columna y cuadrado pequeño de # por # están los números #, #, #, # una vez cada uno.|Em cada linha, coluna e quadrado pequeno de # por # estão os números #, #, #, # uma vez cada.
+Какое число вместо знака вопроса?|أي عدد مكان علامة الاستفهام؟|Quel nombre remplace le point d’interrogation ?|¿Qué número va en lugar del signo de interrogación?|Que número vai no lugar do ponto de interrogação?
+Начни со строки или столбца, где не хватает одного числа.|ابدأ بالصف أو العمود الذي ينقصه عدد واحد.|Commence par la ligne ou la colonne où il manque un seul nombre.|Empieza por la fila o columna a la que le falta un número.|Comece pela linha ou coluna em que falta um só número.
 Таблицы с секретом|جداول بسرّ|Tableaux secrets|Tablas con secreto|Tabelas com segredo
 Найди правило строки|جد قاعدة الصف|Trouve la règle de la ligne|Encuentra la regla de la fila|Ache a regra da linha
+В каждой строке одно и то же правило.|في كل صف القاعدة نفسها.|Chaque ligne suit la même règle.|En cada fila hay la misma regla.|Em cada linha há a mesma regra.
+Сложи первые два числа.|اجمع أول عددين.|Additionne les deux premiers nombres.|Suma los dos primeros números.|Some os dois primeiros números.
+Попробуй умножение и деление.|جرّب الضرب والقسمة.|Essaie la multiplication et la division.|Prueba a multiplicar y dividir.|Experimente multiplicar e dividir.
+Сложи два числа и посмотри, сколько не хватает.|اجمع عددين وانظر كم ينقص.|Additionne deux nombres et regarde combien il manque.|Suma dos números y mira cuánto falta.|Some dois números e veja quanto falta.
+Добавка везде одинаковая.|الإضافة هي نفسها في كل مكان.|L’ajout est le même partout.|Lo que se añade es igual en todas partes.|O acréscimo é o mesmo em toda parte.
+Умножь и сравни с ответом.|اضرب وقارن بالجواب.|Multiplie et compare avec la réponse.|Multiplica y compara con la respuesta.|Multiplique e compare com a resposta.
+Разница везде одинаковая.|الفرق هو نفسه في كل مكان.|La différence est la même partout.|La diferencia es igual en todas partes.|A diferença é a mesma em toda parte.
+Магический квадрат: сумма в каждой строке, столбце и диагонали одинаковая.|المربع السحري: المجموع نفسه في كل صف وعمود وقطر.|Carré magique : la somme est la même dans chaque ligne, colonne et diagonale.|Cuadrado mágico: la suma es igual en cada fila, columna y diagonal.|Quadrado mágico: a soma é igual em cada linha, coluna e diagonal.
+Сначала найди полный ряд и его сумму.|أوجد أولًا صفًا كاملًا ومجموعه.|Trouve d’abord une ligne complète et sa somme.|Primero busca una fila completa y su suma.|Primeiro ache uma linha completa e a sua soma.
 Шифры|الشيفرات|Codes secrets|Códigos secretos|Códigos secretos
 Разгадай правило|اكتشف القاعدة|Découvre la règle|Descubre la regla|Descubra a regra
+Каждая картинка прячет одну цифру.|كل صورة تخفي رقمًا واحدًا.|Chaque image cache un chiffre.|Cada dibujo esconde una cifra.|Cada figura esconde um algarismo.
+По тому же правилу # → ?|بالقاعدة نفسها # → ؟|Avec la même règle # → ?|Con la misma regla # → ?|Pela mesma regra # → ?
+Прочитай слово с конца.|اقرأ الكلمة من آخرها.|Lis le mot à l’envers.|Lee la palabra al revés.|Leia a palavra de trás para a frente.
+Каждая буква сдвинулась по алфавиту.|كل حرف تحرك في الأبجدية.|Chaque lettre s’est décalée dans l’alphabet.|Cada letra se ha movido en el alfabeto.|Cada letra andou no alfabeto.
+Посчитай, на сколько букв сдвиг и в какую сторону.|احسب بكم حرف تحرك وفي أي اتجاه.|Compte de combien de lettres et dans quel sens.|Cuenta cuántas letras se mueve y hacia dónde.|Conte quantas letras andou e para que lado.
+#, #, # и так далее.|# و# و# وهكذا.|#, #, # et ainsi de suite.|#, #, # y así sucesivamente.|#, #, # e assim por diante.
+Найди сумму букв слова #.|أوجد مجموع حروف الكلمة #.|Trouve la somme des lettres du mot #.|Halla la suma de las letras de la palabra #.|Ache a soma das letras da palavra #.
+Номер каждой буквы это её место в алфавите.|رقم كل حرف هو مكانه في الأبجدية.|Le numéro de chaque lettre est sa place dans l’alphabet.|El número de cada letra es su lugar en el alfabeto.|O número de cada letra é o seu lugar no alfabeto.
 +# это +# и #|+# هو +# و#|+# c’est +# et #|+# es +# y #|+# é +# e #
 Остров букв|جزيرة الحروف|Île des lettres|Isla de las letras|Ilha das letras
 Буквы и первые слова|الحروف والكلمات الأولى|Les lettres et les premiers mots|Las letras y las primeras palabras|As letras e as primeiras palavras
@@ -1621,6 +2642,10 @@ $# в год|$# سنويًا|$# par an|$# al año|$# por ano
 Повторение слов|مراجعة الكلمات|Révision des mots|Repaso de palabras|Revisão de palavras
 Сегодня|اليوم|Aujourd’hui|Hoy|Hoje
 Ошибаться нормально, так и учатся. Журнал хранится только на этом устройстве, последние # записей.|الخطأ أمر طبيعي، هكذا نتعلم. السجل محفوظ على هذا الجهاز فقط، آخر # سجلًا.|Se tromper est normal, c’est ainsi qu’on apprend. Le journal reste sur cet appareil, # dernières entrées.|Equivocarse es normal, así se aprende. El diario se guarda solo en este dispositivo, últimas # entradas.|Errar é normal, é assim que se aprende. O diário fica só neste aparelho, últimos # registros.
+География|الجغرافيا|Géographie|Geografía|Geografia
+Страны, флаги, карта мира|بلدان وأعلام وخريطة العالم|Pays, drapeaux, carte du monde|Países, banderas, mapa del mundo|Países, bandeiras, mapa do mundo
+История|التاريخ|Histoire|Historia|História
+# стран в картинках|# بلدًا في صور|# pays en images|# países en imágenes|# países em imagens
 `, `
 яблоко|تفاحة/التفاح|pomme/pommes|manzana/manzanas|maçã/maçãs
 груша|إجاصة/الإجاص|poire/poires|pera/peras|pera/peras

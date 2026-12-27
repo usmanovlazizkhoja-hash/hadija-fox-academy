@@ -586,7 +586,7 @@ function showWay(id){
   pickT(); if (!L){ mplay(id); return; } draw();
 }
 /* на каком языке составлять задания: чего ещё нет в словаре dictx.js, на новых языках идёт по-английски */
-function GL(sb){ return I18.isX(LANG()) && !/^(ment|chess)$/.test(sb) ? "en" : LANG(); }
+function GL(sb){ return I18.isX(LANG()) && !/^(ment|chess|math|logic)$/.test(sb) ? "en" : LANG(); }
 function mplay(id){
   var X = lessonById(id), l = X.l, lv = l.flat ? 3 : mLevel(id), gen = window[l.g], lim = limitOf(X, lv), clk = 0, left = 0, t0 = Date.now();
   window.LANG = GL(X.sb); NT = /^ol[eru]$/.test(X.sb);

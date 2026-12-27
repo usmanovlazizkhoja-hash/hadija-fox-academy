@@ -61,13 +61,16 @@ function parts(s){ return s.split(/((?:[.!?…]|»)["»)]?\s+(?=[«"(]?[А-ЯЁA
 function one(s, L){
   if (!/[А-Яа-яЁё]/.test(s)) return s;
   var a = /^\s*/.exec(s)[0], b = /\s*$/.exec(s)[0], c = s.trim(), ms = [], ns = [], k = key(c, ms, ns), t = D[L][k];
-  if (t === undefined){ for (var i = 0; i < R.length; i++){ var m = R[i][0].exec(c); if (m){ t = R[i][1](m, L); if (t) return a + t + b; } } }
+  if (t === undefined){ for (var i = 0; i < R.length; i++){ var m = R[i][0].exec(c); if (m){ t = R[i][1](m, L); if (t) return a + t + b; t = undefined; } } }
   if (t === undefined && /[.!?:,]$/.test(k)){ var z = k.slice(-1); if ((t = D[L][k.slice(0, -1)]) !== undefined) t += z; }
   if (t === undefined){ var ws = [], k2 = key2(k, ws, L); if (ws.length){ t = D[L][k2]; if (t === undefined && /[.!?:,]$/.test(k2) && (t = D[L][k2.slice(0, -1)]) !== undefined) t += k2.slice(-1); if (t === undefined && ws.length > 1 && /^[~, .]+$/.test(k2) || ws.length === 1 && k2 === "~") t = k2; if (t !== undefined){ var wi = 0; t = t.replace(/~(\d*)(-(?=[а-яё]))?/g, function(_, n){ return ws[n ? n - 1 : wi++]; }); } else k = k2; } }
   if (t === undefined && /, /.test(c)){ var q = c.split(", "), lg = I.log; I.log = false; q = q.map(function(x){ return /[А-Яа-яЁё]/.test(x) ? one(x, L) : x; }); I.log = lg; if (q.indexOf(null) < 0) return a + q.join(", ") + b; }
   if (t === undefined && /^[«"(].*[»")]$/.test(k) && (t = D[L][k.slice(1, -1)]) !== undefined) t = k[0] + t + k.slice(-1);
   if (t === undefined){ if (I.log) miss[k] = c; return null; }
   t = fill(t, ms, ns, L); if (/^[А-ЯЁ]/.test(c)) t = t.charAt(0).toUpperCase() + t.slice(1);
+  if (isX(L)) t = t.replace(/^(\d+ )([A-ZÀ-Þ])(?=[a-zà-ÿ])/, function(_, n, c){ return n + c.toLowerCase(); });
+  if (isX(L)) t = t.replace(/(\d)–(?=\d)/g, "$1\u2060–\u2060");
+  if (L === "fr") t = t.replace(/ (?=[?!:;»])/g, "\u00a0").replace(/« /g, "«\u00a0");
   return a + t + b;
 }
 var R = [];

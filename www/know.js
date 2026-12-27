@@ -3,7 +3,8 @@
 (function(){
 "use strict";
 var D = window.KNOWD, A, CN = {};
-function o5(s){ s = (s || "").split("~"); return {ru:s[0], uz:s[1], en:s[2], tg:s[3], kk:s[4]}; }
+var LL = ["ru", "uz", "en", "tg", "kk", "ar", "fr", "es", "pt"];
+function o5(s){ s = (s || "").split("~"); return {ru:s[0], uz:s[1], en:s[2], tg:s[3], kk:s[4], ar:s[5], fr:s[6], es:s[7], pt:s[8]}; }
 D.cn.trim().split("\n").forEach(function(l){ var p = l.split(";"), c = p[2].split(","); CN[p[0]] = {id:p[0], k:p[1], x:+c[0], y:+c[1], n:o5(p[3]), cap:o5(p[4]), f:o5(p[5])}; });
 /* @I остров, @L карточки, @C страны, @F флаги; остальные строки это карточки урока */
 function parse(t){
@@ -11,44 +12,48 @@ function parse(t){
   t.trim().split("\n").forEach(function(s){
     var p = s.split("|");
     if (p[0] === "@I"){ I = {id:p[1], ic:p[2], c:p[3], t:o5(p[4]), s:o5(p[5]), L:[]}; R.push(I); }
-    else if (s[0] === "@"){ L = {id:p[1], ic:p[2], t:o5(p[3]), s:o5(p.length > 5 || p[0] === "@L" ? p[4] : ""), kn:p[0][1]}; if (L.kn === "L") L.cards = []; else L.cc = p[p.length - 1].split(" "); if (!L.s.ru) L.s = L.kn === "F" ? o5("Узнай страну по флагу~Davlatni bayrog‘idan top~Guess the country by its flag~Кишварро аз парчамаш шинос~Елді туынан таны") : names(L.cc); I.L.push(L); }
+    else if (s[0] === "@"){ L = {id:p[1], ic:p[2], t:o5(p[3]), s:o5(p.length > 5 || p[0] === "@L" ? p[4] : ""), kn:p[0][1]}; if (L.kn === "L") L.cards = []; else L.cc = p[p.length - 1].split(" "); if (!L.s.ru) L.s = L.kn === "F" ? o5("Узнай страну по флагу~Davlatni bayrog‘idan top~Guess the country by its flag~Кишварро аз парчамаш шинос~Елді туынан таны~خمّن البلد من علمه~Devine le pays par son drapeau~Adivina el país por su bandera~Adivinhe o país pela bandeira") : names(L.cc); I.L.push(L); }
     else if (/^[cpem]:/.test(p[0])) L.cards.push({pic:p[0], n:o5(p[1]), x:o5(p[2]), q:p[3] && o5(p[3]), r:p[4] && o5(p[4]), w:[p[5], p[6]].filter(Boolean).map(o5)});
     else L.cards.push({pic:/^e:/.test(p[0]) ? p[0] : "h:" + p[0], y:p[1], n:o5(p[2]), x:o5(p[3]), q:o5(p[4]), r:o5(p[5]), w:[o5(p[6]), o5(p[7])]});
   });
   return R;
 }
-function names(cc){ var r = {}; ["ru","uz","en","tg","kk"].forEach(function(l){ r[l] = cc.map(function(c){ return CN[c].n[l]; }).join(", "); }); return r; }
+function names(cc){ var r = {}; LL.forEach(function(l){ r[l] = cc.map(function(c){ return CN[c].n[l]; }).join(l === "ar" ? "، " : ", "); }); return r; }
 /* в истории карточка начинается с картинки и года: год есть только там */
 function parseH(t){ return parse(t.split("\n").map(function(s){ return s[0] === "@" ? s : s.replace(/^e:/, "E:"); }).join("\n")).map(function(I){ I.L.forEach(function(l){ l.h = 1; l.cards.forEach(function(c){ c.pic = c.pic.replace("h:E:", "e:"); }); }); return I; }); }
 window.EARTH = parse(D.earth); window.HIST = parseH(D.hist);
 
 var U = {
- hi:["Посмотри карточки, а потом отвечай на вопросы!", "Kartochkalarni ko‘r, keyin savollarga javob ber!", "Look at the cards, then answer the questions!", "Корточкаҳоро бин, баъд ба саволҳо ҷавоб деҳ!", "Карточкаларды қара, сосын сұрақтарға жауап бер!"],
- nx:["Дальше", "Keyingi", "Next", "Дигар", "Келесі"],
- go:["К вопросам", "Savollarga", "To the questions", "Ба саволҳо", "Сұрақтарға"],
- cap:["Столица", "Poytaxti", "Capital", "Пойтахт", "Астанасы"],
- qFlag:["Чей это флаг?", "Bu qaysi davlat bayrog‘i?", "Whose flag is this?", "Ин парчами кадом кишвар аст?", "Бұл қай елдің туы?"],
- qFind:["{x}: найди флаг", "{x}: bayrog‘ini top", "{x}: find the flag", "{x}: парчамашро ёб", "{x}: туын тап"],
- qCap:["{x}: какая столица?", "{x}: poytaxti qaysi?", "{x}: what is the capital?", "{x}: пойтахташ кадом аст?", "{x}: астанасы қай қала?"],
- qCapOf:["{x} это столица. Какой страны?", "{x} poytaxt. Qaysi davlatniki?", "{x} is a capital. Of which country?", "{x} пойтахт аст. Пойтахти кадом кишвар?", "{x} бұл астана. Қай елдің?"],
- qPin:["Какая страна отмечена на карте?", "Xaritada qaysi davlat belgilangan?", "Which country is marked on the map?", "Дар харита кадом кишвар нишон дода шудааст?", "Картада қай ел белгіленген?"],
- qFact:["Какая это страна?", "Bu qaysi davlat?", "Which country is it?", "Ин кадом кишвар аст?", "Бұл қай ел?"],
- qCont:["Что выделено на карте?", "Xaritada nima ajratilgan?", "What is highlighted on the map?", "Дар харита чӣ ҷудо шудааст?", "Картада не белгіленген?"],
- qTap:["Найди на карте: {x}", "Xaritadan top: {x}", "Find on the map: {x}", "Аз харита ёб: {x}", "Картадан тап: {x}"],
- qWhere:["Что отмечено на карте?", "Xaritada nima belgilangan?", "What is marked on the map?", "Дар харита чӣ нишон дода шудааст?", "Картада не белгіленген?"],
- qAbout:["О чём это?", "Bu nima haqida?", "What is it about?", "Ин дар бораи чист?", "Бұл не туралы?"],
- qPic:["Что на картинке?", "Rasmda nima?", "What is in the picture?", "Дар расм чист?", "Суретте не бар?"],
- qOld:["Что было раньше?", "Qaysi biri oldin bo‘lgan?", "Which came first?", "Кадомаш пештар буд?", "Қайсысы бұрын болған?"],
- hintT:["Подсказка", "Maslahat", "Hint", "Маслиҳат", "Кеңес"],
- pic:["Открыть картинку", "Rasmni ochish", "Open the picture", "Расмро кушодан", "Суретті ашу"]
+ hi:["Посмотри карточки, а потом отвечай на вопросы!", "Kartochkalarni ko‘r, keyin savollarga javob ber!", "Look at the cards, then answer the questions!", "Корточкаҳоро бин, баъд ба саволҳо ҷавоб деҳ!", "Карточкаларды қара, сосын сұрақтарға жауап бер!", "انظر إلى البطاقات ثم أجب عن الأسئلة!", "Regarde les cartes, puis réponds aux questions !", "¡Mira las tarjetas y luego responde a las preguntas!", "Veja os cartões e depois responda às perguntas!"],
+ nx:["Дальше", "Keyingi", "Next", "Дигар", "Келесі", "التالي", "Suivant", "Siguiente", "Próximo"],
+ go:["К вопросам", "Savollarga", "To the questions", "Ба саволҳо", "Сұрақтарға", "إلى الأسئلة", "Aux questions", "A las preguntas", "Às perguntas"],
+ cap:["Столица", "Poytaxti", "Capital", "Пойтахт", "Астанасы", "العاصمة", "Capitale", "Capital", "Capital"],
+ qFlag:["Чей это флаг?", "Bu qaysi davlat bayrog‘i?", "Whose flag is this?", "Ин парчами кадом кишвар аст?", "Бұл қай елдің туы?", "علم أي بلد هذا؟", "À quel pays est ce drapeau ?", "¿De qué país es esta bandera?", "De que país é esta bandeira?"],
+ qFind:["{x}: найди флаг", "{x}: bayrog‘ini top", "{x}: find the flag", "{x}: парчамашро ёб", "{x}: туын тап", "{x}: أوجد العلم", "{x} : trouve le drapeau", "{x}: busca la bandera", "{x}: ache a bandeira"],
+ qCap:["{x}: какая столица?", "{x}: poytaxti qaysi?", "{x}: what is the capital?", "{x}: пойтахташ кадом аст?", "{x}: астанасы қай қала?", "{x}: ما العاصمة؟", "{x} : quelle est la capitale ?", "{x}: ¿cuál es la capital?", "{x}: qual é a capital?"],
+ qCapOf:["{x} это столица. Какой страны?", "{x} poytaxt. Qaysi davlatniki?", "{x} is a capital. Of which country?", "{x} пойтахт аст. Пойтахти кадом кишвар?", "{x} бұл астана. Қай елдің?", "{x} عاصمة. لأي بلد؟", "{x} est une capitale. De quel pays ?", "{x} es una capital. ¿De qué país?", "{x} é uma capital. De que país?"],
+ qPin:["Какая страна отмечена на карте?", "Xaritada qaysi davlat belgilangan?", "Which country is marked on the map?", "Дар харита кадом кишвар нишон дода шудааст?", "Картада қай ел белгіленген?", "أي بلد محدد على الخريطة؟", "Quel pays est marqué sur la carte ?", "¿Qué país está marcado en el mapa?", "Que país está marcado no mapa?"],
+ qFact:["Какая это страна?", "Bu qaysi davlat?", "Which country is it?", "Ин кадом кишвар аст?", "Бұл қай ел?", "أي بلد هذا؟", "Quel est ce pays ?", "¿Qué país es?", "Que país é este?"],
+ qCont:["Что выделено на карте?", "Xaritada nima ajratilgan?", "What is highlighted on the map?", "Дар харита чӣ ҷудо шудааст?", "Картада не белгіленген?", "ما الذي أُبرز على الخريطة؟", "Qu’est-ce qui est coloré sur la carte ?", "¿Qué está destacado en el mapa?", "O que está destacado no mapa?"],
+ qTap:["Найди на карте: {x}", "Xaritadan top: {x}", "Find on the map: {x}", "Аз харита ёб: {x}", "Картадан тап: {x}", "أوجد على الخريطة: {x}", "Trouve sur la carte : {x}", "Busca en el mapa: {x}", "Ache no mapa: {x}"],
+ qWhere:["Что отмечено на карте?", "Xaritada nima belgilangan?", "What is marked on the map?", "Дар харита чӣ нишон дода шудааст?", "Картада не белгіленген?", "ما المحدد على الخريطة؟", "Qu’est-ce qui est marqué sur la carte ?", "¿Qué está marcado en el mapa?", "O que está marcado no mapa?"],
+ qAbout:["О чём это?", "Bu nima haqida?", "What is it about?", "Ин дар бораи чист?", "Бұл не туралы?", "عمَّ يتحدث هذا؟", "De quoi s’agit-il ?", "¿De qué trata?", "De que se trata?"],
+ qPic:["Что на картинке?", "Rasmda nima?", "What is in the picture?", "Дар расм чист?", "Суретте не бар?", "ماذا في الصورة؟", "Que voit-on sur l’image ?", "¿Qué hay en la imagen?", "O que há na imagem?"],
+ qOld:["Что было раньше?", "Qaysi biri oldin bo‘lgan?", "Which came first?", "Кадомаш пештар буд?", "Қайсысы бұрын болған?", "أيهما كان أولًا؟", "Qu’est-ce qui était en premier ?", "¿Qué fue antes?", "O que veio primeiro?"],
+ hintT:["Подсказка", "Maslahat", "Hint", "Маслиҳат", "Кеңес", "تلميح", "Indice", "Pista", "Dica"],
+ pic:["Открыть картинку", "Rasmni ochish", "Open the picture", "Расмро кушодан", "Суретті ашу", "افتح الصورة", "Ouvrir l’image", "Abrir la imagen", "Abrir a imagem"]
 };
-function lg(){ return I18.isX(A.LANG()) ? "en" : A.LANG(); }
-function u(k, x){ var s = U[k][["ru","uz","en","tg","kk"].indexOf(lg())] || U[k][2]; return x === undefined ? s : s.replace("{x}", x); }
+function lg(){ return A.LANG(); }
+function u(k, x){ var s = U[k][LL.indexOf(lg())] || U[k][2]; return x === undefined ? s : s.replace("{x}", x); }
 function t5(o){ return o[lg()] || o.ru; }
 function year(y){
   var n = +y.replace("≈", ""), a = y[0] === "≈", bc = n < 0, l = lg(); n = Math.abs(n);
   if (l === "uz") return (a ? "taxminan " : "") + (bc ? "miloddan avvalgi " : "") + n + "-yil";
   if (l === "en") return (a ? "about " : "") + n + (bc ? " BC" : n < 1000 ? " AD" : "");
+  if (l === "ar") return (a ? "نحو عام " : "عام ") + n + (bc ? " ق.م." : "");
+  if (l === "fr") return (a ? "vers " : "") + n + (bc ? " av. J.-C." : n < 1000 ? " apr. J.-C." : "");
+  if (l === "es") return (a ? "hacia " : "") + n + (bc ? " a. C." : n < 1000 ? " d. C." : "");
+  if (l === "pt") return (a ? "cerca de " : "") + n + (bc ? " a.C." : n < 1000 ? " d.C." : "");
   if (l === "tg") return (a ? "тақрибан " : "") + "соли " + n + (bc ? " то милод" : "");
   if (l === "kk") return (a ? "шамамен " : "") + (bc ? "б.з.д. " : "") + n + " жыл";
   return (a ? "около " + n + " года" : n + " год") + (bc ? " до нашей эры" : "");
