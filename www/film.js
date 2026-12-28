@@ -170,6 +170,10 @@ function tick(now){
   if (over) return;
   if (last) t += Math.min(.05, (now - last) / 1000); else if (window.Live) Live.sfx("intro"); last = now;
   /* герои здороваются голосом телефона, когда появилось название */
+  /* по-русски здоровается живой голос. Раз в день приветствие целиком: оно договаривается уже на главном экране */
+  if (t > 4.35 && !said && st.lang === "ru"){ said = true; if (window.Hadija && loud() && (!window.Live || Live.opt.snd)){
+    var day = new Date().toDateString(), full = false; try { full = localStorage.getItem("hfa_hi") !== day; localStorage.setItem("hfa_hi", day); } catch(e){}
+    Hadija.say(full ? [["snd", "hd1"], ["snd", "hd2"], ["snd", "hd3"], ["snd", "yeah1"]] : [["snd", "hd1"], ["snd", "yeah1"]]); } }
   if (t > 5.7 && !said){ said = true; if (window.Hadija && loud() && (!window.Live || Live.opt.snd)) Hadija.say([["snd", "hello"], ["snd", "yeah1"]]); }
   if (t >= LEN){ end(); return; }
   frame(); requestAnimationFrame(tick);

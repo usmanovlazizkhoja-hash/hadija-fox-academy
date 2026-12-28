@@ -211,7 +211,10 @@ function greet(){
   var h = Live.hour(); if (h === "night") a = [N("nightHi")]; else if (h === "morning") a.push(N("mornHi"));
   return a[Math.floor(Math.random() * a.length)].replace("{n}", S.name);
 }
+/* то, что Хадича говорит живым голосом: на экране те же слова */
+var HV = ["Привет! Меня зовут Хадича!", "Мы живём в Академии!", "Здесь мы играем и дружим!"], hvi = 0;
 function home(){
+  if (LANG() === "ru" && window.Vox) Vox.load("hadi");
   var nx = nextLesson(), nxt = nx ? tr(LIST()[nx.i].L[nx.j].t) : "", t = Live.hour();
   /* под главной кнопкой одна строка: новая история, а если её уже прошли, слова на повторение */
   var rp = toRepeat().length, extra = Story.fits() && !Story.done() ? Story.card("hst") : rp > 4 && cur !== "kid" ? '<button class="stcd" id="hrp"><span>🔁</span><b>' + N("rep") + '</b><small>' + N("repS").replace("{w}", rp) + '</small></button>' : "";
@@ -223,8 +226,8 @@ function home(){
     '<nav class="menu"><button id="mp"><span>🗺️</span>' + T("islands") + '</button><button id="m1"><span>🏠</span>' + T("world") + '</button><button id="m3"><span>📅</span>' + T("daily") +  '</button></nav>' +
     '<div class="langs"><button id="m4">👨‍👩‍👧 ' + T("parents") + '</button><button id="lng" data-nt="1">🌐 ' + langName() + '</button>' + '<button id="mus" aria-label="music">' + (S.mus ? "🎵" : "🔇") + '</button></div></div>');
   app.querySelectorAll(".scene .pup").forEach(function(p){ p.onclick = function(){
-    var hd = p.classList.contains("p-hd"); Live.act(p, hd ? "shy" : "hop"); Live.sfx("giggle"); Live.burstAt(p, hd ? ["💜","✨","🌸"] : ["🧡","✨","⭐"], 9, 100);
-    var b = document.getElementById("bub"), L = N(hd ? "hadSay" : "foxSay"); b.textContent = L[Math.floor(Math.random() * L.length)].replace("{n}", S.name); b.className = "bubble pop" + (hd ? "" : " fxs");
+    var hd = p.classList.contains("p-hd"); var live = hd && LANG() === "ru" && S.snd && window.VOX && VOX.hadi; Live.act(p, hd ? "shy" : "hop"); if (!live) Live.sfx("giggle"); Live.burstAt(p, hd ? ["💜","✨","🌸"] : ["🧡","✨","⭐"], 9, 100);
+    var b = document.getElementById("bub"), L = N(hd ? "hadSay" : "foxSay"); if (live){ b.textContent = HV[hvi % 3]; H.say([["snd", "hd" + (hvi++ % 3 + 1)]]); } else b.textContent = L[Math.floor(Math.random() * L.length)].replace("{n}", S.name); b.className = "bubble pop" + (hd ? "" : " fxs");
   }; });
   document.getElementById("adv").onclick = function(){ var n = nextLesson(); if (!Object.keys(S.done).length || !n) map(); else { var I = LIST()[n.i]; if (premium()) islScr(n.i); else start(I.L[n.j].id); } };
   document.getElementById("me").onclick = document.getElementById("st").onclick = function(){ W.ach(); };

@@ -66,7 +66,9 @@ function run(l, keys, vol, free){
 }
 function stop(){ cur.slice().forEach(function(m){ m.off = true; m.src.forEach(function(s){ try { s.stop(); } catch(e){} }); if (m.end) m.end(); }); }
 function say(l, s){ var p = plan(l, s); return p ? run(l, p) : Promise.resolve(false); }
-function snd(n, vol, free){ return new Promise(function(ok){ load("snd", function(){ ok(P.snd && P.snd.k[n] ? run("snd", [n], vol, free) : false); }); }); }
+/* hd1, hd2 …: живой голос Хадичи (voice/hadi.js). Файла может не быть: тогда вместо приветствия прежняя запись */
+function hadi(n, vol, free){ return new Promise(function(ok){ load("hadi", function(){ ok(P.hadi && P.hadi.k[n] ? run("hadi", [n], vol, free) : n === "hd1" ? snd("hello", vol, free) : false); }); }); }
+function snd(n, vol, free){ if (/^hd\d/.test(n)) return hadi(n, vol, free); return new Promise(function(ok){ load("snd", function(){ ok(P.snd && P.snd.k[n] ? run("snd", [n], vol, free) : false); }); }); }
 /* английское слово или значок -> голос животного */
 var AN = {cow:"cow", horse:"horse", dog:"dog", puppy:"dog", cat:"cat", kitten:"cat", duck:"duck", sheep:"sheep", pig:"pig", frog:"frog", chicken:"hen", hen:"hen", rooster:"rooster", bee:"bee", snake:"snake", bird:"bird", lion:"lion", elephant:"elephant", goat:"goat", "🐮":"cow", "🐴":"horse", "🐶":"dog", "🐱":"cat", "🦆":"duck", "🐑":"sheep", "🐷":"pig", "🐸":"frog", "🐔":"hen", "🐓":"rooster", "🐝":"bee", "🐍":"snake", "🐦":"bird", "🦁":"lion", "🐘":"elephant", "🚗":"car", "🚂":"train", "⏰":"clock", "💧":"drip", "🔔":"bell", "🥁":"drum", "🎈":"pop", "✈️":"plane", "⚽":"ball"};
 Away.hide(function(){ stop(); loud = 0; session(false); });

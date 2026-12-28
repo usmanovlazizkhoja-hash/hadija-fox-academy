@@ -8,3 +8,6 @@ android/signing.properties
 *.jks
 *.keystore
 *.mobileprovision
+
+www/voice/hadi.js
+**/public/voice/hadi.js

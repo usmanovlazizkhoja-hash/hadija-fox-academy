@@ -75,7 +75,7 @@ function talk(list, done){
     if (i >= list.length){ onTalk(false); if (done) done(); return; }
     /* вышли из приложения посреди фразы: когда вернутся, скажем её ещё раз */
     var x = list[i], n = Away.n, j = i;
-    if (ours(x)){ i++; onTalk(x[0] !== "snd"); (x[0] === "snd" ? V.snd(x[1]) : V.say(x[0], x[1])).then(function(){ if (Away.n !== n) i = j; next(); }); return; }
+    if (ours(x)){ i++; onTalk(x[0] !== "snd" || /^hd/.test(x[1])); (x[0] === "snd" ? V.snd(x[1]) : V.say(x[0], x[1])).then(function(){ if (Away.n !== n) i = j; next(); }); return; }
     var g = []; while (i < list.length && !ours(list[i])) g.push(list[i++]); phone(g, my, function(k){ if (Away.n !== n) i = j + k; next(); });
   })();
 }
