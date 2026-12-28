@@ -16,8 +16,9 @@ function restore(next){
   if (!fresh){ next(); return; }
   prefs.get({key:KEY}).then(function(r){ var v = r && r.value ? JSON.parse(r.value) : null; if (v){ localStorage.setItem(KEY, r.value); location.reload(); return; } fresh = false; next(); }).catch(function(){ fresh = false; next(); });
 }
+/* в версиях до 1.0 был вход родителя: ключ от него на телефоне больше не нужен */
+try { localStorage.removeItem("hfacc"); localStorage.removeItem("hfacc1"); } catch(e){}
 function save(){
-  if (window.Acc) Acc.changed();
   if (window.Live){ Live.opt.snd = S.snd; Live.opt.mus = S.mus; }
   if (window.Vox && Vox.own(S.lang)) Vox.load(S.lang);
   var js = JSON.stringify(S); try { localStorage.setItem(KEY, js); } catch(e){}
@@ -773,7 +774,7 @@ var CP = window.ChessPlay({S:S, T:T, tr:tr, esc:esc, screen:screen, top:top, wir
 var KP = window.KnowPlay({S:S, LANG:LANG, tr:tr, esc:esc, screen:screen, top:top, wire:wire, app:app, pokes:pokes, islScr:islScr, lessonById:lessonById, reward:reward, cheer:cheer, count:count, reader:reader, praise:function(){ var P = N("praise"); return P[Math.floor(Math.random() * P.length)]; }});
 /* ---------- старт ---------- */
 var WA = {S:S, langScr:langScr, langName:langName, H:H, T:T, M:M, LANG:LANG, tr:tr, esc:esc, screen:screen, top:top, wire:wire, save:save, app:app, toast:toast, home:function(){ home(); }, review:reviewPlay, pokes:pokes, level:level, mLevel:mLevel, clsGrid:clsGrid, setCls:setCls, C:C, SUBJ:SUBJ, askExit:askExit, dayN:dayN, toRepeat:toRepeat, later:later, say:say, reward:reward, wordRes:wordRes, shuffle:shuffle, map:map, setSubj:setSubj, lesson:lessonById, isl:function(id){ LIST().forEach(function(I, i){ if (I.id === id) islScr(i); }); }};
-Hints.init(WA); Acc.init(WA); Pin.init(WA); Errs.init(WA); W.init(WA); Kid.init(WA); Story.init(WA); Toon.init(WA); if (window.I18) I18.start(S);
+Hints.init(WA); Pin.init(WA); Errs.init(WA); W.init(WA); Kid.init(WA); Story.init(WA); Toon.init(WA); if (window.I18) I18.start(S);
 save();
 function begin(){ if (!S.lang || (!S.started && !S.splash)) langScr(); else if (!S.splash) splash(); else if (!S.age) ageScr(); else if (!S.started || !S.name) nameScr(); else home(); }
 /* до первого экрана: по HFA.S герои узнают класс и выбирают одежду */

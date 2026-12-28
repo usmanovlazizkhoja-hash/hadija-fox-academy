@@ -182,6 +182,9 @@ function daily(){
 }
 
 /* ---------- Родителям ---------- */
+/* почта для вопросов и политика; пустая строка не показывается */
+var MAIL = "", POLICY = "", AB = {"ru": ["Вопросы и помощь", "Политика конфиденциальности"], "uz": ["Savollar va yordam", "Maxfiylik siyosati"], "en": ["Questions and help", "Privacy policy"], "tg": ["Саволҳо ва кӯмак", "Сиёсати махфият"], "kk": ["Сұрақтар және көмек", "Құпиялық саясаты"], "ar": ["الأسئلة والمساعدة", "سياسة الخصوصية"], "fr": ["Questions et aide", "Politique de confidentialité"], "es": ["Preguntas y ayuda", "Política de privacidad"], "pt": ["Dúvidas e ajuda", "Política de privacidade"]};
+function about(){ var t = AB[A.LANG()] || AB.en; return (MAIL ? '<a class="opt abl" data-nt="1" href="mailto:' + MAIL + '"><span>✉️</span><span><b>' + t[0] + '</b><small><bdi>' + MAIL + '</bdi></small></span></a>' : "") + (POLICY ? '<a class="opt abl" data-nt="1" href="' + POLICY + '"><span>📄</span><b>' + t[1] + '</b></a>' : ""); }
 function parents(){
   var st = S.stat || {ok:0, err:0}, tot = st.ok + st.err, E = window.ISL, M = window.MATH;
   function rows(L){ return L.map(function(I){ var d = I.L.filter(function(l){ return S.done[l.id]; }).length; return '<div class="prow"><span>' + I.ic + '</span><b>' + A.tr(I.t) + '</b><span class="prog"><i style="width:' + d / I.L.length * 100 + '%"></i></span><small>' + d + '/' + I.L.length + '</small></div>'; }).join(""); }
@@ -191,20 +194,19 @@ function parents(){
   A.screen("par", A.top(N("pT"), "home") + '<div class="stats">' + [[nl, "less"], [nKnow(), "words"], [nWords() - nKnow(), "learn"], [tot ? Math.round(st.ok / tot * 100) + "%" : "–", "right"], [S.dn || 0, "days"], [week().filter(Boolean).length, "wk"]].map(function(x){ return '<div class="card c"><b class="big">' + x[0] + '</b><small>' + N(x[1]) + '</small></div>'; }).join("") + '</div><p class="sub sm">' + N("wNote") + '</p>' + Errs.card() +
     '<div class="card"><b>' + N("tip") + '</b><p class="ph">' + A.T("eng") + '</p>' + rows(E) + '<p class="ph">' + A.T("math") + '</p>' + rows(M) + ["ALG", "GEO", "EARTH", "HIST", "MENT", "LOGIC", "CHESS"].map(function(k){ return '<p class="ph">' + A.M("S")[{ALG:"alg", GEO:"geo", EARTH:"earth", HIST:"hist", MENT:"ment", LOGIC:"logic", CHESS:"chess"}[k]][0] + '</p>' + rows(window[k]); }).join("") + '<p class="ph">' + A.M("langs") + '</p>' + LNGS.all.map(function(g){ return sum(A.M("S")["l-" + g][0], LNGS.list[g]); }).join("") + '</div>' +
     '<div class="card"><b>' + N("hard") + '</b><p class="rw">' + (A.toRepeat().length ? A.toRepeat().slice(0, 24).map(function(w){ return '<span>' + A.esc(w.replace(/^(ar|fr|es|pt):/, "")) + '</span>'; }).join("") : N("none")) + '</p></div>' +
-    Acc.button() + '<button class="opt lngb" id="lng">🌐 <span>' + A.T("lang") + '</span><b>' + A.langName() + '</b></button><div class="card"><b>' + N("age") + '</b>' + A.clsGrid(typeof S.cls === "number" ? S.cls : -1) +
+    '<button class="opt lngb" id="lng">🌐 <span>' + A.T("lang") + '</span><b>' + A.langName() + '</b></button><div class="card"><b>' + N("age") + '</b>' + A.clsGrid(typeof S.cls === "number" ? S.cls : -1) +
     [["snd", S.snd], ["mus", S.mus]].map(function(x){ return '<button class="tog' + (x[1] ? " on" : "") + '" role="switch" aria-checked="' + !!x[1] + '" data-s="' + x[0] + '">' + N(x[0]) + '<i></i></button>'; }).join("") + '</div>' +
-    Pin.row() + '<button class="opt" id="kdt" data-nt="1">🧸 ' + Kid.U.name[Kid.li()] + ': ' + Kid.U.tT[Kid.li()].toLowerCase() + '<span class="ck">→</span></button><p class="sub">' + (Acc.on() ? Acc.priv() + N("priv").replace(/^[^.]*\./, "") : N("priv")) + '</p><button class="opt" id="out">⎋ ' + A.T("exit") + '</button><button class="link red" id="rs">' + N("reset") + '</button>');
+    Pin.row() + '<button class="opt" id="kdt" data-nt="1">🧸 ' + Kid.U.name[Kid.li()] + ': ' + Kid.U.tT[Kid.li()].toLowerCase() + '<span class="ck">→</span></button><p class="sub">' + N("priv") + '</p>' + about() + '<button class="opt" id="out">⎋ ' + A.T("exit") + '</button><button class="link red" id="rs">' + N("reset") + '</button>');
   A.wire();
   A.app.querySelectorAll("[data-c]").forEach(function(b){ b.onclick = function(){ A.setCls(+b.dataset.c); A.save(); var y = scrollY; parents(); window.scrollTo(0, y); }; });
   A.app.querySelectorAll("[data-s]").forEach(function(b){ b.onclick = function(){ var k = b.dataset.s; S[k] = !S[k]; A.save(); b.classList.toggle("on", S[k]); b.setAttribute("aria-checked", S[k]); if (S[k]) Live.sfx("pop"); }; });
   document.getElementById("lng").onclick = function(){ A.langScr("par"); };
-  var ac = document.getElementById("acc"); if (ac) ac.onclick = function(){ Live.sfx("pop"); Acc.open(); };
   Errs.wire(); Pin.wire(function(){ var y = scrollY; parents(); window.scrollTo(0, y); });
   document.getElementById("out").onclick = A.askExit;
   document.getElementById("kdt").onclick = function(){ HFA.setSubj("kid"); Kid.tips(); };
   var sure = false; document.getElementById("rs").onclick = function(){
     if (!sure){ sure = true; this.textContent = N("sure"); return; }
-    ["done","words","mlv","world","ach","streak","day","stat"].forEach(function(k){ S[k] = {}; }); S.day = null; S.streak = null; S.days = []; S.dn = 0; S.stat = null; S.mk = {}; S.mks = {}; ["iw","chg","chp","chw","tb"].forEach(function(k){ delete S[k]; }); Kid.forget(); Errs.clear(); S.review = []; S.stars = S.coins = S.best = S.chests = 0; A.save(); Acc.reset(); A.home();
+    ["done","words","mlv","world","ach","streak","day","stat"].forEach(function(k){ S[k] = {}; }); S.day = null; S.streak = null; S.days = []; S.dn = 0; S.stat = null; S.mk = {}; S.mks = {}; ["iw","chg","chp","chw","tb"].forEach(function(k){ delete S[k]; }); Kid.forget(); Errs.clear(); S.review = []; S.stars = S.coins = S.best = S.chests = 0; A.save(); A.home();
   };
 }
 window.W = {init:function(a){ A = a; S = a.S; days0(); }, world:world, ach:ach, daily:daily, parents:parents, check:check, track:track, dailyLeft:dailyLeft};

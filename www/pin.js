@@ -1,5 +1,5 @@
 /* Hadija & Fox Academy — код родителя из 4 цифр. Он открывает раздел «Для родителей» и микрофон.
-   Код лежит только на этом телефоне (S.pin), в облако не уходит, «Сбросить прогресс» его не стирает.
+   Код лежит только на этом телефоне (S.pin), «Сбросить прогресс» его не стирает.
    Кода ещё нет: взрослых, как раньше, проверяет пример из hadija.js. */
 (function(){
 "use strict";
@@ -14,7 +14,6 @@ var U = {
  ok:["Код сохранён. Запомните его!","Kod saqlandi. Uni eslab qoling!","The code is saved. Remember it!","Рамз нигоҳ дошта шуд. Онро дар хотир гиред!","Код сақталды. Оны есте сақтаңыз!"],
  ask:["Код родителя","Ota-ona kodi","Parent code","Рамзи волидайн","Ата-ана коды"], bad:["Неверный код","Kod noto‘g‘ri","Wrong code","Рамз нодуруст аст","Код қате"], wait:["Много ошибок. Подождите {n} мин.","Xatolar ko‘p. {n} daqiqa kuting.","Too many mistakes. Wait {n} min.","Хатоҳо зиёданд. {n} дақиқа интизор шавед.","Қате көп. {n} минут күтіңіз."],
  forgot:["Забыли код?","Kodni unutdingizmi?","Forgot the code?","Рамзро фаромӯш кардед?","Кодты ұмыттыңыз ба?"], close:["Закрыть","Yopish","Close","Пӯшидан","Жабу"],
- fp:["Введите пароль от аккаунта {m}, и вы поставите новый код.","{m} akkaunti parolini kiriting, so‘ng yangi kod qo‘yasiz.","Enter the password of the account {m} to set a new code.","Пароли аккаунти {m}-ро ворид кунед ва рамзи нав мегузоред.","{m} аккаунтының құпиясөзін енгізіп, жаңа код қойыңыз."], fmail:["Не помню пароль, прислать письмо","Parol esimda yo‘q, xat yuborilsin","I forgot the password, send an email","Паролро дар ёд надорам, мактуб фиристед","Құпиясөз есімде жоқ, хат жіберіңіз"], go:["Продолжить","Davom etish","Continue","Давом додан","Жалғастыру"],
  row:["Код для этого раздела","Bu bo‘lim uchun kod","Code for this section","Рамз барои ин бахш","Осы бөлімнің коды"], set:["поставить","qo‘yish","set","гузоштан","қою"], chg:["сменить","almashtirish","change","иваз кардан","ауыстыру"],
  log:["Код меняли через «Забыли код?»: {d}","Kod «Kodni unutdingizmi?» orqali almashtirilgan: {d}","The code was changed through “Forgot the code?”: {d}","Рамз тавассути «Рамзро фаромӯш кардед?» иваз шудааст: {d}","Код «Кодты ұмыттыңыз ба?» арқылы ауыстырылған: {d}"], del:["Стереть","O‘chirish","Delete","Нест кардан","Өшіру"]
 };
@@ -67,14 +66,10 @@ function ask(next, no, note){
   /* часы перевели назад: пауза не дольше 15 минут */
   if (left() > 900000) S.pinT = Date.now() + 900000; if (left()) d.say(wait());
 }
-/* забыли код: пароль аккаунта, а если аккаунта нет, пример для взрослых. Родитель увидит, что код меняли */
+/* забыли код: пример для взрослых. Родитель увидит, что код меняли */
 function forgot(next, no){
   function fresh(){ make(function(){ S.pinL = Date.now(); save(); next(); }, no); }
-  var m = window.Acc && Acc.who(); if (!m){ A.H.quiz(fresh, no); return; }
-  var d = over('<div class="hj-big">🔑</div><h3>' + u("forgot") + '</h3><p>' + u("fp", {m:"<b>" + A.esc(m) + "</b>"}) + '</p><input class="hj-in" type="password" autocomplete="current-password"><div class="hj-err" role="alert"></div><button class="hj-b hj-p">' + u("go") + '</button><button class="hj-b hj-s">' + u("fmail") + '</button><button class="hj-b hj-g">' + u("close") + '</button>', no), er = d.querySelector(".hj-err");
-  d.querySelector(".hj-p").onclick = function(){ var b = this; b.disabled = true; er.textContent = ""; Acc.pass(d.querySelector("input").value).then(function(){ d.shut(); fresh(); }, function(t){ b.disabled = false; er.textContent = t; }); };
-  d.querySelector(".hj-s").onclick = function(){ var b = this; b.disabled = true; er.textContent = ""; Acc.mail().then(function(t){ er.textContent = t; }, function(t){ b.disabled = false; er.textContent = t; }); };
-  d.querySelector(".hj-g").onclick = function(){ d.shut(); if (no) no(); };
+  A.H.quiz(fresh, no);
 }
 /* предложить код: в конце первой настройки и при первых трёх входах в «Для родителей» */
 function offer(next, first){
