@@ -1,4 +1,4 @@
-/* Hadija & Fox Academy — код родителя из 4 цифр. Он открывает раздел «Для родителей», покупки и микрофон.
+/* Hadija & Fox Academy — код родителя из 4 цифр. Он открывает раздел «Для родителей» и микрофон.
    Код лежит только на этом телефоне (S.pin), в облако не уходит, «Сбросить прогресс» его не стирает.
    Кода ещё нет: взрослых, как раньше, проверяет пример из hadija.js. */
 (function(){
@@ -7,7 +7,7 @@ var A, S;
 /* порядок языков: ru, uz, en, tg, kk */
 var U = {
  t0:["Теперь слово взрослому","Endi navbat kattalarga","Now a word for the grown-up","Акнун навбати калонсол","Енді ересектің кезегі"],
- p0:["Придумайте код из 4 цифр. Он открывает раздел «Для родителей», покупки и микрофон. Ребёнку его не говорите.","4 ta raqamdan iborat kod o‘ylab toping. U «Ota-onalar uchun» bo‘limi, xaridlar va mikrofonni ochadi. Uni bolaga aytmang.","Choose a 4-digit code. It opens the parents’ section, purchases and the microphone. Keep it from your child.","Рамзи 4-рақама фикр кунед. Он бахши волидайн, харидҳо ва микрофонро мекушояд. Онро ба кӯдак нагӯед.","4 таңбалы код ойлап табыңыз. Ол ата-аналар бөлімін, сатып алуды және микрофонды ашады. Оны балаға айтпаңыз."],
+ p0:["Придумайте код из 4 цифр. Он открывает раздел «Для родителей» и микрофон. Ребёнку его не говорите.","4 ta raqamdan iborat kod o‘ylab toping. U «Ota-onalar uchun» bo‘limi va mikrofonni ochadi. Uni bolaga aytmang.","Choose a 4-digit code. It opens the parents’ section and the microphone. Keep it from your child.","Рамзи 4-рақама фикр кунед. Он бахши волидайн ва микрофонро мекушояд. Онро ба кӯдак нагӯед.","4 таңбалы код ойлап табыңыз. Ол ата-аналар бөлімін және микрофонды ашады. Оны балаға айтпаңыз."],
  make:["Придумать код","Kod o‘ylab topish","Choose a code","Гузоштани рамз","Код қою"], later:["Позже","Keyinroq","Later","Баъдтар","Кейін"],
  new1:["Новый код","Yangi kod","New code","Рамзи нав","Жаңа код"], new2:["Введите его ещё раз","Uni yana bir marta kiriting","Enter it once more","Онро бори дигар ворид кунед","Оны тағы бір рет енгізіңіз"],
  diff:["Коды не совпали. Начнём сначала.","Kodlar mos kelmadi. Boshidan boshlaymiz.","The codes do not match. Let’s start again.","Рамзҳо мувофиқ наомаданд. Аз нав сар мекунем.","Кодтар сәйкес келмеді. Қайта бастайық."], weak:["Слишком простой код, придумайте другой","Bu kod juda oson, boshqasini toping","That code is too easy, choose another","Ин рамз хеле осон аст, дигарашро гузоред","Бұл код тым оңай, басқасын қойыңыз"],

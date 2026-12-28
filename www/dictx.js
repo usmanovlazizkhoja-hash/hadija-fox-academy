@@ -18,7 +18,7 @@ I18.addx(`
 Сохранить|حفظ|Enregistrer|Guardar|Salvar
 Это новый перевод, его ещё проверяют.|هذه ترجمة جديدة، وما زالت قيد المراجعة.|Cette traduction est nouvelle, elle est en cours de vérification.|Esta traducción es nueva y aún se está revisando.|Esta tradução é nova e ainda está em revisão.
 Интерфейс, математика # класса, логика и шахматы переведены.|تمت ترجمة الواجهة ورياضيات الصفوف # والمنطق والشطرنج.|L’interface, les maths des classes #, la logique et les échecs sont traduits.|La interfaz, las matemáticas de los cursos #, la lógica y el ajedrez están traducidos.|A interface, a matemática das séries #, a lógica e o xadrez estão traduzidos.
-Алгебра, геометрия, олимпиады и пояснения # пока на русском.|الجبر والهندسة والأولمبياد وشروح # ما زالت بالروسية.|L’algèbre, la géométrie, les olympiades et les explications # sont encore en russe.|El álgebra, la geometría, la olimpiada y las explicaciones de # siguen en ruso.|Álgebra, geometria, olimpíada e explicações de # ainda estão em russo.
+Алгебра и геометрия пока на русском.|الجبر والهندسة ما زالا بالإنجليزية.|L’algèbre et la géométrie sont encore en anglais.|El álgebra y la geometría siguen en inglés.|Álgebra e geometria ainda estão em inglês.
 Сколько лет ребёнку?|كم عمر الطفل؟|Quel âge a l’enfant ?|¿Cuántos años tiene el niño?|Quantos anos a criança tem?
 # лет|# سنة|# ans|# años|# anos
 # лет и старше|# سنة فأكثر|# ans et plus|# años o más|# anos ou mais
@@ -173,21 +173,14 @@ I18.addx(`
 Пройти ещё раз|أعد مرة أخرى|Recommencer|Hacerlo otra vez|Fazer de novo
 Уровень можно выбрать|يمكنك اختيار المستوى|Tu peux choisir le niveau|Puedes elegir el nivel|Você pode escolher o nível
 Домой|الرئيسية|Accueil|Inicio|Início
-Это остров полной версии|هذه جزيرة من النسخة الكاملة|Cette île fait partie de la version complète|Esta isla es de la versión completa|Esta ilha é da versão completa
-Первые острова бесплатны.|الجزر الأولى مجانية.|Les premières îles sont gratuites.|Las primeras islas son gratis.|As primeiras ilhas são grátis.
 Чтобы открыть все острова, попроси взрослого.|لفتح كل الجزر، اطلب من شخص كبير.|Pour ouvrir toutes les îles, demande à un adulte.|Para abrir todas las islas, pídeselo a un adulto.|Para abrir todas as ilhas, peça a um adulto.
 Позвать взрослого|نادِ شخصًا كبيرًا|Appeler un adulte|Llamar a un adulto|Chamar um adulto
 Закрыть|إغلاق|Fermer|Cerrar|Fechar
 Только для взрослых|للكبار فقط|Réservé aux adultes|Solo para adultos|Só para adultos
 Чтобы продолжить, напишите ответ цифрами:|للمتابعة اكتب الإجابة بالأرقام:|Pour continuer, écrivez la réponse en chiffres :|Para continuar, escriba la respuesta en cifras:|Para continuar, escreva a resposta em números:
 Неверно, попробуйте ещё раз|غير صحيح، حاول مرة أخرى|Incorrect, réessayez|Incorrecto, inténtelo otra vez|Incorreto, tente de novo
-# & # — полная версия|# & # — النسخة الكاملة|# & # — version complète|# & # — versión completa|# & # — versão completa
 Все острова по всем предметам, новые задания каждый день, без рекламы.|كل الجزر في كل المواد، ومهام جديدة كل يوم، وبلا إعلانات.|Toutes les îles de toutes les matières, de nouveaux exercices chaque jour, sans publicité.|Todas las islas de todas las materias, ejercicios nuevos cada día, sin anuncios.|Todas as ilhas de todas as matérias, exercícios novos todo dia, sem anúncios.
-$# в месяц|$# شهريًا|$# par mois|$# al mes|$# por mês
-$# в год|$# سنويًا|$# par an|$# al año|$# por ano
 выгодно|أوفر|avantageux|mejor precio|vantajoso
-Оплата заработает, когда приложение появится в # и #.|سيعمل الدفع عندما يظهر التطبيق في # و#.|Le paiement fonctionnera quand l’application sera sur # et #.|El pago funcionará cuando la aplicación esté en # y #.|O pagamento vai funcionar quando o aplicativo estiver na # e no #.
-Восстановить покупки|استعادة المشتريات|Restaurer les achats|Restaurar compras|Restaurar compras
 Готово!|تم!|C’est fait !|¡Listo!|Pronto!
 Всё открыто.|كل شيء مفتوح.|Tout est ouvert.|Todo está abierto.|Está tudo aberto.
 Особые игрушки|ألعاب مميزة|Jouets spéciaux|Juguetes especiales|Brinquedos especiais
@@ -201,16 +194,7 @@ $# в год|$# سنويًا|$# par an|$# al año|$# por ano
 Мягкий сквиш.|لعبة إسفنجية طرية.|Un squishy tout mou.|Un squishy blandito.|Um squishy macio.
 Сожми, и он медленно расправится.|اضغطها وستعود إلى شكلها ببطء.|Presse-le, il reprendra sa forme lentement.|Apriétalo y volverá despacio a su forma.|Aperte e ele volta devagar à forma.
 Игрушка «#»|لعبة «#»|Jouet « # »|Juguete «#»|Brinquedo “#”
-Покупка один раз, навсегда.|شراء مرة واحدة وإلى الأبد.|Un seul achat, pour toujours.|Una sola compra, para siempre.|Uma única compra, para sempre.
-Подписки нет.|لا يوجد اشتراك.|Pas d’abonnement.|Sin suscripción.|Sem assinatura.
-С игрушкой ребёнок получает # подсказок в день.|مع اللعبة يحصل الطفل على # تلميحات في اليوم.|Avec le jouet, l’enfant reçoit # indices par jour.|Con el juguete, el niño recibe # pistas al día.|Com o brinquedo, a criança recebe # dicas por dia.
-Без неё # подсказки в день, а все уроки открыты и так.|من دونها # تلميحان في اليوم، وكل الدروس مفتوحة على أي حال.|Sans lui, # indices par jour, et toutes les leçons restent ouvertes.|Sin él, # pistas al día, y todas las lecciones siguen abiertas.|Sem ele, # dicas por dia, e todas as lições continuam abertas.
-Случайных призов и повторных покупок нет: видно сразу, что вы берёте.|لا توجد جوائز عشوائية ولا مشتريات متكررة: ترى فورًا ما ستحصل عليه.|Pas de lots au hasard ni d’achats répétés : on voit tout de suite ce qu’on prend.|Sin premios al azar ni compras repetidas: se ve enseguida lo que se lleva.|Sem prêmios aleatórios nem compras repetidas: você vê logo o que leva.
-Сейчас игрушку можно взять на пробу бесплатно.|يمكن الآن تجربة اللعبة مجانًا.|Pour l’instant, le jouet peut être essayé gratuitement.|Ahora se puede probar el juguete gratis.|Agora dá para testar o brinquedo de graça.
-Взять на пробу бесплатно|جرّب مجانًا|Essayer gratuitement|Probar gratis|Testar de graça
-Вернуть пробную игрушку|أعد اللعبة التجريبية|Rendre le jouet d’essai|Devolver el juguete de prueba|Devolver o brinquedo de teste
 # теперь живёт в твоём мире!|# يعيش الآن في عالمك!|# vit maintenant dans ton monde !|¡# ahora vive en tu mundo!|# agora mora no seu mundo!
-Игрушка вернулась в магазин.|عادت اللعبة إلى المتجر.|Le jouet est retourné au magasin.|El juguete ha vuelto a la tienda.|O brinquedo voltou para a loja.
 Подсказка|تلميح|Indice|Pista|Dica
 Подсказок сегодня: #|تلميحات اليوم: #|Indices aujourd’hui : #|Pistas de hoy: #|Dicas de hoje: #
 Подсказки на сегодня закончились|انتهت تلميحات اليوم|Plus d’indices pour aujourd’hui|Se acabaron las pistas de hoy|As dicas de hoje acabaram
@@ -261,7 +245,6 @@ $# в год|$# سنويًا|$# par an|$# al año|$# por ano
 Сбросить прогресс|مسح التقدم|Effacer les progrès|Borrar el progreso|Apagar o progresso
 Нажмите ещё раз, чтобы стереть весь прогресс|اضغط مرة أخرى لمسح كل التقدم|Appuyez encore une fois pour tout effacer|Pulse otra vez para borrar todo el progreso|Toque de novo para apagar todo o progresso
 Имя и прогресс хранятся на этом устройстве, нам они не отправляются.|الاسم والتقدم محفوظان على هذا الجهاز ولا يُرسلان إلينا.|Le prénom et les progrès restent sur cet appareil, ils ne nous sont pas envoyés.|El nombre y el progreso se guardan en este dispositivo, no se nos envían.|O nome e o progresso ficam neste aparelho e não são enviados a nós.
-Если отвечать голосом в #, речь превращает в текст служба # или #, и голос может уйти на их серверы.|عند الإجابة بالصوت في # تحوّل خدمة # أو # الكلام إلى نص، وقد يُرسل الصوت إلى خوادمها.|Si l’on répond à voix haute dans #, la parole est transcrite par # ou #, et la voix peut aller sur leurs serveurs.|Si se responde con la voz en #, el servicio de # o # convierte el habla en texto y la voz puede ir a sus servidores.|Ao responder com a voz em #, o serviço da # ou do # transforma a fala em texto, e a voz pode ir para os servidores deles.
 Прогресс по островам|التقدم حسب الجزر|Progrès par île|Progreso por islas|Progresso por ilhas
 уровень|المستوى|niveau|nivel|nível
 Тюльпан|زهرة توليب|Tulipe|Tulipán|Tulipa
@@ -299,8 +282,6 @@ $# в год|$# سنويًا|$# par an|$# al año|$# por ano
 Мастер чисел|سيد الأعداد|Maître des nombres|Maestro de los números|Mestre dos números
 Путь к синусу|الطريق إلى الجيب|En route vers le sinus|Camino al seno|Caminho até o seno
 Пройди # тем алгебры, геометрии или логики|أنهِ # مواضيع في الجبر أو الهندسة أو المنطق|Termine # thèmes d’algèbre, de géométrie ou de logique|Completa # temas de álgebra, geometría o lógica|Complete # temas de álgebra, geometria ou lógica
-Олимпиец|بطل الأولمبياد|Olympien|Olímpico|Olímpico
-Пройди # тем олимпиады|أنهِ # مواضيع من الأولمبياد|Termine # thèmes d’olympiades|Completa # temas de olimpiada|Complete # temas de olimpíada
 Готов к экзамену|جاهز للامتحان|Prêt pour l’examen|Listo para el examen|Pronto para a prova
 Пройди # уроков #|أنهِ # دروس #|Termine # leçons #|Completa # lecciones de #|Complete # lições de #
 Без ошибок|بلا أخطاء|Sans faute|Sin errores|Sem erros
@@ -2235,21 +2216,14 @@ $# в год|$# سنويًا|$# par an|$# al año|$# por ano
 маленький|الصغير|petit|pequeño|pequeno
 Нажми, чтобы начать|اضغط للبدء|Touche pour commencer|Toca para empezar|Toque para começar
 Старт #|انطلاق #|Départ #|Salida #|Largada #
-Вторая игрушка просто для радости: подсказок остаётся # в день.|اللعبة الثانية للمتعة فقط: تبقى التلميحات # في اليوم.|Le deuxième jouet, c’est juste pour le plaisir : toujours # indices par jour.|El segundo juguete es solo por gusto: siguen siendo # pistas al día.|O segundo brinquedo é só por diversão: continuam # dicas por dia.
-Купить за #|شراء بـ#|Acheter pour #|Comprar por #|Comprar por #
 Секунду…|لحظة…|Un instant…|Un momento…|Um instante…
 Магазин сейчас недоступен.|المتجر غير متاح الآن.|La boutique est indisponible pour l’instant.|La tienda no está disponible ahora.|A loja não está disponível agora.
 Проверьте интернет и попробуйте позже.|تحقق من الإنترنت وحاول لاحقًا.|Vérifiez votre connexion et réessayez plus tard.|Compruebe la conexión e inténtelo más tarde.|Verifique a internet e tente mais tarde.
 Попробуйте позже.|حاول لاحقًا.|Réessayez plus tard.|Inténtelo más tarde.|Tente mais tarde.
-Покупка ждёт подтверждения.|الشراء بانتظار التأكيد.|L’achat attend une confirmation.|La compra espera confirmación.|A compra aguarda confirmação.
 Игрушка появится сама.|ستظهر اللعبة وحدها.|Le jouet apparaîtra tout seul.|El juguete aparecerá solo.|O brinquedo vai aparecer sozinho.
-Покупка не прошла.|لم يتم الشراء.|L’achat n’a pas abouti.|La compra no se realizó.|A compra não foi concluída.
 Попробуйте ещё раз.|حاول مرة أخرى.|Réessayez.|Inténtelo otra vez.|Tente de novo.
 месяц|شهر|mois|mes|mês
 год|سنة|an|año|ano
-Подписка продлевается сама.|يتجدد الاشتراك تلقائيًا.|L’abonnement se renouvelle tout seul.|La suscripción se renueva sola.|A assinatura se renova sozinha.
-Отключить её можно в любой момент в настройках магазина.|يمكن إيقافه في أي وقت من إعدادات المتجر.|Il peut être arrêté à tout moment dans les réglages de la boutique.|Se puede cancelar en cualquier momento en los ajustes de la tienda.|Pode ser cancelada a qualquer momento nas configurações da loja.
-На этом аккаунте покупок не нашлось.|لا توجد مشتريات في هذا الحساب.|Aucun achat trouvé sur ce compte.|No hay compras en esta cuenta.|Nenhuma compra encontrada nesta conta.
 Малыши|الصغار|Les tout-petits|Pequeñitos|Pequeninos
 Первые звуки и слова|الأصوات والكلمات الأولى|Premiers sons et premiers mots|Primeros sonidos y palabras|Primeiros sons e palavras
 В разделе «Малыши» телефон слышит только громкость, а записи голоса взрослого остаются на этом телефоне.|في قسم «الصغار» يقيس الهاتف علو الصوت فقط، وتبقى تسجيلات صوت الكبار على هذا الهاتف.|Dans « Les tout-petits », le téléphone n’entend que le volume, et les enregistrements de l’adulte restent sur ce téléphone.|En «Pequeñitos» el teléfono solo oye el volumen, y las grabaciones del adulto se quedan en este teléfono.|Em “Pequeninos” o telefone só ouve o volume, e as gravações do adulto ficam neste telefone.
@@ -2278,7 +2252,7 @@ $# в год|$# سنويًا|$# par an|$# al año|$# por ano
 Разобрались вместе: #|فهمنا معًا: #|Compris ensemble : #|Resueltos juntos: #|Resolvidos juntos: #
 Повторить слова|راجع الكلمات|Réviser les mots|Repasar palabras|Revisar palavras
 Пора вспомнить: #|حان وقت التذكر: #|À se rappeler : #|Para recordar: #|Para lembrar: #
-А если ошибёшься, я помогу бесплатно.|وإن أخطأت فسأساعدك مجانًا.|Et si tu te trompes, je t’aiderai gratuitement.|Y si te equivocas, te ayudaré gratis.|E se você errar, eu ajudo de graça.
+А если ошибёшься, я помогу.|وإن أخطأت فسأساعدك.|Et si tu te trompes, je t’aiderai.|Y si te equivocas, te ayudaré.|E se você errar, eu ajudo.
 На сегодня всё, можно и отдохнуть.|انتهينا اليوم، يمكنك أن ترتاح.|C’est tout pour aujourd’hui, on peut se reposer.|Es todo por hoy, ya puedes descansar.|Por hoje é só, pode descansar.
 Дней на этой неделе: #|الأيام هذا الأسبوع: #|Jours cette semaine : #|Días esta semana: #|Dias nesta semana: #
 Всего дней вместе: #.|مجموع الأيام معًا: #.|Jours ensemble en tout : #.|Días juntos en total: #.|Total de dias juntos: #.
@@ -2294,9 +2268,6 @@ $# в год|$# سنويًا|$# par an|$# al año|$# por ano
 Занимайся в # разных дней|تدرّب في # أيام مختلفة|Entraîne-toi # jours différents|Practica en # días distintos|Pratique em # dias diferentes
 Ура!|مرحى!|Hourra !|¡Hurra!|Viva!
 Смотрим, сколько не хватает до # и #.|ننظر كم ينقص إلى # و#.|On regarde ce qui manque jusqu’à # et #.|Miramos cuánto falta hasta # y #.|Vemos quanto falta até # e #.
-Это часть полной версии|هذا جزء من النسخة الكاملة|Cela fait partie de la version complète|Es parte de la versión completa|Isto faz parte da versão completa
-Все обычные уроки бесплатны. Чтобы открыть олимпиады и #, позови взрослого.|كل الدروس العادية مجانية. لفتح الأولمبياد و# نادِ شخصًا كبيرًا.|Toutes les leçons ordinaires sont gratuites. Pour ouvrir les olympiades et #, appelle un adulte.|Todas las lecciones normales son gratis. Para abrir la olimpiada e #, llama a un adulto.|Todas as lições comuns são grátis. Para abrir a olimpíada e o #, chame um adulto.
-Все олимпиады, весь # с пробными экзаменами и подсказки без ограничений. Обычные уроки бесплатны всегда.|كل الأولمبياد، و# كاملًا مع امتحانات تجريبية وتلميحات بلا حدود. الدروس العادية مجانية دائمًا.|Toutes les olympiades, tout # avec examens blancs et des indices sans limite. Les leçons ordinaires restent gratuites.|Toda la olimpiada, todo el # con exámenes de prueba y pistas sin límite. Las lecciones normales son siempre gratis.|Toda a olimpíada, todo o # com simulados e dicas sem limite. As lições comuns são sempre grátis.
 Мультики-загадки|رسوم متحركة وألغاز|Dessins animés à énigmes|Dibujos con acertijos|Desenhos com enigmas
 Смотри мультик и отвечай на вопрос|شاهد الرسوم وأجب عن السؤال|Regarde le dessin animé et réponds à la question|Mira los dibujos y responde la pregunta|Veja o desenho e responda à pergunta
 Фальшивые деньги|نقود مزيفة|Fausse monnaie|Dinero falso|Dinheiro falso
@@ -2585,7 +2556,7 @@ $# в год|$# سنويًا|$# par an|$# al año|$# por ano
 Войдите ещё раз|سجّل الدخول مرة أخرى|Reconnectez-vous|Entre otra vez|Entre de novo
 Не получилось. Попробуйте позже.|لم ينجح. حاول لاحقًا.|Échec. Réessayez plus tard.|No funcionó. Inténtelo más tarde.|Não deu certo. Tente mais tarde.
 Теперь слово взрослому|الآن كلمة للكبار|Un mot pour l’adulte|Ahora, unas palabras para el adulto|Agora uma palavra para o adulto
-Придумайте код из # цифр. Он открывает раздел «Для родителей», покупки и микрофон. Ребёнку его не говорите.|اختر رمزًا من # أرقام. يفتح قسم «للوالدين» والمشتريات والميكروفون. لا تخبر الطفل به.|Choisissez un code de # chiffres. Il ouvre la rubrique « Pour les parents », les achats et le micro. Ne le dites pas à l’enfant.|Elija un código de # cifras. Abre la sección «Para los padres», las compras y el micrófono. No se lo diga al niño.|Escolha um código de # números. Ele abre a seção “Para os pais”, as compras e o microfone. Não conte à criança.
+Придумайте код из # цифр. Он открывает раздел «Для родителей» и микрофон. Ребёнку его не говорите.|اختر رمزًا من # أرقام. يفتح قسم «للوالدين» والميكروفون. لا تخبر الطفل به.|Choisissez un code de # chiffres. Il ouvre la rubrique « Pour les parents » et le micro. Ne le dites pas à l’enfant.|Elija un código de # cifras. Abre la sección «Para los padres» y el micrófono. No se lo diga al niño.|Escolha um código de # números. Ele abre a seção “Para os pais” e o microfone. Não conte à criança.
 Придумать код|اختيار رمز|Choisir un code|Elegir un código|Escolher um código
 Позже|لاحقًا|Plus tard|Más tarde|Mais tarde
 Новый код|رمز جديد|Nouveau code|Código nuevo|Novo código

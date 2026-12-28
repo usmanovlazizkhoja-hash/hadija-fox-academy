@@ -7,9 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Микрофон нужен, чтобы отвечать голосом в IELTS Speaking и чтобы картинки в разделе «Малыши» оживали от голоса ребёнка.</string>
-	<key>NSSpeechRecognitionUsageDescription</key>
-	<string>Распознавание речи печатает на экране то, что вы говорите по-английски.</string>
+	<string>Микрофон нужен в разделе «Малыши»: картинки оживают от голоса ребёнка, а взрослый может записать слова своим голосом. Записи остаются на устройстве.</string>
 	<key>CFBundleDisplayName</key>
         <string>Hadija &amp; Fox</string>
 	<key>CFBundleExecutable</key>

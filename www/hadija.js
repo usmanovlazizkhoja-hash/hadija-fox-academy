@@ -1,21 +1,15 @@
-/* Hadija: общий модуль для всех предметов — язык, имя, бесплатная часть, родительская защита */
+/* Hadija: общий модуль для всех предметов — язык, имя, родительская защита */
 (function(){
-var S = {lang:"ru", name:"", full:false, grade:1, started:false};
+var S = {lang:"ru", name:"", grade:1, started:false};
 try { var v = JSON.parse(localStorage.getItem("hadija") || "null"); if (v) for (var k in S) if (v[k] != null) S[k] = v[k]; } catch(e){}
 function save(){ try { localStorage.setItem("hadija", JSON.stringify(S)); } catch(e){} }
 var TX = {
- ru:{home:"Домой", lockT:"Это часть полной версии", lockP:"Все обычные уроки бесплатны. Чтобы открыть олимпиады и IELTS, позови взрослого.", ask:"Позвать взрослого", close:"Закрыть",
-     gateT:"Только для взрослых", gateP:"Чтобы продолжить, напишите ответ цифрами:", wrong:"Неверно, попробуйте ещё раз",
-     fullT:"Hadija &amp; Fox Academy — полная версия", fullP:"Все олимпиады, весь IELTS с пробными экзаменами и подсказки без ограничений. Обычные уроки бесплатны всегда.", m:"$2.99 в месяц", y:"$14.99 в год", best:"выгодно",
-     soon:"Оплата заработает, когда приложение появится в App Store и Google Play.", restore:"Восстановить покупки", month:"месяц", year:"год", auto:"Подписка продлевается сама. Отключить её можно в любой момент в настройках магазина.", none:"На этом аккаунте покупок не нашлось.", noshop:"Магазин сейчас недоступен. Попробуйте позже.", pend:"Покупка ждёт подтверждения.", test:"Тест: открыть всё", testOff:"Тест: вернуть бесплатную версию", ok:"Готово! Всё открыто."},
- uz:{home:"Bosh sahifa", lockT:"Bu to‘liq versiyaning qismi", lockP:"Barcha oddiy darslar bepul. Olimpiada va IELTS bo‘limlarini ochish uchun kattalarni chaqir.", ask:"Kattalarni chaqirish", close:"Yopish",
-     gateT:"Faqat kattalar uchun", gateP:"Davom etish uchun javobni raqamlarda yozing:", wrong:"Noto‘g‘ri, yana urinib ko‘ring",
-     fullT:"Hadija &amp; Fox Academy — to‘liq versiya", fullP:"Barcha olimpiadalar, sinov imtihonlari bilan to‘liq IELTS va cheklanmagan yordamlar. Oddiy darslar doim bepul.", m:"oyiga $2.99", y:"yiliga $14.99", best:"foydali",
-     soon:"To‘lov ilova App Store va Google Play’da chiqqanda ishlaydi.", restore:"Xaridlarni tiklash", month:"oy", year:"yil", auto:"Obuna o‘zi uzayadi. Uni istalgan vaqtda do‘kon sozlamalarida o‘chirish mumkin.", none:"Bu akkauntda xaridlar topilmadi.", noshop:"Do‘kon hozir ishlamayapti. Keyinroq urinib ko‘ring.", pend:"Xarid tasdiqlanishini kutmoqda.", test:"Test: hammasini ochish", testOff:"Test: bepul versiyaga qaytish", ok:"Tayyor! Hammasi ochildi."},
- en:{home:"Home", lockT:"This is part of the full version", lockP:"All regular lessons are free. Ask a grown-up to open the olympiads and IELTS.", ask:"Ask a grown-up", close:"Close",
-     gateT:"Grown-ups only", gateP:"To continue, type the answer in digits:", wrong:"Not right, try again",
-     fullT:"Hadija &amp; Fox Academy — full version", fullP:"All olympiads, all of IELTS with mock exams, and unlimited hints. Regular lessons are always free.", m:"$2.99 a month", y:"$14.99 a year", best:"best value",
-     soon:"Payment will work once the app is in the App Store and Google Play.", restore:"Restore purchases", month:"month", year:"year", auto:"The subscription renews by itself. You can turn it off at any time in the store settings.", none:"No purchases were found on this account.", noshop:"The store is not available right now. Please try later.", pend:"The purchase is waiting for approval.", test:"Test: unlock all", testOff:"Test: back to free version", ok:"Done! Everything is open."}
+ ru:{home:"Домой", close:"Закрыть",
+     gateT:"Только для взрослых", gateP:"Чтобы продолжить, напишите ответ цифрами:", wrong:"Неверно, попробуйте ещё раз"},
+ uz:{home:"Bosh sahifa", close:"Yopish",
+     gateT:"Faqat kattalar uchun", gateP:"Davom etish uchun javobni raqamlarda yozing:", wrong:"Noto‘g‘ri, yana urinib ko‘ring"},
+ en:{home:"Home", close:"Close",
+     gateT:"Grown-ups only", gateP:"To continue, type the answer in digits:", wrong:"Not right, try again"}
 };
 var NUMW = {ru:["","один","два","три","четыре","пять","шесть","семь","восемь","девять"], uz:["","bir","ikki","uch","to‘rt","besh","olti","yetti","sakkiz","to‘qqiz"], tg:["","як","ду","се","чор","панҷ","шаш","ҳафт","ҳашт","нуҳ"], kk:["","бір","екі","үш","төрт","бес","алты","жеті","сегіз","тоғыз"], ar:["","واحد","اثنان","ثلاثة","أربعة","خمسة","ستة","سبعة","ثمانية","تسعة"], fr:["","un","deux","trois","quatre","cinq","six","sept","huit","neuf"], es:["","uno","dos","tres","cuatro","cinco","seis","siete","ocho","nueve"], pt:["","um","dois","três","quatro","cinco","seis","sete","oito","nove"], en:["","one","two","three","four","five","six","seven","eight","nine"]};
 var OP = {ru:"умножить на", uz:"ko‘paytirilsin", en:"times", tg:"зарб ба", kk:"көбейту", ar:"ضرب", fr:"fois", es:"por", pt:"vezes"};
@@ -27,7 +21,6 @@ css.textContent = '.hj-home{position:fixed;left:10px;bottom:calc(10px + env(safe
  '.hj-box h3{margin:6px 0 8px;font-size:21px}.hj-box p{margin:0 0 14px;color:#5d567a}.hj-big{font-size:46px}' +
  '.hj-b{display:block;width:100%;border:0;border-radius:14px;padding:13px;margin:8px 0;font:700 16px system-ui;cursor:pointer}' +
  '.hj-p{background:#7b4fd6;color:#fff}.hj-s{background:#efe9fb;color:#5b3bb0}.hj-g{background:transparent;color:#8a84a3;font-weight:600}' +
- '.hj-plan{width:100%;font:inherit;color:inherit;background:none;display:flex;justify-content:space-between;align-items:center;border:2px solid #e3dbf7;border-radius:14px;padding:12px 14px;margin:8px 0;font-weight:700}.hj-plan em{font-style:normal;font-size:12px;background:#ffcf3f;color:#5a3d00;border-radius:999px;padding:2px 8px}' +
  '.hj-in{width:100%;box-sizing:border-box;font:700 22px system-ui;text-align:center;padding:10px;border:2px solid #d9d0f2;border-radius:14px;margin-bottom:6px}' +
  '.hj-err{color:#d33;font-size:14px;min-height:20px}.hj-note{font-size:13px;color:#8a84a3}' +
  '.hj-pic{height:110px;display:block;margin:0 auto}.hj-wide{max-width:460px;max-height:88vh;overflow:auto;text-align:left}.hj-wide h3{text-align:center}.hj-h{font-weight:800;color:#2b2350;margin:14px 0 6px}.hj-grs{display:flex;gap:8px;align-items:center;justify-content:center;font-weight:700}.hj-gr{width:42px;height:42px;border-radius:12px;border:2px solid #d9d0f2;background:#fff;font:800 17px system-ui;color:#5b3bb0}.hj-gr.on{background:#7b4fd6;color:#fff;border-color:#7b4fd6}.hj-sub{border:2px solid #eee8fb;border-radius:16px;padding:10px 12px;margin:8px 0}.hj-sub summary{list-style:none;display:grid;grid-template-columns:1fr auto;gap:4px 8px;cursor:pointer}.hj-sub summary span{font-size:13px;color:#6d6690}.hj-bar{grid-column:1/-1;height:8px;border-radius:99px;background:#eee8fb;overflow:hidden}.hj-bar i{display:block;height:100%;background:linear-gradient(90deg,#33c49a,#7b4fd6)}.hj-row{display:grid;grid-template-columns:26px 1fr auto;gap:8px;align-items:center;padding:6px 0;border-top:1px solid #f2eefb;font-size:14px}.hj-row b{font-weight:600}.hj-dots{display:flex;gap:3px}.hj-dots i{width:10px;height:10px;border-radius:50%;background:#e6e0f5}.hj-dots i.on{background:#33c49a}' +
@@ -125,24 +118,6 @@ function quiz(next, no, note){
   d.querySelector(".hj-g").onclick = function(){ d.remove(); if (no) no(); };
   if (no) d.onclick = null;
 }
-function full(){
-  var shop = window.Pay && Pay.provider, d = ov('<img class="hj-pic" src="' + Live.hpic("h_joy") + '" alt=""><h3>' + t("fullT") + '</h3><p>' + t("fullP") + '</p>' +
-    ["month", "year"].map(function(k){ var x = shop ? "…" : t(k === "month" ? "m" : "y"); return '<button class="hj-plan" data-k="' + k + '"' + (shop ? "" : " disabled") + '><span>' + x + '</span>' + (k === "year" ? '<em>' + t("best") + '</em>' : "") + '</button>'; }).join("") +
-    '<p class="hj-note">' + (shop ? t("auto") : t("soon")) + '</p>' + (shop ? '<button class="hj-b hj-s">' + t("restore") + '</button>' : "") +
-    '<button class="hj-b hj-g">' + t("close") + '</button>'), note = d.querySelector(".hj-note"), rs = d.querySelector(".hj-s");
-  if (shop) d.querySelectorAll(".hj-plan").forEach(function(b){
-    var k = b.dataset.k, sp = b.querySelector("span");
-    shop.price(k, true).then(function(p){ sp.textContent = p + " / " + t(k); }).catch(function(){ b.remove(); note.textContent = t("noshop"); });
-    b.onclick = function(){ if (sp.textContent === "…") return; shop.buy(k, true).then(function(){ S.full = true; save(); note.textContent = t("ok"); }).catch(function(e){ if (e !== "stop") note.textContent = t(e === "wait" ? "pend" : "noshop"); }); };
-  });
-  if (rs) rs.onclick = function(){ Pay.restore(function(n){ note.textContent = t(n ? "ok" : "none"); }); };
-  d.querySelector(".hj-g").onclick = function(){ d.remove(); };
-}
-function paywall(){
-  var d = ov('<img class="hj-pic" src="' + Live.hpic("h_think") + '" alt=""><h3>' + t("lockT") + '</h3><p>' + t("lockP") + '</p><button class="hj-b hj-p">' + t("ask") + '</button><button class="hj-b hj-g">' + t("close") + '</button>');
-  d.querySelector(".hj-p").onclick = function(){ d.remove(); gate(full); };
-  d.querySelector(".hj-g").onclick = function(){ d.remove(); };
-}
-window.Hadija = {S:S, save:save, t:t, gate:gate, full:full, paywall:paywall,
+window.Hadija = {S:S, save:save, t:t, gate:gate,
   quiz:quiz, parents:function(next){ gate(function(){ if (window.Pin) Pin.offer(next); else next(); }); }, say:say, live:live, hush:hush, canSay:canSay, praise:praise, busy:function(){ return Math.max(0, hold - Date.now()); }};
 })();
