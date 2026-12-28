@@ -2508,19 +2508,49 @@ I18.addx(`
 Игра без телефона: спрячьте игрушку и спрашивайте друг друга: #?|لعبة بلا هاتف: خبئوا لعبة واسألوا بعضكم: #؟|Un jeu sans téléphone : cachez un jouet et demandez-vous : # ?|Un juego sin teléfono: escondan un juguete y pregúntense: #?|Um jogo sem telefone: escondam um brinquedo e perguntem: #?
 Забрать награду|استلم الجائزة|Prendre la récompense|Recoger el premio|Pegar o prêmio
 Где кошка?|أين القطة؟|Où est le chat ?|¿Dónde está el gato?|Onde está o gato?
+Имя хранится на этом устройстве. Успехи тоже, а если войти в аккаунт родителя, их копия и ваша почта лежат в облаке #.|الاسم محفوظ على هذا الجهاز، والتقدم أيضًا. وإذا سجلت الدخول إلى حساب الوالدين تُحفظ نسخة منه وبريدك في سحابة #.|Le prénom reste sur cet appareil. Les progrès aussi ; si vous vous connectez au compte parent, une copie et votre e-mail sont dans le cloud #.|El nombre se guarda en este dispositivo. El progreso también; si entra en la cuenta de padres, una copia y su correo están en la nube de #.|O nome fica neste aparelho. O progresso também; se entrar na conta dos pais, uma cópia e seu e-mail ficam na nuvem do #.
+Сбережём успехи вместе|لنحفظ التقدم معًا|Gardons les progrès ensemble|Guardemos juntos el progreso|Vamos guardar o progresso juntos
 С возвращением!|أهلًا بعودتك!|Bon retour !|¡Bienvenido de nuevo!|Bem-vindo de volta!
+Успехи не пропадут|لن يضيع التقدم|Les progrès ne se perdent pas|El progreso no se pierde|O progresso não se perde
 Перенос на новый телефон|ينتقل إلى هاتف جديد|Passage sur un nouveau téléphone|Se pasa a un teléfono nuevo|Passa para um telefone novo
 Имя и голос только у вас|الاسم والصوت عندك فقط|Prénom et voix restent chez vous|El nombre y la voz solo los tiene usted|Nome e voz ficam só com você
+Показать пароль|إظهار كلمة المرور|Afficher le mot de passe|Mostrar la contraseña|Mostrar a senha
+Аккаунт родителя|حساب الوالدين|Compte parent|Cuenta de padres|Conta dos pais
+Успехи не пропадут, если сменить телефон|لن يضيع التقدم إذا غيّرت الهاتف|Les progrès sont gardés si vous changez de téléphone|El progreso no se pierde al cambiar de teléfono|O progresso não se perde ao trocar de telefone
 Вход нужен только взрослому. Ребёнок играет и без него.|الدخول للكبار فقط. يلعب الطفل من دونه أيضًا.|La connexion est réservée à l’adulte. L’enfant joue aussi sans elle.|Solo el adulto necesita entrar. El niño juega también sin ello.|Só o adulto precisa entrar. A criança brinca também sem isso.
+В облаке хранятся ваша почта и успехи: пройденные уроки, звёзды, монеты, изученные слова. Имя ребёнка, голос и написанные тексты остаются на телефоне.|في السحابة بريدك والتقدم: الدروس والنجوم والنقود والكلمات. اسم الطفل وصوته ونصوصه تبقى على الهاتف.|Le cloud garde votre e-mail et les progrès : leçons, étoiles, pièces, mots appris. Le prénom, la voix et les textes de l’enfant restent sur le téléphone.|En la nube están su correo y el progreso: lecciones, estrellas, monedas, palabras. El nombre, la voz y los textos del niño se quedan en el teléfono.|Na nuvem ficam seu e-mail e o progresso: lições, estrelas, moedas, palavras. O nome, a voz e os textos da criança ficam no telefone.
+Ваша почта|بريدك الإلكتروني|Votre e-mail|Su correo|Seu e-mail
+Пароль, от # знаков|كلمة المرور، # أحرف على الأقل|Mot de passe, # caractères minimum|Contraseña, mínimo # caracteres|Senha, no mínimo # caracteres
+Я родитель или опекун, мне есть # лет. Согласен хранить успехи ребёнка в облаке.|أنا والد أو وصي، وعمري # سنة أو أكثر. أوافق على حفظ تقدم الطفل في السحابة.|Je suis parent ou tuteur, j’ai # ans ou plus. J’accepte de garder les progrès de l’enfant dans le cloud.|Soy padre, madre o tutor y tengo # años o más. Acepto guardar el progreso del niño en la nube.|Sou pai, mãe ou responsável e tenho # anos ou mais. Aceito guardar o progresso da criança na nuvem.
+Создать аккаунт|إنشاء حساب|Créer un compte|Crear cuenta|Criar conta
 Войти|دخول|Se connecter|Entrar|Entrar
+Забыли пароль?|نسيت كلمة المرور؟|Mot de passe oublié ?|¿Olvidó la contraseña?|Esqueceu a senha?
+Письмо отправлено. Если его нет, посмотрите в «Спаме».|أُرسلت الرسالة. إن لم تجدها فانظر في البريد غير المرغوب.|L’e-mail est envoyé. S’il n’est pas là, regardez dans les spams.|El correo se ha enviado. Si no lo ve, mire en «Spam».|O e-mail foi enviado. Se não aparecer, veja no “Spam”.
+Подтвердите почту|أكّد بريدك|Confirmez votre e-mail|Confirme su correo|Confirme seu e-mail
+Мы отправили письмо на #. Откройте ссылку в нём и вернитесь сюда. До этого успехи в облако не уходят.|أرسلنا رسالة إلى #. افتح الرابط فيها ثم عد إلى هنا. قبل ذلك لا يُرسل التقدم إلى السحابة.|Nous avons envoyé un e-mail à #. Ouvrez le lien et revenez ici. Avant cela, les progrès ne vont pas dans le cloud.|Hemos enviado un correo a #. Abra el enlace y vuelva aquí. Hasta entonces el progreso no va a la nube.|Enviamos um e-mail para #. Abra o link e volte aqui. Antes disso o progresso não vai para a nuvem.
 Я подтвердил, проверить|أكّدت، تحقّق|C’est confirmé, vérifier|Ya confirmé, comprobar|Já confirmei, verificar
+Отправить письмо ещё раз|أرسل الرسالة مرة أخرى|Renvoyer l’e-mail|Enviar el correo otra vez|Enviar o e-mail de novo
+Почта пока не подтверждена|لم يُؤكَّد البريد بعد|L’e-mail n’est pas encore confirmé|El correo aún no está confirmado|O e-mail ainda não foi confirmado
+Успехи сохранены в облаке|حُفظ التقدم في السحابة|Progrès enregistrés dans le cloud|Progreso guardado en la nube|Progresso salvo na nuvem
 Сохраняю…|جارٍ الحفظ…|Enregistrement…|Guardando…|Salvando…
 Пока не сохранено: нет связи. Попробую позже сам.|لم يُحفظ بعد: لا يوجد اتصال. سأحاول لاحقًا.|Pas encore enregistré : pas de connexion. Je réessaierai plus tard.|Aún sin guardar: no hay conexión. Lo intentaré más tarde.|Ainda não salvo: sem conexão. Vou tentar mais tarde.
 Сохранить сейчас|احفظ الآن|Enregistrer maintenant|Guardar ahora|Salvar agora
+Выйти из аккаунта|تسجيل الخروج|Se déconnecter|Salir de la cuenta|Sair da conta
+Один аккаунт хранит успехи одного ребёнка.|يحفظ الحساب الواحد تقدم طفل واحد.|Un compte garde les progrès d’un seul enfant.|Una cuenta guarda el progreso de un niño.|Uma conta guarda o progresso de uma criança.
+Удалить аккаунт|حذف الحساب|Supprimer le compte|Eliminar la cuenta|Excluir a conta
+Почта и успехи исчезнут из облака навсегда. На этом телефоне успехи останутся. Введите пароль:|سيُحذف البريد والتقدم من السحابة نهائيًا. يبقى التقدم على هذا الهاتف. أدخل كلمة المرور:|L’e-mail et les progrès seront effacés du cloud pour toujours. Les progrès sur ce téléphone restent. Entrez le mot de passe :|El correo y el progreso se borrarán de la nube para siempre. El progreso en este teléfono se queda. Escriba la contraseña:|O e-mail e o progresso serão apagados da nuvem para sempre. O progresso neste telefone fica. Digite a senha:
+Аккаунт удалён|حُذف الحساب|Compte supprimé|Cuenta eliminada|Conta excluída
 Отмена|إلغاء|Annuler|Cancelar|Cancelar
+Успехи есть и здесь, и в облаке|يوجد تقدم هنا وفي السحابة|Il y a des progrès ici et dans le cloud|Hay progreso aquí y en la nube|Há progresso aqui e na nuvem
 На телефоне: уроков #, звёзд #|على الهاتف: # درسًا و# نجمة|Sur le téléphone : # leçons, # étoiles|En el teléfono: # lecciones, # estrellas|No telefone: # lições, # estrelas
+В облаке: уроков #, звёзд #|في السحابة: # درسًا و# نجمة|Dans le cloud : # leçons, # étoiles|En la nube: # lecciones, # estrellas|Na nuvem: # lições, # estrelas
 Это один ребёнок, объединить|هذا طفل واحد، ادمجهما|C’est le même enfant, réunir|Es el mismo niño, unir|É a mesma criança, juntar
+Взять из облака, здешние стереть|خذ من السحابة وامسح ما هنا|Prendre le cloud, effacer ici|Usar la nube y borrar lo de aquí|Usar a nuvem e apagar o daqui
+Проверьте адрес почты|تحقق من عنوان البريد|Vérifiez l’adresse e-mail|Compruebe el correo|Verifique o e-mail
+Пароль слишком короткий: нужно от # знаков|كلمة المرور قصيرة جدًا: يلزم # أحرف على الأقل|Mot de passe trop court : # caractères minimum|Contraseña demasiado corta: mínimo # caracteres|Senha curta demais: no mínimo # caracteres
 Поставьте галочку согласия|ضع علامة الموافقة|Cochez la case d’accord|Marque la casilla de acuerdo|Marque a caixa de acordo
+Аккаунт с этой почтой уже есть. Войдите.|يوجد حساب بهذا البريد. سجّل الدخول.|Un compte avec cet e-mail existe déjà. Connectez-vous.|Ya hay una cuenta con este correo. Entre.|Já existe uma conta com este e-mail. Entre.
+Почта или пароль не подходят|البريد أو كلمة المرور غير صحيحة|E-mail ou mot de passe incorrect|Correo o contraseña incorrectos|E-mail ou senha incorretos
 Слишком много попыток. Подождите немного.|محاولات كثيرة. انتظر قليلًا.|Trop d’essais. Attendez un peu.|Demasiados intentos. Espere un poco.|Tentativas demais. Espere um pouco.
 Нет связи. Проверьте интернет.|لا يوجد اتصال. تحقق من الإنترنت.|Pas de connexion. Vérifiez internet.|Sin conexión. Compruebe internet.|Sem conexão. Verifique a internet.
 Войдите ещё раз|سجّل الدخول مرة أخرى|Reconnectez-vous|Entre otra vez|Entre de novo
@@ -2538,6 +2568,8 @@ I18.addx(`
 Неверный код|رمز خاطئ|Code incorrect|Código incorrecto|Código incorreto
 Много ошибок. Подождите # мин.|أخطاء كثيرة. انتظر # دقيقة.|Trop d’erreurs. Attendez # min.|Demasiados errores. Espere # min.|Erros demais. Espere # min.
 Забыли код?|نسيت الرمز؟|Code oublié ?|¿Olvidó el código?|Esqueceu o código?
+Введите пароль от аккаунта #, и вы поставите новый код.|أدخل كلمة مرور الحساب # لتضع رمزًا جديدًا.|Entrez le mot de passe du compte #, puis vous choisirez un nouveau code.|Escriba la contraseña de la cuenta # y pondrá un código nuevo.|Digite a senha da conta # e você escolherá um novo código.
+Не помню пароль, прислать письмо|لا أتذكر كلمة المرور، أرسل رسالة|Mot de passe oublié, envoyer un e-mail|No recuerdo la contraseña, enviar correo|Não lembro a senha, enviar e-mail
 Код для этого раздела|رمز لهذا القسم|Code de cette rubrique|Código de esta sección|Código desta seção
 поставить|ضبط|définir|poner|definir
 сменить|تغيير|changer|cambiar|mudar

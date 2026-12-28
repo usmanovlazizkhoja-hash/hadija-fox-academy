@@ -1,0 +1,16 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // родитель видит и меняет только свою запись; почта должна быть подтверждена
+    match /progress/{uid} {
+      allow get: if own() && request.auth.token.email_verified == true;
+      allow create, update: if own() && request.auth.token.email_verified == true
+        && request.resource.data.keys().hasOnly(['v', 'd', 'at'])
+        && request.resource.data.v is int
+        && request.resource.data.at is timestamp
+        && request.resource.data.d is string && request.resource.data.d.size() < 700000;
+      allow delete: if own();
+      function own() { return request.auth != null && request.auth.uid == uid; }
+    }
+  }
+}
