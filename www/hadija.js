@@ -65,7 +65,11 @@ function say(list, done){
   var rest = hold - Date.now(); if (rest > 0){ var w = ++pend; setTimeout(function(){ if (w === pend) say(list, done); }, rest); return; }
   hush(); talk(list, done);
 }
+/* русские фразы, записанные живым голосом (voice/hadi.js). Запись есть только у них, остальное говорит телефон */
+var LIVE = {"привет! меня зовут хадича!":1, "мы живём в академии!":2, "здесь мы играем и дружим!":3, "молодец!":4, "отлично!":5, "правильно!":6, "ура, получилось!":7, "почти получилось!":8, "попробуй ещё раз!":9, "не спеши, подумай!":10, "какой остров выбираем?":11, "у тебя всё получается!":12, "до завтра!":13};
+function live(l, s){ var k = l === "ru" && window.VOX && VOX.hadi && LIVE[String(s).toLowerCase().trim()]; return k ? "hd" + k : ""; }
 function talk(list, done){
+  list = list.map(function(x){ var k = live(x[0], x[1]); return k ? ["snd", k] : x; });
   var my = turn, V = window.Vox, i = 0;
   list = list.map(function(x){ if (x[0] === "snd") return x; var s = V ? V.clean(x[1] || "") : String(x[1] || ""); if (x[0] === "en") s = s.replace(/[^\x20-\x7E’']/g, " "); return [x[0], s.replace(/\s+/g, " ").trim(), x[2] || 1.05]; }).filter(function(x){ return x[0] === "snd" || /[A-Za-z\u00C0-\u04FF\u0620-\u064A0-9]/.test(x[1]); });
   function ours(x){ return V && (x[0] === "snd" || V.has(x[0], x[1])); }
@@ -104,7 +108,7 @@ function hush(){ turn++; pend++; hold = 0; onTalk(false); if (window.Vox) Vox.st
 var yn = 0;
 function praise(lang, text, big){
   hush(); if (window.Vox) Vox.snd(big ? "cheer" : ["yeah1", "yeah2"][yn++ % 2], .55, true);
-  var my = turn, d = big ? 700 : 350; if (!text || !canSay(lang, text)) { hold = Date.now() + 900; return; }
+  var my = turn, d = big ? 700 : 350; if (!text || !live(lang, text) && !canSay(lang, text)) { hold = Date.now() + 900; return; }
   hold = Date.now() + d + 400 + text.length * 75; setTimeout(function(){ if (my === turn) talk([[lang, text, 1.15]]); }, d);
 }
 /* iPhone разрешает голос только после первого касания */
@@ -140,5 +144,5 @@ function paywall(){
   d.querySelector(".hj-g").onclick = function(){ d.remove(); };
 }
 window.Hadija = {S:S, save:save, t:t, gate:gate, full:full, paywall:paywall,
-  quiz:quiz, parents:function(next){ gate(function(){ if (window.Pin) Pin.offer(next); else next(); }); }, say:say, hush:hush, canSay:canSay, praise:praise, busy:function(){ return Math.max(0, hold - Date.now()); }};
+  quiz:quiz, parents:function(next){ gate(function(){ if (window.Pin) Pin.offer(next); else next(); }); }, say:say, live:live, hush:hush, canSay:canSay, praise:praise, busy:function(){ return Math.max(0, hold - Date.now()); }};
 })();

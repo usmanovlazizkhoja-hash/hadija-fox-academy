@@ -179,6 +179,7 @@ function daily(){
     if (D.chest) return; if (!all){ Live.sfx("no"); Live.act(this, "shy"); A.toast(N("chestP")); return; }
     D.chest = 1; S.chests = (S.chests || 0) + 1; var g = 45; S.coins += g; A.save();
     this.closest(".chest").classList.add("opn"); this.closest(".chest").classList.remove("rdy"); this.closest(".chest").querySelector(".sub").textContent = N("chestD"); Live.sfx("win"); Live.confetti(); Live.burstAt(this, ["🪙","⭐","💎"], 18, 150); A.toast(N("loot").replace("{n}", g), "h_wow"); setTimeout(check, 3000);
+    if (S.snd && A.H && A.H.live && A.H.live(A.LANG(), "До завтра!")) setTimeout(function(){ if (A.app.classList.contains("s-daily")) A.H.say([["ru", "До завтра!"]]); }, 1500);
   };
 }
 

@@ -69,7 +69,7 @@ function say(t){ if (!S.snd) return; if (H && H.say) H.say(typeof t === "string"
 function prompt(title, word, more){ var q = []; if (title && (S.age === "5-6" || S.age === "7-8") && LANG() !== "en") q.push([LANG(), I18.deep(title)]); if (word) q.push([VL, word]); if (more) q.push(more); if (q.length) say(q); }
 function reader(t){ return H && H.canSay && H.canSay(window.LANG, I18.deep(t)) ? ' <button class="rd" data-read="' + esc(t) + '" aria-label="🔊">🔊</button>' : ""; }
 /* голоса подгружаются, пока ребёнок смотрит заставку */
-if (window.Vox){ Vox.load("snd"); Vox.load("en"); if (Vox.own(S.lang)) Vox.load(S.lang); }
+if (window.Vox){ Vox.load("snd"); Vox.load("en"); if (LANG() === "ru") Vox.load("hadi"); if (Vox.own(S.lang)) Vox.load(S.lang); }
 /* до 4 класса Фокс хвалит и подсказывает вслух */
 function little(){ return S.snd && H && /^(5-6|7-8|9-10)$/.test(S.age); }
 /* задачу словами читаем вслух тем, кто ещё плохо читает */
@@ -212,7 +212,8 @@ function greet(){
   return a[Math.floor(Math.random() * a.length)].replace("{n}", S.name);
 }
 /* то, что Хадича говорит живым голосом: на экране те же слова */
-var HV = ["Привет! Меня зовут Хадича!", "Мы живём в Академии!", "Здесь мы играем и дружим!"], hvi = 0;
+var HV = ["Привет! Меня зовут Хадича!", "Мы живём в Академии!", "Какой остров выбираем?", "Здесь мы играем и дружим!", "У тебя всё получается!"], hvi = 0;
+var HO = ["Почти получилось!", "Попробуй ещё раз!", "Не спеши, подумай!"], hoi = 0, asked = false;
 function home(){
   if (LANG() === "ru" && window.Vox) Vox.load("hadi");
   var nx = nextLesson(), nxt = nx ? tr(LIST()[nx.i].L[nx.j].t) : "", t = Live.hour();
@@ -227,7 +228,7 @@ function home(){
     '<div class="langs"><button id="m4">👨‍👩‍👧 ' + T("parents") + '</button><button id="lng" data-nt="1">🌐 ' + langName() + '</button>' + '<button id="mus" aria-label="music">' + (S.mus ? "🎵" : "🔇") + '</button></div></div>');
   app.querySelectorAll(".scene .pup").forEach(function(p){ p.onclick = function(){
     var hd = p.classList.contains("p-hd"); var live = hd && LANG() === "ru" && S.snd && window.VOX && VOX.hadi; Live.act(p, hd ? "shy" : "hop"); if (!live) Live.sfx("giggle"); Live.burstAt(p, hd ? ["💜","✨","🌸"] : ["🧡","✨","⭐"], 9, 100);
-    var b = document.getElementById("bub"), L = N(hd ? "hadSay" : "foxSay"); if (live){ b.textContent = HV[hvi % 3]; H.say([["snd", "hd" + (hvi++ % 3 + 1)]]); } else b.textContent = L[Math.floor(Math.random() * L.length)].replace("{n}", S.name); b.className = "bubble pop" + (hd ? "" : " fxs");
+    var b = document.getElementById("bub"), L = N(hd ? "hadSay" : "foxSay"); if (live){ b.textContent = HV[hvi % HV.length]; H.say([["ru", HV[hvi++ % HV.length]]]); } else b.textContent = L[Math.floor(Math.random() * L.length)].replace("{n}", S.name); b.className = "bubble pop" + (hd ? "" : " fxs");
   }; });
   document.getElementById("adv").onclick = function(){ var n = nextLesson(); if (!Object.keys(S.done).length || !n) map(); else { var I = LIST()[n.i]; if (premium()) islScr(n.i); else start(I.L[n.j].id); } };
   document.getElementById("me").onclick = document.getElementById("st").onclick = function(){ W.ach(); };
@@ -276,7 +277,7 @@ function map(){
   }).join("") + '</div>' + (isOl() ? '<div class="card olyn"><b>' + M("olyT") + '</b><p>' + M(/^ol[eru]$/.test(cur) ? "olyL" : "olyP") + '</p></div>' : isIE() ? IE.note() : "");
   if (LG.of(cur) && H && !H.canSay(LG.of(cur))) html = html.replace('<div class="sea">', function(x){ return '<p class="tipc">🔇 ' + M("noVo") + '</p>' + x; });
   if (cur === "eng" && Story.fits()) html = html.replace('<div class="sea">', function(x){ return Story.card("mst") + x; });
-  screen("map", html); wire(); var ms = document.getElementById("mst"); if (ms) ms.onclick = function(){ Live.sfx("open"); Story.play(); }; Live.calmMap(app.querySelector(".sea"));
+  screen("map", html); wire(); if (!asked && little() && H.live && H.live(LANG(), HV[2])){ asked = true; later(function(){ if (!H.busy()) H.say([[LANG(), HV[2]]]); }, 500); } var ms = document.getElementById("mst"); if (ms) ms.onclick = function(){ Live.sfx("open"); Story.play(); }; Live.calmMap(app.querySelector(".sea"));
   var mk = document.getElementById("mock"); if (mk) mk.onclick = function(){ if (premium()){ H.paywall(); return; } Live.sfx("open"); MK(); };
   app.querySelectorAll("[data-t]").forEach(function(b){ b.onclick = function(){ if (cur === b.dataset.t) return; setSubj(b.dataset.t); save(); map(); }; });
   app.querySelectorAll("[data-i]").forEach(function(b){ b.onclick = function(){ var i = +b.dataset.i; if (islandOpen(i)){ Live.sfx("open"); islScr(i); } else { Live.sfx("no"); Live.act(b.querySelector(".isle"), "shy"); toast(T("islLocked").replace("{i}", tr(LIST()[i - 1].t))); } }; });
@@ -310,14 +311,14 @@ function buddy(){ return '<div class="buddy">' + Live.pup("fx") + '<p class="hin
 function cheer(first){
   if (first) combo++; else combo = 0; S.best = Math.max(S.best || 0, combo);
   Live.sfx("ok");
-  var P = N("praise"), m = combo >= 3 ? N("combo").replace("{n}", combo) + " 🔥" : P[Math.floor(Math.random() * P.length)];
-  if (little()) H.praise(LANG(), combo >= 3 ? P[0] + " " + m : m);
+  var P = N("praise"), hv = H && H.live && H.live(LANG(), "Молодец!"); if (hv) P = ["Отлично!", "Молодец!", "Правильно!", "Ура, получилось!"]; var m = combo >= 3 ? N("combo").replace("{n}", combo) + " 🔥" : P[Math.floor(Math.random() * P.length)];
+  if (little()) H.praise(LANG(), combo >= 3 ? hv ? P[combo % 4] : P[0] + " " + m : m);
   var h = app.querySelector(".hint"); if (h){ h.innerHTML = '<img src="' + Live.hpic(combo >= 5 ? "h_excited" : combo >= 3 ? "h_wow" : "h_laugh") + '" alt="">' + m; h.className = "hint on yes"; }
   Live.act(app.querySelector(".buddy .pup"), combo >= 5 ? "spin" : "hop");
 }
 /* ошибка не провал: Fox наклоняет голову и помогает. msg: чем помочь, иначе общая фраза */
 function oops(quiet, msg){
-  if (!quiet){ Live.sfx("no"); Live.act(app.querySelector(".buddy .pup"), "nod"); if (little() && !/[<=]/.test(msg || "")) H.say([[LANG(), msg || T("tryAgain")]]); }
+  if (!quiet){ Live.sfx("no"); Live.act(app.querySelector(".buddy .pup"), "nod"); if (little()){ var L = !msg || !/[<=]/.test(msg) ? [[LANG(), msg || T("tryAgain")]] : []; if (H.live && H.live(LANG(), HO[0])){ var o = HO[hoi++ % 3]; L.unshift([LANG(), o]); if (!msg){ msg = o; L.pop(); } } if (L.length) H.say(L); } }
   var h = app.querySelector(".hint"); if (h){ h.innerHTML = '<img src="' + Live.hpic("h_think") + '" alt=""><span>' + (msg || T("tryAgain")) + '</span>'; h.className = "hint on"; }
 }
 /* ---------- повторение слов через несколько дней ----------
@@ -528,7 +529,7 @@ function reward(X, firstOk, total, review, note, clean, score, helped){
     '<button class="cta" id="ok">' + T("cont") + '</button>' + (stars < 3 ? '<button class="link" id="ag">↻ ' + N("again") + '</button>' : ""));
   Live.sky(X.I.id); pokes();
   for (var i = 1; i <= stars; i++) (function(k){ later(function(){ Live.sfx("star", k - 1); Live.burstAt(app.querySelectorAll(".stars3 span")[k - 1], ["✨","⭐"], 8, 70); }, k * 350 + 100); })(i);
-  later(function(){ if (stars > 1){ Live.sfx("win"); Live.confetti(); } if (little()) H.praise(LANG(), stars === 3 ? T("great") : stars === 2 ? T("good") : T("ok"), stars > 1); }, stars * 350 + 350);
+  later(function(){ if (stars > 1){ Live.sfx("win"); Live.confetti(); } if (little()) H.praise(LANG(), stars === 3 ? T("great") : stars === 2 ? T("good") : H.live && H.live(LANG(), "У тебя всё получается!") ? "У тебя всё получается!" : T("ok"), stars > 1); }, stars * 350 + 350);
   later(function(){ Live.sfx("coin"); app.querySelectorAll("[data-up]").forEach(function(e){ var to = +e.dataset.up, k = 0; if (!to) return; var iv = setInterval(function(){ k++; e.textContent = Math.round(to * k / 14); if (k >= 14 || !e.isConnected) clearInterval(iv); }, 45); }); }, 900);
   if (LANG() !== "en" || !little()) later(function(){ var g = X.lg || "en"; if (S.snd && H) H.say([[g, (g === "en" ? ["Excellent!","Well done!","Good job!"] : LG[g].yes)[3 - stars]]]); }, 1700);
   later(W.check, 2600);
