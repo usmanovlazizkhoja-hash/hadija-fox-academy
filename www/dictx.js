@@ -297,7 +297,7 @@ $# в год|$# سنويًا|$# par an|$# al año|$# por ano
 Счётчик|العدّاد|Compteur|Contador|Contador
 Пройди # тем математики|أنهِ # مواضيع في الرياضيات|Termine # thèmes de maths|Completa # temas de matemáticas|Complete # temas de matemática
 Мастер чисел|سيد الأعداد|Maître des nombres|Maestro de los números|Mestre dos números
-Путь к синусу|الطريق إلى الجيب|En route vers le sinus|Camino al seno|Caminho até o seno
+Путь к вершине|الطريق إلى القمة|En route vers le sommet|Camino a la cima|Caminho até o topo
 Пройди # тем алгебры, геометрии или логики|أنهِ # مواضيع في الجبر أو الهندسة أو المنطق|Termine # thèmes d’algèbre, de géométrie ou de logique|Completa # temas de álgebra, geometría o lógica|Complete # temas de álgebra, geometria ou lógica
 Олимпиец|بطل الأولمبياد|Olympien|Olímpico|Olímpico
 Пройди # тем олимпиады|أنهِ # مواضيع من الأولمبياد|Termine # thèmes d’olympiades|Completa # temas de olimpiada|Complete # temas de olimpíada

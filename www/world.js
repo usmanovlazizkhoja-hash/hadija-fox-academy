@@ -299,7 +299,7 @@ var AC = [
  ["w80","📚",80,nWords,["Книжный герой","Kitob qahramoni","Book hero"],["Узнай 80 слов","80 ta so‘z o‘rgan","Learn 80 words"]],
  ["m5","➕",5,function(){ return nDone(1); },["Счётчик","Hisobchi","Counter"],["Пройди 5 тем математики","5 ta matematika mavzusi","Finish 5 maths topics"]],
  ["m16","🧮",16,function(){ return nDone(1); },["Мастер чисел","Sonlar ustasi","Number master"],["Пройди 16 тем математики","16 ta matematika mavzusi","Finish 16 maths topics"]],
- ["s13","🧭",13,function(){ return nDone(2); },["Путь к синусу","Sinus sari yo‘l","Road to sine"],["Пройди 13 тем алгебры, геометрии или логики","Algebra, geometriya yoki mantiqdan 13 mavzu o‘t","Finish 13 topics in algebra, geometry or logic"]],
+ ["s13","🧭",13,function(){ return nDone(2); },["Путь к вершине","Cho‘qqi sari yo‘l","Road to the top"],["Пройди 13 тем алгебры, геометрии или логики","Algebra, geometriya yoki mantiqdan 13 mavzu o‘t","Finish 13 topics in algebra, geometry or logic"]],
  ["o5","🥇",5,function(){ return nDone(3); },["Олимпиец","Olimpiadachi","Olympian"],["Пройди 5 тем олимпиады","Olimpiadaning 5 mavzusini o‘t","Finish 5 olympiad topics"]],
  ["i10","🎧",10,function(){ return nDone(4); },["Готов к экзамену","Imtihonga tayyor","Exam explorer"],["Пройди 10 уроков IELTS","IELTSning 10 darsini o‘t","Finish 10 IELTS lessons"]],
  ["perf","🌟",5,function(){ return Object.keys(S.done).filter(function(k){ return S.done[k].stars === 3; }).length; },["Звездочёт","Yulduz yig‘uvchi","Star collector"],["Получи 3 звезды в 5 уроках","5 ta darsda 3 yulduz ol","Get 3 stars in 5 lessons"]],
