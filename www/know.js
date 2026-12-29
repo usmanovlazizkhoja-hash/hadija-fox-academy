@@ -1,4 +1,4 @@
-/* Hadija & Fox Academy — разделы «География» и «История»: карточки с картой, флагом или старым снимком, потом вопросы.
+/* Hadija & Fox Academy — разделы «География», «История», «Наука», «Чтение», «Английская грамматика»: карточки с картой, флагом или старым снимком, потом вопросы.
    Тексты, карта и флаги в earth.js, снимки в img/hi_*.webp. */
 (function(){
 "use strict";
@@ -6,12 +6,17 @@ var D = window.KNOWD, A, CN = {};
 var LL = ["ru", "uz", "en", "tg", "kk", "ar", "fr", "es", "pt"];
 function o5(s){ s = (s || "").split("~"); return {ru:s[0], uz:s[1], en:s[2], tg:s[3], kk:s[4], ar:s[5], fr:s[6], es:s[7], pt:s[8]}; }
 D.cn.trim().split("\n").forEach(function(l){ var p = l.split(";"), c = p[2].split(","); CN[p[0]] = {id:p[0], k:p[1], x:+c[0], y:+c[1], n:o5(p[3]), cap:o5(p[4]), f:o5(p[5])}; });
+/* одинаково на всех языках */
+function all9(s){ var o = {}; LL.forEach(function(l){ o[l] = s; }); return o; }
+function sub5(s){ return /~~/.test(s) ? all9(s.split("~")[0]) : o5(s); }
 /* @I остров, @L карточки, @C страны, @F флаги; остальные строки это карточки урока */
 function parse(t){
   var R = [], I, L;
   t.trim().split("\n").forEach(function(s){
     var p = s.split("|");
-    if (p[0] === "@I"){ I = {id:p[1], ic:p[2], c:p[3], t:o5(p[4]), s:o5(p[5]), L:[]}; R.push(I); }
+    if (p[0] === "@I"){ I = {id:p[1], ic:p[2], c:p[3], t:o5(p[4]), s:sub5(p[5]), L:[]}; R.push(I); }
+    else if (p[0] === "@G"){ L = {id:p[1], ic:p[2], t:o5(p[3]), s:all9(p[4]), kn:"G", cards:[]}; I.L.push(L); }
+    else if (L && L.kn === "G" && s[0] !== "@") L.cards.push({pic:"e:" + p[0], n:all9(p[1]), x:o5(p[2])});
     else if (s[0] === "@"){ L = {id:p[1], ic:p[2], t:o5(p[3]), s:o5(p.length > 5 || p[0] === "@L" ? p[4] : ""), kn:p[0][1]}; if (L.kn === "L") L.cards = []; else L.cc = p[p.length - 1].split(" "); if (!L.s.ru) L.s = L.kn === "F" ? o5("Узнай страну по флагу~Davlatni bayrog‘idan top~Guess the country by its flag~Кишварро аз парчамаш шинос~Елді туынан таны~خمّن البلد من علمه~Devine le pays par son drapeau~Adivina el país por su bandera~Adivinhe o país pela bandeira") : names(L.cc); I.L.push(L); }
     else if (/^[cpem]:/.test(p[0])) L.cards.push({pic:p[0], n:o5(p[1]), x:o5(p[2]), q:p[3] && o5(p[3]), r:p[4] && o5(p[4]), w:[p[5], p[6]].filter(Boolean).map(o5)});
     else L.cards.push({pic:/^e:/.test(p[0]) ? p[0] : "h:" + p[0], y:p[1], n:o5(p[2]), x:o5(p[3]), q:o5(p[4]), r:o5(p[5]), w:[o5(p[6]), o5(p[7])]});
@@ -21,6 +26,20 @@ function parse(t){
 function names(cc){ var r = {}; LL.forEach(function(l){ r[l] = cc.map(function(c){ return CN[c].n[l]; }).join(l === "ar" ? "، " : ", "); }); return r; }
 /* в истории карточка начинается с картинки и года: год есть только там */
 function parseH(t){ return parse(t.split("\n").map(function(s){ return s[0] === "@" ? s : s.replace(/^e:/, "E:"); }).join("\n")).map(function(I){ I.L.forEach(function(l){ l.h = 1; l.cards.forEach(function(c){ c.pic = c.pic.replace("h:E:", "e:"); }); }); return I; }); }
+/* рассказы: текст на трёх языках, остальные языки меню читают по-русски или по-английски */
+function parseR(t){
+  var A = t.trim().split("\n"), R = [], i = 0;
+  [["rd1", "🪁", "#2fbf71", "Короткие рассказы~Qisqa hikoyalar~Short stories~Ҳикояҳои кӯтоҳ~Қысқа әңгімелер~قصص قصيرة~Histoires courtes~Cuentos cortos~Histórias curtas", "Для 6–7 лет~6–7 yosh uchun~For ages 6–7~Барои 6–7-солаҳо~6–7 жасқа~للأعمار 6–7~Pour les 6–7 ans~Para 6–7 años~Para 6–7 anos"], ["rd2", "🚂", "#e8873a", "Рассказы подлиннее~Uzunroq hikoyalar~Longer stories~Ҳикояҳои дарозтар~Ұзағырақ әңгімелер~قصص أطول~Histoires plus longues~Cuentos más largos~Histórias mais longas", "Для 8–9 лет~8–9 yosh uchun~For ages 8–9~Барои 8–9-солаҳо~8–9 жасқа~للأعمار 8–9~Pour les 8–9 ans~Para 8–9 años~Para 8–9 anos"], ["rd3", "🌊", "#4a8cff", "Рассказы, чтобы подумать~O‘ylantiradigan hikoyalar~Stories to think about~Ҳикояҳо барои андеша~Ойландыратын әңгімелер~قصص للتفكير~Histoires pour réfléchir~Cuentos para pensar~Histórias para pensar", "Для 10+ лет~10+ yosh uchun~For ages 10+~Барои 10+-солаҳо~10+ жасқа~للأعمار 10+~Pour les 10+ ans~Para 10+ años~Para 10+ anos"]].forEach(function(x){ R.push({id:x[0], ic:x[1], c:x[2], t:o5(x[3]), s:sub5(x[4]), L:[]}); });
+  while (i < A.length){
+    var h = A[i++].split(" "), l = {id:"rd-" + h[1], ic:h[2], pics:h.slice(3), kn:"R", tx:{}, t:{}, s:o5("4 страницы и 5 вопросов~4 sahifa va 5 savol~4 pages and 5 questions~4 саҳифа ва 5 савол~4 бет және 5 сұрақ~4 صفحات و5 أسئلة~4 pages et 5 questions~4 páginas y 5 preguntas~4 páginas e 5 perguntas")};
+    ["ru", "uz", "en"].forEach(function(g){ var p = A[i++].split(" / "); l.tx[g] = {t:p[0], p:p.slice(1), q:A.slice(i, i += 5).map(function(s){ return s.split("|"); })}; });
+    LL.forEach(function(g){ l.t[g] = l.tx[txl(g)].t; }); R[h[0][1] - 1].L.push(l);
+  }
+  return R;
+}
+function txl(g){ return g === "uz" || g === "en" ? g : /^(ru|tg|kk)$/.test(g) ? "ru" : "en"; }
+function rl(){ return A.S && /^(ru|uz|en)$/.test(A.S.rl) ? A.S.rl : txl(lg()); }
+window.SCI = parse(D.sci); window.GRAM = parse(D.gram); window.READ = parseR(D.read);
 window.EARTH = parse(D.earth); window.HIST = parseH(D.hist);
 
 var U = {
@@ -40,6 +59,11 @@ var U = {
  qAbout:["О чём это?", "Bu nima haqida?", "What is it about?", "Ин дар бораи чист?", "Бұл не туралы?", "عمَّ يتحدث هذا؟", "De quoi s’agit-il ?", "¿De qué trata?", "De que se trata?"],
  qPic:["Что на картинке?", "Rasmda nima?", "What is in the picture?", "Дар расм чист?", "Суретте не бар?", "ماذا في الصورة؟", "Que voit-on sur l’image ?", "¿Qué hay en la imagen?", "O que há na imagem?"],
  qOld:["Что было раньше?", "Qaysi biri oldin bo‘lgan?", "Which came first?", "Кадомаш пештар буд?", "Қайсысы бұрын болған?", "أيهما كان أولًا؟", "Qu’est-ce qui était en premier ?", "¿Qué fue antes?", "O que veio primeiro?"],
+ qGap:["Что подходит?", "Qaysi biri to‘g‘ri keladi?", "Which one fits?", "Кадомаш мувофиқ аст?", "Қайсысы сәйкес?", "ما المناسب؟", "Que faut-il mettre ?", "¿Cuál encaja?", "Qual completa?"],
+ qOrd:["Какое предложение верное?", "Qaysi gap to‘g‘ri?", "Which sentence is right?", "Кадом ҷумла дуруст аст?", "Қай сөйлем дұрыс?", "أي جملة صحيحة؟", "Quelle phrase est correcte ?", "¿Qué frase es correcta?", "Qual frase está certa?"],
+ rule:["Правило", "Qoida", "The rule", "Қоида", "Ереже", "القاعدة", "La règle", "La regla", "A regra"],
+ text:["Текст", "Matn", "The text", "Матн", "Мәтін", "النص", "Le texte", "El texto", "O texto"],
+ hiG:["Прочитай правило, а потом выбирай ответы!", "Qoidani o‘qi, keyin javoblarni tanla!", "Read the rule, then choose the answers!", "Қоидаро хон, баъд ҷавобҳоро интихоб кун!", "Ережені оқы, сосын жауаптарды таңда!", "اقرأ القاعدة ثم اختر الإجابات!", "Lis la règle, puis choisis les réponses !", "¡Lee la regla y luego elige las respuestas!", "Leia a regra e depois escolha as respostas!"],
  hintT:["Подсказка", "Maslahat", "Hint", "Маслиҳат", "Кеңес", "تلميح", "Indice", "Pista", "Dica"],
  pic:["Открыть картинку", "Rasmni ochish", "Open the picture", "Расмро кушодан", "Суретті ашу", "افتح الصورة", "Ouvrir l’image", "Abrir la imagen", "Abrir a imagem"]
 };
@@ -111,6 +135,12 @@ function tasksOf(l){
     /* сначала узнавание, потом столицы; десять вопросов без двух одинаковых подряд */
     return shuf(T).slice(0, 10);
   }
+  if (l.kn === "G"){
+    var g = window.GRAMG[l.id], was = {}, z, n = 0;
+    while (T.length < 10 && n++ < 400){ z = g(); if (was[z.q + (z.q === "___" ? z.a : "")]) continue; was[z.q + (z.q === "___" ? z.a : "")] = 1; add(mc({q:u(z.q === "___" ? "qOrd" : "qGap"), x:z.q === "___" ? "" : z.q, h:z.e ? '<div class="kemo sm"><span>' + z.e + '</span></div>' : "", w:z.q === "___" ? z.a : z.q.replace("___", z.a), nr:1}, z.a, z.w)); }
+    return T;
+  }
+  if (l.kn === "R") return l.tx[rl()].q.map(function(q){ return mc({q:q[0]}, q[1], q.slice(2)); });
   var K = l.cards, N = K.map(function(c){ return t5(c.n); });
   if (l.h){
     K.forEach(function(c, i){ add(mc({q:t5(c.q), h:pic(c)}, t5(c.r), c.w.map(t5))); if (c.pic[0] === "h") add(mc({q:u("qPic"), h:pic(c)}, N[i], N.concat(others(l)))); else if (!leaks(t5(c.x), N[i])) add(mc({q:u("qAbout"), x:t5(c.x)}, N[i], N.concat(others(l)))); });
@@ -136,14 +166,28 @@ function others(l){ var r = []; window.HIST.forEach(function(I){ if (I.L.indexOf
 window.KnowPlay = function(a){
   A = a; var app = a.app, esc = a.esc;
   function $(id){ return document.getElementById(id); }
-  function lang(){ window.LANG = lg(); }
+  function lang(l){ window.LANG = l && l.kn === "G" ? "en" : l && l.kn === "R" ? rl() : lg(); }
+  /* рассказ целиком или правило: можно открыть во время вопросов */
+  function info(l){
+    var d = document.createElement("div"), s = l.kn === "G" ? l.cards.map(function(c){ return '<p><b dir="ltr">' + esc(t5(c.n)) + '</b><br>' + esc(t5(c.x)) + '</p>'; }).join("") : '<div dir="ltr">' + l.tx[rl()].p.map(function(p){ return '<p>' + esc(p) + '</p>'; }).join("") + '</div>';
+    d.className = "modal"; d.dataset.nt = "1"; d.innerHTML = '<div class="kinfo"><h3>' + esc(l.kn === "G" ? u("rule") : l.tx[rl()].t) + '</h3>' + s + '<button class="cta">OK</button></div>';
+    d.onclick = function(e){ if (e.target === d || e.target.tagName === "BUTTON"){ Live.sfx("tap"); d.remove(); } }; document.body.appendChild(d);
+  }
+  function story(id, n){
+    var X = a.lessonById(id), l = X.l, g = rl(), t = l.tx[g], last = n >= t.p.length - 1; lang(l); Live.sky(X.I.id);
+    a.screen("intro way know", a.top(esc(t.t), "isl:" + X.i) + '<div data-nt="1">' + (n ? "" : '<div class="seg klg">' + [["ru", "Русский"], ["uz", "O‘zbekcha"], ["en", "English"]].map(function(x){ return '<button class="' + (x[0] === g ? "on" : "") + '" data-rl="' + x[0] + '">' + x[1] + '</button>'; }).join("") + '</div>') + '<div class="kemo"><span class="m-beat">' + l.pics[n] + '</span></div></div><div class="ktx" data-nt="1" dir="ltr">' + esc(t.p[n]) + a.reader(t.p[n]) + '</div><div class="dots">' + t.p.map(function(_, i){ return '<i class="' + (i === n ? "on" : i < n ? "was" : "") + '"></i>'; }).join("") + '</div><div data-nt="1"><button class="cta" id="nx">' + (last ? u("go") : u("nx") + " →") + '</button>' + (n ? '<div class="wayl"><button class="link" id="pv">←</button></div>' : "") + '</div>', n > 0);
+    a.wire(); a.pokes(); app.querySelector("[data-back]").onclick = function(){ a.islScr(X.i); };
+    app.querySelectorAll("[data-rl]").forEach(function(b){ b.onclick = function(){ Live.sfx("pop"); a.S.rl = b.dataset.rl; a.save(); story(id, 0); }; });
+    $("nx").onclick = function(){ if (last){ Live.sfx("open"); play(id); } else { Live.sfx("pop"); story(id, n + 1); } };
+    if ($("pv")) $("pv").onclick = function(){ Live.sfx("tap"); story(id, n - 1); };
+  }
   function bigs(){ app.querySelectorAll("[data-big]").forEach(function(b){ b.onclick = function(){ Live.sfx("pop"); var d = document.createElement("div"); d.className = "modal kbig"; d.innerHTML = '<img src="' + b.dataset.big + '" alt=""><button class="x" aria-label="✕">✕</button>'; d.onclick = function(){ d.remove(); }; document.body.appendChild(d); }; }); }
   function theory(id, n){
-    var X = a.lessonById(id), l = X.l, K = l.kn === "C" ? l.cc : l.kn === "F" ? [] : l.cards, s = K[n], last = n >= K.length - 1, h, x; lang(); Live.sky(X.I.id);
+    var X = a.lessonById(id), l = X.l; if (l.kn === "R"){ story(id, 0); return; } var K = l.kn === "C" ? l.cc : l.kn === "F" ? [] : l.cards, s = K[n], last = n >= K.length - 1, h, x; lang(); Live.sky(X.I.id);
     if (!s){ play(id); return; }
     if (l.kn === "C"){ var c = CN[s]; x = t5(c.f); h = '<div class="kcn">' + flag(s) + '<div><b>' + esc(t5(c.n)) + '</b><span>' + u("cap") + ': ' + esc(t5(c.cap)) + '</span></div></div>' + mapSvg({pin:[c.x, c.y]}); }
-    else { x = t5(s.x); h = pic(s, t5(s.n)) + '<div class="knt"><b>' + esc(t5(s.n)) + '</b>' + (s.y ? '<span>' + year(s.y) + '</span>' : "") + '</div>'; }
-    a.screen("intro way know", a.top(esc(a.tr(l.t)), "isl:" + X.i) + '<div data-nt="1">' + h + '</div><div class="fox-talk" data-nt="1">' + Live.pup("fr") + '<div class="bubble">' + (n ? "" : '<small>' + u("hi") + '</small><br>') + esc(x) + a.reader(x) + '</div></div>' +
+    else { x = t5(s.x); h = pic(s, t5(s.n)) + '<div class="knt"' + (l.kn === "G" ? ' dir="ltr"' : "") + '><b>' + esc(t5(s.n)) + '</b>' + (s.y ? '<span>' + year(s.y) + '</span>' : "") + '</div>'; }
+    a.screen("intro way know", a.top(esc(a.tr(l.t)), "isl:" + X.i) + '<div data-nt="1">' + h + '</div><div class="fox-talk" data-nt="1">' + Live.pup("fr") + '<div class="bubble">' + (n ? "" : '<small>' + u(l.kn === "G" ? "hiG" : "hi") + '</small><br>') + esc(x) + a.reader(x) + '</div></div>' +
       (K.length > 1 ? '<div class="dots">' + K.map(function(_, i){ return '<i class="' + (i === n ? "on" : i < n ? "was" : "") + '"></i>'; }).join("") + '</div>' : "") +
       '<div data-nt="1"><button class="cta" id="nx">' + (last ? u("go") : u("nx") + " →") + '</button><div class="wayl">' + (n ? '<button class="link" id="pv">←</button>' : "") + (last ? "" : '<button class="link" id="sk">' + u("go") + '</button>') + '</div></div>', n > 0);
     a.wire(); a.pokes(); bigs(); app.querySelector("[data-back]").onclick = function(){ a.islScr(X.i); };
@@ -151,13 +195,14 @@ window.KnowPlay = function(a){
     if ($("pv")) $("pv").onclick = function(){ Live.sfx("tap"); theory(id, n - 1); }; if ($("sk")) $("sk").onclick = function(){ Live.sfx("open"); play(id); };
   }
   function play(id){
-    var X = a.lessonById(id), l = X.l, r = 0, ok1 = 0, sco = 0, hlp = 0, miss, busy, Q; lang(); Q = tasksOf(l);
+    var X = a.lessonById(id), l = X.l, r = 0, ok1 = 0, sco = 0, hlp = 0, miss, busy, Q, ltr = /[GR]/.test(l.kn) ? ' dir="ltr"' : ""; lang(l); Q = tasksOf(l);
     function draw(){
-      var t = Q[r], h; miss = 0; busy = false; window.__kn = t; lang();
-      h = '<div class="gbar"><button class="x" id="ex" aria-label="✕">✕</button><span class="gprog"><i style="width:' + r / Q.length * 100 + '%"></i></span><small>' + (r + 1) + '/' + Q.length + '</small></div><div data-nt="1">' + (t.x ? '<div class="kx">' + esc(t.x) + a.reader(t.x) + '</div>' : "") + (t.tap ? "" : t.h || "") + '<div class="chq"><b>' + esc(t.q) + '</b>' + a.reader(t.q) + '</div>' + (t.tap ? mapSvg({tap:1}) : "") + '<p class="chn">&nbsp;</p>';
+      var t = Q[r], h; miss = 0; busy = false; window.__kn = t; lang(l);
+      h = '<div class="gbar"><button class="x" id="ex" aria-label="✕">✕</button><span class="gprog"><i style="width:' + r / Q.length * 100 + '%"></i></span><small>' + (r + 1) + '/' + Q.length + '</small></div><div data-nt="1">' + (t.x ? '<div class="kx"' + ltr + '>' + esc(t.x) + a.reader(t.x.replace("___", "…")) + '</div>' : "") + (t.tap ? "" : t.h || "") + '<div class="chq"><b>' + esc(t.q) + '</b>' + (t.nr ? "" : a.reader(t.q)) + '</div>' + (t.tap ? mapSvg({tap:1}) : "") + '<p class="chn">&nbsp;</p>';
       if (t.fl) h += '<div class="mcs kfl">' + t.fl.map(function(c, i){ return '<button class="mopt" data-v="' + i + '" aria-label="' + (i + 1) + '">' + flag(c) + '</button>'; }).join("") + '</div>';
-      else if (!t.tap) h += '<div class="mcs' + (t.o.length % 2 || t.o.some(function(x){ return x.length > 11; }) ? " long" : "") + '">' + t.o.map(function(x, i){ return '<button class="mopt" data-v="' + i + '">' + esc(x) + '</button>'; }).join("") + '</div>';
-      a.screen("game mgame chs know", h + '</div>', r > 0); a.wire(); bigs(); Live.sky(X.I.id); if (r) window.scrollTo(0, 0);
+      else if (!t.tap) h += '<div class="mcs' + (t.o.length % 2 || t.o.some(function(x){ return x.length > 11; }) ? " long" : "") + '"' + ltr + '>' + t.o.map(function(x, i){ return '<button class="mopt" data-v="' + i + '">' + esc(x) + '</button>'; }).join("") + '</div>';
+      if (ltr) h += '<button class="link kri" id="ri">📖 ' + u(l.kn === "G" ? "rule" : "text") + '</button>';
+      a.screen("game mgame chs know", h + '</div>', r > 0); a.wire(); if (ltr) $("ri").onclick = function(){ Live.sfx("pop"); info(l); }; bigs(); Live.sky(X.I.id); if (r) window.scrollTo(0, 0);
       $("ex").onclick = function(){ a.islScr(X.i); };
       app.querySelectorAll(".mopt").forEach(function(b){ b.onclick = function(){ if (busy) return; if (+b.dataset.v === t.a) good(b); else { b.disabled = true; b.classList.add("off"); bad(b, t.o[+b.dataset.v], t.o[t.a]); } }; });
       if (t.tap) app.querySelectorAll(".ct").forEach(function(p){ p.onclick = function(){ if (busy) return; if (p.dataset.k === t.tap) good(p); else { bad(p, contName(p.dataset.k), contName(t.tap)); app.querySelector(".chn").textContent = contName(p.dataset.k); if (miss > 1) app.querySelector('.ct[data-k="' + t.tap + '"]').classList.add("glow"); } }; });
