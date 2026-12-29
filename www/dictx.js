@@ -280,7 +280,7 @@ I18.addx(`
 Счётчик|العدّاد|Compteur|Contador|Contador
 Пройди # тем математики|أنهِ # مواضيع في الرياضيات|Termine # thèmes de maths|Completa # temas de matemáticas|Complete # temas de matemática
 Мастер чисел|سيد الأعداد|Maître des nombres|Maestro de los números|Mestre dos números
-Путь к синусу|الطريق إلى الجيب|En route vers le sinus|Camino al seno|Caminho até o seno
+Путь к вершине|الطريق إلى القمة|En route vers le sommet|Camino a la cima|Caminho até o topo
 Пройди # тем алгебры, геометрии или логики|أنهِ # مواضيع في الجبر أو الهندسة أو المنطق|Termine # thèmes d’algèbre, de géométrie ou de logique|Completa # temas de álgebra, geometría o lógica|Complete # temas de álgebra, geometria ou lógica
 Готов к экзамену|جاهز للامتحان|Prêt pour l’examen|Listo para el examen|Pronto para a prova
 Пройди # уроков #|أنهِ # دروس #|Termine # leçons #|Completa # lecciones de #|Complete # lições de #

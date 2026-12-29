@@ -299,7 +299,7 @@ var AC = [
  ["w80","📚",80,nWords,["Книжный герой","Kitob qahramoni","Book hero"],["Узнай 80 слов","80 ta so‘z o‘rgan","Learn 80 words"]],
  ["m5","➕",5,function(){ return nDone(1); },["Счётчик","Hisobchi","Counter"],["Пройди 5 тем математики","5 ta matematika mavzusi","Finish 5 maths topics"]],
  ["m16","🧮",16,function(){ return nDone(1); },["Мастер чисел","Sonlar ustasi","Number master"],["Пройди 16 тем математики","16 ta matematika mavzusi","Finish 16 maths topics"]],
- ["s13","🧭",13,function(){ return nDone(2); },["Путь к синусу","Sinus sari yo‘l","Road to sine"],["Пройди 13 тем алгебры, геометрии или логики","Algebra, geometriya yoki mantiqdan 13 mavzu o‘t","Finish 13 topics in algebra, geometry or logic"]],
+ ["s13","🧭",13,function(){ return nDone(2); },["Путь к вершине","Cho‘qqi sari yo‘l","Road to the top"],["Пройди 13 тем алгебры, геометрии или логики","Algebra, geometriya yoki mantiqdan 13 mavzu o‘t","Finish 13 topics in algebra, geometry or logic"]],
  ["perf","🌟",5,function(){ return Object.keys(S.done).filter(function(k){ return S.done[k].stars === 3; }).length; },["Звездочёт","Yulduz yig‘uvchi","Star collector"],["Получи 3 звезды в 5 уроках","5 ta darsda 3 yulduz ol","Get 3 stars in 5 lessons"]],
  ["combo","🔥",10,function(){ return S.best || 0; },["В ударе","Olov","On fire"],["10 верных ответов подряд","Ketma-ket 10 ta to‘g‘ri javob","10 right answers in a row"]],
  ["st3","📅",3,function(){ return S.dn || 0; },["Три дня вместе","Uch kun birga","Three days"],["Занимайся в 3 разных дня","3 xil kunda shug‘ullan","Learn on 3 different days"]],

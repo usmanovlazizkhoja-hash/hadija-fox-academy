@@ -1,4 +1,4 @@
-/* Hadija & Fox Academy — ещё виды задач для 5–8 классов и острова по классам, 5–11. Все задачи свои. */
+/* Hadija & Fox Academy — ещё виды задач для 5–8 классов и острова по классам, 5–8. Все задачи свои. */
 (function(){
 "use strict";
 var K = window.SK, Q = K.Q, isle = K.isle, fr = K.fr, gcd = K.gcd, TR = K.TR, poly = K.poly, by = {}, EX = {};
@@ -158,16 +158,10 @@ window.ALG = [
  cl("alg", 5, "💯", "#2f9fe0", "Порядок действий, дроби, проценты|Amallar tartibi, kasrlar, foizlar|Order of operations, decimals, percent", "s-ord s-dec s-dem s-fr5 s-pct s-avg"),
  cl("alg", 6, "⚖️", "#33b07a", "Знаки, НОД, пропорции, уравнения|Ishoralar, EKUB, proporsiya, tenglamalar|Signs, GCD, ratios, equations", "s-gcd s-fad s-frac s-neg s-rat s-lik s-eq"),
  cl("alg", 7, "🚀", "#e8873a", "Степени, многочлены, функции, системы|Darajalar, ko‘phadlar, funksiyalar, sistemalar|Powers, polynomials, functions, systems", "s-pow s-pol s-sho s-fac s-lin s-sys s-wrk"),
- cl("alg", 8, "🏛️", "#c05ad6", "Корни, квадратные уравнения, неравенства|Ildizlar, kvadrat tenglamalar, tengsizliklar|Roots, quadratics, inequalities", "s-rt s-qua s-qwo s-afr s-ineq s-std s-prob"),
- cl("alg", 9, "🏀", "#e0559a", "Парабола, прогрессии, тригонометрия|Parabola, progressiyalar, trigonometriya|Parabolas, sequences, trigonometry", "s-qfn s-qin s-apr s-gpr s-tr9 s-st9"),
- cl("alg", 10, "🪵", "#4b5aa8", "Степени, логарифмы, уравнения|Darajalar, logarifmlar, tenglamalar|Powers, logarithms, equations", "s-fun s-exp s-log s-irr s-trf s-tre"),
- cl("alg", 11, "⛰️", "#1f8f8a", "Производная, интеграл, вероятность|Hosila, integral, ehtimollik|Derivatives, integrals, probability", "s-der s-dap s-int s-pr1 s-lnq")];
+ cl("alg", 8, "🏛️", "#c05ad6", "Корни, квадратные уравнения, неравенства|Ildizlar, kvadrat tenglamalar, tengsizliklar|Roots, quadratics, inequalities", "s-rt s-qua s-qwo s-afr s-ineq s-std s-prob")];
 window.GEO = [
  cl("geo", 5, "📏", "#2f9fe0", "Углы, площадь, объём|Burchaklar, yuza, hajm|Angles, area, volume", "s-ang g-per g-vol"),
  cl("geo", 6, "🧭", "#33b07a", "Координаты и круг|Koordinatalar va doira|Coordinates and circles", "g-coo g-cir"),
  cl("geo", 7, "🔺", "#e8873a", "Треугольники и параллельные прямые|Uchburchaklar va parallel chiziqlar|Triangles and parallel lines", "g-par g-tri g-ine g-rig"),
- cl("geo", 8, "🏛️", "#c05ad6", "Четырёхугольники, Пифагор, подобие, круг|To‘rtburchaklar, Pifagor, o‘xshashlik, aylana|Quadrilaterals, Pythagoras, similarity, circles", "g-qua g-are s-pyt g-sim s-tri g-sic g-ins"),
- cl("geo", 9, "🎯", "#e0559a", "Синусы, векторы, дуги и секторы|Sinuslar, vektorlar, yoy va sektorlar|Sines, vectors, arcs and sectors", "g-sct g-vec g-dot g-pol g-rrr g-arc"),
- cl("geo", 10, "🧊", "#4b5aa8", "Прямые и плоскости в пространстве|Fazoda to‘g‘ri chiziqlar va tekisliklar|Lines and planes in space", "g-spa g-ptr g-phd g-dih"),
- cl("geo", 11, "🌍", "#1f8f8a", "Призма, пирамида, конус, шар|Prizma, piramida, konus, shar|Prisms, pyramids, cones, spheres", "g-co3 g-pri g-pyr g-sph")];
+ cl("geo", 8, "🏛️", "#c05ad6", "Четырёхугольники, Пифагор, подобие, круг|To‘rtburchaklar, Pifagor, o‘xshashlik, aylana|Quadrilaterals, Pythagoras, similarity, circles", "g-qua g-are s-pyt g-sim g-ins")];
 })();
