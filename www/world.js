@@ -3,15 +3,15 @@
 "use strict";
 var A, S;
 var TX = {
- ru:{room:"Дом", yard:"Сад", shop:"Магазин", mine:"Стоит", box:"В коробке", put:"Убрано в коробку", shall:"Всё", sht:"Игрушки", sha:"Звери", shp:"Растения", shm:"Музыка и наука", shh:"Для дома", boxT:"Нажми на свою вещь в магазине, и она спрячется в коробку. Нажми ещё раз, и вернётся.", sit:"Подержи Hadija или Fox пальцем и посади на диван!", grr:"Дом стал больше: {t}!", grg:"Сад стал больше: {t}!", lk:"Осталось уроков: {n}", lkB:"К урокам", lft:"Левее", rgt:"Правее", drag:"Двигай предметы пальцем. Нажми, и они оживут! Листай в стороны, там ещё есть место.", few:"Нужно ещё {n} 🪙. Монеты дают за уроки!", bought:"Новая вещь в твоём мире!",
+ ru:{room:"Дом", yard:"Сад", shop:"Магазин", mine:"Стоит", box:"В коробке", put:"Убрано в коробку", shall:"Всё", sht:"Игрушки", sha:"Звери", shp:"Растения", shm:"Музыка и наука", shh:"Для дома", boxT:"Нажми на свою вещь в магазине, и она спрячется в коробку. Нажми ещё раз, и вернётся.", sit:"Подержи Hadija или Fox пальцем и посади на диван!", grr:"Дом стал больше: {t}!", grg:"Сад стал больше: {t}!", lk:"Осталось уроков: {n}", gru:"Открыто: {t}!", up:"Второй этаж", dn1:"Первый этаж", upq:"Наверху спальня, а дальше ещё 4 комнаты.", opn:"Открыть за {n} 🪙", mv:"Донеси вещь до кнопки 1 или 2, и она переедет на этот этаж.", lkB:"К урокам", lft:"Левее", rgt:"Правее", drag:"Двигай предметы пальцем. Нажми, и они оживут! Листай в стороны, там ещё есть место.", few:"Нужно ещё {n} 🪙. Монеты дают за уроки!", bought:"Новая вещь в твоём мире!",
      got:"Открыто", newA:"Новое достижение: {t}", dayT:"Выполни все задания и открой сундук", toon:"Посмотри мультик дня и ответь на вопрос", take:"Забрать", done:"Готово", chest:"Сундук дня", chestP:"Открой его, когда выполнишь все задания", chestD:"Сундук открыт! На сегодня всё, можно и отдохнуть.", open:"Открыть", week:"Дней на этой неделе: {n}", total:"Всего дней вместе: {n}. Они не сгорают, приходи, когда хочется.", wd:"ПВСЧПСВ", goT:"Начать",
      okE:"Ответь правильно в English", okM:"Реши примеры по математике", lesson:"Пройди урок", perf:"Получи 3 звезды за урок", fresh:"Пройди новый урок", rev:"Повтори слова", loot:"Подарок: {n} 🪙",
      pT:"Для родителей", age:"Класс ребёнка", less:"уроков пройдено", words:"слов знает", learn:"слов учит", wNote:"«Знает»: вспомнил слово в три разных дня. «Учит»: слово уже встречалось, Fox спросит его снова через несколько дней.", right:"ответов верно", days:"дней занятий", wk:"дней на этой неделе", hard:"Слова для повторения", none:"Пока нет: все слова даются легко.", snd:"Звуки и голос", mus:"Музыка", reset:"Сбросить прогресс", sure:"Нажмите ещё раз, чтобы стереть весь прогресс", priv:"Имя и прогресс хранятся на этом устройстве, нам они не отправляются. В разделе «Малыши» телефон слышит только громкость, а записи голоса взрослого остаются на этом телефоне.", tip:"Прогресс по островам", lv:"уровень"},
- uz:{room:"Uy", yard:"Bog‘", shop:"Do‘kon", mine:"Turibdi", box:"Qutida", put:"Qutiga solindi", shall:"Hammasi", sht:"O‘yinchoqlar", sha:"Hayvonlar", shp:"O‘simliklar", shm:"Musiqa va fan", shh:"Uy uchun", boxT:"Do‘konda o‘z buyumingni bos, u qutiga yashirinadi. Yana bossang, qaytadi.", sit:"Hadija yoki Fox’ni barmog‘ing bilan bosib tur va divanga o‘tqaz!", grr:"Uy kattalashdi: {t}!", grg:"Bog‘ kattalashdi: {t}!", lk:"Qolgan darslar: {n}", lkB:"Darslarga", lft:"Chapga", rgt:"O‘ngga", drag:"Buyumlarni barmog‘ing bilan sur. Bossang, ular jonlanadi! Yon tomonlarga varaqla, u yerda ham joy bor.", few:"Yana {n} 🪙 kerak. Tangalar darslar uchun beriladi!", bought:"Dunyoingda yangi buyum!",
+ uz:{room:"Uy", yard:"Bog‘", shop:"Do‘kon", mine:"Turibdi", box:"Qutida", put:"Qutiga solindi", shall:"Hammasi", sht:"O‘yinchoqlar", sha:"Hayvonlar", shp:"O‘simliklar", shm:"Musiqa va fan", shh:"Uy uchun", boxT:"Do‘konda o‘z buyumingni bos, u qutiga yashirinadi. Yana bossang, qaytadi.", sit:"Hadija yoki Fox’ni barmog‘ing bilan bosib tur va divanga o‘tqaz!", grr:"Uy kattalashdi: {t}!", grg:"Bog‘ kattalashdi: {t}!", lk:"Qolgan darslar: {n}", gru:"Ochildi: {t}!", up:"Ikkinchi qavat", dn1:"Birinchi qavat", upq:"Tepada yotoqxona, keyin yana 4 ta xona bor.", opn:"{n} 🪙 ga ochish", mv:"Buyumni 1 yoki 2 tugmasiga olib bor, u shu qavatga ko‘chadi.", lkB:"Darslarga", lft:"Chapga", rgt:"O‘ngga", drag:"Buyumlarni barmog‘ing bilan sur. Bossang, ular jonlanadi! Yon tomonlarga varaqla, u yerda ham joy bor.", few:"Yana {n} 🪙 kerak. Tangalar darslar uchun beriladi!", bought:"Dunyoingda yangi buyum!",
      got:"Ochildi", newA:"Yangi yutuq: {t}", dayT:"Hamma vazifalarni bajar va sandiqni och", toon:"Kun multfilmini ko‘r va savolga javob ber", take:"Olish", done:"Tayyor", chest:"Kun sandig‘i", chestP:"Hamma vazifalarni bajarganda uni och", chestD:"Sandiq ochildi! Bugunga yetarli, dam olsa ham bo‘ladi.", open:"Ochish", week:"Bu haftadagi kunlar: {n}", total:"Birga o‘tgan kunlar: {n}. Ular yo‘qolmaydi, xohlagan payting kel.", wd:"DSCPJSY", goT:"Boshlash",
      okE:"English’da to‘g‘ri javob ber", okM:"Matematikadan misollar yech", lesson:"Darsni o‘t", perf:"Dars uchun 3 yulduz ol", fresh:"Yangi darsni o‘t", rev:"So‘zlarni takrorla", loot:"Sovg‘a: {n} 🪙",
      pT:"Ota-onalar uchun", age:"Bolaning sinfi", less:"dars o‘tildi", words:"so‘z biladi", learn:"so‘z o‘rganmoqda", wNote:"«Biladi»: so‘zni uch xil kunda esladi. «O‘rganmoqda»: so‘z uchragan, Fox uni bir necha kundan keyin yana so‘raydi.", right:"to‘g‘ri javob", days:"kun shug‘ullandi", wk:"kun shu haftada", hard:"Takrorlash uchun so‘zlar", none:"Hozircha yo‘q: hamma so‘zlar oson.", snd:"Tovush va ovoz", mus:"Musiqa", reset:"Natijalarni o‘chirish", sure:"Hamma natijani o‘chirish uchun yana bosing", priv:"Ism va natijalar shu qurilmada saqlanadi, bizga yuborilmaydi. «Kichkintoylar» bo‘limida telefon faqat ovoz balandligini eshitadi, kattalarning ovoz yozuvlari esa shu telefonda qoladi.", tip:"Orollar bo‘yicha natija", lv:"daraja"},
- en:{room:"House", yard:"Garden", shop:"Shop", mine:"Placed", box:"In the box", put:"Put away in the box", shall:"All", sht:"Toys", sha:"Animals", shp:"Plants", shm:"Music and science", shh:"For home", boxT:"Tap your own thing in the shop to put it in the box. Tap again to bring it back.", sit:"Hold Hadija or Fox with your finger and sit them on the sofa!", grr:"Your house has grown: {t}!", grg:"Your garden has grown: {t}!", lk:"Lessons to go: {n}", lkB:"Go to lessons", lft:"Move left", rgt:"Move right", drag:"Move things with your finger. Tap to bring them to life! Swipe sideways for more space.", few:"You need {n} 🪙 more. Lessons give coins!", bought:"A new thing in your world!",
+ en:{room:"House", yard:"Garden", shop:"Shop", mine:"Placed", box:"In the box", put:"Put away in the box", shall:"All", sht:"Toys", sha:"Animals", shp:"Plants", shm:"Music and science", shh:"For home", boxT:"Tap your own thing in the shop to put it in the box. Tap again to bring it back.", sit:"Hold Hadija or Fox with your finger and sit them on the sofa!", grr:"Your house has grown: {t}!", grg:"Your garden has grown: {t}!", lk:"Lessons to go: {n}", gru:"Now open: {t}!", up:"Second floor", dn1:"First floor", upq:"A bedroom is upstairs, and 4 more rooms after it.", opn:"Open for {n} 🪙", mv:"Carry a thing to button 1 or 2, and it moves to that floor.", lkB:"Go to lessons", lft:"Move left", rgt:"Move right", drag:"Move things with your finger. Tap to bring them to life! Swipe sideways for more space.", few:"You need {n} 🪙 more. Lessons give coins!", bought:"A new thing in your world!",
      got:"Unlocked", newA:"New achievement: {t}", dayT:"Do all the tasks and open the chest", toon:"Watch the cartoon of the day and answer", take:"Collect", done:"Done", chest:"Chest of the day", chestP:"Open it when all tasks are done", chestD:"Chest opened! All done for today, time to rest.", open:"Open", week:"Days this week: {n}", total:"Days together: {n}. They never disappear, come whenever you like.", wd:"MTWTFSS", goT:"Start",
      okE:"Answer right in English", okM:"Solve maths tasks", lesson:"Finish a lesson", perf:"Get 3 stars in a lesson", fresh:"Finish a new lesson", rev:"Practise your words", loot:"Gift: {n} 🪙",
      pT:"For parents", age:"Child’s grade", less:"lessons done", words:"words known", learn:"words in progress", wNote:"“Known”: recalled on three different days. “In progress”: already met, Fox will ask again in a few days.", right:"answers right", days:"days of learning", wk:"days this week", hard:"Words to practise", none:"None yet: every word is going well.", snd:"Sounds and voice", mus:"Music", reset:"Reset progress", sure:"Press again to erase all progress", priv:"The name and progress stay on this device and are not sent to us. In “Little ones” the phone only measures loudness, and a grown-up’s voice recordings stay on this phone.", tip:"Progress by island", lv:"level"}
@@ -59,18 +59,50 @@ function room(t){
     '<rect x="66" y="46" width="104" height="104" rx="12" fill="#fff"/><rect x="74" y="54" width="88" height="88" rx="7" fill="' + sk + '"/>' + (t === "night" ? '<circle cx="138" cy="78" r="11" fill="#fff6cf"/><circle class="tw" cx="94" cy="72" r="2" fill="#fff"/><circle class="tw" cx="108" cy="102" r="1.6" fill="#fff"/>' : '<circle cx="138" cy="80" r="13" fill="#ffe27a"/><g class="cla"><ellipse cx="102" cy="98" rx="17" ry="7" fill="#fff"/></g>') + '<path d="M74 130q22 -14 44 0t44 -2v14h-88z" fill="#7fd36b"/><path d="M118 54v88M74 98h88" stroke="#fff" stroke-width="5"/><path d="M60 42h28c0 40 -10 60 -28 74zM176 42h-28c0 40 10 60 28 74z" fill="#ff8fb8"/><rect x="54" y="36" width="128" height="9" rx="4.5" fill="#b9603a"/></g></svg>';
 }
 /* сцена втрое шире экрана: x вещи считается в процентах одного экрана, от -100 до 200, середина от 0 до 100 */
-var pan = {g:1, r:1};
+var pan = {g:1, r:1, u:0};
+/* u: второй этаж дома. Комнаты там открываются за монеты, S.fl: сколько уже открыто; у вещи на втором этаже стоит f:1 */
+function zone(){ return tab === "u" ? "r" : tab; }
+function rooms(){ return Math.min(Yard.UP.length, S.fl || 0); }
+function here(id){ return it(id)[6] === zone() && (tab === "g" || !S.world[id].f === (tab !== "u")); }
+function lastP(){ return tab === "u" ? rooms() - 2 : opened(tab) + 1; }
 function opened(k){ var d = nAll(); return Yard.PLACE[k].filter(function(p){ return d >= p.need; }).length; }
 /* сколько экранов: три сразу, дальше за уроки, и ещё одно закрытое место, чтобы было к чему идти */
-function count(){ return 3 + Math.min(Yard.PLACE[tab].length, opened(tab) + 1); }
-function edgeX(){ return (opened(tab) + 1) * 100 + 96; }
-function places(t){ var o = opened(tab); return Yard.PLACE[tab].slice(0, o + 1).map(function(p, i){ var lk = i >= o; return '<div class="pl' + (lk ? " lk" : "") + '" style="--i:' + (i + 3) + '">' + Yard.svg(p.id, t) + (lk ? '<div class="plk"><b>' + p.ic + '</b><strong>' + I18.deep(p.n[li()]) + '</strong><span>🔒 ' + N("lk").replace("{n}", p.need - nAll()) + '</span><button class="cta sm" id="plb">' + N("lkB") + '</button></div>' : "") + '</div>' + Yard.edge(tab, i); }).join(""); }
+function count(){ return tab === "u" ? Math.min(Yard.UP.length, rooms() + 1) : 3 + Math.min(Yard.PLACE[tab].length, opened(tab) + 1); }
+function edgeX(){ return lastP() * 100 + 96; }
+function upstairs(t){ var o = rooms(); return Yard.UP.slice(0, o + 1).map(function(p, i){ var lk = i >= o; return '<div class="pl' + (lk ? " lk" : "") + '" style="--i:' + i + '">' + Yard.svg(p.id, t) + (lk ? '<div class="plk"><b>' + p.ic + '</b><strong>' + I18.deep(p.n[li()]) + '</strong><button class="cta sm" id="plb">' + N("opn").replace("{n}", p.cost) + '</button></div>' : "") + '</div>' + (i ? '<i class="edg r" style="--i:' + i + '"></i>' : ""); }).join(""); }
+/* лестница, замок на ней и кнопки этажей в углу */
+function steps(){ if (tab === "g") return ""; var up = tab === "u", go = up || rooms(); return '<button class="wst' + (up ? " dn" : "") + '" id="wst" aria-label="' + N(up ? "dn1" : "up") + '">' + Yard.stair(up) + '</button>' + (up ? "" : '<span class="wsi">' + (go ? "⬆️ 2" : "🔒 " + Yard.UP[0].cost + " 🪙") + '</span>'); }
+function floors(){ if (tab === "g") return ""; var up = tab === "u"; return '<div class="wfl"><button data-f="u" class="' + (up ? "on" : "") + '" aria-label="' + N("up") + '">' + (rooms() ? "2" : "🔒") + '</button><button data-f="r" class="' + (up ? "" : "on") + '" aria-label="' + N("dn1") + '">1</button></div>'; }
+function floor(to){ if (to === tab) return; if (to === "u" && !rooms()){ ask(); return; } tab = to; Live.sfx("tap"); var y = scrollY; world(); window.scrollTo(0, y); }
+/* монеты тратятся только после отдельного нажатия на цену */
+function ask(){
+  var b = document.getElementById("wsc"); if (!b || document.getElementById("wask")) return; Live.sfx("tap");
+  b.insertAdjacentHTML("beforeend", '<div class="wask" id="wask"><div class="plk"><button class="wx" aria-label="✕">✕</button><b>🪜</b><strong>' + N("up") + '</strong><span>' + N("upq") + '</span><button class="cta sm" id="wok">' + N("opn").replace("{n}", Yard.UP[0].cost) + '</button></div></div>');
+  var w = document.getElementById("wask"); w.onclick = function(e){ if (e.target === w || e.target.closest(".wx")){ Live.sfx("tap"); w.remove(); } }; document.getElementById("wok").onclick = open2;
+}
+function open2(){
+  var i = rooms(), p = Yard.UP[i]; if (!p) return; if (S.coins < p.cost){ Live.sfx("no"); A.toast(N("few").replace("{n}", p.cost - S.coins)); return; }
+  S.coins -= p.cost; S.fl = i + 1; A.save(); tab = "u"; pan.u = i; var y = scrollY; world(); window.scrollTo(0, y); Live.sfx("buy"); Live.burstAt(document.getElementById("wsc"), ["✨","⭐","🎉"], 16, 140);
+  setTimeout(function(){ pop(p.ic, N("gru").replace("{t}", i ? I18.deep(p.n[li()]) : N("up")), "🏡 " + A.T("world")); }, 500);
+}
+/* над чем палец с вещью: кнопка другого этажа или табличка на лестнице, а для живых и вся лестница */
+function goal(x, y, alive){
+  if (tab === "g" || !rooms()) return null; var to = tab === "u" ? "r" : "u", f = null; document.querySelectorAll('.wfl [data-f="' + to + '"],.wsi' + (alive ? ",.wst" : "")).forEach(function(e){ var r = e.getBoundingClientRect(); if (!f && x > r.left && x < r.right && y > r.top && y < r.bottom) f = e; });
+  return f && {to:to, el:f};
+}
+function glow(g){ document.querySelectorAll(".aim").forEach(function(e){ if (!g || g.el !== e) e.classList.remove("aim"); }); if (g) g.el.classList.add("aim"); }
+/* переезд на другой этаж: вещь встаёт на свободное место там, а мы идём за ней */
+function carryTo(g, id){
+  glow(null); tab = g.to; if (g.el.dataset.f === undefined) pan[tab] = tab === "u" ? 0 : 1; if (id){ var w = S.world[id], x = it(id), q = x ? spot(x) : {x:pane() * 100 + 50, y:92}; delete w.on; delete w.n; w.x = q.x; w.y = q.y; if (tab === "u") w.f = 1; else delete w.f; pan[tab] = Math.floor(w.x / 100) + 1; if (BEAST[id]) POSE[id] = "stand"; }
+  A.save(); var y = scrollY; world(); window.scrollTo(0, y); Live.sfx("pop"); var e = id && thing(id); if (e){ e.classList.add("born"); Live.burstAt(e, ["💛","✨"], 7, 70); }
+}
+function places(t){ if (tab === "u") return upstairs(t); var o = opened(tab); return Yard.PLACE[tab].slice(0, o + 1).map(function(p, i){ var lk = i >= o; return '<div class="pl' + (lk ? " lk" : "") + '" style="--i:' + (i + 3) + '">' + Yard.svg(p.id, t) + (lk ? '<div class="plk"><b>' + p.ic + '</b><strong>' + I18.deep(p.n[li()]) + '</strong><span>🔒 ' + N("lk").replace("{n}", p.need - nAll()) + '</span><button class="cta sm" id="plb">' + N("lkB") + '</button></div>' : "") + '</div>' + Yard.edge(tab, i); }).join(""); }
 /* открылось новое место: поздравляем один раз */
 function grew(){
   var n = opened("r") + opened("g"); if (n <= (S.wr || 0)){ if (n < (S.wr || 0)) S.wr = n; return false; } var best = null; ["r", "g"].forEach(function(k){ Yard.PLACE[k].slice(0, opened(k)).forEach(function(p){ if (!best || p.need > best.p.need) best = {k:k, p:p}; }); });
   S.wr = n; A.save(); pop(best.p.ic, N("gr" + best.k).replace("{t}", I18.deep(best.p.n[li()])), "🏡 " + A.T("world")); return true;
 }
-function pane(){ return Math.max(-1, Math.min(opened(tab) + 1, Math.round(pan[tab]) - 1)); }
+function pane(){ return Math.max(-1, Math.min(lastP(), Math.round(pan[tab]) - 1)); }
 function slide(to, calm){ var s = document.getElementById("wscr"); if (!s) return; if (calm) s.scrollLeft = to * s.clientWidth; else s.scrollTo({left:to * s.clientWidth, behavior:"smooth"}); }
 function wide(){
   var s = document.getElementById("wscr"), L = document.getElementById("wl"), R = document.getElementById("wr"), D = document.querySelectorAll("#wdot i"), m = null, last = count() - 1;
@@ -82,14 +114,14 @@ function wide(){
   s.onpointerdown = function(e){ if (e.pointerType === "mouse" && !e.button && !e.target.closest(".thing,.pup")) m = {x:e.clientX, l:s.scrollLeft}; };
   s.onpointermove = function(e){ if (m && e.buttons) s.scrollLeft = m.l - e.clientX + m.x; else m = null; };
   s.onpointerup = s.onpointerleave = function(){ m = null; };
-  var b = document.getElementById("plb"); if (b) b.onclick = function(){ Live.sfx("pop"); HFA.go("subj"); };
+  var b = document.getElementById("plb"); if (b) b.onclick = function(){ if (tab === "u"){ open2(); return; } Live.sfx("pop"); HFA.go("subj"); };
 }
 window.addEventListener("resize", function(){ if (document.getElementById("wscr")) requestAnimationFrame(function(){ slide(pan[tab], true); place(); }); });
 /* новая вещь встаёт на свободное место: сначала там, куда ребёнок сейчас смотрит, потом рядом */
 function spot(x){
-  var b = document.getElementById("wsc"), w = b.clientWidth || 350, h = b.clientHeight || 370, c = pane(), all = IT.filter(function(o){ return o[6] === x[6] && o !== x && out(o[0]); }).map(function(o){ var p = S.world[o[0]]; return {x:p.x, y:p.y, s:o[3]}; });
+  var b = document.getElementById("wsc"), w = b.clientWidth || 350, h = b.clientHeight || 370, c = pane(), all = IT.filter(function(o){ return o !== x && out(o[0]) && here(o[0]); }).map(function(o){ var p = S.world[o[0]]; return {x:p.x, y:p.y, s:o[3]}; });
   var xs = [x[4]]; for (var n = 8; n <= 92; n += 7) xs.push(n); xs.sort(function(a, d){ return Math.abs(a - x[4]) - Math.abs(d - x[4]); });
-  var order = [c]; for (var m = 0; m <= opened(tab) + 1; m++) if (m !== c) order.push(m); if (c !== -1) order.push(-1);
+  var order = [c]; for (var m = 0; m <= lastP(); m++) if (m !== c) order.push(m); if (c !== -1) order.push(-1);
   var ys = [x[5]].concat(x[5] > 74 ? [98, 91, 84, 78] : x[5] < 45 ? [22, 32, 42] : []);
   for (var j = 0; j < order.length; j++) for (var i = 0; i < ys.length; i++) for (var k = 0; k < xs.length; k++){
     var q = xs[k] + order[j] * 100, v = ys[i]; if (v > 55 && ["hd", "fox"].some(function(f){ var p = spotOf(f); return !onSeat(p) && Math.abs(p.x - q) < 17; })) continue; /* здесь стоят Hadija и Fox */
@@ -98,15 +130,16 @@ function spot(x){
   return {x:x[4] + c * 100, y:x[5]};
 }
 function world(){
-  S.world = S.world || {}; var t = Live.hour();
-  A.screen("world", A.top(A.T("world"), "home") + '<div class="tabs"><button data-t="g" class="' + (tab === "g" ? "on" : "") + '">🌳 ' + N("yard") + '</button><button data-t="r" class="' + (tab === "r" ? "on" : "") + '">🏠 ' + N("room") + '</button></div>' +
-    '<div class="scene wide t-' + t + '" id="wsc"><div class="wscr" id="wscr" dir="ltr"><div class="wrl" style="--n:' + count() + '">' + (tab === "g" ? Live.backdrop(t, true) : room(t)) + places(t) + who() +
-    IT.filter(function(x){ return x[6] === tab && out(x[0]); }).map(function(x){ var p = S.world[x[0]], lv = LIFE[x[0]]; if (p.x > edgeX()) p.x = edgeX() - 6; return '<button class="thing' + (lv ? " liv" + (lv.fly ? " flo" : "") : "") + '" data-id="' + x[0] + '" aria-label="' + x[8][li()] + '" style="--x:' + p.x + ';top:' + p.y + '%;font-size:' + x[3] + 'px;z-index:' + Math.round(p.y) + '"><span>' + (BEAST[x[0]] ? Yard.beast(x[0], POSE[x[0]] || "stand") : x[1]) + '</span></button>'; }).join("") + '</div></div><button class="wgo" id="wl" aria-label="' + N("lft") + '">‹</button><button class="wgo r" id="wr" aria-label="' + N("rgt") + '">›</button><span class="wdot" id="wdot" aria-hidden="true">' + "<i></i>".repeat(count()) + '</span></div>' +
-    '<p class="sub">' + N("drag") + (tab === "r" ? " " + N("sit") : "") + '</p><div class="shoph"><b>' + N("shop") + '</b><span class="pill">🪙 ' + S.coins + '</span></div><div class="shsel">' + [""].concat(SH[tab]).map(function(k){ return '<button data-sh="' + k + '" class="' + (shelf[tab] === k ? "on" : "") + '">' + (k ? SI[k] + " " : "") + N("sh" + (k || "all")) + '</button>'; }).join("") + '</div><div class="shop">' +
-    IT.filter(function(x){ return x[6] === tab && (!shelf[tab] || x[9] === shelf[tab]); }).sort(function(a, b){ return a[2] - b[2]; }).map(function(x){ var own = S.world[x[0]]; return '<button class="good1' + (own ? " own" : S.coins < x[2] ? " far" : "") + '" data-buy="' + x[0] + '"><span>' + (BEAST[x[0]] ? Yard.beast(x[0], "sit") : x[1]) + '</span><b>' + x[8][li()] + '</b><small>' + (own ? own.off ? "📦 " + N("box") : "✓ " + N("mine") : "🪙 " + x[2]) + '</small></button>'; }).join("") + '</div>' + (IT.some(function(x){ return S.world[x[0]]; }) ? '<p class="sub sm">' + N("boxT") + '</p>' : ""));
+  S.world = S.world || {}; var t = Live.hour(), Z; if (!rooms()){ if (tab === "u") tab = "r"; Object.keys(S.world).forEach(function(k){ delete S.world[k].f; }); } Z = zone();
+  A.screen("world", A.top(A.T("world"), "home") + '<div class="tabs"><button data-t="g" class="' + (tab === "g" ? "on" : "") + '">🌳 ' + N("yard") + '</button><button data-t="r" class="' + (Z === "r" ? "on" : "") + '">🏠 ' + N("room") + '</button></div>' +
+    '<div class="scene wide t-' + t + '" id="wsc"><div class="wscr" id="wscr" dir="ltr"><div class="wrl" style="--n:' + count() + '">' + (tab === "g" ? Live.backdrop(t, true) : tab === "r" ? room(t) : "") + places(t) + steps() + who() +
+    IT.filter(function(x){ return out(x[0]) && here(x[0]); }).map(function(x){ var p = S.world[x[0]], lv = LIFE[x[0]]; if (p.x > edgeX()) p.x = edgeX() - 6; return '<button class="thing' + (lv ? " liv" + (lv.fly ? " flo" : "") : "") + '" data-id="' + x[0] + '" aria-label="' + x[8][li()] + '" style="--x:' + p.x + ';top:' + p.y + '%;font-size:' + x[3] + 'px;z-index:' + Math.round(p.y) + '"><span>' + (BEAST[x[0]] ? Yard.beast(x[0], POSE[x[0]] || "stand") : x[1]) + '</span></button>'; }).join("") + '</div></div><button class="wgo" id="wl" aria-label="' + N("lft") + '">‹</button><button class="wgo r" id="wr" aria-label="' + N("rgt") + '">›</button><span class="wdot" id="wdot" aria-hidden="true">' + "<i></i>".repeat(count()) + '</span>' + floors() + '</div>' +
+    '<p class="sub">' + N("drag") + (Z === "r" ? " " + N("sit") + (rooms() ? " " + N("mv") : "") : "") + '</p><div class="shoph"><b>' + N("shop") + '</b><span class="pill">🪙 ' + S.coins + '</span></div><div class="shsel">' + [""].concat(SH[Z]).map(function(k){ return '<button data-sh="' + k + '" class="' + (shelf[Z] === k ? "on" : "") + '">' + (k ? SI[k] + " " : "") + N("sh" + (k || "all")) + '</button>'; }).join("") + '</div><div class="shop">' +
+    IT.filter(function(x){ return x[6] === Z && (!shelf[Z] || x[9] === shelf[Z]); }).sort(function(a, b){ return a[2] - b[2]; }).map(function(x){ var own = S.world[x[0]]; return '<button class="good1' + (own ? " own" : S.coins < x[2] ? " far" : "") + '" data-buy="' + x[0] + '"><span>' + (BEAST[x[0]] ? Yard.beast(x[0], "sit") : x[1]) + '</span><b>' + x[8][li()] + '</b><small>' + (own ? own.off ? "📦 " + N("box") : "✓ " + N("mine") : "🪙 " + x[2]) + '</small></button>'; }).join("") + '</div>' + (IT.some(function(x){ return S.world[x[0]]; }) ? '<p class="sub sm">' + N("boxT") + '</p>' : ""));
   wide(); A.wire(); A.pokes();
   A.app.querySelectorAll("[data-t]").forEach(function(b){ b.onclick = function(){ if (tab === b.dataset.t) return; tab = b.dataset.t; Live.sfx("tap"); world(); }; });
-  A.app.querySelectorAll("[data-sh]").forEach(function(b){ b.onclick = function(){ shelf[tab] = b.dataset.sh; Live.sfx("tap"); var y = scrollY; world(); window.scrollTo(0, y); }; });
+  A.app.querySelectorAll("[data-sh]").forEach(function(b){ b.onclick = function(){ shelf[Z] = b.dataset.sh; Live.sfx("tap"); var y = scrollY; world(); window.scrollTo(0, y); }; });
+  A.app.querySelectorAll("[data-f]").forEach(function(b){ b.onclick = function(){ floor(b.dataset.f); }; }); var st = document.getElementById("wst"); if (st) st.onclick = function(){ if (tab === "r") pan.u = 0; else pan.r = 1; floor(tab === "r" ? "u" : "r"); };
   A.app.querySelectorAll("[data-buy]").forEach(function(b){ b.onclick = function(){ buy(b.dataset.buy); }; });
   A.app.querySelectorAll(".thing").forEach(drag); place(true); A.app.querySelectorAll(".who").forEach(carry); live(); setTimeout(function(){ if (document.getElementById("wsc")) grew(); }, 900);
 }
@@ -114,12 +147,12 @@ function it(id){ return IT.filter(function(x){ return x[0] === id; })[0]; }
 function buy(id){
   var x = it(id), sc = document.querySelector(".shop"), keep = sc.scrollLeft;
   if (S.world[id]){
-    var w = S.world[id], y0 = scrollY; if (w.off) delete w.off; else w.off = 1; A.save(); if (!w.off) pan[tab] = Math.floor(w.x / 100) + 1; world(); window.scrollTo(0, y0); document.querySelector(".shop").scrollLeft = keep;
+    var w = S.world[id], y0 = scrollY; if (w.off){ delete w.off; if (!here(id)){ var q = spot(x); w.x = q.x; w.y = q.y; if (tab === "u") w.f = 1; else delete w.f; } } else w.off = 1; A.save(); if (!w.off) pan[tab] = Math.floor(w.x / 100) + 1; world(); window.scrollTo(0, y0); document.querySelector(".shop").scrollLeft = keep;
     if (w.off){ Live.sfx("tap"); A.toast("📦 " + N("put")); } else { var e0 = document.querySelector('.thing[data-id="' + id + '"]'); e0.classList.add("born"); wiggle(e0, x); }
     return;
   }
   if (S.coins < x[2]){ Live.sfx("no"); A.toast(N("few").replace("{n}", x[2] - S.coins)); return; }
-  S.coins -= x[2]; S.world[id] = spot(x); A.save(); pan[tab] = Math.floor(S.world[id].x / 100) + 1; var y = scrollY; world(); window.scrollTo(0, y); document.querySelector(".shop").scrollLeft = keep;
+  S.coins -= x[2]; S.world[id] = spot(x); if (tab === "u") S.world[id].f = 1; A.save(); pan[tab] = Math.floor(S.world[id].x / 100) + 1; var y = scrollY; world(); window.scrollTo(0, y); document.querySelector(".shop").scrollLeft = keep;
   var el = document.querySelector('.thing[data-id="' + id + '"]'); el.classList.add("born"); Live.sfx("buy"); if (LIFE[id]) setTimeout(function(){ voice(id); }, 500); Live.burstAt(el, ["✨","⭐","🎉"], 14, 120); Live.act(document.querySelector(".who[data-who=fox] .pup"), "hop");
   A.toast(N("bought"), "h_excited"); setTimeout(check, 1600);
 }
@@ -127,7 +160,7 @@ function wiggle(el, x){ if (!el) return; var s = el.firstChild; s.className = ""
 /* Hadija и Fox: их можно взять, если чуть подержать, и посадить. Места хранятся в S.who: x, y как у вещей, on: на чём сидят, n: какое место.
    SEAT: сколько мест и как высоко сиденье от низа картинки (доля размера) */
 var SEAT = {sofa:[2, .36], bed:[2, .36], chair:[1, .42], swing:[1, .42], horse:[1, .56], unicorn:[1, .5]};
-var HOME = {g:{hd:{x:29, y:97}, fox:{x:62, y:97}}, r:{hd:{x:34, y:97}, fox:{x:63, y:97}}};
+var HOME = {g:{hd:{x:29, y:97}, fox:{x:62, y:97}}, r:{hd:{x:34, y:97}, fox:{x:63, y:97}}, u:{hd:{x:-74, y:97}, fox:{x:-43, y:97}}};
 function spotOf(w){ var a = S.who = S.who || {}, b = a[tab] = a[tab] || {}; return b[w] = b[w] || {x:HOME[tab][w].x, y:HOME[tab][w].y}; }
 /* звери живут: гуляют, садятся, ложатся и подают голос. pace: шаг, точек в секунду; fly: летает или плавает; v: настоящий голос из voice/snd.js */
 var LIFE = {puppy:{pace:46, v:"dog"}, cat:{pace:36, v:"cat"}, hamster:{pace:30}, rabbit:{pace:40}, turtle:{pace:9}, hedge:{pace:18}, duck:{pace:20, v:"duck"}, horse:{pace:48, v:"horse"}, unicorn:{pace:48, v:"horse"}, peacock:{pace:14}, dino:{pace:16},
@@ -150,7 +183,7 @@ function lift(el, id, P){ P.x = seen(el); if (P.on) P.y = parseFloat(el.style.to
 function drop(el, id, P){
   if (LIFE[id].fly) return; var scr = document.getElementById("wscr"), W0 = scr.clientWidth, H0 = scr.clientHeight, best = null;
   if (BEAST[id]) ["sofa", "bed", "chair"].forEach(function(s){
-    if (!out(s) || it(s)[6] !== tab) return; var o = S.world[s], z = it(s)[3], dx = (P.x - o.x) * W0 / 100, dy = (P.y - o.y) * H0 / 100 + z * SEAT[s][1], n; if (Math.abs(dx) > z * .55 + 14 || Math.abs(dy) > 50 || (n = free(s, P, dx > 0)) < 0) return;
+    if (!out(s) || !here(s)) return; var o = S.world[s], z = it(s)[3], dx = (P.x - o.x) * W0 / 100, dy = (P.y - o.y) * H0 / 100 + z * SEAT[s][1], n; if (Math.abs(dx) > z * .55 + 14 || Math.abs(dy) > 50 || (n = free(s, P, dx > 0)) < 0) return;
     if (!best || Math.abs(dx) + Math.abs(dy) < best.d) best = {s:s, n:n, d:Math.abs(dx) + Math.abs(dy)};
   });
   if (best){ P.on = best.s; P.n = best.n; } else P.y = Math.max(78, P.y);
@@ -174,7 +207,7 @@ function live(){
     });
   }, 1000);
 }
-function onSeat(p){ return p.on && SEAT[p.on] && out(p.on) && it(p.on)[6] === tab; }
+function onSeat(p){ return p.on && SEAT[p.on] && out(p.on) && here(p.on); }
 function face(w, sit){ return Live.pup(w === "hd" ? "hd" : tab === "g" && !sit ? "fh" : "fx", sit ? "sit" : ""); }
 function who(){ return ["hd", "fox"].map(function(w){ var s = onSeat(spotOf(w)); return '<span class="who' + (s ? " st" : "") + '" data-who="' + w + '">' + face(w, s) + '</span>'; }).join(""); }
 /* где стоит или сидит; чем дальше по полу, тем меньше */
@@ -205,7 +238,7 @@ function dress(el, w, sit, held){ el.classList.toggle("st", !!sit); if (held){ e
 function land(el, w, p){
   var scr = document.getElementById("wscr"), W0 = scr.clientWidth, H0 = scr.clientHeight, h = el.firstChild.offsetHeight * far(p.y), hip = p.y * H0 / 100 - h * (w === "hd" ? .36 : .22), best = null;
   Object.keys(SEAT).forEach(function(id){
-    if (!out(id) || it(id)[6] !== tab) return; var o = S.world[id], z = it(id)[3], dx = (p.x - o.x) * W0 / 100, dy = hip - (o.y * H0 / 100 - z * SEAT[id][1]), d = Math.abs(dx) + Math.abs(dy); if (Math.abs(dx) > z * .55 + 12 || Math.abs(dy) > 55) return;
+    if (!out(id) || !here(id)) return; var o = S.world[id], z = it(id)[3], dx = (p.x - o.x) * W0 / 100, dy = hip - (o.y * H0 / 100 - z * SEAT[id][1]), d = Math.abs(dx) + Math.abs(dy); if (Math.abs(dx) > z * .55 + 12 || Math.abs(dy) > 55) return;
     var n = free(id, p, dx > 0); if (n < 0) return; if (!best || d < best.d) best = {id:id, n:n, d:d};
   });
   if (best){ p.on = best.id; p.n = best.n; Live.sfx("pop"); } else { p.y = Math.max(78, Math.min(97, p.y)); Live.sfx("tap"); }
@@ -214,36 +247,36 @@ function land(el, w, p){
 function carry(el){
   var w = el.dataset.who, p = spotOf(w), t = 0, hold = false, moved = false;
   function grab(){ hold = true; var s = document.getElementById("wscr"); if (p.on){ p.x = +el.style.getPropertyValue("--x"); p.y = Math.min(99, parseFloat(el.style.top)); delete p.on; delete p.n; dress(el, w, false, true); } el.classList.remove("go"); el.style.setProperty("--k", far(p.y).toFixed(3)); el.classList.add("held"); Live.sfx("tap"); return s; }
-  var mv = mover(el, p, 40, 99, function(){ el.style.setProperty("--k", far(p.y).toFixed(3)); });
+  var mv = mover(el, p, 40, 99, function(){ el.style.setProperty("--k", far(p.y).toFixed(3)); }, true);
   el.addEventListener("touchmove", function(e){ if (hold && e.cancelable) e.preventDefault(); }, {passive:false});
   el.oncontextmenu = function(e){ e.preventDefault(); };
   el.onpointerdown = function(e){ if (e.button) return; moved = false; var x = e.clientX, y = e.clientY, id = e.pointerId; clearTimeout(t); el._s = [x, y]; t = setTimeout(function(){ if (!el._s) return; grab(); try { el.setPointerCapture(id); } catch(_){} mv.start(x, y); }, e.pointerType === "mouse" ? 120 : 220); };
   el.onpointermove = function(e){ if (!el._s) return; if (!hold){ if (Math.abs(e.clientX - el._s[0]) + Math.abs(e.clientY - el._s[1]) > 9){ clearTimeout(t); el._s = null; } return; } if (Math.abs(e.clientX - el._s[0]) + Math.abs(e.clientY - el._s[1]) > 6) moved = true; mv.move(e.clientX, e.clientY); };
-  el.onpointerup = el.onpointercancel = function(){ clearTimeout(t); el._s = null; if (!hold) return; hold = false; mv.end(); el.classList.remove("held"); while (el.children.length > 1) el.lastChild.remove(); land(el, w, p); };
+  el.onpointerup = el.onpointercancel = function(){ clearTimeout(t); el._s = null; if (!hold) return; hold = false; mv.end(); el.classList.remove("held"); var g = mv.over(); if (g){ S.who[tab][w] = {x:HOME[tab][w].x, y:HOME[tab][w].y}; carryTo(g); return; } while (el.children.length > 1) el.lastChild.remove(); land(el, w, p); };
   /* после переноса нажатие не считается */
   el.addEventListener("click", function(e){ if (moved){ moved = false; e.stopPropagation(); e.preventDefault(); } }, true);
 }
 /* общее движение за пальцем. У края экрана сцена едет сама, и вещь можно унести в соседнюю комнату */
-function mover(el, P, y0, y1, also){
-  var st = null, raf = 0, box = document.getElementById("wsc"), scr = document.getElementById("wscr");
+function mover(el, P, y0, y1, also, alive){
+  var g = null, st = null, raf = 0, box = document.getElementById("wsc"), scr = document.getElementById("wscr");
   function edge(now){
-    raf = 0; if (!st || !el.isConnected) return; var r = box.getBoundingClientRect(), v = st.cx < r.left + 34 ? -1 : st.cx > r.right - 34 ? 1 : 0; if (!v){ st.at = 0; return; }
+    raf = 0; if (!st || g || !el.isConnected) return; var r = box.getBoundingClientRect(), v = st.cx < r.left + 34 ? -1 : st.cx > r.right - 34 ? 1 : 0; if (!v){ st.at = 0; return; }
     var was = scr.scrollLeft; scr.scrollLeft = was + v * Math.min(24, Math.max(1, (now - (st.at || now - 16)) * .42)); st.at = now; if (scr.scrollLeft !== was) put(); raf = requestAnimationFrame(edge);
   }
   function put(){
     P.x = Math.max(-96, Math.min(edgeX(), st.l + (st.cx - st.x + scr.scrollLeft - st.s) / scr.clientWidth * 100)); P.y = Math.max(y0, Math.min(y1, st.t + (st.cy - st.y) / scr.clientHeight * 100));
     el.style.setProperty("--x", P.x); el.style.top = P.y + "%"; el.style.zIndex = Math.round(P.y); if (also) also();
   }
-  return {start:function(x, y){ st = {x:x, y:y, cx:x, cy:y, s:scr.scrollLeft, l:P.x, t:P.y}; }, move:function(x, y){ if (!st) return; st.cx = x; st.cy = y; put(); if (!raf) raf = requestAnimationFrame(edge); }, end:function(){ st = null; }};
+  return {start:function(x, y){ st = {x:x, y:y, cx:x, cy:y, s:scr.scrollLeft, l:P.x, t:P.y}; }, move:function(x, y){ if (!st) return; st.cx = x; st.cy = y; put(); glow(g = goal(x, y, alive)); if (!raf) raf = requestAnimationFrame(edge); }, end:function(){ st = null; }, over:function(){ var o = g; g = null; glow(null); return o; }};
 }
 function drag(el){
-  var st = null, id = el.dataset.id, x = it(id), P = S.world[id], mv = mover(el, P, 16, 99, SEAT[id] ? function(){ place(true); } : null);
+  var st = null, id = el.dataset.id, x = it(id), P = S.world[id], mv = mover(el, P, 16, 99, SEAT[id] ? function(){ place(true); } : null, !!LIFE[id]);
   el.onpointerdown = function(e){ st = {x:e.clientX, y:e.clientY, mv:false}; mv.start(e.clientX, e.clientY); try { el.setPointerCapture(e.pointerId); } catch(_){} };
   el.onpointermove = function(e){
     if (!st) return; if (!st.mv && Math.abs(e.clientX - st.x) + Math.abs(e.clientY - st.y) < 7) return;
     if (!st.mv){ st.mv = true; if (LIFE[id]){ lift(el, id, P); mv.start(st.x, st.y); } el.classList.add("held"); } mv.move(e.clientX, e.clientY);
   };
-  el.onpointerup = el.onpointercancel = function(e){ if (!st) return; var m = st.mv; st = null; mv.end(); el.classList.remove("held"); if (m){ if (LIFE[id]) drop(el, id, P); A.save(); Live.sfx("tap"); } else if (e.type === "pointerup") poke(); };
+  el.onpointerup = el.onpointercancel = function(e){ if (!st) return; var m = st.mv; st = null; mv.end(); el.classList.remove("held"); var g = mv.over(); if (m && g){ carryTo(g, id); return; } if (m){ if (LIFE[id]) drop(el, id, P); A.save(); Live.sfx("tap"); } else if (e.type === "pointerup") poke(); };
   /* собака и кошка по нажатию подают голос и меняют позу, на диване просыпаются */
   function poke(){ if (BEAST[id]){ still(el); if (!P.on) P.x = seen(el), el.style.setProperty("--x", P.x); pose(id, P.on ? "lie" : {stand:"sit", sit:"lie"}[POSE[id] || "stand"] || "stand"); el._t = 6; voice(id); Live.burstAt(el, ["💛","✨"], 7, 70); return; } if (LIFE[id] && voice(id)){ wiggle(el, x); return; } wiggle(el, x); }
   el.onclick = function(e){ if (!e.detail) poke(); };
