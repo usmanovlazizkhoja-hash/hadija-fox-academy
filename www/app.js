@@ -224,7 +224,7 @@ function home(){
     '<button class="pill" id="st" aria-label="' + T("ach") + '">⭐ ' + S.stars + '</button></div>' +
     '<div class="stage"><div class="bubble" id="bub">' + esc(greet()) + '</div><div class="scene t-' + t + '">' + Live.backdrop(t, false, k) + Live.pup("hd") + Live.pup("fh") + '</div></div>' +
     '<div class="hsheet"><button class="cta big" id="adv"><i aria-hidden="true">▶</i><b>' + T("adv") + '</b>' + (nxt ? '<small>' + esc(nxt) + '</small>' : "") + '</button>' + extra +
-    '<nav class="menu"><button id="mp"><span>🗺️</span>' + T("islands") + '</button><button id="m1"><span>🏠</span>' + T("world") + '</button><button id="m3"><span>📅</span>' + T("daily") +  '</button></nav>' +
+    '<nav class="menu' + (Games.fits() ? " m4" : "") + '"><button id="mp"><span>🗺️</span>' + T("islands") + '</button><button id="m1"><span>🏠</span>' + T("world") + '</button><button id="m3"><span>📅</span>' + T("daily") +  '</button>' + (Games.fits() ? Games.home() : "") + '</nav>' +
     '<div class="langs"><button id="m4">👨‍👩‍👧 ' + T("parents") + '</button><button id="lng" data-nt="1">🌐 ' + langName() + '</button>' + '<button id="mus" aria-label="music">' + (S.mus ? "🎵" : "🔇") + '</button></div></div>');
   app.querySelectorAll(".scene .pup").forEach(function(p){ p.onclick = function(){
     var hd = p.classList.contains("p-hd"); var live = hd && LANG() === "ru" && S.snd && window.VOX && VOX.hadi; Live.act(p, hd ? "shy" : "hop"); if (!live) Live.sfx("giggle"); Live.burstAt(p, hd ? ["💜","✨","🌸"] : ["🧡","✨","⭐"], 9, 100);
@@ -237,7 +237,7 @@ function home(){
   var hq = document.getElementById("hqs"); if (hq) hq.onclick = function(){ Live.sfx("open"); Quest.map(); };
   var hs = document.getElementById("hst"), hr = document.getElementById("hrp"); if (hs) hs.onclick = function(){ Live.sfx("open"); Story.play(); }; if (hr) hr.onclick = function(){ Live.sfx("open"); reviewPlay(); };
   document.getElementById("m1").onclick = function(){ W.world(); };
-  document.getElementById("m3").onclick = function(){ W.daily(); };
+  document.getElementById("m3").onclick = function(){ W.daily(); }; var gg = document.getElementById("mg"); if (gg) gg.onclick = function(){ Live.sfx("open"); Games.menu(); };
   document.getElementById("m4").onclick = function(){ if (H) H.parents(W.parents); };
   document.getElementById("lng").onclick = function(){ langScr("home"); };
   W.check();
@@ -565,7 +565,8 @@ function mintro(id){
     '<div class="wcard"><span class="em"><span class="m-beat">' + l.ic + '</span></span><b class="ph">' + esc(tr(l.t)) + '</b><span class="tr">' + esc(tr(l.s)) + '</span><span class="pr">' + (l.flat ? M("qs").replace("{n}", l.n) : I18.tr(LVN, LANG())[lv - 1]) + '</span></div>' +
     (l.flat ? "" : '<p class="lbl">' + N("pickLv") + '</p><div class="lvpick">' + [1,2,3,4,5].map(function(n){ return '<button data-lv="' + n + '" class="' + (n <= lv ? "on" : "") + '">' + n + '</button>'; }).join("") + '</div>') +
     '<p class="lbl">⏱ ' + M("tmT") + (limitOf(X, lv) ? ': ' + M("tmS").replace("{s}", mmss(limitOf(X, lv))) : "") + '</p><div class="tabs t3 tmk">' + M("tm").map(function(x, i){ return '<button data-tm="' + i + '" class="' + ((S.tmr || 0) === i ? "on" : "") + '">' + x + '</button>'; }).join("") + '</div>' +
-    (way ? '<button class="cta" id="nx">🦊 ' + W2("show") + '</button><button class="link" id="nt">' + W2("skip") + '</button>' : '<button class="cta" id="nx">' + T("startL") + '</button>'));
+    (way ? '<button class="cta" id="nx">🦊 ' + W2("show") + '</button><button class="link" id="nt">' + W2("skip") + '</button>' : '<button class="cta" id="nx">' + T("startL") + '</button>') + (l.flat || X.oly ? "" : Games.btn(id)));
+  var gm = document.getElementById("gm"); if (gm) gm.onclick = function(){ Live.sfx("open"); Games.start(id); };
   app.querySelectorAll("[data-lv]").forEach(function(b){ b.onclick = function(){ S.mlv[id] = +b.dataset.lv; save(); Live.sfx("pop"); mintro(id); }; });
   app.querySelectorAll("[data-tm]").forEach(function(b){ b.onclick = function(){ S.tmr = +b.dataset.tm; save(); Live.sfx("pop"); var y = scrollY; mintro(id); window.scrollTo(0, y); }; });
   pokes(); later(function(){ prompt(M("mIntro"), ""); }, 300);
@@ -801,7 +802,7 @@ var CP = window.ChessPlay({S:S, T:T, tr:tr, esc:esc, screen:screen, top:top, wir
 var KP = window.KnowPlay({S:S, save:save, LANG:LANG, tr:tr, esc:esc, screen:screen, top:top, wire:wire, app:app, pokes:pokes, islScr:islScr, lessonById:lessonById, reward:reward, cheer:cheer, count:count, reader:reader, adt:adt, praise:function(){ var P = N("praise"); return P[Math.floor(Math.random() * P.length)]; }});
 /* ---------- старт ---------- */
 var WA = {S:S, langScr:langScr, langName:langName, H:H, T:T, M:M, LANG:LANG, tr:tr, esc:esc, screen:screen, top:top, wire:wire, save:save, app:app, toast:toast, home:function(){ home(); }, review:reviewPlay, pokes:pokes, level:level, mLevel:mLevel, clsGrid:clsGrid, setCls:setCls, C:C, SUBJ:SUBJ, askExit:askExit, dayN:dayN, toRepeat:toRepeat, later:later, say:say, reward:reward, wordRes:wordRes, count:count, cheer:cheer, GL:GL, shuffle:shuffle, map:map, setSubj:setSubj, lesson:lessonById, isl:function(id){ LIST().forEach(function(I, i){ if (I.id === id) islScr(i); }); }};
-Pets.init(WA); Acc.init(WA); Pin.init(WA); Errs.init(WA); W.init(WA); Kid.init(WA); Story.init(WA); Quest.init(WA); Toon.init(WA); if (window.I18) I18.start(S);
+Pets.init(WA); Acc.init(WA); Pin.init(WA); Errs.init(WA); W.init(WA); Kid.init(WA); Story.init(WA); Quest.init(WA); Games.init(WA); Toon.init(WA); if (window.I18) I18.start(S);
 save();
 function begin(){ if (!S.lang || (!S.started && !S.splash)) langScr(); else if (!S.splash) splash(); else if (!S.age) ageScr(); else if (!S.started || !S.name) nameScr(); else if (S.res && Date.now() - S.res.at < 40000){ var id = S.res.id; S.res = null; save(); if (id === "mock") MK("back"); else IE.intro(id); } else home(); }
 /* до первого экрана: по HFA.S герои узнают класс и выбирают одежду */

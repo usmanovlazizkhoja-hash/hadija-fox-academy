@@ -163,10 +163,10 @@ function fromGen(id, lv){
     else if (t.t === "yn") z = {q:q, o:[A.M("yes"), A.M("no")], a:t.ans === "y" ? 0 : 1};
     else if (/^(num|word|inline)$/.test(t.t) && num(t.ans) && Math.abs(t.ans) < 1e7){
       var o = A.shuffle([String(+t.ans)].concat(near(+t.ans)));
-      z = {q:t.t === "inline" ? q.replace("□", "?") : t.t === "num" ? q.replace(/\s*=\s*$/, "") + " = ?" : q, o:o.map(function(v){ return shown(v, t.t === "word" && t.u ? I18.deep(t.u) : ""); }), v:o, a:o.indexOf(String(+t.ans)), raw:t.t === "word" ? null : t.q, big:t.t !== "word" && q.length < 18};
+      z = {q:t.t === "inline" ? q.replace("□", "?") : t.t === "num" ? q.replace(/\s*=\s*$/, "") + " = ?" : q, o:o.map(function(v){ return shown(v, t.t === "word" && t.u && (t.u.length < 4 || /\//.test(t.u)) ? I18.deep(t.u) : ""); }), v:o, a:o.indexOf(String(+t.ans)), raw:t.t === "word" ? null : t.q, big:t.t !== "word" && q.length < 18};
     }
     if (!z || z.a < 0 || z.o.length < 2) continue;
-    z.svg = t.svg || ""; z.h = t.h || ""; z.s = t.s || ""; z.id = id; z.lang = window.LANG; z.word = t.t === "word" || t.t === "mc" || t.t === "yn"; return z;
+    z.svg = z.raw || t.t === "cmp" ? "" : t.svg || ""; /* готовый пример понятен и без рисунка */ z.h = t.h || ""; z.s = t.s || ""; z.id = id; z.lang = window.LANG; z.word = t.t === "word" || t.t === "mc" || t.t === "yn"; return z;
   }
   return null;
 }
@@ -251,7 +251,9 @@ function finale(){
   Live.sfx("win"); Live.confetti();
 }
 function today(){ var d = new Date().toDateString(); for (var i = 1; i <= 8; i++){ var x = S.done["qst" + i]; if (x && new Date(x.at).toDateString() === d) return true; } return false; }
-window.Quest = {init:function(a){ A = a; S = a.S; }, map:map, chapter:chapter, n:n8, today:today, finale:finale, make:make, SRC:SRC,
+window.Quest = {init:function(a){ A = a; S = a.S; }, map:map, chapter:chapter, n:n8, today:today, finale:finale, make:make, SRC:SRC, fromGen:fromGen, eng:fromEng, band:band, u:u,
+  /* любое задание по классу, для мини-игр */
+  any:function(off){ var b = band(), id = rnd(sp(SRC[rnd([1, 2, 3, 6, 7])][b]).concat(b < 2 ? ["eng"] : [])); return id === "eng" ? fromEng() : fromGen(id, A.mLevel(id) + off); },
   /* с 1 класса; у тех, кто ещё не в школе, свой раздел */
   fits:function(){ return S.cls !== 0; },
   card:function(id){ var n = n8(); return '<button class="stcd on qcd" id="' + id + '" data-nt="1"><span>🗺️</span><b>' + u("name") + (n > 7 ? " ✓" : "") + '</b><small>' + (n > 7 ? u("fnd").replace("{n}", 8) : esc(u("ch").replace("{n}", n + 1).replace("{t}", u("t" + (n + 1))))) + '</small></button>'; }};
