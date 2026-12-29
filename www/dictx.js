@@ -2620,6 +2620,7 @@ I18.addx(`
 Листай в стороны, там ещё есть место.|اسحب إلى الجانبين، فهناك مكان أيضًا.|Fais glisser sur les côtés, il y a encore de la place.|Desliza a los lados, allí hay más sitio.|Deslize para os lados, lá tem mais espaço.
 Левее|إلى اليسار|Vers la gauche|A la izquierda|Para a esquerda
 Правее|إلى اليمين|Vers la droite|A la derecha|Para a direita
+Подержи # или # пальцем и посади на диван!|اضغط مطولًا على # أو # بإصبعك وأجلسهما على الأريكة!|Garde le doigt sur # ou # et fais-les asseoir sur le canapé !|¡Mantén el dedo sobre # o # y siéntalos en el sofá!|Segure # ou # com o dedo e coloque-os no sofá!
 `, `
 яблоко|تفاحة/التفاح|pomme/pommes|manzana/manzanas|maçã/maçãs
 груша|إجاصة/الإجاص|poire/poires|pera/peras|pera/peras
