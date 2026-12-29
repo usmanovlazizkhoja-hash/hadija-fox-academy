@@ -2659,6 +2659,17 @@ $# в год|$# سنويًا|$# par an|$# al año|$# por ano
 Обсерватория|المرصد|L’observatoire|El observatorio|O observatório
 Ферма|المزرعة|La ferme|La granja|A fazenda
 Зимняя поляна|المرج الشتوي|La clairière d’hiver|El prado de invierno|O campo de inverno
+Открыто: {t}!|تم فتح: {t}!|C’est ouvert : {t} !|¡Ya está abierto: {t}!|Aberto: {t}!
+Второй этаж|الطابق الثاني|Deuxième niveau|Segundo piso|Segundo andar
+Первый этаж|الطابق الأول|Premier niveau|Primer piso|Primeiro andar
+Наверху спальня, а дальше ещё 4 комнаты.|في الأعلى غرفة نوم، وبعدها 4 غرف أخرى.|En haut, il y a une chambre, puis encore 4 pièces.|Arriba hay un dormitorio y después 4 habitaciones más.|Lá em cima há um quarto e depois mais 4 cômodos.
+Открыть за {n} 🪙|افتح مقابل {n} 🪙|Ouvrir pour {n} 🪙|Abrir por {n} 🪙|Abrir por {n} 🪙
+Донеси вещь до кнопки 1 или 2, и она переедет на этот этаж.|احمل الشيء إلى الزر 1 أو 2، فينتقل إلى ذلك الطابق.|Porte un objet jusqu’au bouton 1 ou 2, et il change de niveau.|Lleva una cosa al botón 1 o 2 y se mudará a ese piso.|Leve um objeto até o botão 1 ou 2 e ele muda para esse andar.
+Спальня|غرفة النوم|La chambre|El dormitorio|O quarto
+Ванная|الحمّام|La salle de bains|El baño|O banheiro
+Музыкальная комната|غرفة الموسيقى|La salle de musique|La sala de música|A sala de música
+Спортзал|صالة الرياضة|La salle de sport|El gimnasio|O ginásio
+Терраса на крыше|شرفة على السطح|La terrasse sur le toit|La terraza en la azotea|O terraço no telhado
 `, `
 яблоко|تفاحة/التفاح|pomme/pommes|manzana/manzanas|maçã/maçãs
 груша|إجاصة/الإجاص|poire/poires|pera/peras|pera/peras

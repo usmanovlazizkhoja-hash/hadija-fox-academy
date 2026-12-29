@@ -7,7 +7,7 @@
 "use strict";
 var CFG = {key:"AIzaSyCBLEYe98Tk_JybD9qeL8BZzSaK2hJYpXg", project:"hadija-academy"}, KEY = "hfacc", A, S, me = null, tok = null, busy = null, timer = 0, off = false, last = "";
 try { me = JSON.parse(localStorage.getItem(KEY) || "null"); } catch(e){}
-var KEEP = ["stars","coins","done","words","stat","best","days","dn","world","chests","ach","mlv","chp"];
+var KEEP = ["stars","coins","done","words","stat","best","days","dn","world","chests","ach","mlv","chp","fl"];
 /* порядок языков: ru, uz, en, tg, kk */
 var U = {
  priv:["Имя хранится на этом устройстве. Успехи тоже, а если войти в аккаунт родителя, их копия и ваша почта лежат в облаке Google Firebase.","Ism shu qurilmada saqlanadi. Natijalar ham, ota-ona akkauntiga kirilsa, ularning nusxasi va pochtangiz Google Firebase bulutida saqlanadi.","The name stays on this device. So does the progress; if you sign in to a parent account, a copy of it and your email are kept in the Google Firebase cloud.","Ном дар ин дастгоҳ нигоҳ дошта мешавад. Натиҷаҳо низ, агар ба аккаунти волидайн ворид шавед, нусхаи онҳо ва почтаи шумо дар абри Google Firebase меистад.","Аты осы құрылғыда сақталады. Нәтижелер де, ал ата-ана аккаунтына кірсеңіз, олардың көшірмесі мен поштаңыз Google Firebase бұлтында тұрады."],
@@ -63,7 +63,7 @@ function push(t, d, up){
 /* ---------- успехи ---------- */
 function mine(){ var o = {}; KEEP.forEach(function(k){ if (S[k] !== undefined && S[k] !== null) o[k] = S[k]; }); return JSON.parse(JSON.stringify(o)); }
 function put(d){ KEEP.forEach(function(k){ if (d[k] !== undefined) S[k] = d[k]; }); A.save(); }
-function wipe(){ Errs.clear(); KEEP.forEach(function(k){ if (/^(stars|coins|best|dn|chests)$/.test(k)) S[k] = 0; else if (k === "days") S[k] = []; else if (/^(done|words|world|ach|mlv)$/.test(k)) S[k] = {}; else delete S[k]; }); }
+function wipe(){ Errs.clear(); KEEP.forEach(function(k){ if (/^(stars|coins|best|dn|chests|fl)$/.test(k)) S[k] = 0; else if (k === "days") S[k] = []; else if (/^(done|words|world|ach|mlv)$/.test(k)) S[k] = {}; else delete S[k]; }); }
 function count(d){ return Object.keys(d.done || {}).length; }
 function full(d){ return !!d && (count(d) > 0 || (d.stars || 0) > 0 || Object.keys(d.words || {}).length > 0); }
 function obj(a, b, f){ var o = {}; a = a || {}; b = b || {}; Object.keys(b).concat(Object.keys(a)).forEach(function(k){ o[k] = a[k] === undefined ? b[k] : b[k] === undefined ? a[k] : f ? f(a[k], b[k]) : a[k]; }); return o; }
@@ -75,7 +75,7 @@ function merge(h, t, base){
   o.words = obj(h.words, t.words, function(a, b){ return (b.ok || 0) + (b.err || 0) + (b.n || 0) > (a.ok || 0) + (a.err || 0) + (a.n || 0) ? b : a; });
   var sh = h.stat || {}, st = t.stat || {}; o.stat = (st.ok || 0) + (st.err || 0) > (sh.ok || 0) + (sh.err || 0) ? st : h.stat || {ok:0, err:0};
   o.days = (h.days || []).concat(t.days || []).filter(function(d, i, l){ return l.indexOf(d) === i; }).sort(function(a, b){ return a > b ? 1 : a < b ? -1 : 0; }).slice(-14); if (!o.days.length) o.days = [];
-  o.world = obj(h.world, t.world); o.ach = obj(h.ach, t.ach); o.mlv = obj(h.mlv, t.mlv, big); o.chp = obj(h.chp, t.chp, function(a, b){ return typeof a === "number" && typeof b === "number" ? big(a, b) : a; });
+  o.world = obj(h.world, t.world); o.ach = obj(h.ach, t.ach); o.mlv = obj(h.mlv, t.mlv, big); o.chp = obj(h.chp, t.chp, function(a, b){ return typeof a === "number" && typeof b === "number" ? big(a, b) : a; }); if (h.fl || t.fl) o.fl = big(h.fl, t.fl); /* комнаты второго этажа */
   return o;
 }
 var fp = function(d){ return JSON.stringify(d); };
