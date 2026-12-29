@@ -2621,6 +2621,15 @@ I18.addx(`
 Левее|إلى اليسار|Vers la gauche|A la izquierda|Para a esquerda
 Правее|إلى اليمين|Vers la droite|A la derecha|Para a direita
 Подержи # или # пальцем и посади на диван!|اضغط مطولًا على # أو # بإصبعك وأجلسهما على الأريكة!|Garde le doigt sur # ou # et fais-les asseoir sur le canapé !|¡Mantén el dedo sobre # o # y siéntalos en el sofá!|Segure # ou # com o dedo e coloque-os no sofá!
+Дом стал больше: {t}!|أصبح البيت أكبر: {t}!|La maison s’agrandit : {t} !|¡La casa creció: {t}!|A casa cresceu: {t}!
+Сад стал больше: {t}!|أصبحت الحديقة أكبر: {t}!|Le jardin s’agrandit : {t} !|¡El jardín creció: {t}!|O jardim cresceu: {t}!
+Осталось уроков: {n}|الدروس المتبقية: {n}|Leçons restantes : {n}|Lecciones que faltan: {n}|Lições que faltam: {n}
+К урокам|إلى الدروس|Vers les leçons|A las lecciones|Para as lições
+Кухня|المطبخ|La cuisine|La cocina|A cozinha
+Библиотека|المكتبة|La bibliothèque|La biblioteca|A biblioteca
+Обсерватория|المرصد|L’observatoire|El observatorio|O observatório
+Ферма|المزرعة|La ferme|La granja|A fazenda
+Зимняя поляна|المرج الشتوي|La clairière d’hiver|El prado de invierno|O campo de inverno
 `, `
 яблоко|تفاحة/التفاح|pomme/pommes|manzana/manzanas|maçã/maçãs
 груша|إجاصة/الإجاص|poire/poires|pera/peras|pera/peras

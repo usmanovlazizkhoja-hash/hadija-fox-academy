@@ -3,15 +3,15 @@
 "use strict";
 var A, S;
 var TX = {
- ru:{room:"Дом", yard:"Сад", shop:"Магазин", mine:"Стоит", box:"В коробке", put:"Убрано в коробку", shall:"Всё", sht:"Игрушки", sha:"Звери", shp:"Растения", shm:"Музыка и наука", shh:"Для дома", boxT:"Нажми на свою вещь в магазине, и она спрячется в коробку. Нажми ещё раз, и вернётся.", sit:"Подержи Hadija или Fox пальцем и посади на диван!", lft:"Левее", rgt:"Правее", drag:"Двигай предметы пальцем. Нажми, и они оживут! Листай в стороны, там ещё есть место.", few:"Нужно ещё {n} 🪙. Монеты дают за уроки!", bought:"Новая вещь в твоём мире!",
+ ru:{room:"Дом", yard:"Сад", shop:"Магазин", mine:"Стоит", box:"В коробке", put:"Убрано в коробку", shall:"Всё", sht:"Игрушки", sha:"Звери", shp:"Растения", shm:"Музыка и наука", shh:"Для дома", boxT:"Нажми на свою вещь в магазине, и она спрячется в коробку. Нажми ещё раз, и вернётся.", sit:"Подержи Hadija или Fox пальцем и посади на диван!", grr:"Дом стал больше: {t}!", grg:"Сад стал больше: {t}!", lk:"Осталось уроков: {n}", lkB:"К урокам", lft:"Левее", rgt:"Правее", drag:"Двигай предметы пальцем. Нажми, и они оживут! Листай в стороны, там ещё есть место.", few:"Нужно ещё {n} 🪙. Монеты дают за уроки!", bought:"Новая вещь в твоём мире!",
      got:"Открыто", newA:"Новое достижение: {t}", dayT:"Выполни все задания и открой сундук", toon:"Посмотри мультик дня и ответь на вопрос", take:"Забрать", done:"Готово", chest:"Сундук дня", chestP:"Открой его, когда выполнишь все задания", chestD:"Сундук открыт! На сегодня всё, можно и отдохнуть.", open:"Открыть", week:"Дней на этой неделе: {n}", total:"Всего дней вместе: {n}. Они не сгорают, приходи, когда хочется.", wd:"ПВСЧПСВ", goT:"Начать",
      okE:"Ответь правильно в English", okM:"Реши примеры по математике", lesson:"Пройди урок", perf:"Получи 3 звезды за урок", fresh:"Пройди новый урок", rev:"Повтори слова", loot:"Подарок: {n} 🪙",
      pT:"Для родителей", age:"Класс ребёнка", less:"уроков пройдено", words:"слов знает", learn:"слов учит", wNote:"«Знает»: вспомнил слово в три разных дня. «Учит»: слово уже встречалось, Fox спросит его снова через несколько дней.", right:"ответов верно", days:"дней занятий", wk:"дней на этой неделе", hard:"Слова для повторения", none:"Пока нет: все слова даются легко.", snd:"Звуки и голос", mus:"Музыка", reset:"Сбросить прогресс", sure:"Нажмите ещё раз, чтобы стереть весь прогресс", priv:"Имя и прогресс хранятся на этом устройстве, нам они не отправляются. В разделе «Малыши» телефон слышит только громкость, а записи голоса взрослого остаются на этом телефоне.", tip:"Прогресс по островам", lv:"уровень"},
- uz:{room:"Uy", yard:"Bog‘", shop:"Do‘kon", mine:"Turibdi", box:"Qutida", put:"Qutiga solindi", shall:"Hammasi", sht:"O‘yinchoqlar", sha:"Hayvonlar", shp:"O‘simliklar", shm:"Musiqa va fan", shh:"Uy uchun", boxT:"Do‘konda o‘z buyumingni bos, u qutiga yashirinadi. Yana bossang, qaytadi.", sit:"Hadija yoki Fox’ni barmog‘ing bilan bosib tur va divanga o‘tqaz!", lft:"Chapga", rgt:"O‘ngga", drag:"Buyumlarni barmog‘ing bilan sur. Bossang, ular jonlanadi! Yon tomonlarga varaqla, u yerda ham joy bor.", few:"Yana {n} 🪙 kerak. Tangalar darslar uchun beriladi!", bought:"Dunyoingda yangi buyum!",
+ uz:{room:"Uy", yard:"Bog‘", shop:"Do‘kon", mine:"Turibdi", box:"Qutida", put:"Qutiga solindi", shall:"Hammasi", sht:"O‘yinchoqlar", sha:"Hayvonlar", shp:"O‘simliklar", shm:"Musiqa va fan", shh:"Uy uchun", boxT:"Do‘konda o‘z buyumingni bos, u qutiga yashirinadi. Yana bossang, qaytadi.", sit:"Hadija yoki Fox’ni barmog‘ing bilan bosib tur va divanga o‘tqaz!", grr:"Uy kattalashdi: {t}!", grg:"Bog‘ kattalashdi: {t}!", lk:"Qolgan darslar: {n}", lkB:"Darslarga", lft:"Chapga", rgt:"O‘ngga", drag:"Buyumlarni barmog‘ing bilan sur. Bossang, ular jonlanadi! Yon tomonlarga varaqla, u yerda ham joy bor.", few:"Yana {n} 🪙 kerak. Tangalar darslar uchun beriladi!", bought:"Dunyoingda yangi buyum!",
      got:"Ochildi", newA:"Yangi yutuq: {t}", dayT:"Hamma vazifalarni bajar va sandiqni och", toon:"Kun multfilmini ko‘r va savolga javob ber", take:"Olish", done:"Tayyor", chest:"Kun sandig‘i", chestP:"Hamma vazifalarni bajarganda uni och", chestD:"Sandiq ochildi! Bugunga yetarli, dam olsa ham bo‘ladi.", open:"Ochish", week:"Bu haftadagi kunlar: {n}", total:"Birga o‘tgan kunlar: {n}. Ular yo‘qolmaydi, xohlagan payting kel.", wd:"DSCPJSY", goT:"Boshlash",
      okE:"English’da to‘g‘ri javob ber", okM:"Matematikadan misollar yech", lesson:"Darsni o‘t", perf:"Dars uchun 3 yulduz ol", fresh:"Yangi darsni o‘t", rev:"So‘zlarni takrorla", loot:"Sovg‘a: {n} 🪙",
      pT:"Ota-onalar uchun", age:"Bolaning sinfi", less:"dars o‘tildi", words:"so‘z biladi", learn:"so‘z o‘rganmoqda", wNote:"«Biladi»: so‘zni uch xil kunda esladi. «O‘rganmoqda»: so‘z uchragan, Fox uni bir necha kundan keyin yana so‘raydi.", right:"to‘g‘ri javob", days:"kun shug‘ullandi", wk:"kun shu haftada", hard:"Takrorlash uchun so‘zlar", none:"Hozircha yo‘q: hamma so‘zlar oson.", snd:"Tovush va ovoz", mus:"Musiqa", reset:"Natijalarni o‘chirish", sure:"Hamma natijani o‘chirish uchun yana bosing", priv:"Ism va natijalar shu qurilmada saqlanadi, bizga yuborilmaydi. «Kichkintoylar» bo‘limida telefon faqat ovoz balandligini eshitadi, kattalarning ovoz yozuvlari esa shu telefonda qoladi.", tip:"Orollar bo‘yicha natija", lv:"daraja"},
- en:{room:"House", yard:"Garden", shop:"Shop", mine:"Placed", box:"In the box", put:"Put away in the box", shall:"All", sht:"Toys", sha:"Animals", shp:"Plants", shm:"Music and science", shh:"For home", boxT:"Tap your own thing in the shop to put it in the box. Tap again to bring it back.", sit:"Hold Hadija or Fox with your finger and sit them on the sofa!", lft:"Move left", rgt:"Move right", drag:"Move things with your finger. Tap to bring them to life! Swipe sideways for more space.", few:"You need {n} 🪙 more. Lessons give coins!", bought:"A new thing in your world!",
+ en:{room:"House", yard:"Garden", shop:"Shop", mine:"Placed", box:"In the box", put:"Put away in the box", shall:"All", sht:"Toys", sha:"Animals", shp:"Plants", shm:"Music and science", shh:"For home", boxT:"Tap your own thing in the shop to put it in the box. Tap again to bring it back.", sit:"Hold Hadija or Fox with your finger and sit them on the sofa!", grr:"Your house has grown: {t}!", grg:"Your garden has grown: {t}!", lk:"Lessons to go: {n}", lkB:"Go to lessons", lft:"Move left", rgt:"Move right", drag:"Move things with your finger. Tap to bring them to life! Swipe sideways for more space.", few:"You need {n} 🪙 more. Lessons give coins!", bought:"A new thing in your world!",
      got:"Unlocked", newA:"New achievement: {t}", dayT:"Do all the tasks and open the chest", toon:"Watch the cartoon of the day and answer", take:"Collect", done:"Done", chest:"Chest of the day", chestP:"Open it when all tasks are done", chestD:"Chest opened! All done for today, time to rest.", open:"Open", week:"Days this week: {n}", total:"Days together: {n}. They never disappear, come whenever you like.", wd:"MTWTFSS", goT:"Start",
      okE:"Answer right in English", okM:"Solve maths tasks", lesson:"Finish a lesson", perf:"Get 3 stars in a lesson", fresh:"Finish a new lesson", rev:"Practise your words", loot:"Gift: {n} 🪙",
      pT:"For parents", age:"Child’s grade", less:"lessons done", words:"words known", learn:"words in progress", wNote:"“Known”: recalled on three different days. “In progress”: already met, Fox will ask again in a few days.", right:"answers right", days:"days of learning", wk:"days this week", hard:"Words to practise", none:"None yet: every word is going well.", snd:"Sounds and voice", mus:"Music", reset:"Reset progress", sure:"Press again to erase all progress", priv:"The name and progress stay on this device and are not sent to us. In “Little ones” the phone only measures loudness, and a grown-up’s voice recordings stay on this phone.", tip:"Progress by island", lv:"level"}
@@ -25,7 +25,7 @@ var IT = [
  ["flower","🌷",10,40,12,92,"g","sway",["Тюльпан","Lola","Tulip"], "p"], ["sunfl","🌻",15,52,88,88,"g","sway",["Подсолнух","Kungaboqar","Sunflower"], "p"], ["tree","🌳",30,104,9,72,"g","sway",["Дерево","Daraxt","Tree"], "p"], ["duck","🦆",25,40,44,97,"g","swim",["Уточка","O‘rdakcha","Duck"], "a"],
  ["ball","⚽",20,36,64,97,"g","spin",["Мяч","To‘p","Ball"], "t"], ["kite","🪁",35,58,16,26,"g","fly",["Воздушный змей","Varrak","Kite"], "t"], ["tent","⛺",60,92,90,70,"g","beat",["Палатка","Chodir","Tent"], "t"], ["swing","🎠",90,96,12,62,"g","hop",["Карусель","Karusel","Carousel"], "t"], ["balloon","🎈",25,48,86,30,"g","fly",["Шарик","Shar","Balloon"], "t"], ["rainb","🌈",70,110,50,16,"g","beat",["Радуга","Kamalak","Rainbow"], "p"],
  ["teddy","🧸",20,56,14,94,"r","hop",["Мишка","Ayiqcha","Teddy"], "t"], ["plant","🪴",15,64,93,82,"r","sway",["Цветок","Gul","Plant"], "h"], ["sofa","🛋️",50,118,20,80,"r","beat",["Диван","Divan","Sofa"], "h"], ["pic","🖼️",30,62,84,30,"r","beat",["Картина","Rasm","Picture"], "h"], ["guitar","🎸",45,64,90,97,"r","sway",["Гитара","Gitara","Guitar"], "m"], ["globe","🌍",35,46,66,98,"r","spin",["Глобус","Globus","Globe"], "m"],
- ["cat","🐈",60,56,40,98,"r","hop",["Кот","Mushuk","Cat"], "h"], ["tele","🔭",80,72,78,76,"r","beat",["Телескоп","Teleskop","Telescope"], "m"], ["lamp","💡",15,40,50,20,"r","beat",["Лампочка","Chiroq","Lamp"], "h"], ["robot","🤖",100,60,60,80,"r","hop",["Робот","Robot","Robot"], "t"],
+ ["cat","🐈",60,84,40,98,"r","hop",["Кот","Mushuk","Cat"], "h"], ["tele","🔭",80,72,78,76,"r","beat",["Телескоп","Teleskop","Telescope"], "m"], ["lamp","💡",15,40,50,20,"r","beat",["Лампочка","Chiroq","Lamp"], "h"], ["robot","🤖",100,60,60,80,"r","hop",["Робот","Robot","Robot"], "t"],
  ["rabbit", "🐇", 25, 46, 30, 96, "g", "hop", ["Кролик", "Quyon", "Rabbit"], "a"], ["turtle", "🐢", 25, 44, 72, 99, "g", "sway", ["Черепаха", "Toshbaqa", "Turtle"], "a"], ["hedge", "🦔", 30, 40, 22, 99, "g", "hop", ["Ёжик", "Tipratikan", "Hedgehog"], "a"],
  ["butter", "🦋", 20, 38, 38, 34, "g", "fly", ["Бабочка", "Kapalak", "Butterfly"], "a"], ["parrot", "🦜", 45, 48, 74, 40, "g", "fly", ["Попугай", "To‘ti", "Parrot"], "a"], ["horse", "🐎", 90, 88, 80, 86, "g", "hop", ["Лошадка", "Ot", "Horse"], "a"],
  ["peacock", "🦚", 80, 70, 20, 88, "g", "sway", ["Павлин", "Tovus", "Peacock"], "a"], ["dino", "🦕", 150, 110, 28, 78, "g", "sway", ["Динозаврик", "Dinozavr", "Dinosaur"], "a"], ["unicorn", "🦄", 200, 74, 62, 90, "g", "hop", ["Единорог", "Bir shoxli ot", "Unicorn"], "a"],
@@ -43,7 +43,7 @@ var IT = [
  ["piano", "🎹", 120, 82, 30, 82, "r", "beat", ["Пианино", "Pianino", "Piano"], "m"], ["paint", "🎨", 30, 50, 52, 90, "r", "sway", ["Краски", "Bo‘yoqlar", "Paints"], "m"], ["books", "📚", 25, 54, 88, 88, "r", "hop", ["Книги", "Kitoblar", "Books"], "m"],
  ["micro", "🔬", 90, 58, 70, 82, "r", "beat", ["Микроскоп", "Mikroskop", "Microscope"], "m"], ["cup", "🏆", 150, 58, 50, 76, "r", "beat", ["Кубок", "Kubok", "Trophy"], "m"], ["bed", "🛏️", 70, 116, 82, 78, "r", "beat", ["Кровать", "Karavot", "Bed"], "h"],
  ["chair", "🪑", 25, 64, 38, 84, "r", "sway", ["Стул", "Stul", "Chair"], "h"], ["clock", "🕰️", 45, 56, 70, 36, "r", "beat", ["Часы", "Soat", "Clock"], "h"], ["mirror", "🪞", 40, 62, 94, 44, "r", "beat", ["Зеркало", "Ko‘zgu", "Mirror"], "h"],
- ["fish", "🐠", 35, 42, 56, 72, "r", "swim", ["Рыбка", "Baliqcha", "Fish"], "h"], ["hamster", "🐹", 40, 44, 26, 97, "r", "hop", ["Хомячок", "Og‘maxon", "Hamster"], "h"], ["puppy", "🐕", 70, 60, 60, 97, "r", "hop", ["Щенок", "Kuchukcha", "Puppy"], "h"],
+ ["fish", "🐠", 35, 42, 56, 72, "r", "swim", ["Рыбка", "Baliqcha", "Fish"], "h"], ["hamster", "🐹", 40, 44, 26, 97, "r", "hop", ["Хомячок", "Og‘maxon", "Hamster"], "h"], ["puppy", "🐕", 70, 88, 60, 97, "r", "hop", ["Щенок", "Kuchukcha", "Puppy"], "h"],
  ["cake", "🎂", 35, 52, 46, 86, "r", "beat", ["Торт", "Tort", "Cake"], "h"]
 ];
 var tab = "g", shelf = {g:"", r:""}, SH = {g:["t", "a", "p"], r:["t", "m", "h"]}, SI = {t:"🧸", a:"🐾", p:"🌷", m:"🎨", h:"🛋️"};
@@ -60,25 +60,36 @@ function room(t){
 }
 /* сцена втрое шире экрана: x вещи считается в процентах одного экрана, от -100 до 200, середина от 0 до 100 */
 var pan = {g:1, r:1};
-function pane(){ return Math.max(-1, Math.min(1, Math.round(pan[tab]) - 1)); }
+function opened(k){ var d = nAll(); return Yard.PLACE[k].filter(function(p){ return d >= p.need; }).length; }
+/* сколько экранов: три сразу, дальше за уроки, и ещё одно закрытое место, чтобы было к чему идти */
+function count(){ return 3 + Math.min(Yard.PLACE[tab].length, opened(tab) + 1); }
+function edgeX(){ return (opened(tab) + 1) * 100 + 96; }
+function places(t){ var o = opened(tab); return Yard.PLACE[tab].slice(0, o + 1).map(function(p, i){ var lk = i >= o; return '<div class="pl' + (lk ? " lk" : "") + '" style="--i:' + (i + 3) + '">' + Yard.svg(p.id, t) + (lk ? '<div class="plk"><b>' + p.ic + '</b><strong>' + I18.deep(p.n[li()]) + '</strong><span>🔒 ' + N("lk").replace("{n}", p.need - nAll()) + '</span><button class="cta sm" id="plb">' + N("lkB") + '</button></div>' : "") + '</div>' + Yard.edge(tab, i); }).join(""); }
+/* открылось новое место: поздравляем один раз */
+function grew(){
+  var n = opened("r") + opened("g"); if (n <= (S.wr || 0)){ if (n < (S.wr || 0)) S.wr = n; return false; } var best = null; ["r", "g"].forEach(function(k){ Yard.PLACE[k].slice(0, opened(k)).forEach(function(p){ if (!best || p.need > best.p.need) best = {k:k, p:p}; }); });
+  S.wr = n; A.save(); pop(best.p.ic, N("gr" + best.k).replace("{t}", I18.deep(best.p.n[li()])), "🏡 " + A.T("world")); return true;
+}
+function pane(){ return Math.max(-1, Math.min(opened(tab) + 1, Math.round(pan[tab]) - 1)); }
 function slide(to, calm){ var s = document.getElementById("wscr"); if (!s) return; if (calm) s.scrollLeft = to * s.clientWidth; else s.scrollTo({left:to * s.clientWidth, behavior:"smooth"}); }
 function wide(){
-  var s = document.getElementById("wscr"), L = document.getElementById("wl"), R = document.getElementById("wr"), D = document.querySelectorAll("#wdot i"), m = null;
-  function mark(){ if (!s.clientWidth) return; var k = s.scrollLeft / s.clientWidth, n = Math.round(k); L.disabled = k < .1; R.disabled = k > 1.9; D.forEach(function(d, i){ d.className = i === n ? "on" : ""; }); }
+  var s = document.getElementById("wscr"), L = document.getElementById("wl"), R = document.getElementById("wr"), D = document.querySelectorAll("#wdot i"), m = null, last = count() - 1;
+  function mark(){ if (!s.clientWidth) return; var k = s.scrollLeft / s.clientWidth, n = Math.round(k); L.disabled = k < .1; R.disabled = k > last - .1; D.forEach(function(d, i){ d.className = i === n ? "on" : ""; }); }
   slide(pan[tab], true); mark();
   s.addEventListener("scroll", function(){ if (!s.clientWidth) return; pan[tab] = s.scrollLeft / s.clientWidth; mark(); }, {passive:true});
-  L.onclick = function(){ Live.sfx("tap"); slide(Math.max(0, Math.ceil(pan[tab] - .1) - 1)); }; R.onclick = function(){ Live.sfx("tap"); slide(Math.min(2, Math.floor(pan[tab] + .1) + 1)); };
+  L.onclick = function(){ Live.sfx("tap"); slide(Math.max(0, Math.ceil(pan[tab] - .1) - 1)); }; R.onclick = function(){ Live.sfx("tap"); slide(Math.min(last, Math.floor(pan[tab] + .1) + 1)); };
   /* на компьютере фон тянут мышью */
   s.onpointerdown = function(e){ if (e.pointerType === "mouse" && !e.button && !e.target.closest(".thing,.pup")) m = {x:e.clientX, l:s.scrollLeft}; };
   s.onpointermove = function(e){ if (m && e.buttons) s.scrollLeft = m.l - e.clientX + m.x; else m = null; };
   s.onpointerup = s.onpointerleave = function(){ m = null; };
+  var b = document.getElementById("plb"); if (b) b.onclick = function(){ Live.sfx("pop"); HFA.go("subj"); };
 }
 window.addEventListener("resize", function(){ if (document.getElementById("wscr")) requestAnimationFrame(function(){ slide(pan[tab], true); place(); }); });
 /* новая вещь встаёт на свободное место: сначала там, куда ребёнок сейчас смотрит, потом рядом */
 function spot(x){
   var b = document.getElementById("wsc"), w = b.clientWidth || 350, h = b.clientHeight || 370, c = pane(), all = IT.filter(function(o){ return o[6] === x[6] && o !== x && out(o[0]); }).map(function(o){ var p = S.world[o[0]]; return {x:p.x, y:p.y, s:o[3]}; });
   var xs = [x[4]]; for (var n = 8; n <= 92; n += 7) xs.push(n); xs.sort(function(a, d){ return Math.abs(a - x[4]) - Math.abs(d - x[4]); });
-  var order = [c].concat([0, 1, -1].filter(function(k){ return k !== c; }));
+  var order = [c]; for (var m = 0; m <= opened(tab) + 1; m++) if (m !== c) order.push(m); if (c !== -1) order.push(-1);
   var ys = [x[5]].concat(x[5] > 74 ? [98, 91, 84, 78] : x[5] < 45 ? [22, 32, 42] : []);
   for (var j = 0; j < order.length; j++) for (var i = 0; i < ys.length; i++) for (var k = 0; k < xs.length; k++){
     var q = xs[k] + order[j] * 100, v = ys[i]; if (v > 55 && ["hd", "fox"].some(function(f){ var p = spotOf(f); return !onSeat(p) && Math.abs(p.x - q) < 17; })) continue; /* здесь стоят Hadija и Fox */
@@ -89,15 +100,15 @@ function spot(x){
 function world(){
   S.world = S.world || {}; var t = Live.hour();
   A.screen("world", A.top(A.T("world"), "home") + '<div class="tabs"><button data-t="g" class="' + (tab === "g" ? "on" : "") + '">🌳 ' + N("yard") + '</button><button data-t="r" class="' + (tab === "r" ? "on" : "") + '">🏠 ' + N("room") + '</button></div>' +
-    '<div class="scene wide t-' + t + '" id="wsc"><div class="wscr" id="wscr" dir="ltr"><div class="wrl">' + (tab === "g" ? Live.backdrop(t, true) : room(t)) + who() +
-    IT.filter(function(x){ return x[6] === tab && out(x[0]); }).map(function(x){ var p = S.world[x[0]]; return '<button class="thing" data-id="' + x[0] + '" aria-label="' + x[8][li()] + '" style="--x:' + p.x + ';top:' + p.y + '%;font-size:' + x[3] + 'px;z-index:' + Math.round(p.y) + '"><span>' + x[1] + '</span></button>'; }).join("") + '</div></div><button class="wgo" id="wl" aria-label="' + N("lft") + '">‹</button><button class="wgo r" id="wr" aria-label="' + N("rgt") + '">›</button><span class="wdot" id="wdot" aria-hidden="true"><i></i><i></i><i></i></span></div>' +
+    '<div class="scene wide t-' + t + '" id="wsc"><div class="wscr" id="wscr" dir="ltr"><div class="wrl" style="--n:' + count() + '">' + (tab === "g" ? Live.backdrop(t, true) : room(t)) + places(t) + who() +
+    IT.filter(function(x){ return x[6] === tab && out(x[0]); }).map(function(x){ var p = S.world[x[0]], lv = LIFE[x[0]]; if (p.x > edgeX()) p.x = edgeX() - 6; return '<button class="thing' + (lv ? " liv" + (lv.fly ? " flo" : "") : "") + '" data-id="' + x[0] + '" aria-label="' + x[8][li()] + '" style="--x:' + p.x + ';top:' + p.y + '%;font-size:' + x[3] + 'px;z-index:' + Math.round(p.y) + '"><span>' + (BEAST[x[0]] ? Yard.beast(x[0], POSE[x[0]] || "stand") : x[1]) + '</span></button>'; }).join("") + '</div></div><button class="wgo" id="wl" aria-label="' + N("lft") + '">‹</button><button class="wgo r" id="wr" aria-label="' + N("rgt") + '">›</button><span class="wdot" id="wdot" aria-hidden="true">' + "<i></i>".repeat(count()) + '</span></div>' +
     '<p class="sub">' + N("drag") + (tab === "r" ? " " + N("sit") : "") + '</p><div class="shoph"><b>' + N("shop") + '</b><span class="pill">🪙 ' + S.coins + '</span></div><div class="shsel">' + [""].concat(SH[tab]).map(function(k){ return '<button data-sh="' + k + '" class="' + (shelf[tab] === k ? "on" : "") + '">' + (k ? SI[k] + " " : "") + N("sh" + (k || "all")) + '</button>'; }).join("") + '</div><div class="shop">' +
-    IT.filter(function(x){ return x[6] === tab && (!shelf[tab] || x[9] === shelf[tab]); }).sort(function(a, b){ return a[2] - b[2]; }).map(function(x){ var own = S.world[x[0]]; return '<button class="good1' + (own ? " own" : S.coins < x[2] ? " far" : "") + '" data-buy="' + x[0] + '"><span>' + x[1] + '</span><b>' + x[8][li()] + '</b><small>' + (own ? own.off ? "📦 " + N("box") : "✓ " + N("mine") : "🪙 " + x[2]) + '</small></button>'; }).join("") + '</div>' + (IT.some(function(x){ return S.world[x[0]]; }) ? '<p class="sub sm">' + N("boxT") + '</p>' : ""));
+    IT.filter(function(x){ return x[6] === tab && (!shelf[tab] || x[9] === shelf[tab]); }).sort(function(a, b){ return a[2] - b[2]; }).map(function(x){ var own = S.world[x[0]]; return '<button class="good1' + (own ? " own" : S.coins < x[2] ? " far" : "") + '" data-buy="' + x[0] + '"><span>' + (BEAST[x[0]] ? Yard.beast(x[0], "sit") : x[1]) + '</span><b>' + x[8][li()] + '</b><small>' + (own ? own.off ? "📦 " + N("box") : "✓ " + N("mine") : "🪙 " + x[2]) + '</small></button>'; }).join("") + '</div>' + (IT.some(function(x){ return S.world[x[0]]; }) ? '<p class="sub sm">' + N("boxT") + '</p>' : ""));
   wide(); A.wire(); A.pokes();
   A.app.querySelectorAll("[data-t]").forEach(function(b){ b.onclick = function(){ if (tab === b.dataset.t) return; tab = b.dataset.t; Live.sfx("tap"); world(); }; });
   A.app.querySelectorAll("[data-sh]").forEach(function(b){ b.onclick = function(){ shelf[tab] = b.dataset.sh; Live.sfx("tap"); var y = scrollY; world(); window.scrollTo(0, y); }; });
   A.app.querySelectorAll("[data-buy]").forEach(function(b){ b.onclick = function(){ buy(b.dataset.buy); }; });
-  A.app.querySelectorAll(".thing").forEach(drag); place(true); A.app.querySelectorAll(".who").forEach(carry);
+  A.app.querySelectorAll(".thing").forEach(drag); place(true); A.app.querySelectorAll(".who").forEach(carry); live(); setTimeout(function(){ if (document.getElementById("wsc")) grew(); }, 900);
 }
 function it(id){ return IT.filter(function(x){ return x[0] === id; })[0]; }
 function buy(id){
@@ -109,7 +120,7 @@ function buy(id){
   }
   if (S.coins < x[2]){ Live.sfx("no"); A.toast(N("few").replace("{n}", x[2] - S.coins)); return; }
   S.coins -= x[2]; S.world[id] = spot(x); A.save(); pan[tab] = Math.floor(S.world[id].x / 100) + 1; var y = scrollY; world(); window.scrollTo(0, y); document.querySelector(".shop").scrollLeft = keep;
-  var el = document.querySelector('.thing[data-id="' + id + '"]'); el.classList.add("born"); Live.sfx("buy"); Live.burstAt(el, ["✨","⭐","🎉"], 14, 120); Live.act(document.querySelector(".who[data-who=fox] .pup"), "hop");
+  var el = document.querySelector('.thing[data-id="' + id + '"]'); el.classList.add("born"); Live.sfx("buy"); if (LIFE[id]) setTimeout(function(){ voice(id); }, 500); Live.burstAt(el, ["✨","⭐","🎉"], 14, 120); Live.act(document.querySelector(".who[data-who=fox] .pup"), "hop");
   A.toast(N("bought"), "h_excited"); setTimeout(check, 1600);
 }
 function wiggle(el, x){ if (!el) return; var s = el.firstChild; s.className = ""; void s.offsetWidth; s.className = "m-" + x[7] + " once"; Live.sfx("pop"); Live.burstAt(el, ["💛","✨"], 7, 70); setTimeout(function(){ s.className = ""; }, 1700); }
@@ -118,6 +129,51 @@ function wiggle(el, x){ if (!el) return; var s = el.firstChild; s.className = ""
 var SEAT = {sofa:[2, .36], bed:[2, .36], chair:[1, .42], swing:[1, .42], horse:[1, .56], unicorn:[1, .5]};
 var HOME = {g:{hd:{x:29, y:97}, fox:{x:62, y:97}}, r:{hd:{x:34, y:97}, fox:{x:63, y:97}}};
 function spotOf(w){ var a = S.who = S.who || {}, b = a[tab] = a[tab] || {}; return b[w] = b[w] || {x:HOME[tab][w].x, y:HOME[tab][w].y}; }
+/* звери живут: гуляют, садятся, ложатся и подают голос. pace: шаг, точек в секунду; fly: летает или плавает; v: настоящий голос из voice/snd.js */
+var LIFE = {puppy:{pace:46, v:"dog"}, cat:{pace:36, v:"cat"}, hamster:{pace:30}, rabbit:{pace:40}, turtle:{pace:9}, hedge:{pace:18}, duck:{pace:20, v:"duck"}, horse:{pace:48, v:"horse"}, unicorn:{pace:48, v:"horse"}, peacock:{pace:14}, dino:{pace:16},
+  butter:{pace:26, fly:1}, parrot:{pace:34, fly:1, v:"bird"}, fish:{pace:16, fly:1}};
+/* у этих двоих есть позы, и на диване они ложатся */
+var BEAST = {puppy:1, cat:1}, POSE = {}, heard = 0;
+function thing(id){ return document.querySelector('.thing[data-id="' + id + '"]'); }
+function pose(id, n){ var el = thing(id); if (!el || POSE[id] === n) return; POSE[id] = n; el.firstChild.innerHTML = Yard.beast(id, n); }
+function voice(id, vol){ var v = LIFE[id] && LIFE[id].v, el = thing(id); if (!v || !el) return false; if (S.snd && window.Vox) Vox.snd(v, vol || .9, true); el.classList.add("say"); clearTimeout(el._v); el._v = setTimeout(function(){ el.classList.remove("say"); }, 1100); return true; }
+/* кто уже сидит на этой вещи, кроме самого p */
+function taken(id, p){ var o = ["hd", "fox"].map(spotOf).concat(Object.keys(BEAST).filter(out).map(function(b){ return S.world[b]; })); return o.filter(function(q){ return q !== p && q.on === id; }); }
+function free(id, p, right){ var t = taken(id, p), n = SEAT[id][0] > 1 && right ? 1 : 0; if (t.length >= SEAT[id][0]) return -1; return t.some(function(q){ return (q.n || 0) === n; }) ? 1 - n : n; }
+function rest(id, p){ return p.on === "chair" ? "sit" : "nap"; }
+/* где зверь сейчас на самом деле: он мог быть в пути */
+function seen(el){ var w = document.querySelector(".wrl").getBoundingClientRect(), r = el.getBoundingClientRect(); return (r.left + r.width / 2 - w.left) / w.width * count() * 100 - 100; }
+function still(el){ el.classList.remove("walk"); el.style.transition = ""; }
+/* взяли на руки */
+function lift(el, id, P){ P.x = seen(el); if (P.on) P.y = parseFloat(el.style.top); delete P.on; delete P.n; still(el); if (BEAST[id]) pose(id, "stand"); }
+/* отпустили: на диван, на кровать, на стул или на пол */
+function drop(el, id, P){
+  if (LIFE[id].fly) return; var scr = document.getElementById("wscr"), W0 = scr.clientWidth, H0 = scr.clientHeight, best = null;
+  if (BEAST[id]) ["sofa", "bed", "chair"].forEach(function(s){
+    if (!out(s) || it(s)[6] !== tab) return; var o = S.world[s], z = it(s)[3], dx = (P.x - o.x) * W0 / 100, dy = (P.y - o.y) * H0 / 100 + z * SEAT[s][1], n; if (Math.abs(dx) > z * .55 + 14 || Math.abs(dy) > 50 || (n = free(s, P, dx > 0)) < 0) return;
+    if (!best || Math.abs(dx) + Math.abs(dy) < best.d) best = {s:s, n:n, d:Math.abs(dx) + Math.abs(dy)};
+  });
+  if (best){ P.on = best.s; P.n = best.n; } else P.y = Math.max(78, P.y);
+  el._t = 5; voice(id); place();
+}
+/* раз в секунду решаем, кому что делать */
+var beat = 0;
+function live(){
+  clearInterval(beat); if (window.Vox && S.snd && Object.keys(LIFE).some(out)) Vox.load("snd"); beat = setInterval(function(){
+    var scr = document.getElementById("wscr"); if (!scr){ clearInterval(beat); return; } if (document.hidden) return;
+    var W0 = scr.clientWidth, calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.querySelectorAll(".liv").forEach(function(el){
+      var id = el.dataset.id, L = LIFE[id], P = S.world[id]; if (el.classList.contains("held") || !P) return; if (el._t === undefined) el._t = 1 + Math.random() * 4; if ((el._t -= 1) > 0) return;
+      if (P.on){ pose(id, rest(id, P)); el._t = 6; return; }
+      still(el); var r = Math.random();
+      if (BEAST[id] && r < .5){ var next = r < .22 ? "sit" : POSE[id] === "lie" ? "nap" : "lie"; pose(id, next); el._t = next === "nap" ? 14 : 5 + Math.random() * 5; if (next === "sit" && r < .1 && Date.now() - heard > 25000 && Math.abs(P.x / 100 + 1 - pan[tab]) < 1){ heard = Date.now(); voice(id, .45); } return; }
+      if (calm || SEAT[id] && taken(id).length){ el._t = 6; return; }
+      var x = seen(el), base = Math.floor(P.x / 100) * 100, to = Math.max(base + 8, Math.min(base + 92, P.x + (Math.random() * 2 - 1) * 30)), d = Math.abs(to - x) * W0 / 100, s = d / L.pace; if (d < 14){ el._t = 2; return; }
+      if (BEAST[id]) pose(id, "stand"); el.style.setProperty("--f", (to > x) === !!BEAST[id] ? 1 : -1); el.style.transition = "left " + s.toFixed(2) + "s linear"; el.classList.add("walk"); el.style.setProperty("--x", to);
+      if (L.fly) el.style.top = Math.max(16, Math.min(99, P.y + Math.random() * 10 - 5)) + "%"; el._t = s + (L.fly ? 1 : 2 + Math.random() * 5); setTimeout(function(){ if (el.isConnected && !el.classList.contains("held")) el.classList.remove("walk"); }, s * 1000);
+    });
+  }, 1000);
+}
 function onSeat(p){ return p.on && SEAT[p.on] && out(p.on) && it(p.on)[6] === tab; }
 function face(w, sit){ return Live.pup(w === "hd" ? "hd" : tab === "g" && !sit ? "fh" : "fx", sit ? "sit" : ""); }
 function who(){ return ["hd", "fox"].map(function(w){ var s = onSeat(spotOf(w)); return '<span class="who' + (s ? " st" : "") + '" data-who="' + w + '">' + face(w, s) + '</span>'; }).join(""); }
@@ -125,8 +181,15 @@ function who(){ return ["hd", "fox"].map(function(w){ var s = onSeat(spotOf(w));
 function far(y){ return .72 + .28 * Math.max(0, Math.min(1, (y - 78) / 19)); }
 function place(calm){
   var scr = document.getElementById("wscr"); if (!scr) return; var W0 = scr.clientWidth || 350, H0 = scr.clientHeight || 370;
+  document.querySelectorAll(".liv").forEach(function(el){
+    var id = el.dataset.id, p = S.world[id]; if (el.classList.contains("held") || LIFE[id].fly) return;
+    if (p.on && !onSeat(p)){ delete p.on; delete p.n; p.y = Math.max(78, Math.min(97, p.y)); if (BEAST[id]) pose(id, "stand"); }
+    if (!p.on){ if (!el.classList.contains("walk")){ el.style.setProperty("--k", far(p.y).toFixed(3)); el.style.top = p.y + "%"; el.style.zIndex = Math.round(p.y); if (!calm) el.style.setProperty("--x", p.x); } return; }
+    var o = S.world[p.on], q = it(p.on), t = SEAT[p.on]; still(el); pose(id, POSE[id] === "lie" && el._t > 0 ? "lie" : rest(id, p));
+    el.style.setProperty("--k", ".8"); el.style.setProperty("--x", o.x + (t[0] > 1 ? (p.n ? 1 : -1) * q[3] * .25 / W0 * 100 : 0)); el.style.setProperty("--f", p.n ? -1 : 1); el.style.top = (o.y - (q[3] * t[1] - 6) / H0 * 100) + "%"; el.style.zIndex = Math.round(o.y) + 1;
+  });
   document.querySelectorAll(".who").forEach(function(el){
-    var w = el.dataset.who, p = spotOf(w), s = onSeat(p), x = p.x, y = p.y, k, z; if (el.classList.contains("held")) return;
+    var w = el.dataset.who, p = spotOf(w), s = onSeat(p), x = p.x, y = p.y, k, z; if (el.classList.contains("held")) return; if (p.x > edgeX()) p.x = x = edgeX() - 30;
     if (p.on && !s){ delete p.on; delete p.n; p.y = y = Math.max(78, Math.min(97, y)); }
     if (el.classList.contains("st") !== !!s) dress(el, w, s);
     if (s){
@@ -140,10 +203,10 @@ function place(calm){
 function dress(el, w, sit, held){ el.classList.toggle("st", !!sit); if (held){ el.firstChild.style.display = "none"; el.insertAdjacentHTML("afterbegin", face(w, sit)); } else el.innerHTML = face(w, sit); A.pokes(); }
 /* отпустили: если под ним диван, кровать, стул или лошадка со свободным местом, садится */
 function land(el, w, p){
-  var scr = document.getElementById("wscr"), W0 = scr.clientWidth, H0 = scr.clientHeight, h = el.firstChild.offsetHeight * far(p.y), hip = p.y * H0 / 100 - h * (w === "hd" ? .36 : .22), other = spotOf(w === "hd" ? "fox" : "hd"), best = null;
+  var scr = document.getElementById("wscr"), W0 = scr.clientWidth, H0 = scr.clientHeight, h = el.firstChild.offsetHeight * far(p.y), hip = p.y * H0 / 100 - h * (w === "hd" ? .36 : .22), best = null;
   Object.keys(SEAT).forEach(function(id){
     if (!out(id) || it(id)[6] !== tab) return; var o = S.world[id], z = it(id)[3], dx = (p.x - o.x) * W0 / 100, dy = hip - (o.y * H0 / 100 - z * SEAT[id][1]), d = Math.abs(dx) + Math.abs(dy); if (Math.abs(dx) > z * .55 + 12 || Math.abs(dy) > 55) return;
-    var n = SEAT[id][0] > 1 && dx > 0 ? 1 : 0; if (other.on === id){ if (SEAT[id][0] < 2) return; n = other.n ? 0 : 1; } if (!best || d < best.d) best = {id:id, n:n, d:d};
+    var n = free(id, p, dx > 0); if (n < 0) return; if (!best || d < best.d) best = {id:id, n:n, d:d};
   });
   if (best){ p.on = best.id; p.n = best.n; Live.sfx("pop"); } else { p.y = Math.max(78, Math.min(97, p.y)); Live.sfx("tap"); }
   place(); A.save(); if (best) Live.burstAt(el, ["💛","✨"], 7, 70);
@@ -168,7 +231,7 @@ function mover(el, P, y0, y1, also){
     var was = scr.scrollLeft; scr.scrollLeft = was + v * Math.min(24, Math.max(1, (now - (st.at || now - 16)) * .42)); st.at = now; if (scr.scrollLeft !== was) put(); raf = requestAnimationFrame(edge);
   }
   function put(){
-    P.x = Math.max(-96, Math.min(196, st.l + (st.cx - st.x + scr.scrollLeft - st.s) / scr.clientWidth * 100)); P.y = Math.max(y0, Math.min(y1, st.t + (st.cy - st.y) / scr.clientHeight * 100));
+    P.x = Math.max(-96, Math.min(edgeX(), st.l + (st.cx - st.x + scr.scrollLeft - st.s) / scr.clientWidth * 100)); P.y = Math.max(y0, Math.min(y1, st.t + (st.cy - st.y) / scr.clientHeight * 100));
     el.style.setProperty("--x", P.x); el.style.top = P.y + "%"; el.style.zIndex = Math.round(P.y); if (also) also();
   }
   return {start:function(x, y){ st = {x:x, y:y, cx:x, cy:y, s:scr.scrollLeft, l:P.x, t:P.y}; }, move:function(x, y){ if (!st) return; st.cx = x; st.cy = y; put(); if (!raf) raf = requestAnimationFrame(edge); }, end:function(){ st = null; }};
@@ -178,10 +241,11 @@ function drag(el){
   el.onpointerdown = function(e){ st = {x:e.clientX, y:e.clientY, mv:false}; mv.start(e.clientX, e.clientY); try { el.setPointerCapture(e.pointerId); } catch(_){} };
   el.onpointermove = function(e){
     if (!st) return; if (!st.mv && Math.abs(e.clientX - st.x) + Math.abs(e.clientY - st.y) < 7) return;
-    if (!st.mv){ st.mv = true; el.classList.add("held"); } mv.move(e.clientX, e.clientY);
+    if (!st.mv){ st.mv = true; if (LIFE[id]){ lift(el, id, P); mv.start(st.x, st.y); } el.classList.add("held"); } mv.move(e.clientX, e.clientY);
   };
-  el.onpointerup = el.onpointercancel = function(e){ if (!st) return; var m = st.mv; st = null; mv.end(); el.classList.remove("held"); if (m){ A.save(); Live.sfx("tap"); } else if (e.type === "pointerup") poke(); };
-  function poke(){ wiggle(el, x); }
+  el.onpointerup = el.onpointercancel = function(e){ if (!st) return; var m = st.mv; st = null; mv.end(); el.classList.remove("held"); if (m){ if (LIFE[id]) drop(el, id, P); A.save(); Live.sfx("tap"); } else if (e.type === "pointerup") poke(); };
+  /* собака и кошка по нажатию подают голос и меняют позу, на диване просыпаются */
+  function poke(){ if (BEAST[id]){ still(el); if (!P.on) P.x = seen(el), el.style.setProperty("--x", P.x); pose(id, P.on ? "lie" : {stand:"sit", sit:"lie"}[POSE[id] || "stand"] || "stand"); el._t = 6; voice(id); Live.burstAt(el, ["💛","✨"], 7, 70); return; } if (LIFE[id] && voice(id)){ wiggle(el, x); return; } wiggle(el, x); }
   el.onclick = function(e){ if (!e.detail) poke(); };
 }
 
@@ -211,15 +275,20 @@ var AC = [
  ["deco","🏡",5,function(){ return Object.keys(S.world || {}).length; },["Дизайнер","Dizayner","Designer"],["Поставь 5 вещей в своём мире","Dunyoingga 5 ta buyum qo‘y","Place 5 things in your world"]]
 ];
 function check(){
-  S.ach = S.ach || {}; var got = AC.filter(function(a){ return !S.ach[a[0]] && a[3]() >= a[2]; }); if (!got.length) return;
+  S.ach = S.ach || {}; var got = AC.filter(function(a){ return !S.ach[a[0]] && a[3]() >= a[2]; }); setTimeout(grew, 300); if (!got.length) return;
   got.forEach(function(a){ S.ach[a[0]] = Date.now(); S.coins += 20; }); A.save();
-  got.forEach(function(a, i){ setTimeout(function(){ popA(a); }, i * 3000); });
+  got.forEach(popA);
   var c = document.getElementById("cn"); if (c) c.textContent = "🪙 " + S.coins;
 }
-function popA(a){
+function popA(a){ pop(a[1], N("newA").replace("{t}", I18.deep(a[4][li()])), "🪙 +20"); }
+/* поздравления идут по очереди */
+var line = [];
+function pop(ic, t, s){ line.push([ic, t, s]); if (line.length === 1) show(); }
+function show(){
+  var ic = line[0][0], t = line[0][1], s = line[0][2];
   var o = document.querySelector(".achp"); if (o) o.remove();
-  var d = document.createElement("div"); d.className = "achp"; d.setAttribute("role", "status"); d.innerHTML = '<span class="medal">' + a[1] + '</span><span><b>' + N("newA").replace("{t}", I18.deep(a[4][li()])) + '</b><small>🪙 +20</small></span>'; document.body.appendChild(d);
-  Live.sfx("open"); Live.burstAt(d.querySelector(".medal"), ["⭐","✨"], 12, 90); setTimeout(function(){ d.remove(); }, 2800);
+  var d = document.createElement("div"); d.className = "achp"; d.setAttribute("role", "status"); d.innerHTML = '<span class="medal">' + ic + '</span><span><b>' + t + '</b><small>' + s + '</small></span>'; document.body.appendChild(d);
+  Live.sfx("open"); Live.burstAt(d.querySelector(".medal"), ["⭐","✨"], 12, 90); setTimeout(function(){ d.remove(); line.shift(); if (line.length) setTimeout(show, 200); }, 2800);
 }
 function ach(){
   check(); var n = AC.filter(function(a){ return S.ach[a[0]]; }).length, up = S.stars % 100;
