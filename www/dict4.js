@@ -176,7 +176,11 @@ I18.add(`
 (function(){
   var T = {
     tg: {all:"Дар сандуқчаҳо навиштаҳо ҳаст ва ҳамааш дуруст аст.", k:"Дар сандуқчаҳо навиштаҳо ҳаст ва расо # тои онҳо дуруст аст.", here:"калид дар ин ҷост", nhere:"калид дар ин ҷо нест", inn:"калид дар # аст", out:"калид дар # нест", q:"Калид дар куҷост?"},
-    kk: {all:"Сандықшаларда жазулар бар, олардың бәрі дұрыс.", k:"Сандықшаларда жазулар бар, олардың дәл # дұрыс.", here:"кілт осында", nhere:"кілт мұнда емес", inn:"кілт мынада: #", out:"кілт мынада емес: #", q:"Кілт қайда?"}
+    kk: {all:"Сандықшаларда жазулар бар, олардың бәрі дұрыс.", k:"Сандықшаларда жазулар бар, олардың дәл # дұрыс.", here:"кілт осында", nhere:"кілт мұнда емес", inn:"кілт мынада: #", out:"кілт мынада емес: #", q:"Кілт қайда?"},
+    ar: {all:"على الصناديق كتابات، وكلها صحيحة.", k:"على الصناديق كتابات، وعدد الصحيح منها بالضبط #.", here:"المفتاح هنا", nhere:"المفتاح ليس هنا", inn:"المفتاح في #", out:"المفتاح ليس في #", q:"أين المفتاح؟"},
+    fr: {all:"Les coffrets portent des inscriptions, et toutes sont vraies.", k:"Les coffrets portent des inscriptions. Nombre exact de vraies : #.", here:"la clé est ici", nhere:"la clé n’est pas ici", inn:"la clé est dans #", out:"la clé n’est pas dans #", q:"Où est la clé ?"},
+    es: {all:"Las cajas tienen letreros y todos son verdaderos.", k:"Las cajas tienen letreros. Verdaderos hay exactamente #.", here:"la llave está aquí", nhere:"la llave no está aquí", inn:"la llave está en #", out:"la llave no está en #", q:"¿Dónde está la llave?"},
+    pt: {all:"As caixas têm letreiros e todos são verdadeiros.", k:"As caixas têm letreiros. Verdadeiros são exatamente #.", here:"a chave está aqui", nhere:"a chave não está aqui", inn:"a chave está em #", out:"a chave não está em #", q:"Onde está a chave?"}
   };
   I18.rules.push([/^\s*На шкатулках надписи, и (?:все они верные|верных среди них ровно (\d+))\.([\s\S]*)$/, function(m, L){
     var t = T[L]; if (!t) return null;

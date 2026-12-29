@@ -64,3 +64,30 @@
 .s-home.k9 .scene.t-day{background:linear-gradient(180deg,#5b8ff0,#cfe3ff 60%)}.s-home.k12 .scene.t-day{background:linear-gradient(180deg,#7f8df2,#ffe2b0 60%)}
 @media (max-height:640px){.s-home .scene{padding-bottom:30px}.s-home.k0 .scene{--s:31vh}.s-home .cta.big{padding:9px 14px;font-size:18px;margin-bottom:8px}.s-home .cta.big i{width:44px;height:44px;font-size:19px}.s-home .hsheet{padding-top:12px}.s-home .menu{margin-top:8px}.s-home .menu button{padding:7px 4px}.s-home .menu span{font-size:24px}.s-home .langs{margin-top:8px}.s-home .stage .bubble{padding:8px 12px;font-size:14.5px;min-height:40px}}
 .s-home .scene{padding-left:44px}.s-home .scene .bfly{top:auto;bottom:52%}
+
+/* история с главами: карта и сцены (quest.js) */
+.qsc{border:4px solid #fff;border-radius:24px;overflow:hidden;box-shadow:0 10px 22px rgba(30,60,120,.2);margin:8px 0}.qsc svg{display:block;width:100%;height:auto}
+.qst .qh3{margin:10px 0 2px;text-align:center;font-size:19px;line-height:1.2}
+.qtk{margin-top:8px}.qtk .bubble{text-align:center}
+.qav{width:104px;flex:none;height:auto;filter:drop-shadow(0 4px 4px #0002);animation:qhop 2.6s ease-in-out infinite;transform-origin:50% 100%}
+.qh{animation:qhop 2.6s ease-in-out infinite;transform-origin:0 0}@keyframes qhop{50%{transform:scale(1.025,.97)}}
+.qfl{animation:qfly 1.8s ease-in-out infinite}@keyframes qfly{50%{transform:translateY(-6px)}}
+.qey{animation:blk 4.6s infinite;transform-box:fill-box;transform-origin:center}
+.qbit{animation:qbi 1.8s ease-in-out infinite}@keyframes qbi{50%{transform:translateY(-4px) rotate(5deg)}}
+.qn{animation:qpop .6s cubic-bezier(.2,1.5,.4,1);transform-box:fill-box;transform-origin:50% 100%}@keyframes qpop{0%{transform:scale(0)}}
+.qwv{animation:qwa 3s linear infinite}.qwv.b{animation-duration:4.2s}@keyframes qwa{50%{transform:translateX(-12px)}}
+.qbt{transition:transform 1s ease-in-out}.qtw{animation:qtw 2.4s ease-in-out infinite}@keyframes qtw{50%{opacity:.2}}
+.qgo .qgr{animation:qsp 5s linear infinite}.qgo .qgr.rv{animation-direction:reverse}@keyframes qsp{to{transform:rotate(360deg)}}
+.qhh{transform:rotate(70deg)}.qhm{transform:rotate(200deg)}.qgo .qhm{animation:qhm 4s linear infinite}@keyframes qhm{from{transform:rotate(200deg)}to{transform:rotate(560deg)}}
+.qtask .qsc{margin:8px auto 0;max-width:min(100%,46vh)}@media(max-height:700px){.qtask .qsc{max-width:38vh}}.qtask.mgame .hint{min-height:10px}.qtask .mq{margin-top:8px;padding:10px 14px}.qtask .mq p{font-size:17px;line-height:1.3;margin:4px 0}.qtask .mq.big p{font-size:28px}.qtask .qx{font-weight:800;font-size:18px}
+.qtask .qfg{max-height:150px;overflow:hidden}.qtask .qfg svg{max-height:140px;width:auto;max-width:100%}.qtask .qfg img{max-height:130px;width:auto;max-width:100%}.qem{font-size:58px;line-height:1.1}
+.qtask .mopt.glow{box-shadow:0 0 0 5px #ffd84a}.mcs.q3{grid-template-columns:repeat(3,1fr)}
+@media(min-height:760px){.qst:not(.qtask) .qav{width:138px}.qst:not(.qtask) .bubble{font-size:19px;line-height:1.35}.qst .qh3{font-size:21px;margin:18px 0 6px}.qtask .mopt{min-height:64px}}
+.qmp{position:relative;border:6px solid #fff;border-radius:22px;overflow:hidden;box-shadow:0 12px 26px rgba(30,60,120,.22);margin:12px auto 8px;direction:ltr;max-width:min(420px,calc((100vh - 310px)*.82))}.qmp svg{display:block;width:100%}
+.qc{position:absolute;width:50%;height:25%;border:0;background:none;padding:0}.qc:active{background:#ffffff44}
+.qnow circle{animation:qpu 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes qpu{50%{transform:scale(1.18)}}
+.qoff{animation:qof 1.3s .5s ease-in forwards;transform-box:fill-box;transform-origin:center}@keyframes qof{to{transform:translateY(-60px) rotate(24deg) scale(.6);opacity:0}}
+.qfn{text-align:center;font-weight:900;margin:4px 0}
+.qfin{position:relative}.qfin .pup{position:absolute;bottom:17%;z-index:2;margin:0}.qfin .p-hd{--h:128px;left:35%}.qfin .p-fh{--h:86px;left:54%}
+.qcd{background:linear-gradient(135deg,#6a5fd6,#2f9fe0)!important;box-shadow:0 4px 0 #3b4a9a!important}
+@media (prefers-reduced-motion:reduce){.qav,.qh,.qfl,.qey,.qbit,.qwv,.qtw,.qgr,.qhm{animation:none!important}}
