@@ -2670,6 +2670,12 @@ $# в год|$# سنويًا|$# par an|$# al año|$# por ano
 Музыкальная комната|غرفة الموسيقى|La salle de musique|La sala de música|A sala de música
 Спортзал|صالة الرياضة|La salle de sport|El gimnasio|O ginásio
 Терраса на крыше|شرفة على السطح|La terrasse sur le toit|La terraza en la azotea|O terraço no telhado
+Английская грамматика|قواعد الإنجليزية|Grammaire anglaise|Gramática inglesa|Gramática inglesa
+Правила и тысячи заданий|قواعد وآلاف التمارين|Des règles et des milliers d’exercices|Reglas y miles de ejercicios|Regras e milhares de exercícios
+Рассказы с вопросами|قصص مع أسئلة|Des histoires avec des questions|Cuentos con preguntas|Histórias com perguntas
+Наука|العلوم|Sciences|Ciencias|Ciências
+Космос, тело, природа, опыты|الفضاء والجسم والطبيعة والتجارب|L’espace, le corps, la nature, les expériences|Espacio, cuerpo, naturaleza y experimentos|Espaço, corpo, natureza e experiências
+Чтение|القراءة|Lecture|Lectura|Leitura
 `, `
 яблоко|تفاحة/التفاح|pomme/pommes|manzana/manzanas|maçã/maçãs
 груша|إجاصة/الإجاص|poire/poires|pera/peras|pera/peras

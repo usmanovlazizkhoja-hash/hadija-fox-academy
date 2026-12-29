@@ -78,6 +78,14 @@ function merge(h, t, base){
   o.world = obj(h.world, t.world); o.ach = obj(h.ach, t.ach); o.mlv = obj(h.mlv, t.mlv, big); o.chp = obj(h.chp, t.chp, function(a, b){ return typeof a === "number" && typeof b === "number" ? big(a, b) : a; }); if (h.fl || t.fl) o.fl = big(h.fl, t.fl); /* комнаты второго этажа */
   return o;
 }
+/* копия согласия на почту родителя: один раз на каждый текст, только после подтверждения почты. Скрипт сам узнаёт почту по ключу входа.
+   ag.s: письмо уже попросили, отметка лежит вместе с согласием, поэтому её видят и другие телефоны */
+var asked = "";
+function tell(o){ return net(Info.letter, {method:"POST", headers:{"Content-Type":"text/plain"}, body:JSON.stringify(o)}); }
+function letter(){
+  if (!Info.letter || !me || asked === me.uid || !me.ver || !me.ag || me.ag.s) return; var uid = asked = me.uid, ag = me.ag;
+  token().then(function(t){ return tell({t:t, v:ag.v, l:ag.l, at:ag.at}); }).then(function(r){ if (r.ok && me && me.uid === uid){ me.ag.s = 1; keep(); save(); } }).catch(function(){});
+}
 var fp = function(d){ return JSON.stringify(d); };
 /* первый вход на этом телефоне: если успехи есть и тут, и там, решает взрослый */
 function save(ask){
@@ -96,7 +104,7 @@ function save(ask){
       else out = me.pick === "take" || (!me.up && !full(h)) ? c.d : merge(h, c.d, me.base);
       if (!me.wipe) me.rs = Math.max(rs, me.rs || 0); if (me.rs) out.rs = me.rs;
       /* согласие: берём запись с более новым текстом, а при равных раннюю; старые аккаунты живут без неё */
-      if (me.ag && (!ag || me.ag.v > ag.v || me.ag.v === ag.v && me.ag.at < ag.at)) ag = me.ag; if (ag) out.ag = me.ag = ag;
+      if (me.ag && (!ag || me.ag.v > ag.v || me.ag.v === ag.v && me.ag.at < ag.at)) ag = Object.assign({}, me.ag, ag && ag.s && ag.v === me.ag.v ? {s:1} : null); else if (me.ag && me.ag.s && me.ag.v === ag.v) ag.s = 1; if (ag) out.ag = me.ag = ag;
       if (c && fp(out) === was) return {up:c.up, out:out, was:h};
       return push(t, out, c && c.up).then(function(up){ return {up:up, out:out, was:h}; }, function(e){ if ((e.st === 409 || e.st === 412 || /FAILED_PRECONDITION|ALREADY_EXISTS/.test(e.code)) && tries++ < 3) return round(); throw e; });
     }); });
@@ -106,7 +114,7 @@ function save(ask){
       /* пока шла отправка, ребёнок мог заработать ещё */
       var cur = mine(), res = fp(cur) === fp(r.was) ? r.out : me.pick === "take" ? r.out : merge(cur, r.out, r.was); if (me.pick === "take" || (!me.up && !full(r.was))) wipe(); if (fp(res) !== fp(cur)) put(res); me.up = r.up; me.base = {stars:r.out.stars || 0, coins:r.out.coins || 0, chests:r.out.chests || 0};
     }
-    delete me.wipe; delete me.pick; delete me.ask; me.at = Date.now(); keep(); last = fp(mine()); state("ok"); return "ok";
+    delete me.wipe; delete me.pick; delete me.ask; me.at = Date.now(); keep(); last = fp(mine()); state("ok"); letter(); return "ok";
   }).catch(function(e){ busy = null; if (e && e.gone) return "no"; if (e && e.pick){ state("pick"); return "pick"; } if (me && err(e) === "eOut"){ me.re = 1; keep(); } state("wait"); return "wait"; });
   return busy;
 }
@@ -172,7 +180,7 @@ function kill(){
   $("no").onclick = function(){ open(); };
   $("go").onclick = function(){
     doing(this, auth("signInWithPassword", {email:me.mail, password:$("ap").value, returnSecureToken:true}).then(function(r){
-      off = true; var t = seen(r); me.rt = r.refreshToken; keep(); return Promise.resolve(busy).then(function(){ return net(doc(), {method:"DELETE", headers:{Authorization:"Bearer " + t}}); }).then(function(){ return auth("delete", {idToken:t}); });
+      off = true; var t = seen(r); me.rt = r.refreshToken; keep(); return Promise.resolve(busy).then(function(){ return net(doc(), {method:"DELETE", headers:{Authorization:"Bearer " + t}}); }).then(function(){ if (Info.letter && me.ag) return tell({t:t, del:1}).catch(function(){}); }).then(function(){ return auth("delete", {idToken:t}); });
     }).then(function(){ off = false; out(); try { localStorage.removeItem("hfacc1"); } catch(e){} A.toast(u("gone")); W.parents(); }, function(e){ off = false; throw e; }));
   };
 }
