@@ -195,10 +195,10 @@ window.KnowPlay = function(a){
     if ($("pv")) $("pv").onclick = function(){ Live.sfx("tap"); theory(id, n - 1); }; if ($("sk")) $("sk").onclick = function(){ Live.sfx("open"); play(id); };
   }
   function play(id){
-    var X = a.lessonById(id), l = X.l, r = 0, ok1 = 0, sco = 0, hlp = 0, miss, busy, Q, ltr = /[GR]/.test(l.kn) ? ' dir="ltr"' : ""; lang(l); Q = tasksOf(l);
+    var X = a.lessonById(id), l = X.l, r = 0, ok1 = 0, sco = 0, hlp = 0, miss, busy, Q, ltr = /[GR]/.test(l.kn) ? ' dir="ltr"' : ""; lang(l); Q = tasksOf(l); var N0 = Q.length;
     function draw(){
       var t = Q[r], h; miss = 0; busy = false; window.__kn = t; lang(l);
-      h = '<div class="gbar"><button class="x" id="ex" aria-label="✕">✕</button><span class="gprog"><i style="width:' + r / Q.length * 100 + '%"></i></span><small>' + (r + 1) + '/' + Q.length + '</small></div><div data-nt="1">' + (t.x ? '<div class="kx"' + ltr + '>' + esc(t.x) + a.reader(t.x.replace("___", "…")) + '</div>' : "") + (t.tap ? "" : t.h || "") + '<div class="chq"><b>' + esc(t.q) + '</b>' + (t.nr ? "" : a.reader(t.q)) + '</div>' + (t.tap ? mapSvg({tap:1}) : "") + '<p class="chn">&nbsp;</p>';
+      h = '<div class="gbar"><button class="x" id="ex" aria-label="✕">✕</button><span class="gprog"><i style="width:' + r / Q.length * 100 + '%"></i></span><small>' + (r + 1) + '/' + Q.length + '</small></div>' + (t.rp ? '<div class="adp up"><img src="img/face_fox.webp" alt=""><span>' + a.adt("rp") + '</span></div>' : "") + '<div data-nt="1">' + (t.x ? '<div class="kx"' + ltr + '>' + esc(t.x) + a.reader(t.x.replace("___", "…")) + '</div>' : "") + (t.tap ? "" : t.h || "") + '<div class="chq"><b>' + esc(t.q) + '</b>' + (t.nr ? "" : a.reader(t.q)) + '</div>' + (t.tap ? mapSvg({tap:1}) : "") + '<p class="chn">&nbsp;</p>';
       if (t.fl) h += '<div class="mcs kfl">' + t.fl.map(function(c, i){ return '<button class="mopt" data-v="' + i + '" aria-label="' + (i + 1) + '">' + flag(c) + '</button>'; }).join("") + '</div>';
       else if (!t.tap) h += '<div class="mcs' + (t.o.length % 2 || t.o.some(function(x){ return x.length > 11; }) ? " long" : "") + '"' + ltr + '>' + t.o.map(function(x, i){ return '<button class="mopt" data-v="' + i + '">' + esc(x) + '</button>'; }).join("") + '</div>';
       if (ltr) h += '<button class="link kri" id="ri">📖 ' + u(l.kn === "G" ? "rule" : "text") + '</button>';
@@ -210,11 +210,14 @@ window.KnowPlay = function(a){
     function contName(k){ var n = ""; l.cards.forEach(function(c){ if (c.pic === "c:" + k) n = t5(c.n); }); return n; }
     function bad(b, v, right){ miss++; a.count(false); Errs.add(l.id, (Q[r].x ? Q[r].x + " " : "") + Q[r].q, v, right, !!Q[r].h); Live.sfx("no"); b.classList.remove("shake"); void b.getBoundingClientRect(); b.classList.add("shake"); }
     function good(b){
-      var t = Q[r]; busy = true; if (!miss){ ok1++; sco++; } else if (miss < 3){ hlp++; sco += miss < 2 ? .6 : .4; Errs.ok && Errs.ok(l.id, (t.x ? t.x + " " : "") + t.q); } a.count(!miss); a.cheer(!miss); if (!miss) Live.burstAt(b, ["⭐", "✨", "💛"], 10, 100);
+      var t = Q[r]; busy = true;
+      /* трудный вопрос вернётся в конце один раз, не больше двух за урок; на звёзды повтор не влияет */
+      if (miss && !t.rp && Q.length < N0 + 2 && r < N0 - 1){ var o = {}; Object.keys(t).forEach(function(k){ o[k] = t[k]; }); o.rp = 1; if (o.o){ var v = o.o[o.a]; o.o = shuf(o.o); o.a = o.o.indexOf(v); } Q.push(o); }
+      if (t.rp){ if (miss < 3) Errs.ok && Errs.ok(l.id, (t.x ? t.x + " " : "") + t.q); } else if (!miss){ ok1++; sco++; } else if (miss < 3){ hlp++; sco += miss < 2 ? .6 : .4; Errs.ok && Errs.ok(l.id, (t.x ? t.x + " " : "") + t.q); } a.count(!miss); a.cheer(!miss); if (!miss) Live.burstAt(b, ["⭐", "✨", "💛"], 10, 100);
       app.querySelectorAll(".mopt").forEach(function(m){ m.disabled = true; }); b.classList.add(t.tap ? "glow" : "good");
       var n = app.querySelector(".chn"); n.className = "chn yes"; n.textContent = t.w || a.praise();
       var c = document.createElement("button"); c.className = "cta"; c.id = "nq"; c.dataset.nt = "1"; c.textContent = u("nx") + " →"; app.appendChild(c); if (c.getBoundingClientRect().bottom > innerHeight) c.scrollIntoView({block:"end", behavior:"smooth"});
-      c.onclick = function(){ c.disabled = true; r++; if (r >= Q.length) a.reward(X, ok1, Q.length, null, "", null, sco, hlp); else draw(); };
+      c.onclick = function(){ c.disabled = true; r++; if (r >= Q.length) a.reward(X, ok1, N0, null, "", null, sco, hlp); else draw(); };
     }
     draw();
   }
