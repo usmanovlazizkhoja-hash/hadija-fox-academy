@@ -348,7 +348,7 @@ function day(){
 function dayOk(t){ return (day().p[t] || 0) >= TK[t][1]; }
 function track(w){
   var D = day(); D.p[w] = (D.p[w] || 0) + 1;
-  if (w === "lesson"){ var d = A.dayN(); S.days = S.days || []; if (S.days.indexOf(d) < 0){ S.days = S.days.slice(-13).concat(d); S.dn = (S.dn || 0) + 1; } }
+  if (w === "lesson"){ Rep.lesson(); var d = A.dayN(); S.days = S.days || []; if (S.days.indexOf(d) < 0){ S.days = S.days.slice(-13).concat(d); S.dn = (S.dn || 0) + 1; } }
 }
 /* Дни занятий только копятся и не сгорают. Из прежних версий берём лучшую серию. */
 function days0(){
@@ -382,23 +382,23 @@ function parents(){
   /* одна строка на весь предмет */
   function sum(t, L){ var n = 0, d = 0; L.forEach(function(I){ I.L.forEach(function(l){ n++; if (S.done[l.id]) d++; }); }); return '<div class="prow"><span>' + L[0].ic + '</span><b>' + t + '</b><span class="prog"><i style="width:' + d / n * 100 + '%"></i></span><small>' + d + '/' + n + '</small></div>'; }
   var nl = nAll();
-  A.screen("par", A.top(N("pT"), "home") + '<div class="stats">' + [[nl, "less"], [nKnow(), "words"], [nWords() - nKnow(), "learn"], [tot ? Math.round(st.ok / tot * 100) + "%" : "–", "right"], [S.dn || 0, "days"], [week().filter(Boolean).length, "wk"]].map(function(x){ return '<div class="card c"><b class="big">' + x[0] + '</b><small>' + N(x[1]) + '</small></div>'; }).join("") + '</div><p class="sub sm">' + N("wNote") + '</p>' + Errs.card() +
-    '<div class="card"><b>' + N("tip") + '</b><p class="ph">' + A.T("eng") + '</p>' + rows(E) + '<p class="ph">' + A.T("math") + '</p>' + rows(M) + ["GRAM", "READ", "ALG", "GEO", "SCI", "EARTH", "HIST", "MENT", "LOGIC", "CHESS"].map(function(k){ return '<p class="ph">' + A.M("S")[{GRAM:"gram", READ:"read", ALG:"alg", GEO:"geo", SCI:"sci", EARTH:"earth", HIST:"hist", MENT:"ment", LOGIC:"logic", CHESS:"chess"}[k]][0] + '</p>' + rows(window[k]); }).join("") + '<p class="ph">' + A.M("S").oly[0] + '</p>' + ["OLA", "OLG", "OLY", "OLE", "OLR", "OLU"].map(function(k){ return sum(A.M("olN")[k.toLowerCase()], window[k]); }).join("") + '<p class="ph">' + A.M("langs") + '</p>' + LNGS.all.map(function(g){ return sum(A.M("S")["l-" + g][0], LNGS.list[g]); }).join("") + '<p class="ph">IELTS</p>' + [["5", "IELTS"], ["6", "IE6"], ["7", "IE7"], ["7,5+", "IE8"]].map(function(x){ return sum(x[0], window[x[1]]); }).join("") + '</div>' +
+  A.screen("par", A.top(N("pT"), "home") + '<div class="stats">' + [[nl, "less"], [nKnow(), "words"], [nWords() - nKnow(), "learn"], [tot ? Math.round(st.ok / tot * 100) + "%" : "–", "right"], [S.dn || 0, "days"], [week().filter(Boolean).length, "wk"]].map(function(x){ return '<div class="card c"><b class="big">' + x[0] + '</b><small>' + N(x[1]) + '</small></div>'; }).join("") + '</div><p class="sub sm">' + N("wNote") + '</p>' + Rep.card() + Errs.card() +
+    '<div class="card"><b>' + N("tip") + '</b><p class="ph">' + A.T("eng") + '</p>' + rows(E) + '<p class="ph">' + A.T("math") + '</p>' + rows(M) + ["GRAM", "RUS", "OZB", "READ", "ALG", "GEO", "SCI", "EARTH", "HIST", "MENT", "LOGIC", "CHESS"].map(function(k){ return '<p class="ph">' + A.M("S")[{GRAM:"gram", RUS:"rus", OZB:"ozb", READ:"read", ALG:"alg", GEO:"geo", SCI:"sci", EARTH:"earth", HIST:"hist", MENT:"ment", LOGIC:"logic", CHESS:"chess"}[k]][0] + '</p>' + rows(window[k]); }).join("") + '<p class="ph">' + A.M("S").oly[0] + '</p>' + ["OLA", "OLG", "OLY", "OLE", "OLR", "OLU"].map(function(k){ return sum(A.M("olN")[k.toLowerCase()], window[k]); }).join("") + '<p class="ph">' + A.M("langs") + '</p>' + LNGS.all.map(function(g){ return sum(A.M("S")["l-" + g][0], LNGS.list[g]); }).join("") + '<p class="ph">IELTS</p>' + [["5", "IELTS"], ["6", "IE6"], ["7", "IE7"], ["7,5+", "IE8"]].map(function(x){ return sum(x[0], window[x[1]]); }).join("") + '</div>' +
     '<div class="card"><b>' + N("hard") + '</b><p class="rw">' + (A.toRepeat().length ? A.toRepeat().slice(0, 24).map(function(w){ return '<span>' + A.esc(w.replace(/^(ar|fr|es|pt):/, "")) + '</span>'; }).join("") : N("none")) + '</p></div>' +
     Acc.button() + '<button class="opt lngb" id="lng">🌐 <span>' + A.T("lang") + '</span><b>' + A.langName() + '</b></button><div class="card"><b>' + N("age") + '</b>' + A.clsGrid(typeof S.cls === "number" ? S.cls : -1) +
     [["snd", S.snd], ["mus", S.mus]].map(function(x){ return '<button class="tog' + (x[1] ? " on" : "") + '" role="switch" aria-checked="' + !!x[1] + '" data-s="' + x[0] + '">' + N(x[0]) + '<i></i></button>'; }).join("") + '</div>' +
-    Pin.row() + '<button class="opt" id="kdt" data-nt="1">🧸 ' + Kid.U.name[Kid.li()] + ': ' + Kid.U.tT[Kid.li()].toLowerCase() + '<span class="ck">→</span></button><p class="sub">' + (Acc.on() ? Acc.priv() + N("priv").replace(/^[^.]*\./, "") : N("priv")) + '</p>' + Info.rows(A.LANG()) + '<button class="opt" id="out">⎋ ' + A.T("exit") + '</button><button class="link red" id="rs">' + N("reset") + '</button>');
+    Rep.restCard() + Pin.row() + '<button class="opt" id="kdt" data-nt="1">🧸 ' + Kid.U.name[Kid.li()] + ': ' + Kid.U.tT[Kid.li()].toLowerCase() + '<span class="ck">→</span></button><p class="sub">' + (Acc.on() ? Acc.priv() + N("priv").replace(/^[^.]*\./, "") : N("priv")) + '</p>' + Info.rows(A.LANG()) + '<button class="opt" id="out">⎋ ' + A.T("exit") + '</button><button class="link red" id="rs">' + N("reset") + '</button>');
   A.wire();
   A.app.querySelectorAll("[data-c]").forEach(function(b){ b.onclick = function(){ A.setCls(+b.dataset.c); A.save(); var y = scrollY; parents(); window.scrollTo(0, y); }; });
   A.app.querySelectorAll("[data-s]").forEach(function(b){ b.onclick = function(){ var k = b.dataset.s; S[k] = !S[k]; A.save(); b.classList.toggle("on", S[k]); b.setAttribute("aria-checked", S[k]); if (S[k]) Live.sfx("pop"); }; });
   document.getElementById("lng").onclick = function(){ A.langScr("par"); };
   var ac = document.getElementById("acc"); if (ac) ac.onclick = function(){ Live.sfx("pop"); Acc.open(); };
-  Errs.wire(); Pin.wire(function(){ var y = scrollY; parents(); window.scrollTo(0, y); });
+  Errs.wire(); Rep.wire(); Pin.wire(function(){ var y = scrollY; parents(); window.scrollTo(0, y); });
   document.getElementById("out").onclick = A.askExit;
   document.getElementById("kdt").onclick = function(){ HFA.setSubj("kid"); Kid.tips(); };
   var sure = false; document.getElementById("rs").onclick = function(){
     if (!sure){ sure = true; this.textContent = N("sure"); return; }
-    ["done","words","mlv","world","ach","streak","day","stat"].forEach(function(k){ S[k] = {}; }); S.day = null; S.streak = null; S.days = []; S.dn = 0; S.stat = null; S.mk = {}; S.mks = {}; ["iw","chg","chp","chw","tb"].forEach(function(k){ delete S[k]; }); Kid.forget(); Errs.clear(); S.review = []; S.stars = S.coins = S.best = S.chests = 0; A.save(); Acc.reset(); A.home();
+    ["done","words","mlv","world","ach","streak","day","stat"].forEach(function(k){ S[k] = {}; }); S.day = null; S.streak = null; S.days = []; S.dn = 0; S.stat = null; S.mk = {}; S.mks = {}; ["iw","chg","chp","chw","tb"].forEach(function(k){ delete S[k]; }); Kid.forget(); Errs.clear(); Rep.clear(); S.review = []; S.stars = S.coins = S.best = S.chests = 0; A.save(); Acc.reset(); A.home();
   };
 }
 window.W = {init:function(a){ A = a; S = a.S; days0(); }, world:world, ach:ach, daily:daily, parents:parents, check:check, track:track, dailyLeft:dailyLeft};

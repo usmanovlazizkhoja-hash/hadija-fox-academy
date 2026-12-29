@@ -229,4 +229,232 @@ When did the answer come?|In April|In October|In summer
 What didn’t the girl know?|What snow feels like|Where Timur lived|What rain is
 What did Timur compare snow to?|A cloud|Paper|Salt
 What is Timur like?|Patient|Rude|Cowardly
+#1 r1e 🐣 🥚 👂 🐣 🐔
+Кто в яйце? / В гнезде лежало яйцо. Азиз ждал цыплёнка каждый день. / Утром он услышал тихий стук: тук-тук. / Скорлупа треснула, и вышел мокрый жёлтый цыплёнок. / Азиз не стал его трогать. Скоро мама-курица согрела малыша под крылом.
+Что лежало в гнезде?|Яйцо|Мяч|Орех
+Что услышал Азиз?|Тихий стук|Громкую песню|Лай собаки
+Какого цвета был цыплёнок?|Жёлтый|Чёрный|Синий
+Почему Азиз его не трогал?|Он был совсем маленький|Он был злой|Азиз спешил в школу
+Кто согрел цыплёнка?|Мама-курица|Азиз|Кошка
+Tuxum ichida kim? / Uyada tuxum yotardi. Aziz har kuni jo‘jani kutardi. / Ertalab u sekin taqillagan ovozni eshitdi: tuq-tuq. / Po‘choq yorildi va ho‘l sariq jo‘ja chiqdi. / Aziz unga tegmadi. Tez orada ona tovuq uni qanoti ostida isitdi.
+Uyada nima yotardi?|Tuxum|Koptok|Yong‘oq
+Aziz nimani eshitdi?|Sekin taqillashni|Baland qo‘shiqni|It hurishini
+Jo‘ja qanday rangda edi?|Sariq|Qora|Ko‘k
+Nega Aziz unga tegmadi?|U juda kichkina edi|U yomon edi|Aziz maktabga shoshardi
+Jo‘jani kim isitdi?|Ona tovuq|Aziz|Mushuk
+Who Is in the Egg? / There was an egg in the nest. Every day Aziz waited for the chick. / In the morning he heard a quiet sound: tap, tap. / The shell cracked, and a wet yellow chick came out. / Aziz did not touch it. Soon the mother hen warmed it under her wing.
+What was in the nest?|An egg|A ball|A nut
+What did Aziz hear?|Quiet tapping|A loud song|A dog barking
+What colour was the chick?|Yellow|Black|Blue
+Why didn’t Aziz touch it?|It was very small|It was angry|He was late for school
+Who warmed the chick?|The mother hen|Aziz|The cat
+#1 r1f ☂️ 🌧️ 🐜 🍄 ☂️
+Гриб-зонтик / Пошёл сильный дождь. Муравей спрятался под маленький гриб. / Прибежала бабочка: «Пусти меня, крылья намокли!» / Потом пришли мышка и воробей. Было тесно, но все поместились. / Дождь кончился. «Как же мы влезли?» А гриб за это время вырос!
+Кто первым спрятался под гриб?|Муравей|Мышка|Воробей
+Что намокло у бабочки?|Крылья|Сапожки|Зонтик
+Кто пришёл вместе с мышкой?|Воробей|Лиса|Лягушка
+Почему все поместились?|Гриб вырос|Они стали меньше|Дождя не было
+Как поступил муравей?|Пустил всех|Прогнал бабочку|Убежал домой
+Soyabon qo‘ziqorin / Kuchli yomg‘ir yog‘di. Chumoli kichkina qo‘ziqorin ostiga yashirindi. / Kapalak uchib keldi: «Meni ham kirit, qanotlarim ho‘l bo‘ldi!» / Keyin sichqoncha bilan chumchuq keldi. Joy tor edi, lekin hamma sig‘di. / Yomg‘ir tindi. «Biz qanday sig‘dik?» Shu payt ichida qo‘ziqorin o‘sib qolgan ekan!
+Qo‘ziqorin ostiga birinchi kim yashirindi?|Chumoli|Sichqoncha|Chumchuq
+Kapalakning nimasi ho‘l bo‘ldi?|Qanotlari|Etigi|Soyaboni
+Sichqoncha bilan kim keldi?|Chumchuq|Tulki|Qurbaqa
+Nega hamma sig‘di?|Qo‘ziqorin o‘sdi|Ular kichraydi|Yomg‘ir yog‘madi
+Chumoli nima qildi?|Hammani kiritdi|Kapalakni haydadi|Uyiga qochdi
+The Umbrella Mushroom / It began to rain hard. An ant hid under a little mushroom. / A butterfly came: “Let me in, my wings are wet!” / Then a mouse and a sparrow came. There was little room, but everyone fitted in. / The rain stopped. “How did we all fit?” The mushroom had grown!
+Who hid under the mushroom first?|The ant|The mouse|The sparrow
+What did the butterfly get wet?|Her wings|Her boots|Her umbrella
+Who came with the mouse?|The sparrow|The fox|The frog
+Why did everyone fit?|The mushroom grew|They got smaller|It did not rain
+What did the ant do?|Let everyone in|Sent the butterfly away|Ran home
+#1 r1g 🧤 🧤 🐿️ 🌳 🙂
+Одна варежка / Амина потеряла в парке красную варежку. / Она искала под скамейкой и у горки. Варежки нигде не было. / Вдруг она увидела белку. Белка несла варежку в дупло: будет тёплая постель! / Амина засмеялась и положила под дерево вторую. «Пусть у тебя будет и одеяло!»
+Что потеряла Амина?|Варежку|Шапку|Шарф
+Где она искала?|Под скамейкой|В школе|В магазине
+Кто нашёл варежку?|Белка|Собака|Сорока
+Зачем белке варежка?|Для тёплой постели|Чтобы играть|Чтобы съесть
+Что сделала Амина в конце?|Отдала вторую варежку|Забрала варежку|Заплакала
+Bitta qo‘lqop / Amina bog‘da qizil qo‘lqopini yo‘qotdi. / U o‘rindiq ostidan va sirpanchiq yonidan qidirdi. Qo‘lqop yo‘q edi. / Birdan u olmaxonni ko‘rdi. Olmaxon qo‘lqopni kovakka olib ketayotgan edi: issiq to‘shak bo‘ladi! / Amina kuldi va daraxt tagiga ikkinchisini ham qo‘ydi. «Ko‘rpang ham bo‘lsin!»
+Amina nimani yo‘qotdi?|Qo‘lqopni|Qalpoqni|Sharfni
+U qayerdan qidirdi?|O‘rindiq ostidan|Maktabdan|Do‘kondan
+Qo‘lqopni kim topdi?|Olmaxon|It|Zag‘izg‘on
+Olmaxonga qo‘lqop nega kerak?|Issiq to‘shak uchun|O‘ynash uchun|Yeyish uchun
+Oxirida Amina nima qildi?|Ikkinchi qo‘lqopni ham berdi|Qo‘lqopni qaytarib oldi|Yig‘ladi
+One Mitten / Amina lost a red mitten in the park. / She looked under the bench and by the slide. The mitten was not there. / Suddenly she saw a squirrel. It was carrying the mitten to its hole: what a warm bed! / Amina laughed and put the other mitten under the tree. “Now you have a blanket too!”
+What did Amina lose?|A mitten|A hat|A scarf
+Where did she look?|Under the bench|At school|In a shop
+Who found the mitten?|A squirrel|A dog|A magpie
+Why did the squirrel want it?|For a warm bed|To play with|To eat
+What did Amina do at the end?|Gave the other mitten|Took the mitten back|Cried
+#1 r1h 🌙 🌙 🐸 💧 🌙
+Луна в пруду / Лягушонок увидел в пруду круглую луну. «Она упала в воду!» / Он прыгнул, чтобы её спасти. Луна рассыпалась на кусочки. / «Я её сломал!» — заплакал лягушонок. / Мама показала наверх: «Посмотри, она на небе. А в воде было отражение». Вода успокоилась, и луна улыбнулась снова.
+Что увидел лягушонок в пруду?|Луну|Рыбу|Мяч
+Зачем он прыгнул?|Спасти луну|Поймать муху|Умыться
+Что случилось с луной в воде?|Рассыпалась на кусочки|Уплыла|Погасла навсегда
+Где была настоящая луна?|На небе|На дне|В траве
+Что было в воде?|Отражение|Фонарь|Сыр
+Hovuzdagi oy / Qurbaqacha hovuzda yumaloq oyni ko‘rdi. «U suvga tushib ketibdi!» / U oyni qutqarish uchun sakradi. Oy bo‘lak-bo‘lak bo‘lib ketdi. / «Men uni sindirdim!» deb yig‘ladi qurbaqacha. / Onasi yuqorini ko‘rsatdi: «Qara, u osmonda. Suvda esa aksi edi». Suv tindi va oy yana jilmaydi.
+Qurbaqacha hovuzda nimani ko‘rdi?|Oyni|Baliqni|Koptokni
+U nega sakradi?|Oyni qutqarish uchun|Pashsha tutish uchun|Yuvinish uchun
+Suvdagi oyga nima bo‘ldi?|Bo‘lak-bo‘lak bo‘ldi|Suzib ketdi|Butunlay o‘chdi
+Haqiqiy oy qayerda edi?|Osmonda|Suv tubida|O‘tda
+Suvda nima bor edi?|Oyning aksi|Fonar|Pishloq
+The Moon in the Pond / A little frog saw a round moon in the pond. “It fell into the water!” / He jumped in to save it. The moon broke into pieces. / “I broke it!” cried the little frog. / Mum pointed up: “Look, it is in the sky. In the water it was a reflection.” The water grew still, and the moon smiled again.
+What did the frog see in the pond?|The moon|A fish|A ball
+Why did he jump in?|To save the moon|To catch a fly|To wash
+What happened to the moon in the water?|It broke into pieces|It swam away|It went out for ever
+Where was the real moon?|In the sky|At the bottom|In the grass
+What was in the water?|A reflection|A lamp|Some cheese
+#2 r2e 🍞 👵 🏃 🥖 🤝
+Последняя лепёшка / Бабушка послала Санжара за хлебом. «Купи две лепёшки, к нам придут гости». / В пекарне осталась одна лепёшка. За Санжаром стоял старик с тросточкой. Он тоже пришёл за хлебом. / Санжар купил лепёшку, подумал и разломил её пополам. Старик улыбнулся: «Подожди меня здесь». / Через минуту он вернулся с корзинкой винограда из своего сада. Дома бабушка сказала: «Половина лепёшки, а стол полный».
+Зачем Санжар пошёл в пекарню?|За хлебом к приходу гостей|Чтобы встретить старика|За виноградом
+Сколько лепёшек осталось?|Одна|Две|Ни одной
+Что сделал Санжар?|Поделил лепёшку|Отдал деньги|Ушёл ни с чем
+Что принёс старик?|Виноград|Мёд|Орехи
+Что имела в виду бабушка?|Доброта вернулась добром|Лепёшка была большая|Гости не пришли
+Oxirgi non / Buvi Sanjarni nonga yubordi. «Ikkita non ol, uyga mehmon keladi». / Novvoyxonada bitta non qolgan edi. Sanjarning orqasida hassali chol turardi. U ham nonga kelgan edi. / Sanjar nonni sotib oldi, o‘yladi va uni ikkiga bo‘ldi. Chol jilmaydi: «Meni shu yerda kutib tur». / Bir daqiqadan keyin u o‘z bog‘idan bir savat uzum olib keldi. Uyda buvi dedi: «Non yarimta, dasturxon esa to‘la».
+Sanjar novvoyxonaga nega bordi?|Mehmonlar uchun nonga|Chol bilan uchrashishga|Uzumga
+Nechta non qolgan edi?|Bitta|Ikkita|Hech qancha
+Sanjar nima qildi?|Nonni bo‘lishdi|Pulini berdi|Quruq qaytdi
+Chol nima olib keldi?|Uzum|Asal|Yong‘oq
+Buvi nimani nazarda tutdi?|Yaxshilik yaxshilik bo‘lib qaytdi|Non katta ekan|Mehmon kelmadi
+The Last Flatbread / Grandma sent Sanjar to buy bread. “Get two flatbreads, we have guests today.” / There was one flatbread left at the bakery. An old man with a stick stood behind Sanjar. He had come for bread too. / Sanjar bought the bread, thought for a moment and broke it in half. The old man smiled: “Wait for me here.” / A minute later he came back with a basket of grapes from his garden. At home Grandma said: “Half a bread, but a full table.”
+Why did Sanjar go to the bakery?|To buy bread for the guests|To meet the old man|To buy grapes
+How many flatbreads were left?|One|Two|None
+What did Sanjar do?|Shared the bread|Gave his money away|Went home with nothing
+What did the old man bring?|Grapes|Honey|Nuts
+What did Grandma mean?|Kindness came back|The bread was big|The guests did not come
+#2 r2f 🐕 🏚️ 🐕 📢 🏠
+Чей это пёс? / Возле школы сидел рыжий пёс с синим ошейником. Все проходили мимо, а Диана остановилась. / На ошейнике был номер телефона, но одна цифра стёрлась. Можно было набрать десять разных номеров. / Диана с мамой звонили по очереди: ноль, один, два… На седьмом звонке кто-то закричал: «Это Рыжик!» / Хозяин приехал через полчаса. Пёс прыгал до самого неба. А Диана решила: завтра она напишет номер на ошейнике своего кота, крупно и ясно.
+Где сидел пёс?|Возле школы|В парке|У магазина
+Что было на ошейнике?|Номер телефона|Адрес|Колокольчик
+Почему пришлось звонить несколько раз?|Одна цифра стёрлась|Телефон был сломан|Никто не хотел отвечать
+Как звали пса?|Рыжик|Шарик|Дружок
+Что решила Диана?|Подписать ошейник своего кота|Забрать пса себе|Больше не звонить
+Bu kimning iti? / Maktab yonida ko‘k bo‘yinbog‘li sariq it o‘tirardi. Hamma o‘tib ketardi, Diana esa to‘xtadi. / Bo‘yinbog‘da telefon raqami bor edi, lekin bitta raqam o‘chib ketgan. O‘n xil raqamni terib ko‘rish mumkin edi. / Diana onasi bilan navbat bilan qo‘ng‘iroq qildi: nol, bir, ikki… Yettinchi qo‘ng‘iroqda kimdir qichqirdi: «Bu Olovxon!» / Egasi yarim soatda yetib keldi. It quvonchdan sakrardi. Diana esa qaror qildi: ertaga u mushugining bo‘yinbog‘iga raqamni katta va aniq yozadi.
+It qayerda o‘tirardi?|Maktab yonida|Bog‘da|Do‘kon yonida
+Bo‘yinbog‘da nima bor edi?|Telefon raqami|Manzil|Qo‘ng‘iroqcha
+Nega bir necha marta qo‘ng‘iroq qilishdi?|Bitta raqam o‘chib ketgan edi|Telefon buzilgan edi|Hech kim javob berishni istamadi
+Itning laqabi nima edi?|Olovxon|Olapar|Do‘stim
+Diana nimaga qaror qildi?|Mushugining bo‘yinbog‘iga yozishga|Itni o‘ziga olishga|Boshqa qo‘ng‘iroq qilmaslikka
+Whose Dog Is This? / A ginger dog with a blue collar sat by the school. Everyone walked past, but Diana stopped. / There was a phone number on the collar, but one digit had worn off. There were ten numbers to try. / Diana and her mum called them one by one: zero, one, two… On the seventh call someone shouted: “That’s Ginger!” / The owner came in half an hour. The dog jumped for joy. And Diana decided: tomorrow she would write a number on her cat’s collar, big and clear.
+Where was the dog?|By the school|In the park|By the shop
+What was on the collar?|A phone number|An address|A bell
+Why did they call several times?|One digit had worn off|The phone was broken|Nobody wanted to answer
+What was the dog’s name?|Ginger|Spot|Buddy
+What did Diana decide?|To label her cat’s collar|To keep the dog|To stop calling
+#2 r2g 🎨 🖍️ 😟 🎨 🖼️
+Клякса / На уроке рисования у Бека упала капля синей краски. Прямо на белое небо! / «Всё пропало», — подумал он и хотел порвать лист. / Учительница посмотрела и спросила: «А на что похожа эта капля?» Бек наклонил голову. На кита! / Он дорисовал киту хвост и фонтан, а под ним море. Его рисунок повесили в коридоре. Подпись была такая: «Кит, который приплыл сам».
+Что случилось на уроке?|Упала капля краски|Сломался карандаш|Порвался лист
+Что хотел сделать Бек сначала?|Порвать рисунок|Нарисовать море|Позвать друга
+Что спросила учительница?|На что похожа капля|Кто это сделал|Где краска
+Во что превратилась клякса?|В кита|В облако|В корабль
+Чему учит рассказ?|Ошибку можно превратить в идею|Краски лучше не брать|Рисовать надо быстро
+Dog‘ / Rasm darsida Bekning qog‘oziga ko‘k bo‘yoq tomdi. Naq oq osmonning o‘ziga! / «Hammasi tamom», deb o‘yladi u va qog‘ozni yirtmoqchi bo‘ldi. / O‘qituvchi qarab so‘radi: «Bu tomchi nimaga o‘xshaydi?» Bek boshini egdi. Kitga! / U kitga dum va favvora chizdi, tagiga esa dengiz. Rasmini yo‘lakka osishdi. Tagiga shunday yozilgan edi: «O‘zi suzib kelgan kit».
+Darsda nima bo‘ldi?|Bo‘yoq tomdi|Qalam sindi|Qog‘oz yirtildi
+Avval Bek nima qilmoqchi bo‘ldi?|Rasmni yirtmoqchi|Dengiz chizmoqchi|Do‘stini chaqirmoqchi
+O‘qituvchi nima deb so‘radi?|Tomchi nimaga o‘xshaydi|Buni kim qildi|Bo‘yoq qayerda
+Dog‘ nimaga aylandi?|Kitga|Bulutga|Kemaga
+Hikoya nimani o‘rgatadi?|Xatoni g‘oyaga aylantirsa bo‘ladi|Bo‘yoq olmaslik kerak|Tez chizish kerak
+The Blot / In the art lesson a drop of blue paint fell on Bek’s picture. Right on the white sky! / “It is ruined,” he thought, and he wanted to tear the paper up. / The teacher looked at it and asked: “What does this drop look like?” Bek tilted his head. A whale! / He drew a tail and a fountain for the whale, and a sea under it. They hung his picture in the corridor. The title was “The whale that came by itself”.
+What happened in the lesson?|A drop of paint fell|A pencil broke|The paper tore
+What did Bek want to do first?|Tear up the picture|Draw a sea|Call a friend
+What did the teacher ask?|What the drop looked like|Who did it|Where the paint was
+What did the blot become?|A whale|A cloud|A ship
+What does the story teach?|A mistake can become an idea|Do not use paint|You should draw fast
+#2 r2h 🚲 🚲 🩹 👨 🚲
+Два колеса / Летом Мадине подарили велосипед. У него было два больших колеса и ни одного маленького. / В первый день она упала четыре раза. Во второй три. «У меня не получается», — сказала она. / Папа показал ей тетрадь, где записывал падения: четыре, три, два. «Видишь? Ты учишься». / На пятый день в тетради появился ноль. Мадина нарисовала вокруг него солнце.
+Когда Мадине подарили велосипед?|Летом|Зимой|Весной
+Сколько раз она упала в первый день?|Четыре|Три|Ни разу
+Что записывал папа?|Падения|Километры|Погоду
+Что увидела Мадина в тетради?|Что падений всё меньше|Что падений всё больше|Рисунок велосипеда
+Что значил ноль на пятый день?|Она ни разу не упала|Она не каталась|Папа забыл записать
+Ikki g‘ildirak / Yozda Madinaga velosiped sovg‘a qilishdi. Uning ikkita katta g‘ildiragi bor edi, kichigi esa yo‘q edi. / Birinchi kuni u to‘rt marta yiqildi. Ikkinchi kuni uch marta. «Menda chiqmayapti», dedi u. / Dadasi yiqilishlar yozilgan daftarni ko‘rsatdi: to‘rt, uch, ikki. «Ko‘ryapsanmi? Sen o‘rganyapsan». / Beshinchi kuni daftarda nol paydo bo‘ldi. Madina uning atrofiga quyosh chizdi.
+Madinaga velosipedni qachon sovg‘a qilishdi?|Yozda|Qishda|Bahorda
+Birinchi kuni u necha marta yiqildi?|To‘rt|Uch|Biror marta ham emas
+Dadasi nimani yozib bordi?|Yiqilishlarni|Kilometrlarni|Ob-havoni
+Madina daftarda nimani ko‘rdi?|Yiqilish kamayayotganini|Yiqilish ko‘payayotganini|Velosiped rasmini
+Beshinchi kundagi nol nimani bildiradi?|U biror marta yiqilmadi|U velosiped minmadi|Dadasi yozishni unutdi
+Two Wheels / In summer Madina got a bike. It had two big wheels and no little ones. / On the first day she fell four times. On the second day, three. “I can’t do it,” she said. / Dad showed her a notebook where he wrote down the falls: four, three, two. “See? You are learning.” / On the fifth day there was a zero in the notebook. Madina drew a sun around it.
+When did Madina get the bike?|In summer|In winter|In spring
+How many times did she fall on the first day?|Four|Three|Not once
+What did Dad write down?|The falls|The kilometres|The weather
+What did Madina see in the notebook?|There were fewer and fewer falls|There were more and more falls|A picture of a bike
+What did the zero mean?|She did not fall at all|She did not ride|Dad forgot to write
+#3 r3e 🧭 🏜️ 🐪 ⭐ 🕌
+Звезда караванщика / Караван шёл через пустыню уже шестой день. Старый проводник Умар заболел, и вести верблюдов поручили его внуку Якубу. / Днём дул ветер и заметал следы. Купцы спорили: одни хотели повернуть направо, другие налево. Якуб сказал: «Подождём ночи». Над ним посмеялись. / Когда стемнело, он нашёл на небе ковш Большой Медведицы, а по нему Полярную звезду. Дедушка учил: «Все звёзды кружатся, а эта почти стоит на месте. Она всегда на севере». / Город был на севере. К рассвету караван увидел синие купола. Умар открыл глаза и спросил: «Кто вёл?» — «Звезда, — ответил Якуб. — А я только смотрел».
+Почему караван повёл Якуб?|Дедушка заболел|Он был самым старшим|Его выбрали купцы
+Почему трудно было найти дорогу днём?|Ветер заметал следы|Было слишком темно|Верблюды спали
+Чем помогает Полярная звезда?|Она всегда на севере|Она самая яркая на небе|Она движется к городу
+Как Якуб нашёл её?|По ковшу Большой Медведицы|По карте купцов|По луне
+Каким показал себя Якуб в конце?|Скромным|Хвастливым|Обиженным
+Karvonboshi yulduzi / Karvon cho‘ldan olti kundan beri ketayotgan edi. Keksa yo‘lboshchi Umar kasal bo‘lib qoldi va tuyalarni yetaklashni nevarasi Yoqubga topshirishdi. / Kunduzi shamol esib, izlarni ko‘mib tashladi. Savdogarlar bahslashishdi: biri o‘ngga, biri chapga burilmoqchi edi. Yoqub dedi: «Tunni kutamiz». Uning ustidan kulishdi. / Qorong‘i tushgach, u osmonda Katta Ayiqning cho‘michini, u orqali esa Qutb yulduzini topdi. Bobosi o‘rgatgan edi: «Hamma yulduz aylanadi, bunisi esa deyarli joyida turadi. U doim shimolda». / Shahar shimolda edi. Tongda karvon moviy gumbazlarni ko‘rdi. Umar ko‘zini ochib so‘radi: «Kim boshladi?» — «Yulduz, — dedi Yoqub. — Men faqat qarab turdim».
+Nega karvonni Yoqub boshladi?|Bobosi kasal bo‘ldi|U eng katta edi|Uni savdogarlar tanladi
+Nega kunduzi yo‘l topish qiyin edi?|Shamol izlarni ko‘mdi|Juda qorong‘i edi|Tuyalar uxlardi
+Qutb yulduzi nimasi bilan yordam beradi?|U doim shimolda|U osmondagi eng yorug‘ yulduz|U shahar tomon yuradi
+Yoqub uni qanday topdi?|Katta Ayiq cho‘michi orqali|Savdogarlar xaritasidan|Oy orqali
+Oxirida Yoqub o‘zini qanday ko‘rsatdi?|Kamtar|Maqtanchoq|Xafa
+The Caravan Star / The caravan had been crossing the desert for six days. The old guide Umar fell ill, and his grandson Yakub had to lead the camels. / In the daytime the wind blew and covered the tracks. The merchants argued: some wanted to turn right, others left. Yakub said: “Let us wait for the night.” They laughed at him. / When it was dark, he found the Big Dipper and then the North Star. Grandfather had taught him: “All the stars go round, but this one almost stands still. It is always in the north.” / The city was in the north. At dawn the caravan saw blue domes. Umar opened his eyes and asked: “Who led us?” “A star,” said Yakub. “I only looked.”
+Why did Yakub lead the caravan?|His grandfather was ill|He was the oldest|The merchants chose him
+Why was it hard to find the way by day?|The wind covered the tracks|It was too dark|The camels were asleep
+How does the North Star help?|It is always in the north|It is the brightest star|It moves towards the city
+How did Yakub find it?|With the Big Dipper|With the merchants’ map|With the moon
+What was Yakub like at the end?|Modest|Boastful|Offended
+#3 r3f 🕯️ 🏘️ 🔦 📚 💡
+Час без света / Вечером во всём доме погас свет. Телевизор замолчал, телефон почти сел. Рустам сидел в темноте и не знал, что делать. / Вышел сосед с третьего этажа с фонариком. За ним бабушка со второго с пирогом. Через десять минут на лестнице сидел весь подъезд. / Оказалось, что сосед умеет показывать театр теней, бабушка в молодости строила мосты, а девочка из пятой квартиры, как и Рустам, собирает камни. Они жили рядом три года и ни разу не говорили. / Когда свет загорелся, все зажмурились. Никто не встал. «Может, выключим ещё на часок?» — спросил Рустам, и все засмеялись.
+Что случилось вечером?|Погас свет|Пошёл снег|Сломался лифт
+Где собрались соседи?|На лестнице|Во дворе|У Рустама дома
+Кем работала бабушка в молодости?|Строила мосты|Играла в театре|Пекла пироги
+Что общего у Рустама и девочки?|Они собирают камни|Они учатся в одном классе|Они боятся темноты
+Почему Рустам предложил выключить свет ещё на час?|Ему понравилось быть вместе|Он хотел спать|Он экономил деньги
+Chiroqsiz bir soat / Kechqurun butun uyda chiroq o‘chdi. Televizor jim bo‘ldi, telefon quvvati deyarli tugadi. Rustam qorong‘ida o‘tirib, nima qilishni bilmasdi. / Uchinchi qavatdagi qo‘shni fonar ko‘tarib chiqdi. Uning ortidan ikkinchi qavatdagi buvi pirog bilan keldi. O‘n daqiqadan keyin butun yo‘lak zinapoyada o‘tirardi. / Ma’lum bo‘lishicha, qo‘shni soya teatrini ko‘rsata olar ekan, buvi yoshligida ko‘priklar qurgan, beshinchi xonadondagi qiz esa Rustam kabi toshlar yig‘ar ekan. Ular uch yil yonma-yon yashab, biror marta gaplashmagan edi. / Chiroq yonganda hamma ko‘zini qisdi. Hech kim o‘rnidan turmadi. «Balki yana bir soatga o‘chirarmiz?» dedi Rustam va hamma kulib yubordi.
+Kechqurun nima bo‘ldi?|Chiroq o‘chdi|Qor yog‘di|Lift buzildi
+Qo‘shnilar qayerda yig‘ildi?|Zinapoyada|Hovlida|Rustamning uyida
+Buvi yoshligida nima ish qilgan?|Ko‘priklar qurgan|Teatrda o‘ynagan|Pirog pishirgan
+Rustam bilan qizning umumiy tomoni nima?|Ikkisi ham tosh yig‘adi|Bir sinfda o‘qishadi|Qorong‘idan qo‘rqishadi
+Nega Rustam chiroqni yana o‘chirishni taklif qildi?|Birga bo‘lish unga yoqdi|Uxlagisi keldi|Pul tejamoqchi edi
+An Hour Without Light / One evening the lights went out in the whole building. The TV fell silent and the phone was almost flat. Rustam sat in the dark and did not know what to do. / A neighbour from the third floor came out with a torch. Then a grandmother from the second floor came with a pie. Ten minutes later everyone was sitting on the stairs. / It turned out that the neighbour could do a shadow theatre, the grandmother had built bridges when she was young, and the girl from flat five collected stones, just like Rustam. They had lived side by side for three years and had never talked. / When the lights came back, everyone squinted. Nobody got up. “Shall we switch them off for another hour?” asked Rustam, and everyone laughed.
+What happened that evening?|The lights went out|It snowed|The lift broke
+Where did the neighbours meet?|On the stairs|In the yard|In Rustam’s flat
+What did the grandmother do when she was young?|Built bridges|Acted in a theatre|Baked pies
+What do Rustam and the girl have in common?|They collect stones|They are in the same class|They are afraid of the dark
+Why did Rustam want another hour without light?|He liked being together|He wanted to sleep|He wanted to save money
+#3 r3g 🐝 🌼 🐝 🔬 🍯
+Почему пчела танцует / Летом Малика жила у дедушки-пчеловода. Она заметила странное: одна пчела вернулась в улей и начала бегать восьмёркой, виляя брюшком. / «Она заболела?» — испугалась Малика. «Она рассказывает, — ответил дедушка. — Это танец. Так пчела сообщает, где нашла цветы и далеко ли до них лететь». / Малика решила проверить. Она поставила за сараем блюдце со сладкой водой и дождалась, пока его найдёт одна пчела. Через полчаса у блюдца их было двадцать. / Вечером Малика записала в тетрадь: «Пчёлы не умеют говорить. Но они никогда не держат хорошую новость при себе».
+Кем был дедушка?|Пчеловодом|Врачом|Учителем
+Что пчела сообщает танцем?|Где цветы и далеко ли они|Что она заболела|Что скоро дождь
+Как Малика проверила слова дедушки?|Поставила сладкую воду|Прочитала книгу|Закрыла улей
+Сколько пчёл прилетело через полчаса?|Двадцать|Одна|Сто
+Что значит последняя фраза?|Пчёлы делятся находкой с другими|Пчёлы любят шуметь|Пчёлы умеют писать
+Asalari nega raqsga tushadi / Yozda Malika asalarichi bobosinikida yashadi. U g‘alati narsani payqadi: bitta asalari uyaga qaytib, qornini likillatib, sakkiz raqamiga o‘xshatib yugura boshladi. / «U kasal bo‘ldimi?» deb qo‘rqdi Malika. «U gapirib beryapti, — dedi bobosi. — Bu raqs. Asalari gullarni qayerda topganini va u yer qancha uzoqligini shunday aytadi». / Malika tekshirib ko‘rmoqchi bo‘ldi. U ombor ortiga shirin suvli likopcha qo‘ydi va uni bitta asalari topishini kutdi. Yarim soatdan keyin likopcha yonida ular yigirmata edi. / Kechqurun Malika daftariga yozdi: «Asalarilar gapira olmaydi. Lekin ular yaxshi xabarni hech qachon yashirmaydi».
+Bobosi kim edi?|Asalarichi|Shifokor|O‘qituvchi
+Asalari raqs bilan nimani aytadi?|Gullar qayerda va qancha uzoqligini|Kasal bo‘lganini|Yomg‘ir yog‘ishini
+Malika bobosining gapini qanday tekshirdi?|Shirin suv qo‘ydi|Kitob o‘qidi|Uyani yopdi
+Yarim soatdan keyin nechta asalari keldi?|Yigirmata|Bitta|Yuzta
+Oxirgi gap nimani bildiradi?|Asalarilar topganini boshqalarga aytadi|Asalarilar shovqinni yaxshi ko‘radi|Asalarilar yozishni biladi
+Why the Bee Dances / In summer Malika stayed with her grandfather, a beekeeper. She noticed something strange: a bee came back to the hive and began to run in a figure of eight, shaking its body. / “Is it ill?” asked Malika. “It is telling a story,” said Grandfather. “This is a dance. The bee says where the flowers are and how far it is to fly.” / Malika decided to check. She put a dish of sweet water behind the shed and waited until one bee found it. Half an hour later there were twenty bees at the dish. / In the evening Malika wrote in her notebook: “Bees cannot talk. But they never keep good news to themselves.”
+What was the grandfather’s job?|A beekeeper|A doctor|A teacher
+What does the bee say with its dance?|Where the flowers are and how far|That it is ill|That it will rain
+How did Malika check it?|She put out sweet water|She read a book|She closed the hive
+How many bees came in half an hour?|Twenty|One|A hundred
+What does the last sentence mean?|Bees share what they find|Bees like noise|Bees can write
+#3 r3h 🌉 🏞️ 📐 🌊 🌉
+Мост из бумаги / Учитель физики дал задание: построить из одного листа бумаги мост, который выдержит книгу. / Тимур положил лист на две стопки кубиков. Книга сразу провалилась. Он взял бумагу потолще, но она тоже прогнулась. / По дороге домой Тимур увидел забор из гофрированного железа. Тонкое, а стоит прочно! Почему? Потому что оно всё в складках. / Он сложил лист гармошкой и снова положил книгу. Мост стоял. Тогда он добавил вторую и третью. На уроке Тимур сказал: «Я не искал бумагу прочнее. Я искал форму».
+Какое было задание?|Построить мост из листа бумаги|Построить забор|Прочитать книгу
+Что случилось с первым мостом?|Книга провалилась|Он сгорел|Он выдержал три книги
+Что подсказало решение?|Гофрированный забор|Учебник|Старший брат
+Что Тимур сделал с листом?|Сложил гармошкой|Намочил|Разрезал на полоски
+Что сделало мост прочным?|Форма листа|Толщина бумаги|Цвет бумаги
+Qog‘oz ko‘prik / Fizika o‘qituvchisi topshiriq berdi: bitta varaq qog‘ozdan kitobni ko‘tara oladigan ko‘prik qurish kerak. / Temur varaqni ikkita kubiklar ustiga qo‘ydi. Kitob darrov tushib ketdi. U qalinroq qog‘oz oldi, lekin u ham egildi. / Uyga qaytayotib Temur to‘lqinsimon tunukadan qilingan devorni ko‘rdi. Yupqa, lekin mustahkam turibdi! Nega? Chunki uning hammasi burma-burma. / U varaqni garmoshka qilib buklab, kitobni yana qo‘ydi. Ko‘prik turdi. Keyin u ikkinchi va uchinchi kitobni qo‘shdi. Darsda Temur dedi: «Men mustahkamroq qog‘oz qidirmadim. Men shakl qidirdim».
+Topshiriq qanday edi?|Bir varaqdan ko‘prik qurish|Devor qurish|Kitob o‘qish
+Birinchi ko‘prikka nima bo‘ldi?|Kitob tushib ketdi|U yonib ketdi|U uchta kitobni ko‘tardi
+Yechimni nima aytib berdi?|To‘lqinsimon devor|Darslik|Akasi
+Temur varaqni nima qildi?|Garmoshka qilib bukladi|Ho‘lladi|Kesib tashladi
+Ko‘prikni nima mustahkam qildi?|Varaqning shakli|Qog‘oz qalinligi|Qog‘oz rangi
+The Paper Bridge / The physics teacher gave a task: build a bridge from one sheet of paper that can hold a book. / Timur put the sheet on two piles of blocks. The book fell through at once. He took thicker paper, but it bent too. / On the way home Timur saw a fence made of wavy iron. It was thin, but it stood firmly! Why? Because it was full of folds. / He folded the sheet like an accordion and put the book on it again. The bridge held. Then he added a second book and a third. In class Timur said: “I did not look for stronger paper. I looked for a shape.”
+What was the task?|To build a bridge from one sheet|To build a fence|To read a book
+What happened to the first bridge?|The book fell through|It burned|It held three books
+What gave him the idea?|The wavy fence|A textbook|His older brother
+What did Timur do with the sheet?|Folded it like an accordion|Made it wet|Cut it into strips
+What made the bridge strong?|The shape of the sheet|The thick paper|The colour of the paper
 `;
