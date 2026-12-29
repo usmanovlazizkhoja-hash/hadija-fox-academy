@@ -2646,6 +2646,9 @@ $# в год|$# سنويًا|$# par an|$# al año|$# por ano
 Страны, флаги, карта мира|بلدان وأعلام وخريطة العالم|Pays, drapeaux, carte du monde|Países, banderas, mapa del mundo|Países, bandeiras, mapa do mundo
 История|التاريخ|Histoire|Historia|História
 # стран в картинках|# بلدًا في صور|# pays en images|# países en imágenes|# países em imagens
+Листай в стороны, там ещё есть место.|اسحب إلى الجانبين، فهناك مكان أيضًا.|Fais glisser sur les côtés, il y a encore de la place.|Desliza a los lados, allí hay más sitio.|Deslize para os lados, lá tem mais espaço.
+Левее|إلى اليسار|Vers la gauche|A la izquierda|Para a esquerda
+Правее|إلى اليمين|Vers la droite|A la derecha|Para a direita
 `, `
 яблоко|تفاحة/التفاح|pomme/pommes|manzana/manzanas|maçã/maçãs
 груша|إجاصة/الإجاص|poire/poires|pera/peras|pera/peras

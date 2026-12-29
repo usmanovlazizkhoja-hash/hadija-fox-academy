@@ -76,7 +76,7 @@ function shelf(){
   return '<div class="shoph"><b>✨ ' + u("sp") + '</b><span class="pill">💡 ' + (cap() > 99 ? "∞" : left() + "/" + cap()) + '</span></div><p class="sub sm">' + u("spP") + '</p><div class="petsh">' +
     PETS.map(function(p){ var o = mine()[p[0]]; return '<button class="petc' + (o ? " own" : "") + '" data-pet="' + p[0] + '">' + svg(p[0]) + '<b>' + name(p) + '</b><small>' + (o ? "✓ " + u("mine") : "💡 " + PLUS) + '</small></button>'; }).join("") + '</div>';
 }
-function things(){ return PETS.filter(function(p){ return mine()[p[0]]; }).map(function(p){ var o = mine()[p[0]]; return '<button class="thing petw" data-id="' + p[0] + '" aria-label="' + name(p) + '" style="left:' + o.x + '%;top:' + o.y + '%;z-index:' + Math.round(o.y) + '"><span>' + svg(p[0]) + '</span></button>'; }).join(""); }
+function things(){ return PETS.filter(function(p){ return mine()[p[0]]; }).map(function(p){ var o = mine()[p[0]]; return '<button class="thing petw" data-id="' + p[0] + '" aria-label="' + name(p) + '" style="--x:' + o.x + ';top:' + o.y + '%;z-index:' + Math.round(o.y) + '"><span>' + svg(p[0]) + '</span></button>'; }).join(""); }
 function squeeze(el, id){
   if (!el) return; var p = pet(id), s = el.querySelector("svg"); s.classList.remove("sq-fur", "sq-squ"); void s.getBoundingClientRect(); s.classList.add("sq-" + p[1]);
   Live.sfx(p[1] === "fur" ? "giggle" : "pop"); Live.burstAt(el, p[1] === "fur" ? ["💚","✨"] : ["💛","🫧"], 7, 70);
