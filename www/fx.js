@@ -80,8 +80,8 @@ function water(host, before, m, st){
 function seaIn(scene){
   /* горизонт берём у нарисованного моря, чтобы вода легла ровно под небо */
   var bd = scene.querySelector(".bd"), rc = bd && bd.querySelector(".wat"); if (!rc) return;
-  var t = Live.hour(), W = bd.clientWidth || 390, H = bd.clientHeight || 300, s = Math.max(W / 400, H / 300), P = SEA[t] || SEA.day;
-  var ok = water(scene, bd, 1, {a:P[0], b:P[1], c:P[2], n:P[3], x:W / 2 + (330 - 200) * s});
+  var t = Live.hour(), W = bd.clientWidth || 390, H = bd.clientHeight || 300, s = Math.max(W / bd.viewBox.baseVal.width, H / 300), P = SEA[t] || SEA.day;
+  var ok = water(scene, scene.firstChild, 1, {a:P[0], b:P[1], c:P[2], n:P[3], x:scene.clientWidth / 2 + (330 - 200) * s});
   if (!ok) return;
   cv.className = "fxw in"; cv.style.cssText = "top:auto;bottom:" + Math.floor(58 * s + parseFloat(getComputedStyle(bd).bottom || 0)) + "px;height:" + Math.ceil(74 * s + 1) + "px"; draw(performance.now());
 }

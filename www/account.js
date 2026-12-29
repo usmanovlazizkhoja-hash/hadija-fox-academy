@@ -1,6 +1,7 @@
 /* Hadija & Fox Academy — аккаунт родителя: вход по почте и копия успехов в облаке (Firebase).
    Вход необязателен, играть можно и без него. В облако уходят только успехи из списка KEEP.
    Имя ребёнка, записи голоса, дневник слов малыша остаются на телефоне.
+   Согласие родителя (ag: номер текста v из info.js, время at, язык текста l) хранится на телефоне и вместе с успехами в облаке.
    key: публичный номер проекта Firebase, это не секрет; данные закрывают правила firestore.rules. Если key пустой, раздела в приложении нет. */
 (function(){
 "use strict";
@@ -87,14 +88,16 @@ function save(ask){
       /* запись исчезла: возможно, аккаунт удалили с другого телефона. Тогда ничего не создаём заново */
       return c || !me || !me.up ? c : auth("lookup", {idToken:t}).then(function(){ return null; });
     }).then(function(c){
-      if (!me || me.uid !== uid) throw {gone:1}; var h = mine(), out, rs = c && c.d.rs || 0;
+      if (!me || me.uid !== uid) throw {gone:1}; var h = mine(), out, rs = c && c.d.rs || 0, was = c && fp(c.d), ag = c && c.d.ag;
       /* на другом телефоне нажали «Сбросить прогресс» */
       if (me.up && !me.wipe && rs > (me.rs || 0)) me.pick = "take";
       if (!c) out = h; else if (me.wipe || (c.up === me.up && me.pick !== "take")) out = h;
       else if (!me.up && !me.pick && full(h) && full(c.d) && fp(h.done) !== fp(c.d.done)){ me.ask = {n:count(c.d), s:c.d.stars || 0}; keep(); throw {pick:1}; }
       else out = me.pick === "take" || (!me.up && !full(h)) ? c.d : merge(h, c.d, me.base);
       if (!me.wipe) me.rs = Math.max(rs, me.rs || 0); if (me.rs) out.rs = me.rs;
-      if (c && fp(out) === fp(c.d)) return {up:c.up, out:out, was:h};
+      /* согласие: берём запись с более новым текстом, а при равных раннюю; старые аккаунты живут без неё */
+      if (me.ag && (!ag || me.ag.v > ag.v || me.ag.v === ag.v && me.ag.at < ag.at)) ag = me.ag; if (ag) out.ag = me.ag = ag;
+      if (c && fp(out) === was) return {up:c.up, out:out, was:h};
       return push(t, out, c && c.up).then(function(up){ return {up:up, out:out, was:h}; }, function(e){ if ((e.st === 409 || e.st === 412 || /FAILED_PRECONDITION|ALREADY_EXISTS/.test(e.code)) && tries++ < 3) return round(); throw e; });
     }); });
   }
@@ -127,16 +130,16 @@ function open(up){ seenBy = null; if (!me || me.re) form(me ? false : up !== fal
 function form(up){
   scr(heroes(u(up ? "heroT" : "hiT")) + (up ? '<ul class="acw">' + [["☁️", "b1"], ["📱", "b2"], ["🔒", "b3"]].map(function(x){ return '<li><span>' + x[0] + '</span>' + u(x[1]) + '</li>'; }).join("") + '</ul>' : "") +
     '<div class="card acc1"><div class="tabs"><button id="tu" class="' + (up ? "on" : "") + '">' + u("up") + '</button><button id="ti" class="' + (up ? "" : "on") + '">' + u("inn") + '</button></div>' + field("am", "email", "mail", "username") + field("ap", "password", "pass", up ? "new-password" : "current-password") +
-    (up ? '<label class="aca"><input type="checkbox" id="ac"><span>' + u("agree") + '</span></label>' : "") + '<p class="ace" id="ace" role="alert"></p><button class="cta" id="go">' + u(up ? "up" : "inn") + '</button>' + (up ? "" : '<button class="link" id="fg">' + u("forgot") + '</button>') + '</div><p class="sub sm">' + u("why") + (up ? " " + u("what") : "") + '</p>');
+    (up ? Info.notice(A.LANG()) + '<label class="aca"><input type="checkbox" id="ac"><span>' + u("agree") + '</span></label>' : "") + '<p class="ace" id="ace" role="alert"></p><button class="cta" id="go">' + u(up ? "up" : "inn") + '</button>' + (up ? "" : '<button class="link" id="fg">' + u("forgot") + '</button>') + '</div><p class="sub sm">' + u("why") + '</p>');
   if (me) $("am").value = me.mail;
   function mail(){ return $("am").value.trim(); }
   var good = function(){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail()); };
   $("tu").onclick = function(){ if (!up) form(true); }; $("ti").onclick = function(){ if (up) form(false); };
   if (!up) $("fg").onclick = function(){ if (!good()){ say("eMail"); return; } doing(this, oob("PASSWORD_RESET", {email:mail()}).catch(function(e){ if (!/EMAIL_NOT_FOUND/.test(e.code || "")) throw e; }).then(function(){ A.toast(u("sent")); })); };
   $("go").onclick = function(){
-    var p = $("ap").value; if (!good()){ say("eMail"); return; } if (up && p.length < 8){ say("ePass"); return; } if (up && !$("ac").checked){ say("eAgree"); return; }
+    var p = $("ap").value; if (!good()){ say("eMail"); return; } if (up && p.length < 8){ say("ePass"); return; } if (up && !$("ac").checked){ say("eAgree"); return; } var when = Date.now();
     doing(this, auth(up ? "signUp" : "signInWithPassword", {email:mail(), password:p, returnSecureToken:true}).then(function(r){
-      var same = me && me.uid === r.localId; if (!same) me = {uid:r.localId}; me.mail = r.email || mail(); me.rt = r.refreshToken; delete me.re; seen(r); keep(); try { localStorage.setItem("hfacc1", "1"); } catch(e){}
+      var same = me && me.uid === r.localId; if (!same) me = {uid:r.localId}; me.mail = r.email || mail(); me.rt = r.refreshToken; delete me.re; if (up) me.ag = {v:Info.ver, at:when, l:Info.lang(A.LANG())}; seen(r); keep(); try { localStorage.setItem("hfacc1", "1"); } catch(e){}
       if (up) return oob("VERIFY_EMAIL", {idToken:r.idToken}).catch(function(){}).then(function(){ open(); });
       return check().then(function(){ open(); });
     }));
