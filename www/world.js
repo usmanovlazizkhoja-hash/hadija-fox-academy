@@ -3,15 +3,15 @@
 "use strict";
 var A, S;
 var TX = {
- ru:{room:"Дом", yard:"Сад", shop:"Магазин", mine:"Стоит", box:"В коробке", put:"Убрано в коробку", shall:"Всё", sht:"Игрушки", sha:"Звери", shp:"Растения", shm:"Музыка и наука", shh:"Для дома", boxT:"Нажми на свою вещь в магазине, и она спрячется в коробку. Нажми ещё раз, и вернётся.", lft:"Левее", rgt:"Правее", drag:"Двигай предметы пальцем. Нажми, и они оживут! Листай в стороны, там ещё есть место.", few:"Нужно ещё {n} 🪙. Монеты дают за уроки!", bought:"Новая вещь в твоём мире!",
+ ru:{room:"Дом", yard:"Сад", shop:"Магазин", mine:"Стоит", box:"В коробке", put:"Убрано в коробку", shall:"Всё", sht:"Игрушки", sha:"Звери", shp:"Растения", shm:"Музыка и наука", shh:"Для дома", boxT:"Нажми на свою вещь в магазине, и она спрячется в коробку. Нажми ещё раз, и вернётся.", sit:"Подержи Hadija или Fox пальцем и посади на диван!", lft:"Левее", rgt:"Правее", drag:"Двигай предметы пальцем. Нажми, и они оживут! Листай в стороны, там ещё есть место.", few:"Нужно ещё {n} 🪙. Монеты дают за уроки!", bought:"Новая вещь в твоём мире!",
      got:"Открыто", newA:"Новое достижение: {t}", dayT:"Выполни все задания и открой сундук", toon:"Посмотри мультик дня и ответь на вопрос", take:"Забрать", done:"Готово", chest:"Сундук дня", chestP:"Открой его, когда выполнишь все задания", chestD:"Сундук открыт! На сегодня всё, можно и отдохнуть.", open:"Открыть", week:"Дней на этой неделе: {n}", total:"Всего дней вместе: {n}. Они не сгорают, приходи, когда хочется.", wd:"ПВСЧПСВ", goT:"Начать",
      okE:"Ответь правильно в English", okM:"Реши примеры по математике", lesson:"Пройди урок", perf:"Получи 3 звезды за урок", fresh:"Пройди новый урок", rev:"Повтори слова", loot:"Подарок: {n} 🪙",
      pT:"Для родителей", age:"Класс ребёнка", less:"уроков пройдено", words:"слов знает", learn:"слов учит", wNote:"«Знает»: вспомнил слово в три разных дня. «Учит»: слово уже встречалось, Fox спросит его снова через несколько дней.", right:"ответов верно", days:"дней занятий", wk:"дней на этой неделе", hard:"Слова для повторения", none:"Пока нет: все слова даются легко.", snd:"Звуки и голос", mus:"Музыка", reset:"Сбросить прогресс", sure:"Нажмите ещё раз, чтобы стереть весь прогресс", priv:"Имя и прогресс хранятся на этом устройстве, нам они не отправляются. Если отвечать голосом в IELTS Speaking, речь превращает в текст служба Apple или Google, и голос может уйти на их серверы. В разделе «Малыши» телефон слышит только громкость, а записи голоса взрослого остаются на этом телефоне.", tip:"Прогресс по островам", lv:"уровень"},
- uz:{room:"Uy", yard:"Bog‘", shop:"Do‘kon", mine:"Turibdi", box:"Qutida", put:"Qutiga solindi", shall:"Hammasi", sht:"O‘yinchoqlar", sha:"Hayvonlar", shp:"O‘simliklar", shm:"Musiqa va fan", shh:"Uy uchun", boxT:"Do‘konda o‘z buyumingni bos, u qutiga yashirinadi. Yana bossang, qaytadi.", lft:"Chapga", rgt:"O‘ngga", drag:"Buyumlarni barmog‘ing bilan sur. Bossang, ular jonlanadi! Yon tomonlarga varaqla, u yerda ham joy bor.", few:"Yana {n} 🪙 kerak. Tangalar darslar uchun beriladi!", bought:"Dunyoingda yangi buyum!",
+ uz:{room:"Uy", yard:"Bog‘", shop:"Do‘kon", mine:"Turibdi", box:"Qutida", put:"Qutiga solindi", shall:"Hammasi", sht:"O‘yinchoqlar", sha:"Hayvonlar", shp:"O‘simliklar", shm:"Musiqa va fan", shh:"Uy uchun", boxT:"Do‘konda o‘z buyumingni bos, u qutiga yashirinadi. Yana bossang, qaytadi.", sit:"Hadija yoki Fox’ni barmog‘ing bilan bosib tur va divanga o‘tqaz!", lft:"Chapga", rgt:"O‘ngga", drag:"Buyumlarni barmog‘ing bilan sur. Bossang, ular jonlanadi! Yon tomonlarga varaqla, u yerda ham joy bor.", few:"Yana {n} 🪙 kerak. Tangalar darslar uchun beriladi!", bought:"Dunyoingda yangi buyum!",
      got:"Ochildi", newA:"Yangi yutuq: {t}", dayT:"Hamma vazifalarni bajar va sandiqni och", toon:"Kun multfilmini ko‘r va savolga javob ber", take:"Olish", done:"Tayyor", chest:"Kun sandig‘i", chestP:"Hamma vazifalarni bajarganda uni och", chestD:"Sandiq ochildi! Bugunga yetarli, dam olsa ham bo‘ladi.", open:"Ochish", week:"Bu haftadagi kunlar: {n}", total:"Birga o‘tgan kunlar: {n}. Ular yo‘qolmaydi, xohlagan payting kel.", wd:"DSCPJSY", goT:"Boshlash",
      okE:"English’da to‘g‘ri javob ber", okM:"Matematikadan misollar yech", lesson:"Darsni o‘t", perf:"Dars uchun 3 yulduz ol", fresh:"Yangi darsni o‘t", rev:"So‘zlarni takrorla", loot:"Sovg‘a: {n} 🪙",
      pT:"Ota-onalar uchun", age:"Bolaning sinfi", less:"dars o‘tildi", words:"so‘z biladi", learn:"so‘z o‘rganmoqda", wNote:"«Biladi»: so‘zni uch xil kunda esladi. «O‘rganmoqda»: so‘z uchragan, Fox uni bir necha kundan keyin yana so‘raydi.", right:"to‘g‘ri javob", days:"kun shug‘ullandi", wk:"kun shu haftada", hard:"Takrorlash uchun so‘zlar", none:"Hozircha yo‘q: hamma so‘zlar oson.", snd:"Tovush va ovoz", mus:"Musiqa", reset:"Natijalarni o‘chirish", sure:"Hamma natijani o‘chirish uchun yana bosing", priv:"Ism va natijalar shu qurilmada saqlanadi, bizga yuborilmaydi. IELTS Speaking da ovoz bilan javob berilsa, nutqni Apple yoki Google xizmati matnga aylantiradi va ovoz ularning serverlariga yuborilishi mumkin. «Kichkintoylar» bo‘limida telefon faqat ovoz balandligini eshitadi, kattalarning ovoz yozuvlari esa shu telefonda qoladi.", tip:"Orollar bo‘yicha natija", lv:"daraja"},
- en:{room:"House", yard:"Garden", shop:"Shop", mine:"Placed", box:"In the box", put:"Put away in the box", shall:"All", sht:"Toys", sha:"Animals", shp:"Plants", shm:"Music and science", shh:"For home", boxT:"Tap your own thing in the shop to put it in the box. Tap again to bring it back.", lft:"Move left", rgt:"Move right", drag:"Move things with your finger. Tap to bring them to life! Swipe sideways for more space.", few:"You need {n} 🪙 more. Lessons give coins!", bought:"A new thing in your world!",
+ en:{room:"House", yard:"Garden", shop:"Shop", mine:"Placed", box:"In the box", put:"Put away in the box", shall:"All", sht:"Toys", sha:"Animals", shp:"Plants", shm:"Music and science", shh:"For home", boxT:"Tap your own thing in the shop to put it in the box. Tap again to bring it back.", sit:"Hold Hadija or Fox with your finger and sit them on the sofa!", lft:"Move left", rgt:"Move right", drag:"Move things with your finger. Tap to bring them to life! Swipe sideways for more space.", few:"You need {n} 🪙 more. Lessons give coins!", bought:"A new thing in your world!",
      got:"Unlocked", newA:"New achievement: {t}", dayT:"Do all the tasks and open the chest", toon:"Watch the cartoon of the day and answer", take:"Collect", done:"Done", chest:"Chest of the day", chestP:"Open it when all tasks are done", chestD:"Chest opened! All done for today, time to rest.", open:"Open", week:"Days this week: {n}", total:"Days together: {n}. They never disappear, come whenever you like.", wd:"MTWTFSS", goT:"Start",
      okE:"Answer right in English", okM:"Solve maths tasks", lesson:"Finish a lesson", perf:"Get 3 stars in a lesson", fresh:"Finish a new lesson", rev:"Practise your words", loot:"Gift: {n} 🪙",
      pT:"For parents", age:"Child’s grade", less:"lessons done", words:"words known", learn:"words in progress", wNote:"“Known”: recalled on three different days. “In progress”: already met, Fox will ask again in a few days.", right:"answers right", days:"days of learning", wk:"days this week", hard:"Words to practise", none:"None yet: every word is going well.", snd:"Sounds and voice", mus:"Music", reset:"Reset progress", sure:"Press again to erase all progress", priv:"The name and progress stay on this device and are not sent to us. If you answer aloud in IELTS Speaking, an Apple or Google service turns speech into text, and the voice may go to their servers. In “Little ones” the phone only measures loudness, and a grown-up’s voice recordings stay on this phone.", tip:"Progress by island", lv:"level"}
@@ -73,7 +73,7 @@ function wide(){
   s.onpointermove = function(e){ if (m && e.buttons) s.scrollLeft = m.l - e.clientX + m.x; else m = null; };
   s.onpointerup = s.onpointerleave = function(){ m = null; };
 }
-window.addEventListener("resize", function(){ if (document.getElementById("wscr")) requestAnimationFrame(function(){ slide(pan[tab], true); }); });
+window.addEventListener("resize", function(){ if (document.getElementById("wscr")) requestAnimationFrame(function(){ slide(pan[tab], true); place(); }); });
 /* новая вещь встаёт на свободное место: сначала там, куда ребёнок сейчас смотрит, потом рядом */
 function spot(x){
   var b = document.getElementById("wsc"), w = b.clientWidth || 350, h = b.clientHeight || 370, c = pane(), all = IT.filter(function(o){ return o[6] === x[6] && o !== x && out(o[0]); }).map(function(o){ var p = S.world[o[0]]; return {x:p.x, y:p.y, s:o[3]}; });
@@ -81,7 +81,7 @@ function spot(x){
   var order = [c].concat([0, 1, -1].filter(function(k){ return k !== c; }));
   var ys = [x[5]].concat(x[5] > 74 ? [98, 91, 84, 78] : x[5] < 45 ? [22, 32, 42] : []);
   for (var j = 0; j < order.length; j++) for (var i = 0; i < ys.length; i++) for (var k = 0; k < xs.length; k++){
-    var q = xs[k] + order[j] * 100, v = ys[i]; if (order[j] === 0 && v > 55 && xs[k] > 24 && xs[k] < 80) continue; /* здесь стоят Hadija и Fox */
+    var q = xs[k] + order[j] * 100, v = ys[i]; if (v > 55 && ["hd", "fox"].some(function(f){ var p = spotOf(f); return !onSeat(p) && Math.abs(p.x - q) < 17; })) continue; /* здесь стоят Hadija и Fox */
     if (all.every(function(o){ var r = (o.s + x[3]) * .45; return Math.abs(o.x - q) * w / 100 > r || Math.abs(o.y - v) * h / 100 > r; })) return {x:q, y:v};
   }
   return {x:x[4] + c * 100, y:x[5]};
@@ -89,15 +89,15 @@ function spot(x){
 function world(){
   S.world = S.world || {}; var t = Live.hour();
   A.screen("world", A.top(A.T("world"), "home") + '<div class="tabs"><button data-t="g" class="' + (tab === "g" ? "on" : "") + '">🌳 ' + N("yard") + '</button><button data-t="r" class="' + (tab === "r" ? "on" : "") + '">🏠 ' + N("room") + '</button></div>' +
-    '<div class="scene wide t-' + t + '" id="wsc"><div class="wscr" id="wscr" dir="ltr"><div class="wrl">' + (tab === "g" ? Live.backdrop(t, true) + Live.pup("hd") + Live.pup("fh") : room(t) + Live.pup("hd") + Live.pup("fx")) +
+    '<div class="scene wide t-' + t + '" id="wsc"><div class="wscr" id="wscr" dir="ltr"><div class="wrl">' + (tab === "g" ? Live.backdrop(t, true) : room(t)) + who() +
     IT.filter(function(x){ return x[6] === tab && out(x[0]); }).map(function(x){ var p = S.world[x[0]]; return '<button class="thing" data-id="' + x[0] + '" aria-label="' + x[8][li()] + '" style="--x:' + p.x + ';top:' + p.y + '%;font-size:' + x[3] + 'px;z-index:' + Math.round(p.y) + '"><span>' + x[1] + '</span></button>'; }).join("") + Pets.things() + '</div></div><button class="wgo" id="wl" aria-label="' + N("lft") + '">‹</button><button class="wgo r" id="wr" aria-label="' + N("rgt") + '">›</button><span class="wdot" id="wdot" aria-hidden="true"><i></i><i></i><i></i></span></div>' +
-    '<p class="sub">' + N("drag") + '</p><div class="shoph"><b>' + N("shop") + '</b><span class="pill">🪙 ' + S.coins + '</span></div><div class="shsel">' + [""].concat(SH[tab]).map(function(k){ return '<button data-sh="' + k + '" class="' + (shelf[tab] === k ? "on" : "") + '">' + (k ? SI[k] + " " : "") + N("sh" + (k || "all")) + '</button>'; }).join("") + '</div><div class="shop">' +
+    '<p class="sub">' + N("drag") + (tab === "r" ? " " + N("sit") : "") + '</p><div class="shoph"><b>' + N("shop") + '</b><span class="pill">🪙 ' + S.coins + '</span></div><div class="shsel">' + [""].concat(SH[tab]).map(function(k){ return '<button data-sh="' + k + '" class="' + (shelf[tab] === k ? "on" : "") + '">' + (k ? SI[k] + " " : "") + N("sh" + (k || "all")) + '</button>'; }).join("") + '</div><div class="shop">' +
     IT.filter(function(x){ return x[6] === tab && (!shelf[tab] || x[9] === shelf[tab]); }).sort(function(a, b){ return a[2] - b[2]; }).map(function(x){ var own = S.world[x[0]]; return '<button class="good1' + (own ? " own" : S.coins < x[2] ? " far" : "") + '" data-buy="' + x[0] + '"><span>' + x[1] + '</span><b>' + x[8][li()] + '</b><small>' + (own ? own.off ? "📦 " + N("box") : "✓ " + N("mine") : "🪙 " + x[2]) + '</small></button>'; }).join("") + '</div>' + (IT.some(function(x){ return S.world[x[0]]; }) ? '<p class="sub sm">' + N("boxT") + '</p>' : "") + Pets.shelf());
   wide(); A.wire(); A.pokes(); Pets.wire(function(){ var y = scrollY; world(); window.scrollTo(0, y); });
   A.app.querySelectorAll("[data-t]").forEach(function(b){ b.onclick = function(){ if (tab === b.dataset.t) return; tab = b.dataset.t; Live.sfx("tap"); world(); }; });
   A.app.querySelectorAll("[data-sh]").forEach(function(b){ b.onclick = function(){ shelf[tab] = b.dataset.sh; Live.sfx("tap"); var y = scrollY; world(); window.scrollTo(0, y); }; });
   A.app.querySelectorAll("[data-buy]").forEach(function(b){ b.onclick = function(){ buy(b.dataset.buy); }; });
-  A.app.querySelectorAll(".thing").forEach(drag);
+  A.app.querySelectorAll(".thing").forEach(drag); place(true); A.app.querySelectorAll(".who").forEach(carry);
 }
 function it(id){ return IT.filter(function(x){ return x[0] === id; })[0]; }
 function buy(id){
@@ -109,28 +109,78 @@ function buy(id){
   }
   if (S.coins < x[2]){ Live.sfx("no"); A.toast(N("few").replace("{n}", x[2] - S.coins)); return; }
   S.coins -= x[2]; S.world[id] = spot(x); A.save(); pan[tab] = Math.floor(S.world[id].x / 100) + 1; var y = scrollY; world(); window.scrollTo(0, y); document.querySelector(".shop").scrollLeft = keep;
-  var el = document.querySelector('.thing[data-id="' + id + '"]'); el.classList.add("born"); Live.sfx("buy"); Live.burstAt(el, ["✨","⭐","🎉"], 14, 120); Live.act(document.querySelector(".scene .pup:nth-of-type(2)"), "hop");
+  var el = document.querySelector('.thing[data-id="' + id + '"]'); el.classList.add("born"); Live.sfx("buy"); Live.burstAt(el, ["✨","⭐","🎉"], 14, 120); Live.act(document.querySelector(".who[data-who=fox] .pup"), "hop");
   A.toast(N("bought"), "h_excited"); setTimeout(check, 1600);
 }
 function wiggle(el, x){ if (!el) return; var s = el.firstChild; s.className = ""; void s.offsetWidth; s.className = "m-" + x[7] + " once"; Live.sfx("pop"); Live.burstAt(el, ["💛","✨"], 7, 70); setTimeout(function(){ s.className = ""; }, 1700); }
-function drag(el){
-  var st = null, id = el.dataset.id, pt = Pets.has(id), x = it(id), P = pt ? Pets.pos(id) : S.world[id], box = document.getElementById("wsc"), scr = document.getElementById("wscr"), raf = 0;
-  el.onpointerdown = function(e){ st = {x:e.clientX, y:e.clientY, cx:e.clientX, cy:e.clientY, s:scr.scrollLeft, l:P.x, t:P.y, mv:false}; try { el.setPointerCapture(e.pointerId); } catch(_){} };
-  /* у края экрана сцена едет сама, и вещь можно унести в соседнюю комнату */
+/* Hadija и Fox: их можно взять, если чуть подержать, и посадить. Места хранятся в S.who: x, y как у вещей, on: на чём сидят, n: какое место.
+   SEAT: сколько мест и как высоко сиденье от низа картинки (доля размера) */
+var SEAT = {sofa:[2, .36], bed:[2, .36], chair:[1, .42], swing:[1, .42], horse:[1, .56], unicorn:[1, .5]};
+var HOME = {g:{hd:{x:29, y:97}, fox:{x:62, y:97}}, r:{hd:{x:34, y:97}, fox:{x:63, y:97}}};
+function spotOf(w){ var a = S.who = S.who || {}, b = a[tab] = a[tab] || {}; return b[w] = b[w] || {x:HOME[tab][w].x, y:HOME[tab][w].y}; }
+function onSeat(p){ return p.on && SEAT[p.on] && out(p.on) && it(p.on)[6] === tab; }
+function face(w, sit){ return Live.pup(w === "hd" ? "hd" : tab === "g" && !sit ? "fh" : "fx", sit ? "sit" : ""); }
+function who(){ return ["hd", "fox"].map(function(w){ var s = onSeat(spotOf(w)); return '<span class="who' + (s ? " st" : "") + '" data-who="' + w + '">' + face(w, s) + '</span>'; }).join(""); }
+/* где стоит или сидит; чем дальше по полу, тем меньше */
+function far(y){ return .72 + .28 * Math.max(0, Math.min(1, (y - 78) / 19)); }
+function place(calm){
+  var scr = document.getElementById("wscr"); if (!scr) return; var W0 = scr.clientWidth || 350, H0 = scr.clientHeight || 370;
+  document.querySelectorAll(".who").forEach(function(el){
+    var w = el.dataset.who, p = spotOf(w), s = onSeat(p), x = p.x, y = p.y, k, z; if (el.classList.contains("held")) return;
+    if (p.on && !s){ delete p.on; delete p.n; p.y = y = Math.max(78, Math.min(97, y)); }
+    if (el.classList.contains("st") !== !!s) dress(el, w, s);
+    if (s){
+      var o = S.world[p.on], q = it(p.on), t = SEAT[p.on], h = el.firstChild.offsetHeight; k = .72 * Math.min(1.15, W0 / 350); if (t[0] === 1) k *= .92;
+      x = o.x + (t[0] > 1 ? (p.n ? 1 : -1) * q[3] * .25 / W0 * 100 : 0); y = o.y + (h * k * (w === "hd" ? .355 : .22) - q[3] * t[1]) / H0 * 100; z = Math.round(o.y) + 1;
+    } else { k = far(y); z = Math.round(y); }
+    el.classList.toggle("go", !calm); el.style.setProperty("--x", x); el.style.setProperty("--k", k.toFixed(3)); el.style.top = y + "%"; el.style.zIndex = z;
+  });
+}
+/* пока палец на экране, прежнюю картинку только прячем: если её убрать, телефон решит, что листают страницу */
+function dress(el, w, sit, held){ el.classList.toggle("st", !!sit); if (held){ el.firstChild.style.display = "none"; el.insertAdjacentHTML("afterbegin", face(w, sit)); } else el.innerHTML = face(w, sit); A.pokes(); }
+/* отпустили: если под ним диван, кровать, стул или лошадка со свободным местом, садится */
+function land(el, w, p){
+  var scr = document.getElementById("wscr"), W0 = scr.clientWidth, H0 = scr.clientHeight, h = el.firstChild.offsetHeight * far(p.y), hip = p.y * H0 / 100 - h * (w === "hd" ? .36 : .22), other = spotOf(w === "hd" ? "fox" : "hd"), best = null;
+  Object.keys(SEAT).forEach(function(id){
+    if (!out(id) || it(id)[6] !== tab) return; var o = S.world[id], z = it(id)[3], dx = (p.x - o.x) * W0 / 100, dy = hip - (o.y * H0 / 100 - z * SEAT[id][1]), d = Math.abs(dx) + Math.abs(dy); if (Math.abs(dx) > z * .55 + 12 || Math.abs(dy) > 55) return;
+    var n = SEAT[id][0] > 1 && dx > 0 ? 1 : 0; if (other.on === id){ if (SEAT[id][0] < 2) return; n = other.n ? 0 : 1; } if (!best || d < best.d) best = {id:id, n:n, d:d};
+  });
+  if (best){ p.on = best.id; p.n = best.n; Live.sfx("pop"); } else { p.y = Math.max(78, Math.min(97, p.y)); Live.sfx("tap"); }
+  place(); A.save(); if (best) Live.burstAt(el, ["💛","✨"], 7, 70);
+}
+function carry(el){
+  var w = el.dataset.who, p = spotOf(w), t = 0, hold = false, moved = false;
+  function grab(){ hold = true; var s = document.getElementById("wscr"); if (p.on){ p.x = +el.style.getPropertyValue("--x"); p.y = Math.min(99, parseFloat(el.style.top)); delete p.on; delete p.n; dress(el, w, false, true); } el.classList.remove("go"); el.style.setProperty("--k", far(p.y).toFixed(3)); el.classList.add("held"); Live.sfx("tap"); return s; }
+  var mv = mover(el, p, 40, 99, function(){ el.style.setProperty("--k", far(p.y).toFixed(3)); });
+  el.addEventListener("touchmove", function(e){ if (hold && e.cancelable) e.preventDefault(); }, {passive:false});
+  el.oncontextmenu = function(e){ e.preventDefault(); };
+  el.onpointerdown = function(e){ if (e.button) return; moved = false; var x = e.clientX, y = e.clientY, id = e.pointerId; clearTimeout(t); el._s = [x, y]; t = setTimeout(function(){ if (!el._s) return; grab(); try { el.setPointerCapture(id); } catch(_){} mv.start(x, y); }, e.pointerType === "mouse" ? 120 : 220); };
+  el.onpointermove = function(e){ if (!el._s) return; if (!hold){ if (Math.abs(e.clientX - el._s[0]) + Math.abs(e.clientY - el._s[1]) > 9){ clearTimeout(t); el._s = null; } return; } if (Math.abs(e.clientX - el._s[0]) + Math.abs(e.clientY - el._s[1]) > 6) moved = true; mv.move(e.clientX, e.clientY); };
+  el.onpointerup = el.onpointercancel = function(){ clearTimeout(t); el._s = null; if (!hold) return; hold = false; mv.end(); el.classList.remove("held"); while (el.children.length > 1) el.lastChild.remove(); land(el, w, p); };
+  /* после переноса нажатие не считается */
+  el.addEventListener("click", function(e){ if (moved){ moved = false; e.stopPropagation(); e.preventDefault(); } }, true);
+}
+/* общее движение за пальцем. У края экрана сцена едет сама, и вещь можно унести в соседнюю комнату */
+function mover(el, P, y0, y1, also){
+  var st = null, raf = 0, box = document.getElementById("wsc"), scr = document.getElementById("wscr");
   function edge(now){
-    raf = 0; if (!st || !st.mv || !el.isConnected) return; var r = box.getBoundingClientRect(), v = st.cx < r.left + 34 ? -1 : st.cx > r.right - 34 ? 1 : 0; if (!v){ st.at = 0; return; }
+    raf = 0; if (!st || !el.isConnected) return; var r = box.getBoundingClientRect(), v = st.cx < r.left + 34 ? -1 : st.cx > r.right - 34 ? 1 : 0; if (!v){ st.at = 0; return; }
     var was = scr.scrollLeft; scr.scrollLeft = was + v * Math.min(24, Math.max(1, (now - (st.at || now - 16)) * .42)); st.at = now; if (scr.scrollLeft !== was) put(); raf = requestAnimationFrame(edge);
   }
   function put(){
-    var r = {width:scr.clientWidth, height:scr.clientHeight}; P.x = Math.max(-96, Math.min(196, st.l + (st.cx - st.x + scr.scrollLeft - st.s) / r.width * 100)); P.y = Math.max(16, Math.min(99, st.t + (st.cy - st.y) / r.height * 100));
-    el.style.setProperty("--x", P.x); el.style.top = P.y + "%"; el.style.zIndex = Math.round(P.y);
+    P.x = Math.max(-96, Math.min(196, st.l + (st.cx - st.x + scr.scrollLeft - st.s) / scr.clientWidth * 100)); P.y = Math.max(y0, Math.min(y1, st.t + (st.cy - st.y) / scr.clientHeight * 100));
+    el.style.setProperty("--x", P.x); el.style.top = P.y + "%"; el.style.zIndex = Math.round(P.y); if (also) also();
   }
+  return {start:function(x, y){ st = {x:x, y:y, cx:x, cy:y, s:scr.scrollLeft, l:P.x, t:P.y}; }, move:function(x, y){ if (!st) return; st.cx = x; st.cy = y; put(); if (!raf) raf = requestAnimationFrame(edge); }, end:function(){ st = null; }};
+}
+function drag(el){
+  var st = null, id = el.dataset.id, pt = Pets.has(id), x = it(id), P = pt ? Pets.pos(id) : S.world[id], mv = mover(el, P, 16, 99, SEAT[id] ? function(){ place(true); } : null);
+  el.onpointerdown = function(e){ st = {x:e.clientX, y:e.clientY, mv:false}; mv.start(e.clientX, e.clientY); try { el.setPointerCapture(e.pointerId); } catch(_){} };
   el.onpointermove = function(e){
-    if (!st) return; st.cx = e.clientX; st.cy = e.clientY; var dx = e.clientX - st.x, dy = e.clientY - st.y; if (!st.mv && Math.abs(dx) + Math.abs(dy) < 7) return;
-    if (!st.mv){ st.mv = true; el.classList.add("held"); }
-    put(); if (!raf) raf = requestAnimationFrame(edge);
+    if (!st) return; if (!st.mv && Math.abs(e.clientX - st.x) + Math.abs(e.clientY - st.y) < 7) return;
+    if (!st.mv){ st.mv = true; el.classList.add("held"); } mv.move(e.clientX, e.clientY);
   };
-  el.onpointerup = el.onpointercancel = function(e){ if (!st) return; var m = st.mv; st = null; el.classList.remove("held"); if (m){ A.save(); Live.sfx("tap"); } else if (e.type === "pointerup") poke(); };
+  el.onpointerup = el.onpointercancel = function(e){ if (!st) return; var m = st.mv; st = null; mv.end(); el.classList.remove("held"); if (m){ A.save(); Live.sfx("tap"); } else if (e.type === "pointerup") poke(); };
   function poke(){ if (pt) Pets.squeeze(el, id); else wiggle(el, x); }
   el.onclick = function(e){ if (!e.detail) poke(); };
 }
