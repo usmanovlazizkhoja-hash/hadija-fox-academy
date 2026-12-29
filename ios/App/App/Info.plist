@@ -4,10 +4,18 @@
 <dict>
   <key>CAPACITOR_DEBUG</key>
 	<string>$(CAPACITOR_DEBUG)</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>en</string>
+		<string>ru</string>
+		<string>uz</string>
+	</array>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Микрофон нужен в разделе «Малыши»: картинки оживают от голоса ребёнка, а взрослый может записать слова своим голосом. Записи остаются на устройстве.</string>
+	<string>The microphone is used in “Little ones”: pictures come alive when your child makes a sound, and a grown-up can record words in their own voice. Recordings stay on the device.</string>
 	<key>CFBundleDisplayName</key>
         <string>Hadija &amp; Fox</string>
 	<key>CFBundleExecutable</key>

@@ -3142,4 +3142,7 @@ gnu|نو|le gnou|el ñu|o gnu
 windsurfing|ركوب الأمواج الشراعي|la planche à voile|el windsurf|o windsurfe
 waffle|وافل|la gaufre|el gofre|o waffle
 yoga|يوغا|le yoga|el yoga|a ioga
+Русский язык|اللغة الروسية|Russe|Ruso|Russo
+Правила и задания, 1–8 класс|قواعد وتمارين، الصفوف 1–8|Règles et exercices, classes 1 à 8|Reglas y ejercicios, grados 1–8|Regras e exercícios, 1º ao 8º ano
+Узбекский язык|اللغة الأوزبكية|Ouzbek|Uzbeko|Usbeque
 `);

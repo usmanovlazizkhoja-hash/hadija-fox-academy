@@ -4,7 +4,7 @@
 "use strict";
 var D = window.KNOWD, A, CN = {};
 var LL = ["ru", "uz", "en", "tg", "kk", "ar", "fr", "es", "pt"];
-function o5(s){ s = (s || "").split("~"); return {ru:s[0], uz:s[1], en:s[2], tg:s[3], kk:s[4], ar:s[5], fr:s[6], es:s[7], pt:s[8]}; }
+function o5(s){ s = (s || "").split("~"); return {ru:s[0], uz:s[1], en:s[2], tg:s[3] || s[0], kk:s[4] || s[0], ar:s[5] || s[2], fr:s[6] || s[2], es:s[7] || s[2], pt:s[8] || s[2]}; }
 D.cn.trim().split("\n").forEach(function(l){ var p = l.split(";"), c = p[2].split(","); CN[p[0]] = {id:p[0], k:p[1], x:+c[0], y:+c[1], n:o5(p[3]), cap:o5(p[4]), f:o5(p[5])}; });
 /* одинаково на всех языках */
 function all9(s){ var o = {}; LL.forEach(function(l){ o[l] = s; }); return o; }
@@ -39,7 +39,7 @@ function parseR(t){
 }
 function txl(g){ return g === "uz" || g === "en" ? g : /^(ru|tg|kk)$/.test(g) ? "ru" : "en"; }
 function rl(){ return A.S && /^(ru|uz|en)$/.test(A.S.rl) ? A.S.rl : txl(lg()); }
-window.SCI = parse(D.sci); window.GRAM = parse(D.gram); window.READ = parseR(D.read);
+window.SCI = parse(D.sci); window.GRAM = parse(D.gram); window.READ = parseR(D.read); window.RUS = parse(D.rus); window.OZB = parse(D.ozb);
 window.EARTH = parse(D.earth); window.HIST = parseH(D.hist);
 
 var U = {
@@ -68,6 +68,9 @@ var U = {
  pic:["Открыть картинку", "Rasmni ochish", "Open the picture", "Расмро кушодан", "Суретті ашу", "افتح الصورة", "Ouvrir l’image", "Abrir la imagen", "Abrir a imagem"]
 };
 function lg(){ return A.LANG(); }
+/* язык заданий: английская грамматика, русский язык, узбекский язык */
+function tl(l){ return /^rs-/.test(l.id) ? "ru" : /^oz-/.test(l.id) ? "uz" : "en"; }
+function ask(l){ return U.qGap[tl(l) === "uz" ? 1 : 0]; }
 function u(k, x){ var s = U[k][LL.indexOf(lg())] || U[k][2]; return x === undefined ? s : s.replace("{x}", x); }
 function t5(o){ return o[lg()] || o.ru; }
 function year(y){
@@ -136,8 +139,8 @@ function tasksOf(l){
     return shuf(T).slice(0, 10);
   }
   if (l.kn === "G"){
-    var g = window.GRAMG[l.id], was = {}, z, n = 0;
-    while (T.length < 10 && n++ < 400){ z = g(); if (was[z.q + (z.q === "___" ? z.a : "")]) continue; was[z.q + (z.q === "___" ? z.a : "")] = 1; add(mc({q:u(z.q === "___" ? "qOrd" : "qGap"), x:z.q === "___" ? "" : z.q, h:z.e ? '<div class="kemo sm"><span>' + z.e + '</span></div>' : "", w:z.q === "___" ? z.a : z.q.replace("___", z.a), nr:1}, z.a, z.w)); }
+    var g = window.GRAMG[l.id], was = {}, z, n = 0, key;
+    while (T.length < 10 && n++ < 400){ z = g(); key = z.q + (z.t || "") + (z.q === "___" || !z.q || tl(l) !== "en" ? z.a : ""); if (was[key]) continue; was[key] = 1; if (tl(l) !== "en"){ add(mc({q:z.t || ask(l), x:z.q, h:z.e ? '<div class="kemo sm"><span>' + z.e + '</span></div>' : "", w:z.f || z.q.replace("___", z.a), nx:/[\p{L}+]___|___\p{L}/u.test(z.q)}, z.a, z.w)); continue; } add(mc({q:u(z.q === "___" ? "qOrd" : "qGap"), x:z.q === "___" ? "" : z.q, h:z.e ? '<div class="kemo sm"><span>' + z.e + '</span></div>' : "", w:z.q === "___" ? z.a : z.q.replace("___", z.a), nr:1}, z.a, z.w)); }
     return T;
   }
   if (l.kn === "R") return l.tx[rl()].q.map(function(q){ return mc({q:q[0]}, q[1], q.slice(2)); });
@@ -166,7 +169,7 @@ function others(l){ var r = []; window.HIST.forEach(function(I){ if (I.L.indexOf
 window.KnowPlay = function(a){
   A = a; var app = a.app, esc = a.esc;
   function $(id){ return document.getElementById(id); }
-  function lang(l){ window.LANG = l && l.kn === "G" ? "en" : l && l.kn === "R" ? rl() : lg(); }
+  function lang(l){ window.LANG = l && l.kn === "G" ? tl(l) : l && l.kn === "R" ? rl() : lg(); }
   /* рассказ целиком или правило: можно открыть во время вопросов */
   function info(l){
     var d = document.createElement("div"), s = l.kn === "G" ? l.cards.map(function(c){ return '<p><b dir="ltr">' + esc(t5(c.n)) + '</b><br>' + esc(t5(c.x)) + '</p>'; }).join("") : '<div dir="ltr">' + l.tx[rl()].p.map(function(p){ return '<p>' + esc(p) + '</p>'; }).join("") + '</div>';
@@ -198,7 +201,7 @@ window.KnowPlay = function(a){
     var X = a.lessonById(id), l = X.l, r = 0, ok1 = 0, sco = 0, hlp = 0, miss, busy, Q, ltr = /[GR]/.test(l.kn) ? ' dir="ltr"' : ""; lang(l); Q = tasksOf(l); var N0 = Q.length;
     function draw(){
       var t = Q[r], h; miss = 0; busy = false; window.__kn = t; lang(l);
-      h = '<div class="gbar"><button class="x" id="ex" aria-label="✕">✕</button><span class="gprog"><i style="width:' + r / Q.length * 100 + '%"></i></span><small>' + (r + 1) + '/' + Q.length + '</small></div>' + (t.rp ? '<div class="adp up"><img src="img/face_fox.webp" alt=""><span>' + a.adt("rp") + '</span></div>' : "") + '<div data-nt="1">' + (t.x ? '<div class="kx"' + ltr + '>' + esc(t.x) + a.reader(t.x.replace("___", "…")) + '</div>' : "") + (t.tap ? "" : t.h || "") + '<div class="chq"><b>' + esc(t.q) + '</b>' + (t.nr ? "" : a.reader(t.q)) + '</div>' + (t.tap ? mapSvg({tap:1}) : "") + '<p class="chn">&nbsp;</p>';
+      h = '<div class="gbar"><button class="x" id="ex" aria-label="✕">✕</button><span class="gprog"><i style="width:' + r / Q.length * 100 + '%"></i></span><small>' + (r + 1) + '/' + Q.length + '</small></div>' + (t.rp ? '<div class="adp up"><img src="img/face_fox.webp" alt=""><span>' + a.adt("rp") + '</span></div>' : "") + '<div data-nt="1">' + (t.x ? '<div class="kx"' + ltr + '>' + esc(t.x) + (t.nx ? "" : a.reader(t.x.replace("___", "…"))) + '</div>' : "") + (t.tap ? "" : t.h || "") + '<div class="chq"><b>' + esc(t.q) + '</b>' + (t.nr ? "" : a.reader(t.q)) + '</div>' + (t.tap ? mapSvg({tap:1}) : "") + '<p class="chn">&nbsp;</p>';
       if (t.fl) h += '<div class="mcs kfl">' + t.fl.map(function(c, i){ return '<button class="mopt" data-v="' + i + '" aria-label="' + (i + 1) + '">' + flag(c) + '</button>'; }).join("") + '</div>';
       else if (!t.tap) h += '<div class="mcs' + (t.o.length % 2 || t.o.some(function(x){ return x.length > 11; }) ? " long" : "") + '"' + ltr + '>' + t.o.map(function(x, i){ return '<button class="mopt" data-v="' + i + '">' + esc(x) + '</button>'; }).join("") + '</div>';
       if (ltr) h += '<button class="link kri" id="ri">📖 ' + u(l.kn === "G" ? "rule" : "text") + '</button>';

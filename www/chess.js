@@ -315,7 +315,7 @@ window.ChessPlay = function(a){
     function lost(){ /* взятые фигуры каждой стороны */
       var n = {}, r = {w:"", b:"", d:0}, full = [0, 8, 2, 2, 2, 1]; for (var i = 0; i < 128; i++) if (!(i & 0x88) && p.b[i]) n[p.b[i]] = (n[p.b[i]] || 0) + 1;
       for (var t = 5; t > 0; t--){ for (var k = full[t] - (n[t] || 0); k > 0; k--) r.b += pic(t); for (k = full[t] - (n[-t] || 0); k > 0; k--) r.w += pic(-t); r.d += PV[t] * ((n[t] || 0) - (n[-t] || 0)); } return r; }
-    function side(s, v, tag){ var ct = s > 0 ? v.w : v.b, d = v.d * s; return '<div class="pls"><b>' + tag + '</b><span>' + ct + '</span>' + (d > 0 ? '<em>+' + d + '</em>' : "") + '</div>'; }
+    function side(s, v, tag){ var ct = s > 0 ? v.w : v.b, d = v.d * s; return '<div class="chpl"><b>' + tag + '</b><span>' + ct + '</span>' + (d > 0 ? '<em>+' + d + '</em>' : "") + '</div>'; }
     function draw(fresh){
       var me = l.lv ? G.me : 1, v = lost(), chk = C.check(p), o = {flip:me < 0, sel:sel, l:lastM ? [lastM.f, lastM.t] : [], chk:chk ? p.k[p.s] : -1, d:sel >= 0 ? C.moves(p).filter(function(m){ return m.f === sel; }).map(function(m){ return m.t; }) : [], g:hint ? [hint.f, hint.t] : [], ro:!!end || think};
       var st = end ? endT2() : (chk ? u("ch") + " " : "") + (l.lv ? mine() ? u("you") : u("wait", [a.tr(l.t)]) : p.s > 0 ? u("tw") : u("tb"));
