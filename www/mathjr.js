@@ -29,7 +29,7 @@ var neib = topic("m-neib", "🏘️", "Соседи числа|Sonning qo‘shni
 ]);
 var chain = topic("m-chain", "🪜", "Лесенка|Zinapoya|The staircase", "Считаем по шагам|Qadamma-qadam hisoblaymiz|Step by step", [
  [function(){ var a = R(3, 9), b = R(1, 6), c = R(1, a); return N("jch1", [a, b, c], "{0} + {1} − {2}", a + b - c, "Сначала сложи, потом отними.|Avval qo‘sh, keyin ayir.|Add first, then take away."); },
-  function(){ var a = R(1, 6), b = R(1, 6), c = R(1, 6); return N("jch2", [a, b, c], "{0} + {1} + {2}", a + b + c, "Ищи пару, которая даёт 10.|10 ni beradigan juftni qidir.|Look for a pair that makes 10."); }],
+  function(){ var a = R(1, 9), v = shuffle([a, 10 - a, R(1, 6)]), b = v[1], c = v[2]; a = v[0]; return N("jch2", [a, b, c], "{0} + {1} + {2}", a + b + c, "Ищи пару, которая даёт 10.|10 ni beradigan juftni qidir.|Look for a pair that makes 10."); }],
  [function(){ var a = R(20, 60), b = R(5, 30), c = R(5, 20); return N("jch1", [a, b, c], "{0} + {1} − {2}", a + b - c, "Иди слева направо.|Chapdan o‘ngga yur.|Go from left to right."); },
   function(){ var a = R(5, 40); return Q("jch3", [a], "Я прыгаю от числа {0} три раза по 5 вперёд. Где я окажусь?|{0} sonidan oldinga uch marta 5 tadan sakrayman. Qayerga boraman?|I start at {0} and jump forward 5 three times. Where do I land?", a + 15, "Три прыжка по 5 это 15.|5 tadan uch sakrash bu 15.|Three jumps of 5 make 15."); }],
  [function(){ var a = R(2, 9), b = R(2, 9), c = R(10, 60); return N("jch4", [a, b, c], "{0} × {1} + {2}", a * b + c, "Сначала умножь.|Avval ko‘paytir.|Multiply first."); },
