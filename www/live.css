@@ -1,6 +1,6 @@
 /* ===== живой слой: небо, персонажи, острова ===== */
-html{background:#8fd4ff}
-body{background:linear-gradient(180deg,var(--a,#6cc6ff) 0%,var(--b,#a8e0ff) 38%,var(--e,#dff4ff) 70%,var(--g,#e9fbe1) 100%) fixed;overflow-x:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+html{background:#8fd4ff;overflow-x:clip}
+body{background:linear-gradient(180deg,var(--a,#6cc6ff) 0%,var(--b,#a8e0ff) 38%,var(--e,#dff4ff) 70%,var(--g,#e9fbe1) 100%) fixed;overflow-x:hidden;overflow-x:clip;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
 input,textarea{-webkit-user-select:text;user-select:text}
 /* страницу прокрутили: под часами и островком iPhone размытая полоса, чтобы кнопки не мешались с ними */
 body::before{content:"";display:block;position:fixed;inset:0 0 auto;height:env(safe-area-inset-top);z-index:40;pointer-events:none;opacity:0;transition:opacity .2s;background:#dff1ffd9;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
