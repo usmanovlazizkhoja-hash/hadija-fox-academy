@@ -61,6 +61,11 @@ var U = {
  qOld:["Что было раньше?", "Qaysi biri oldin bo‘lgan?", "Which came first?", "Кадомаш пештар буд?", "Қайсысы бұрын болған?", "أيهما كان أولًا؟", "Qu’est-ce qui était en premier ?", "¿Qué fue antes?", "O que veio primeiro?"],
  qGap:["Что подходит?", "Qaysi biri to‘g‘ri keladi?", "Which one fits?", "Кадомаш мувофиқ аст?", "Қайсысы сәйкес?", "ما المناسب؟", "Que faut-il mettre ?", "¿Cuál encaja?", "Qual completa?"],
  qOrd:["Какое предложение верное?", "Qaysi gap to‘g‘ri?", "Which sentence is right?", "Кадом ҷумла дуруст аст?", "Қай сөйлем дұрыс?", "أي جملة صحيحة؟", "Quelle phrase est correcte ?", "¿Qué frase es correcta?", "Qual frase está certa?"],
+ qScl:["Сколько это на самом деле?", "Bu aslida qancha?", "How far is it really?", "Ин дар асл чӣ қадар аст?", "Бұл шын мәнінде қанша?", "كم يساوي هذا في الواقع؟", "Quelle est la distance réelle ?", "¿Cuánto es en realidad?", "Quanto é na realidade?"],
+ qMap:["Сколько сантиметров это на карте?", "Bu xaritada necha santimetr?", "How many centimetres is it on the map?", "Ин дар харита чанд сантиметр аст?", "Бұл картада неше сантиметр?", "كم سنتيمترًا يساوي هذا على الخريطة؟", "Combien de centimètres sur la carte ?", "¿Cuántos centímetros son en el mapa?", "Quantos centímetros são no mapa?"],
+ qTim:["Который час: {x}?", "Soat necha: {x}?", "What time is it: {x}?", "Соат чанд: {x}?", "Сағат неше: {x}?", "كم الساعة: {x}؟", "Quelle heure est-il : {x} ?", "¿Qué hora es: {x}?", "Que horas são: {x}?"],
+ qDay:["На сколько градусов днём теплее, чем ночью?", "Kunduzi tundagidan necha daraja issiqroq?", "How many degrees warmer is it by day than at night?", "Рӯзона аз шабона чанд дараҷа гармтар аст?", "Күндіз түнгіден неше градусқа жылы?", "بكم درجة يكون النهار أدفأ من الليل؟", "De combien de degrés fait-il plus chaud le jour que la nuit ?", "¿Cuántos grados más hace de día que de noche?", "Quantos graus a mais faz de dia do que à noite?"],
+ qTop:["Сколько градусов на вершине?", "Cho‘qqida necha daraja?", "What is the temperature at the top?", "Дар қулла чанд дараҷа аст?", "Шыңда неше градус?", "كم درجة الحرارة على القمة؟", "Quelle température fait-il au sommet ?", "¿Qué temperatura hay en la cima?", "Qual é a temperatura no topo?"],
  rule:["Правило", "Qoida", "The rule", "Қоида", "Ереже", "القاعدة", "La règle", "La regla", "A regra"],
  text:["Текст", "Matn", "The text", "Матн", "Мәтін", "النص", "Le texte", "El texto", "O texto"],
  hiG:["Прочитай правило, а потом выбирай ответы!", "Qoidani o‘qi, keyin javoblarni tanla!", "Read the rule, then choose the answers!", "Қоидаро хон, баъд ҷавобҳоро интихоб кун!", "Ережені оқы, сосын жауаптарды таңда!", "اقرأ القاعدة ثم اختر الإجابات!", "Lis la règle, puis choisis les réponses !", "¡Lee la regla y luego elige las respuestas!", "Leia a regra e depois escolha as respostas!"],
@@ -127,6 +132,28 @@ function qC(c, cc, k){
   if (k === "pin") return mc({q:u("qPin"), h:mapSvg({pin:[C.x, C.y]})}, n, nn);
   if (k === "fact") return leaks(t5(C.f), n) ? null : mc({q:u("qFact"), x:t5(C.f)}, n, nn);
 }
+/* география с числами: масштаб, часовые пояса, температура. Числа каждый раз новые */
+function R9(a, b){ return a + Math.floor(Math.random() * (b - a + 1)); }
+function cyr(){ return /^(ru|tg|kk)$/.test(lg()); }
+function un(k){ return lg() === "ar" ? {km:"كم", cm:"سم", h:"س"}[k] : lg() === "uz" ? {km:"km", cm:"sm", h:"soat"}[k] : cyr() ? {km:"км", cm:"см", h:lg() === "ru" ? "ч" : lg() === "tg" ? "соат" : "сағ"}[k] : {km:"km", cm:"cm", h:"h"}[k]; }
+function sg(n){ return (n > 0 ? "+" : n < 0 ? "−" : "") + Math.abs(n) + "°"; }
+/* разница с Ташкентом в часах; только страны, где часы не переводят на лето */
+var TZ = {jp:4, kr:4, cn:3, id:2, sa:-2, ke:-2, tr:-2, ae:-1};
+var NUM = {
+  "e-scale":function(i){
+    var k = [2, 5, 10, 20, 50, 100][R9(0, 5)], c = R9(2, 9), x = "📏 1 " + un("cm") + " = " + k + " " + un("km") + " · ", U1 = " " + un("km"), U2 = " " + un("cm");
+    if (i % 2) return mc({q:u("qMap"), x:x + k * c + U1 + " = ?", w:k * c + " : " + k + " = " + c + U2, nx:1}, c + U2, [c + 1, c - 1, c + 2, c * 2 + 1].map(function(n){ return n + U2; }));
+    return mc({q:u("qScl"), x:x + c + U2 + " = ?", w:c + " · " + k + " = " + k * c + U1, nx:1}, k * c + U1, [k * (c + 1), k * (c - 1), k + c, k * c * 10].map(function(n){ return n + U1; }));
+  },
+  "e-time":function(){
+    var a = Object.keys(TZ), c = a[R9(0, a.length - 1)], d = TZ[c], h = R9(5, 18), f = function(n){ return (n + 24) % 24 + ":00"; }, n = t5(CN[c].cap), s = (d > 0 ? "+" : "−") + Math.abs(d);
+    return mc({q:u("qTim", n), x:"🕐 " + t5(CN.uz.cap) + " " + f(h) + " · " + n + " " + s + " " + un("h"), w:n + ": " + f(h + d), nx:1}, f(h + d), [f(h - d), f(h), f(h + d + 1), f(h + d - 1)]);
+  },
+  "e-cli":function(i){
+    if (i % 2){ var t = R9(12, 32), k = R9(1, 5), r = t - 6 * k; return mc({q:u("qTop"), x:"🏔️ ⬇️ " + sg(t) + " · ⬆️ " + k + " " + un("km") + " · 1 " + un("km") + " = −6°", w:sg(t) + " − " + 6 * k + "° = " + sg(r), nx:1}, sg(r), [r + 6, r - 6, t - k, t + 6 * k].map(sg)); }
+    var a = R9(4, 20), b = R9(-12, 3); return mc({q:u("qDay"), x:"☀️ " + sg(a) + " · 🌙 " + sg(b), w:a + " − " + (b < 0 ? "(−" + -b + ")" : b) + " = " + (a - b) + "°", nx:1}, a - b + "°", [Math.abs(a + b), a - b + 1, a - b - 1, a - b + 10].map(function(n){ return n + "°"; }));
+  }
+};
 function tasksOf(l){
   var T = [], add = function(t){ if (t) T.push(t); };
   if (l.kn === "F"){
@@ -159,6 +186,8 @@ function tasksOf(l){
     else if (/,w$/.test(c.pic)){ var p = pinOf(c.pic); p[2] = ""; add(mc({q:u("qWhere"), h:mapSvg({pin:p})}, N[i], W)); }
     else if (!leaks(t5(c.x), N[i])) add(mc({q:u("qAbout"), x:t5(c.x)}, N[i], W));
   });
+  /* в уроках с числами половина вопросов на счёт */
+  if (NUM[l.id]){ var G = [], wx = {}, g9 = 0; while (G.length < 5 && g9++ < 60){ var z9 = NUM[l.id](G.length); if (!wx[z9.x]){ wx[z9.x] = 1; G.push(z9); } } return shuf(T).slice(0, 5).concat(G); }
   return shuf(T).slice(0, 10);
 }
 function yr(c){ return +c.y.replace("≈", ""); }

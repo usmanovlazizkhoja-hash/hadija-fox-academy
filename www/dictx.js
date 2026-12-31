@@ -2356,6 +2356,7 @@ I18.addx(`
 Французский|الفرنسية|Français|Francés|Francês
 Испанский|الإسبانية|Espagnol|Español|Espanhol
 Португальский|البرتغالية|Portugais|Portugués|Português
+Немецкий|الألمانية|Allemand|Alemán|Alemão
 Буквы, слова, предложения|حروف وكلمات وجمل|Lettres, mots, phrases|Letras, palabras, frases|Letras, palavras, frases
 Другие языки|لغات أخرى|Autres langues|Otros idiomas|Outros idiomas
 На этом устройстве нет голоса для этого языка, уроки пройдут без звука.|لا يوجد صوت لهذه اللغة على هذا الجهاز، وستكون الدروس بلا صوت.|Cet appareil n’a pas de voix pour cette langue, les leçons seront sans son.|Este dispositivo no tiene voz para este idioma; las lecciones irán sin sonido.|Este aparelho não tem voz para este idioma; as lições ficarão sem som.

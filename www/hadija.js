@@ -28,17 +28,17 @@ css.textContent = '.hj-home{position:fixed;left:10px;bottom:calc(10px + env(safe
 document.head.appendChild(css);
 
 /* ---------- голос: английские слова и подсказки на языке ребёнка ---------- */
-var TAG = {en:"en-US", ru:"ru-RU", uz:"uz-UZ", tg:"tg-TJ", kk:"kk-KZ", ar:"ar-SA", fr:"fr-FR", es:"es-ES", pt:"pt-BR"}, turn = 0, sayOk = {};
+var TAG = {en:"en-US", ru:"ru-RU", uz:"uz-UZ", tg:"tg-TJ", kk:"kk-KZ", ar:"ar-SA", fr:"fr-FR", es:"es-ES", pt:"pt-BR", de:"de-DE"}, turn = 0, sayOk = {};
 function plug(){ return window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.TextToSpeech; }
 ["uz", "tg", "kk"].forEach(function(l){ try { if (plug()) plug().isLanguageSupported({lang:TAG[l]}).then(function(r){ sayOk[l] = !!(r && r.supported); }).catch(function(){}); } catch(e){} });
 var GOOD = /Samantha|Ava|Allison|Google US English|Karen|Daniel|Milena|Google русский|Katya|Yuri/i;
 var ODD = /Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Ralph|Kathy|Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley/i;
 /* языки отдельных разделов: у каждого несколько вариантов, берём первый, который есть в телефоне */
-["ar", "fr", "es", "pt"].forEach(function(l){
-  var T = ({ar:["ar-SA","ar-001","ar-AE","ar-EG"], fr:["fr-FR","fr-CA"], es:["es-ES","es-MX","es-US"], pt:["pt-BR","pt-PT"]})[l];
+["ar", "fr", "es", "pt", "de"].forEach(function(l){
+  var T = ({ar:["ar-SA","ar-001","ar-AE","ar-EG"], fr:["fr-FR","fr-CA"], es:["es-ES","es-MX","es-US"], pt:["pt-BR","pt-PT"], de:["de-DE","de-AT","de-CH"]})[l];
   (function next(i){ try { if (plug() && T[i]) plug().isLanguageSupported({lang:T[i]}).then(function(r){ if (r && r.supported){ TAG[l] = T[i]; sayOk[l] = true; } else next(i + 1); }).catch(function(){ next(i + 1); }); } catch(e){} })(0);
 });
-function study(l){ return /^(en|ar|fr|es|pt)$/.test(l); }
+function study(l){ return /^(en|ar|fr|es|pt|de)$/.test(l); }
 function voiceFor(lang){
   var all = []; try { all = speechSynthesis.getVoices().filter(function(v){ return v.lang.replace("_", "-").toLowerCase().indexOf(lang) === 0; }); } catch(e){}
   function rank(v){ return (GOOD.test(v.name) || !/^(en|ru)/.test(lang) && v.lang.replace("_", "-") === TAG[lang] ? 0 : ODD.test(v.name) ? 9 : 3) + (/^en.(US|GB)|^ru|^uz|^kk|^tg/i.test(v.lang) ? 0 : 2) + (v.default ? -.5 : 0); }
