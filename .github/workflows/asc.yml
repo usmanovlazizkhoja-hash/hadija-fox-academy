@@ -1,0 +1,23 @@
+name: App Store Connect
+# Заполняет страницу приложения через API. Скрипт и картинки лежат в ветке store. Запускается только вручную.
+on:
+  workflow_dispatch:
+    inputs:
+      cmd: {description: 'info, fill, shots, build, sale через запятую', type: string, default: info}
+      key_id: {description: номер ключа, type: string, default: ''}
+      issuer: {description: Issuer ID, type: string, default: ''}
+      build: {description: номер сборки, type: string, default: '59'}
+permissions:
+  contents: read
+jobs:
+  asc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: store}
+      - run: pip install -q pyjwt cryptography requests
+      - env:
+          KEY: ${{ secrets.ASC_KEY }}
+          CMD: ${{ inputs.cmd }}
+        run: python asc.py "$CMD"
