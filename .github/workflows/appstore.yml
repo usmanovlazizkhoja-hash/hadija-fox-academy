@@ -7,6 +7,10 @@ on:
         description: загрузить в App Store Connect (нужны секреты)
         type: boolean
         default: false
+      team:
+        description: Team ID
+        type: string
+        default: ''
 permissions:
   contents: read
 jobs:
@@ -39,7 +43,7 @@ jobs:
           KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ISSUER: ${{ secrets.ASC_ISSUER_ID }}
           KEY: ${{ secrets.ASC_KEY }}
-          TEAM: ${{ secrets.ASC_TEAM_ID }}
+          TEAM: ${{ inputs.team }}
         run: |
           set -o pipefail
           for v in KEY_ID ISSUER KEY TEAM; do [ -n "${!v}" ] || { echo "нет секрета $v"; exit 1; }; done
