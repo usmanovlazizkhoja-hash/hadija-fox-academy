@@ -70,13 +70,15 @@ var LIVE = {"привет! меня зовут хадича!":1, "мы живё�
 function live(l, s){ var k = l === "ru" && window.VOX && VOX.hadi && LIVE[String(s).toLowerCase().trim()]; return k ? "hd" + k : ""; }
 function talk(list, done){
   list = list.map(function(x){ var k = live(x[0], x[1]); return k ? ["snd", k] : x; });
-  var my = turn, V = window.Vox, i = 0;
+  var my = turn, V = window.Vox, i = 0, waited = false;
   list = list.map(function(x){ if (x[0] === "snd") return x; var s = V ? V.clean(x[1] || "") : String(x[1] || ""); if (x[0] === "en") s = s.replace(/[^\x20-\x7E’']/g, " "); return [x[0], s.replace(/\s+/g, " ").trim(), x[2] || 1.05]; }).filter(function(x){ return x[0] === "snd" || /[A-Za-z\u00C0-\u04FF\u0620-\u064A0-9]/.test(x[1]); });
   function ours(x){ return V && (x[0] === "snd" || V.has(x[0], x[1])); }
   (function next(){
     if (my !== turn){ if (done) done(); return; }
     if (Away.on){ onTalk(false); Away.back(next); return; }
     if (i >= list.length){ onTalk(false); if (done) done(); return; }
+    /* русские записи ещё грузятся: чуть подождём, чтобы голос не менялся посреди игры */
+    if (list[i][0] === "ru" && V && !V.ready("ru") && !waited){ waited = true; var go = function(){ if (go){ go = null; next(); } }; V.load("ru", go); setTimeout(function(){ if (go) go(); }, 2500); return; }
     /* вышли из приложения посреди фразы: когда вернутся, скажем её ещё раз */
     var x = list[i], n = Away.n, j = i;
     if (ours(x)){ i++; onTalk(x[0] !== "snd" || /^hd/.test(x[1])); (x[0] === "snd" ? V.snd(x[1]) : V.say(x[0], x[1])).then(function(){ if (Away.n !== n) i = j; next(); }); return; }

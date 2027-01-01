@@ -1,6 +1,7 @@
 Hadija & Fox Academy: где взяты голоса и звуки
 
-1. Узбекские, таджикские и казахские фразы (uz.js, tg.js, kk.js) созданы моделью Silero v5_cis_base_nostress
+1. Русские фразы (ru.js, ru2.js) и основные узбекские (uz.js) созданы компьютерным голосом Leda, Gemini TTS, Google.
+   Остальные узбекские, таджикские и казахские фразы (uz.js, tg.js, kk.js) созданы моделью Silero v5_cis_base_nostress
    (https://github.com/snakers4/silero-models), лицензия MIT:
 
 MIT License
