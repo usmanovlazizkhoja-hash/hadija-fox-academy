@@ -20,7 +20,7 @@ function restore(next){
 function save(){
   if (window.Acc) Acc.changed();
   if (window.Live){ Live.opt.snd = S.snd; Live.opt.mus = S.mus; }
-  if (window.Vox && Vox.own(S.lang)) Vox.load(S.lang);
+  if (window.Vox && Vox.rec(S.lang)) Vox.load(S.lang);
   var js = JSON.stringify(S); try { localStorage.setItem(KEY, js); } catch(e){}
   copy(js);
   if (H){ H.S.lang = S.lang || "ru"; H.S.name = S.name; H.S.grade = {"5-6":1, "7-8":2, "9-10":3, "11-12":3, "13-14":3, "15+":3}[S.age] || 1; H.S.started = true; H.save(); }
@@ -70,7 +70,7 @@ function say(t){ if (!S.snd) return; if (H && H.say) H.say(typeof t === "string"
 function prompt(title, word, more){ var q = []; if (title && (S.age === "5-6" || S.age === "7-8") && LANG() !== "en") q.push([LANG(), I18.deep(title)]); if (word) q.push([VL, word]); if (more) q.push(more); if (q.length) say(q); }
 function reader(t){ return H && H.canSay && H.canSay(window.LANG, I18.deep(t)) ? ' <button class="rd" data-read="' + esc(t) + '" aria-label="🔊">🔊</button>' : ""; }
 /* голоса подгружаются, пока ребёнок смотрит заставку */
-if (window.Vox){ Vox.load("snd"); Vox.load("en"); if (LANG() === "ru") Vox.load("hadi"); if (Vox.own(S.lang)) Vox.load(S.lang); }
+if (window.Vox){ Vox.load("snd"); Vox.load("en"); if (LANG() === "ru") Vox.load("hadi"); if (Vox.rec(S.lang)) Vox.load(S.lang); }
 /* до 4 класса Фокс хвалит и подсказывает вслух */
 function little(){ return S.snd && H && /^(5-6|7-8|9-10)$/.test(S.age); }
 /* задачу словами читаем вслух тем, кто ещё плохо читает */

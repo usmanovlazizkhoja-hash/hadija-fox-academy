@@ -196,7 +196,7 @@ function others(l){ var r = []; window.HIST.forEach(function(I){ if (I.L.indexOf
 
 /* ---------- экраны ---------- */
 window.KnowPlay = function(a){
-  A = a; var app = a.app, esc = a.esc;
+  A = a; var app = a.app, esc = a.esc; if (window.Vox && a.S.lang === "ru") Vox.load("ru2");
   function $(id){ return document.getElementById(id); }
   function lang(l){ window.LANG = l && l.kn === "G" ? tl(l) : l && l.kn === "R" ? rl() : lg(); }
   /* рассказ целиком или правило: можно открыть во время вопросов */

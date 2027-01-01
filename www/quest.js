@@ -188,7 +188,7 @@ function make(i, k, off){
 function $(i){ return document.getElementById(i); }
 function esc(s){ return A.esc(s); }
 function n8(){ for (var i = 1; i <= 8; i++) if (!S.done["qst" + i]) return i - 1; return 8; }
-function speak(t){ if (S.snd && t && A.H && A.H.canSay && A.H.canSay(A.LANG())) A.say([[A.LANG(), t]]); }
+function speak(t){ if (t && A.LANG() === "ru" && S.name) t = t.replace(", " + S.name + "!", "!"); if (S.snd && t && A.H && A.H.canSay && A.H.canSay(A.LANG())) A.say([[A.LANG(), t]]); }
 function bar(p, back){ return '<div class="gbar"><button class="x" id="ex" aria-label="✕">✕</button><button class="snd" id="snd">' + (S.snd ? "🔊" : "🔇") + '</button><span class="gprog"><i style="width:' + p + '%"></i></span></div>'; }
 function wireBar(){ $("ex").onclick = function(){ Live.sfx("tap"); map(); }; $("snd").onclick = function(){ S.snd = !S.snd; A.save(); this.textContent = S.snd ? "🔊" : "🔇"; }; }
 function talk(who, t){ return '<div class="fox-talk qtk">' + (who ? '<svg class="qav" viewBox="-66 -104 140 110" aria-hidden="true">' + HERO[who] + '</svg>' : Live.pup("fr")) + '<div class="bubble" id="sb" role="button"><span>' + esc(t) + '</span> <i class="spkb" aria-hidden="true">🔊</i></div></div>'; }
