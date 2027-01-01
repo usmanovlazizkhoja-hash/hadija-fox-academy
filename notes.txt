@@ -1,0 +1,9 @@
+Hadija & Fox Academy is a free learning app. No sign-in is needed: choose a language, a grade and any nickname, and all lessons open.
+
+The Parents section is protected by a 4-digit code that the grown-up sets at first launch. If no code is set, the app asks a multiplication question instead.
+
+The parent account is optional and keeps a copy of the progress. To check it, open Parents, Parent account, Sign in, and use the test account given in this form. Account deletion is on the same screen.
+
+The microphone is used only in the Little ones section. A grown-up turns it on. The app measures loudness on the device. The child’s voice is not recorded or sent.
+
+There are no ads, purchases, chats or analytics.

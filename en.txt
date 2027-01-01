@@ -1,0 +1,55 @@
+﻿NAME
+Hadija & Fox Academy
+
+SUBTITLE
+English, maths, logic, quizzes
+
+PROMOTIONAL TEXT
+Sail from island to island: languages, maths for grades 1–8, geography, history, logic and chess. No ads, sign-up is optional.
+
+KEYWORDS
+russian,algebra,geometry,geography,history,chess,abacus,school,arabic,french,spanish,german
+
+WHAT'S NEW (для первой версии поле обычно закрыто)
+The first version. Welcome to the islands!
+
+DESCRIPTION
+Fox and Hadija set sail across the islands of knowledge. English words live on some; fractions, theorems and riddles live on others. Learners pick a section, finish short lessons, collect stars and build a world of their own.
+
+WHAT’S INSIDE
+
+• “The Magic Map”: a story in eight chapters from grade 1. Tasks earn pieces of the map, and you cannot lose
+• Five mini-games: balloons, crossing the river, the number train, find the pair, baskets
+• Maths for grades 1–4: counting, problems, clocks, shapes
+• Algebra and geometry for grades 5–8, grade by grade
+• English: words, phrases and sentences, 93 lessons
+• English grammar: 16 topics with new tasks every time
+• Arabic, French, Spanish, Portuguese and German: letters, words and sentences, 94–95 lessons in each
+• Science: space, the human body, animals, nature, experiments, inventions, safety and technology, 20 lessons
+• Geography: continents, oceans, 40 countries with their flags, a world map, climate and time zones, 31 lessons
+• History: 11 countries on cards with pictures and photos of museum pieces
+• Russian: 26 topics for grades 1–8, rules and tasks
+• Uzbek: 22 topics for grades 1–8
+• Reading: 24 stories we wrote ourselves, with questions
+• Logic: cartoon riddles, patterns, codes and tables
+• Mental arithmetic: an abacus with beads you move with a finger
+• Chess: lessons from first moves to checkmate, puzzles, five opponents and a game for two
+• Little ones: 11 games to play with a grown-up, first sounds and words, colours, counting to five, 15 minutes a day
+
+HOW LESSONS WORK
+
+In maths and logic you can choose the level and turn on a timer. The numbers in problems change, so topics can be repeated. If it gets hard, the next task is easier and comes with a hint; after a good run it is harder. Fox helps after a mistake, and English words come back for review after a few days.
+
+LANGUAGES
+
+Fully in English, Uzbek and Russian. In Tajik and Kazakh the menus and most sections are ready, while algebra, geometry and the stories are not yet. Menus also come in Arabic, French, Spanish and Portuguese. Tasks for younger learners are read aloud in Uzbek, Tajik and Kazakh too, even offline. The voice is computer-made.
+
+FOR PARENTS
+
+• The app is free, with no ads or chats, and sign-up is optional
+• The name stays on the device. Parents can sign in by email to keep the progress in the cloud
+• Lessons work offline
+• The Parents section is locked with a 4-digit code. It shows learning minutes for the week and month, what to practise, where the child made mistakes and the correct answers
+• You can turn on a break reminder
+
+The microphone is used only in “Little ones”. A grown-up turns it on: the games only measure loudness, and the child’s voice is not recorded. These games do not replace a specialist.
