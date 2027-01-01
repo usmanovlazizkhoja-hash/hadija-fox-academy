@@ -85,7 +85,7 @@ def do_shots():
             print('картинки',l,T,'добавлено',len(ids),'было',len(old))
 def do_build():
     print('номер приложения',A)
-    b=[x for x in api('GET',f'/v1/builds?filter[app]={A}')['data'] if x['attributes']['version']==ev.get('build','59')][0];print(b['attributes']['processingState'])
+    b=[x for x in api('GET',f'/v1/builds?filter[app]={A}')['data'] if x['attributes']['version']==ev.get('build','63')][0];print(b['attributes']['processingState'])
     print('сборка у версии',api('PATCH',f"/v1/appStoreVersions/{ver['id']}",body('appStoreVersions',rel={'build':('builds',b['id'])},i=ver['id'])) is not None)
 def do_sale():
     p=api('GET',f'/v1/apps/{A}/appPricePoints?filter[territory]=USA&limit=10')['data'];z=[x for x in p if float(x['attributes']['customerPrice'])==0][0]
@@ -104,4 +104,6 @@ def do_test():
     print('проверяющих',len(api('GET',f'/v1/betaGroups/{g}/betaTesters')['data']))
     b=[x for x in api('GET',f'/v1/builds?filter[app]={A}')['data']][0]
     print(api('GET',f"/v1/builds/{b['id']}/buildBetaDetail")['data']['attributes'],b['attributes'].get('usesNonExemptEncryption'))
+def do_manual():
+    print('ручной выпуск',api('PATCH',f"/v1/appStoreVersions/{ver['id']}",body('appStoreVersions',{'releaseType':'MANUAL'},i=ver['id']))['data']['attributes']['releaseType'])
 for c in sys.argv[1].split(','):print('==',c);globals()['do_'+c]()
