@@ -4,11 +4,19 @@ on:
   workflow_dispatch:
     inputs:
       upload:
-        description: загрузить в App Store Connect (нужны секреты)
+        description: загрузить в App Store Connect (нужен секрет ASC_KEY)
         type: boolean
         default: false
       team:
         description: Team ID
+        type: string
+        default: ''
+      key_id:
+        description: номер ключа App Store Connect
+        type: string
+        default: ''
+      issuer:
+        description: Issuer ID
         type: string
         default: ''
 permissions:
@@ -40,12 +48,13 @@ jobs:
       - name: Подпись и загрузка
         if: inputs.upload
         env:
-          KEY_ID: ${{ secrets.ASC_KEY_ID }}
-          ISSUER: ${{ secrets.ASC_ISSUER_ID }}
           KEY: ${{ secrets.ASC_KEY }}
-          TEAM: ${{ inputs.team }}
         run: |
           set -o pipefail
+          # номера берём из события и прячем в журнале: репозиторий открытый
+          g(){ python3 -c "import json,os,sys;print(json.load(open(os.environ['GITHUB_EVENT_PATH']))['inputs'].get(sys.argv[1]) or '')" "$1"; }
+          KEY_ID=$(g key_id); ISSUER=$(g issuer); TEAM=$(g team)
+          for v in KEY_ID ISSUER TEAM; do [ -n "${!v}" ] && echo "::add-mask::${!v}"; done
           for v in KEY_ID ISSUER KEY TEAM; do [ -n "${!v}" ] || { echo "нет секрета $v"; exit 1; }; done
           umask 077; P="$RUNNER_TEMP/asc.p8"; printf '%s\n' "$KEY" > "$P"
           cat > "$RUNNER_TEMP/export.plist" <<X
