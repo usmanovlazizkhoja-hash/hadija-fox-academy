@@ -33,7 +33,7 @@ L={'en-US':('en','en'),'ru':('ru','ru')};S='https://hadija-academy.web.app/'
 def do_info():
     print('приложение',app['attributes'].get('primaryLocale'),app['attributes'].get('contentRightsDeclaration'),'версия',{k:v for k,v in ver['attributes'].items() if k in('versionString','appStoreState','appVersionState','copyright','releaseType')})
     print('языки',list(IL),list(VL));a=api('GET',f"/v1/appInfos/{info['id']}/ageRatingDeclaration");print('возраст',json.dumps(a['data']['attributes']))
-    for b in api('GET',f'/v1/builds?filter[app]={A}')['data']:print('сборка',b['attributes']['version'],b['attributes']['processingState'],b['attributes'].get('usesNonExemptEncryption'))
+    for b in api('GET',f'/v1/builds?filter[app]={A}&limit=10')['data']:print('сборка',b['attributes']['version'],b['attributes']['processingState'],b['attributes'].get('usesNonExemptEncryption'))
     for l,x in VL.items():
         for z in api('GET',f"/v1/appStoreVersionLocalizations/{x['id']}/appScreenshotSets?include=appScreenshots")['data']:
             q=api('GET',f"/v1/appScreenshotSets/{z['id']}/appScreenshots")['data'];print('картинки',l,z['attributes']['screenshotDisplayType'],len(q),{(y['attributes'].get('assetDeliveryState') or {}).get('state') for y in q})
@@ -42,7 +42,7 @@ def do_info():
     c=api('GET',f"/v1/appInfos/{info['id']}/primaryCategory");print('категория',(c or {}).get('data') and c['data']['id'])
     d=api('GET',f"/v1/appStoreVersions/{ver['id']}/appStoreReviewDetail",ok=(404,));d=(d or {}).get('data');print('проверяющему',d and {k:bool(v) for k,v in d['attributes'].items()})
     d=api('GET',f"/v1/appStoreVersions/{ver['id']}/build");print('сборка у версии',bool(d and d.get('data')))
-AGE=dict(parentalControls=True,ageAssurance=False,unrestrictedWebAccess=False,userGeneratedContent=False,messagingAndChat=False,advertising=False,lootBox=False,gambling=False,healthOrWellnessTopics=True)
+AGE=dict(parentalControls=True,ageAssurance=False,unrestrictedWebAccess=False,userGeneratedContent=False,messagingAndChat=False,advertising=False,lootBox=False,gambling=False,sharedLocation=False,socialMedia=False,socialMediaAgeRestricted=False,datingAndRelationships=False,healthOrWellnessTopics=True)
 def do_fill():
     api('PATCH',f'/v1/apps/{A}',body('apps',{'contentRightsDeclaration':'USES_THIRD_PARTY_CONTENT'},i=A))
     for l,(f,w) in L.items():
@@ -62,7 +62,7 @@ def do_fill():
     for k,v in at.items():
         if k in AGE:n[k]=AGE[k]
         elif re.search('Override|kidsAgeBand|developerAgeRating',k):continue
-        elif v is None:n[k]='?'
+        elif v is None and k not in('gracRatingClassificationNumber',):n[k]='?'
     bad=[k for k in n if n[k]=='?'];print('нет ответа в списке',bad)
     for k in bad:  # остальные вопросы: «нет». Тип ответа узнаём по отказу
         n[k]='NONE'
