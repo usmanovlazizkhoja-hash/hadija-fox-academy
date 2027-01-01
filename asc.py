@@ -41,7 +41,7 @@ def do_info():
     p=api('GET',f'/v1/apps/{A}/appPriceSchedule',ok=(404,));print('цена','есть' if p and p.get('data') else 'нет')
     c=api('GET',f"/v1/appInfos/{info['id']}/primaryCategory");print('категория',(c or {}).get('data') and c['data']['id'])
     d=api('GET',f"/v1/appStoreVersions/{ver['id']}/appStoreReviewDetail",ok=(404,));d=(d or {}).get('data');print('проверяющему',d and {k:bool(v) for k,v in d['attributes'].items()})
-    d=api('GET',f"/v1/appStoreVersions/{ver['id']}/build");print('сборка у версии',bool(d and d.get('data')))
+    d=api('GET',f"/v1/appStoreVersions/{ver['id']}/build");print('сборка у версии',d and d.get('data') and d['data']['attributes']['version'])
 AGE=dict(parentalControls=True,ageAssurance=False,unrestrictedWebAccess=False,userGeneratedContent=False,messagingAndChat=False,advertising=False,lootBox=False,gambling=False,sharedLocation=False,socialMedia=False,socialMediaAgeRestricted=False,datingAndRelationships=False,healthOrWellnessTopics=True)
 def do_fill():
     api('PATCH',f'/v1/apps/{A}',body('apps',{'contentRightsDeclaration':'USES_THIRD_PARTY_CONTENT'},i=A))
@@ -83,9 +83,10 @@ def do_shots():
                 for o in r['data']['attributes']['uploadOperations']:requests.request(o['method'],o['url'],data=b[o['offset']:o['offset']+o['length']],headers={h['name']:h['value'] for h in o['requestHeaders']},timeout=120).raise_for_status()
                 i=r['data']['id'];api('PATCH',f'/v1/appScreenshots/{i}',body('appScreenshots',{'uploaded':True,'sourceFileChecksum':hashlib.md5(b).hexdigest()},i=i));ids.append(i)
             print('картинки',l,T,'добавлено',len(ids),'было',len(old))
+BLD=re.search(r'\d+',open('build.txt').read()).group()
 def do_build():
     print('номер приложения',A)
-    b=[x for x in api('GET',f'/v1/builds?filter[app]={A}')['data'] if x['attributes']['version']==ev.get('build','65')][0];print(b['attributes']['processingState'])
+    b=[x for x in api('GET',f'/v1/builds?filter[app]={A}')['data'] if x['attributes']['version']==BLD][0];print(b['attributes']['processingState'])
     print('сборка у версии',api('PATCH',f"/v1/appStoreVersions/{ver['id']}",body('appStoreVersions',rel={'build':('builds',b['id'])},i=ver['id'])) is not None)
 def do_sale():
     p=api('GET',f'/v1/apps/{A}/appPricePoints?filter[territory]=USA&limit=10')['data'];z=[x for x in p if float(x['attributes']['customerPrice'])==0][0]
