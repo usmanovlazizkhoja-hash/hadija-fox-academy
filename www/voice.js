@@ -90,7 +90,7 @@ function run(l, keys, vol, free){
   var c = ctx(); if (!c || Away.on) return Promise.resolve(false);
   var me = {src:[], off:false, end:null}; if (!free) cur.push(me); session(true);
   function fin(v){ if (!me) return v; session(false); cur = cur.filter(function(x){ return x !== me; }); me = null; return v; }
-  return awake(c).then(function(on){ return on || Away.on ? on : Away.fix().then(function(ok){ c = ctx(); return ok; }); }).then(function(on){ return on && Promise.all(keys.map(function(k){ return k === null || k === 0 ? k : clip(l, k); })); }).then(function(bs){
+  return Away.ready().then(function(){ c = ctx(); return awake(c); }).then(function(on){ return on || Away.on ? on : Away.fix().then(function(ok){ c = ctx(); return ok; }); }).then(function(on){ return on && Promise.all(keys.map(function(k){ return k === null || k === 0 ? k : clip(l, k); })); }).then(function(bs){
     if (!bs || !me || me.off || Away.on || bs.every(function(b){ return !b; })) return fin(false);
     return new Promise(function(ok){
       var t = c.currentTime + .03, g = c.createGain(); g.gain.value = vol || 1;
