@@ -144,6 +144,8 @@ function form(up){
   var good = function(){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail()); };
   $("tu").onclick = function(){ if (!up) form(true); }; $("ti").onclick = function(){ if (up) form(false); };
   if (!up) $("fg").onclick = function(){ if (!good()){ say("eMail"); return; } doing(this, oob("PASSWORD_RESET", {email:mail()}).catch(function(e){ if (!/EMAIL_NOT_FOUND/.test(e.code || "")) throw e; }).then(function(){ A.toast(u("sent")); })); };
+  /* без согласия кнопка серая; если всё же нажать, приложение объяснит почему */
+  if (up){ var wt = function(){ $("go").classList.toggle("wait", !$("ac").checked); }; $("ac").onchange = wt; wt(); }
   $("go").onclick = function(){
     var p = $("ap").value; if (!good()){ say("eMail"); return; } if (up && p.length < 8){ say("ePass"); return; } if (up && !$("ac").checked){ say("eAgree"); return; } var when = Date.now();
     doing(this, auth(up ? "signUp" : "signInWithPassword", {email:mail(), password:p, returnSecureToken:true}).then(function(r){
@@ -156,7 +158,7 @@ function form(up){
 /* подтверждена ли почта */
 function check(){ return token().then(function(t){ return auth("lookup", {idToken:t}); }).then(function(r){ var x = r.users && r.users[0]; if (me && x && x.emailVerified && !me.ver){ me.ver = 1; keep(); return token(true).then(function(){ return true; }); } return !!(me && me.ver); }); }
 function verify(){
-  scr(heroes(u("verT")) + '<div class="card c acc1"><b class="acI">💌</b><p>' + u("verP", {m:"<b>" + esc(me.mail) + "</b>"}) + '</p><p class="ace" id="ace" role="alert"></p><button class="cta" id="go">' + u("verB") + '</button></div><button class="link" id="ag">' + u("again") + '</button><button class="link" id="ou">' + u("out") + '</button><button class="link red" id="dl">' + u("del") + '</button>');
+  scr(heroes(u("verT")) + '<div class="card c acc1"><b class="acI">💌</b><p>' + u("verP", {m:"<b>" + esc(me.mail) + "</b>"}) + '</p><p class="sub sm">' + u("sent") + '</p><p class="ace" id="ace" role="alert"></p><button class="cta" id="go">' + u("verB") + '</button></div><button class="link" id="ag">' + u("again") + '</button><button class="link" id="ou">' + u("out") + '</button><button class="link red" id="dl">' + u("del") + '</button>');
   $("go").onclick = function(){ doing(this, check().then(function(v){ if (!v) throw "notYet"; open(); })); };
   $("ag").onclick = function(){ doing(this, token().then(function(t){ return oob("VERIFY_EMAIL", {idToken:t}); }).then(function(){ A.toast(u("sent")); })); };
   $("ou").onclick = function(){ out(); open(false); }; $("dl").onclick = kill;
