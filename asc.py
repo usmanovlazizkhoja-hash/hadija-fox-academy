@@ -84,6 +84,7 @@ def do_shots():
                 i=r['data']['id'];api('PATCH',f'/v1/appScreenshots/{i}',body('appScreenshots',{'uploaded':True,'sourceFileChecksum':hashlib.md5(b).hexdigest()},i=i));ids.append(i)
             print('картинки',l,T,'добавлено',len(ids),'было',len(old))
 def do_build():
+    print('номер приложения',A)
     b=[x for x in api('GET',f'/v1/builds?filter[app]={A}')['data'] if x['attributes']['version']==ev.get('build','59')][0];print(b['attributes']['processingState'])
     print('сборка у версии',api('PATCH',f"/v1/appStoreVersions/{ver['id']}",body('appStoreVersions',rel={'build':('builds',b['id'])},i=ver['id'])) is not None)
 def do_sale():
