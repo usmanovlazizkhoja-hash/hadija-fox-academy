@@ -52,10 +52,10 @@ function play(kind, id){
   function leave(){ Live.sfx("tap"); if (X) A.isl(X.I.id); else menu(); }
   function frame(q, field, cls){
     A.screen("game mgame sty gm " + (cls || ""), '<div class="gbar"><button class="x" id="ex" aria-label="✕">✕</button><button class="snd" id="snd">' + (S.snd ? "🔊" : "🔇") + '</button><span class="gprog"><i style="width:' + Math.round(i / n * 100) + '%"></i></span><small>' + Math.min(n, i + 1) + '/' + n + '</small></div>' + q + '<div class="gf ' + (cls || "") + '">' + field + '</div><p class="hint" data-nt="1"></p>', i > 0);
-    $("ex").onclick = leave; $("snd").onclick = function(){ S.snd = !S.snd; A.save(); this.textContent = S.snd ? "🔊" : "🔇"; }; Live.sky(X ? X.I.id : "adv"); miss = 0; busy = false;
+    $("ex").onclick = leave; $("snd").onclick = function(){ S.snd = !S.snd; A.save(); this.textContent = S.snd ? "🔊" : "🔇"; Live.music(true, true); }; Live.sky(X ? X.I.id : "adv"); miss = 0; busy = false;
   }
   function tell(m, bd){ var h = A.app.querySelector(".hint"); if (!h) return; h.className = "hint on" + (bd ? "" : " yes"); h.innerHTML = '<img src="' + Live.hpic(bd ? "h_think" : "h_laugh") + '" alt=""><span>' + esc(m) + '</span>'; }
-  function wrong(m){ miss++; A.count(false); Live.sfx("no"); tell(m || u("try"), true); }
+  function wrong(m){ miss++; A.count(false); Live.sfx("no"); if (miss < 2 && window.Vox && Vox.has(A.LANG(), u("try"))) say(u("try")); tell(m || u("try"), true); }
   function good(el){ busy = true; A.count(!miss); A.cheer(!miss); if (!miss){ ok++; sc++; row++; bad = 0; } else { hp++; sc += miss < 2 ? .6 : .4; row = 0; bad++; } if (row >= 3){ row = 0; if (lv + off < 5) off++; } if (bad >= 2){ bad = 0; if (lv + off > 1) off--; } if (el) Live.burstAt(el, ["⭐", "✨", "💛"], 12, 100); i++; }
   function next(f, ms){ A.later(function(){ if (i >= n) end(); else f(); }, ms || 1000); }
   function end(){

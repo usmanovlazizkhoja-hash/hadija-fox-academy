@@ -106,11 +106,12 @@ function phone(list, my, done){
   } catch(e){ fin(); }
 }
 function hush(){ turn++; pend++; hold = 0; onTalk(false); if (window.Vox) Vox.stop(); try { var P = plug(); if (P) P.stop().catch(function(){}); else if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){} }
-/* дети кричат «ура!», и Фокс хвалит вслух. big: длинное «ура» в конце урока */
-var yn = 0;
+/* похвала голосом Хадиджи. pick: фраза из записанных, два раза подряд одна и та же не звучит */
+var lastP = "";
+function pick(lang, P){ var L = P.filter(function(x){ return live(lang, x) || window.Vox && Vox.has(lang, x); }); if (L.length < 2) L = P.slice(); L = L.filter(function(x){ return x !== lastP; }); return lastP = L[Math.floor(Math.random() * L.length)]; }
 function praise(lang, text, big){
-  hush(); if (window.Vox) Vox.snd(big ? "cheer" : ["yeah1", "yeah2"][yn++ % 2], .55, true);
-  var my = turn, d = big ? 700 : 350; if (!text || !live(lang, text) && !canSay(lang, text)) { hold = Date.now() + 900; return; }
+  hush();
+  var my = turn, d = big ? 500 : 250; if (!text || !live(lang, text) && !canSay(lang, text)) { hold = Date.now() + 900; return; }
   hold = Date.now() + d + 400 + text.length * 75; setTimeout(function(){ if (my === turn) talk([[lang, text, 1.15]]); }, d);
 }
 /* iPhone разрешает голос только после первого касания */
@@ -146,5 +147,5 @@ function paywall(){
   d.querySelector(".hj-g").onclick = function(){ d.remove(); };
 }
 window.Hadija = {S:S, save:save, t:t, gate:gate, full:full, paywall:paywall,
-  quiz:quiz, parents:function(next){ gate(function(){ if (window.Pin) Pin.offer(next); else next(); }); }, say:say, live:live, hush:hush, canSay:canSay, praise:praise, busy:function(){ return Math.max(0, hold - Date.now()); }};
+  quiz:quiz, parents:function(next){ gate(function(){ if (window.Pin) Pin.offer(next); else next(); }); }, say:say, live:live, hush:hush, canSay:canSay, praise:praise, pick:pick, busy:function(){ return Math.max(0, hold - Date.now()); }};
 })();
