@@ -107,4 +107,11 @@ def do_test():
     print(api('GET',f"/v1/builds/{b['id']}/buildBetaDetail")['data']['attributes'],b['attributes'].get('usesNonExemptEncryption'))
 def do_manual():
     print('ручной выпуск',api('PATCH',f"/v1/appStoreVersions/{ver['id']}",body('appStoreVersions',{'releaseType':'MANUAL'},i=ver['id']))['data']['attributes']['releaseType'])
+def do_review():
+    r=api('GET','/v1/reviewSubmissions?filter[app]=%s&limit=5&include=items'%A)
+    for x in r['data']:print('отправка',x['id'],{k:v for k,v in x['attributes'].items()})
+    for x in r.get('included',[]):print('часть',x['type'],x['attributes'])
+    for x in r['data'][:1]:
+        q=api('GET','/v1/reviewSubmissions/%s/items?limit=20&include=appStoreVersion'%x['id'])
+        for y in q['data']:print('пункт',y['attributes'],[k for k,v in y['relationships'].items() if v.get('data')])
 for c in sys.argv[1].split(','):print('==',c);globals()['do_'+c]()
