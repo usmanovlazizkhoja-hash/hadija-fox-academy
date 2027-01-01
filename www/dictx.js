@@ -8,7 +8,7 @@ I18.addx(`
 Далее|التالي|Suivant|Siguiente|Avançar
 Начать|ابدأ|Commencer|Empezar|Começar
 Продолжить|متابعة|Continuer|Continuar|Continuar
-Английский и математика|الإنجليزية والرياضيات|Anglais et mathématiques|Inglés y matemáticas|Inglês e matemática
+Математика, языки и наука|الرياضيات واللغات والعلوم|Maths, langues et sciences|Matemáticas, idiomas y ciencias|Matemática, línguas e ciências
 Учись · Играй · Открывай мир|تعلّم · العب · اكتشف العالم|Apprends · Joue · Découvre le monde|Aprende · Juega · Descubre el mundo|Aprenda · Brinque · Descubra o mundo
 Каждый день — новое приключение|كل يوم مغامرة جديدة|Chaque jour, une nouvelle aventure|Cada día, una nueva aventura|Cada dia, uma nova aventura
 # и # ждут тебя на островах|# و# في انتظارك على الجزر|# et # t’attendent sur les îles|# y # te esperan en las islas|# e # esperam você nas ilhas
