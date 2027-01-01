@@ -110,7 +110,7 @@ function screen(cls, html, keep){
   if (window.Fx) Fx.screen(cls, app);
   if (!keep){ window.scrollTo(0, 0); app.style.animation = "none"; void app.offsetWidth; app.style.animation = ""; }
   if (!/intro|game/.test(cls)){ if (H && H.hush && cls !== "reward") H.hush(); }
-  Live.music(!/intro|game|reward|par/.test(cls)); if (!/isl|intro|game|reward/.test(cls)) Live.sky("");
+  var gm = /\bgm\b/.test(cls); Live.music(gm || !/intro|game|reward|par/.test(cls), gm); if (!/isl|intro|game|reward/.test(cls)) Live.sky("");
 }
 function top(title, back){ return '<div class="bar"><button class="back" data-back="' + back + '" aria-label="←">←</button><h2>' + title + '</h2><span class="sp"></span></div>'; }
 function wire(){
@@ -307,7 +307,7 @@ function cheer(first){
   if (first) combo++; else combo = 0; S.best = Math.max(S.best || 0, combo);
   Live.sfx("ok");
   var P = N("praise"), hv = H && H.live && H.live(LANG(), "Молодец!"); if (hv) P = ["Отлично!", "Молодец!", "Правильно!", "Ура, получилось!"]; var m = combo >= 3 ? N("combo").replace("{n}", combo) + " 🔥" : P[Math.floor(Math.random() * P.length)];
-  if (little()) H.praise(LANG(), combo >= 3 ? hv ? P[combo % 4] : P[0] + " " + m : m);
+  if (little()) H.praise(LANG(), hv && combo >= 3 ? P[combo % 4] : H.pick(LANG(), P));
   var h = app.querySelector(".hint"); if (h){ h.innerHTML = '<img src="' + Live.hpic(combo >= 5 ? "h_excited" : combo >= 3 ? "h_wow" : "h_laugh") + '" alt="">' + m; h.className = "hint on yes"; }
   Live.act(app.querySelector(".buddy .pup"), combo >= 5 ? "spin" : "hop");
 }

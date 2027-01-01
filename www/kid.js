@@ -170,7 +170,7 @@ function frame(x, n, all, body, foot){
 function ear(){ return '<div class="kear" id="ke"><span class="rg"></span><img src="img/face_fox.webp" alt=""><b id="kht">' + u("hear") + '</b></div><div class="kbt"><button class="kb2" id="kr" aria-label="🔊">🔊</button><button class="kb1" id="ks">👍 ' + u("said") + '</button></div>'; }
 function lev(v){ var e = $("ke"); if (e) e.style.setProperty("--v", v.toFixed(2)); }
 function turn(on){ var e = $("ke"); if (!e) return; e.classList.toggle("on", on); $("kht").textContent = u(on ? "turn" : "hear"); }
-function yay(el, e, q){ Live.sfx("ok"); if (S.snd && !q) A.H.praise(lang(), ""); if (el) Live.burstAt(el, [e || "⭐", "✨", "💛"], 12, 130); }
+function yay(el, e, q){ Live.sfx("ok"); if (el) Live.burstAt(el, [e || "⭐", "✨", "💛"], 12, 130); }
 function pr(){ return D.say[2 + Math.floor(Math.random() * 3)]; }
 
 /* «скажи за мной» и «кто там?»: слово, тишина, любой звук оживляет картинку */

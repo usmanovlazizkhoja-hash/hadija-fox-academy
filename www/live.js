@@ -63,26 +63,36 @@ var FX = {
 function sfx(n, a){ if (!opt.snd || !audio() || AC.state !== "running") return; try { FX[n](AC.currentTime + .005, a); } catch(e){} }
 
 /* музыка: тихая калимба, играет только на главном, на карте и в «Моём мире» */
+/* в мини-играх играет песенка повеселее (fast), под голос музыка становится тише (low) */
+var TUNE = [[0,4,7,4,9,7,4,7],[5,9,12,9,14,12,9,5],[2,5,9,5,12,9,5,9],[7,11,14,11,12,11,9,7]], fast = false, low = false;
 var MEL = [[0,4,7,9,7,4], [5,9,12,9,7,5], [9,12,16,12,9,7], [7,11,14,11,7,4]], bar = 0, musT = 0, musOn = false, musTimer = null;
 function hz(n){ return 261.63 * Math.pow(2, n / 12); }
 function sched(){
   if (!musOn || !AC) return;
   while (musT < AC.currentTime + 1.2){
+    if (fast){
+      var tn = TUNE[bar % 4];
+      for (var j = 0; j < 8; j++){ if (j % 4 === 0) note(hz(tn[0] - 12), musT + j * .21, .3, "sine", .34, musGain); if (j % 4 === 2) note(hz(tn[2] - 12), musT + j * .21, .16, "sine", .2, musGain); if (j % 2 === 0 || Math.random() < .6) note(hz(tn[j]), musT + j * .21, .34, "triangle", .15, musGain); }
+      musT += 1.68; bar++; continue;
+    }
     var ch = MEL[bar % 4];
     note(hz(ch[0] - 12), musT, 2.2, "sine", .3, musGain);
     for (var i = 0; i < 6; i++) if (Math.random() < .78) note(hz(ch[Math.floor(Math.random() * 6)] + (Math.random() < .2 ? 12 : 0)), musT + i * .4, .9, "triangle", .13, musGain);
     musT += 2.4; bar++;
   }
 }
-function music(on){
-  musWant = on; on = on && opt.mus && !Away.on;
+function music(on, g){
+  if (g !== undefined && g !== fast){ fast = g; if (musOn){ musOn = false; clearInterval(musTimer); } }
+  musWant = on; on = on && opt.mus && !Away.on && (!fast || opt.snd);
   if (!AC || AC.state !== "running"){ return; }
   if (on === musOn) return;
   musOn = on; clearInterval(musTimer);
-  musGain.gain.cancelScheduledValues(AC.currentTime); musGain.gain.setTargetAtTime(on ? .16 : 0, AC.currentTime, on ? .8 : .25);
+  musGain.gain.cancelScheduledValues(AC.currentTime); musGain.gain.setTargetAtTime(on ? vol() : 0, AC.currentTime, on ? .8 : .25);
   if (on){ musT = Math.max(musT, AC.currentTime + .1); sched(); musTimer = setInterval(sched, 500); }
 }
 var musWant = false;
+function vol(){ return low ? .05 : .16; }
+function duck(on){ if (on === low) return; low = on; if (AC && musOn){ musGain.gain.cancelScheduledValues(AC.currentTime); musGain.gain.setTargetAtTime(vol(), AC.currentTime, on ? .08 : .4); } }
 function wake(){ if (!audio()) return; if (AC.state !== "running") AC.resume().then(function(){ music(musWant); }).catch(function(){}); else music(musWant); }
 ["pointerdown", "touchend", "click"].forEach(function(e){ document.addEventListener(e, wake, {capture:true, passive:true}); });
 /* свернули приложение: музыку выключаем (сам звук останавливает away.js), вернулись: включаем */
@@ -100,7 +110,7 @@ function pup(k, cls){
     LAY[k].map(function(l){ var o = look(); if (k === "hd" ? l === "lid" && o !== "_g" : l === "lid" || l === "tail" || k + l === "frarm") o = ""; return '<img class="l-' + l + '" src="img/' + k + '_' + (l === "body" && cls === "sit" ? "sit" : l) + o + '.webp" alt="" draggable="false">'; }).join("") + '</span></span>';
 }
 function act(el, name, ms){ if (!el) return; el.classList.remove("a-hop", "a-shy", "a-spin", "a-nod"); void el.offsetWidth; el.classList.add("a-" + name); setTimeout(function(){ el.classList.remove("a-" + name); }, ms || 900); }
-function talk(on){ document.querySelectorAll(".pup").forEach(function(p){ p.classList.toggle("talk", on); }); }
+function talk(on){ duck(!!on); document.querySelectorAll(".pup").forEach(function(p){ p.classList.toggle("talk", on); }); }
 
 /* ---------- частицы ---------- */
 function burst(x, y, set, n, power){
