@@ -94,4 +94,14 @@ def do_sale():
     T=[x['id'] for x in api('GET','/v1/territories?limit=200')['data']];off={'USA','CHN'}
     b={'data':{'type':'appAvailabilities','attributes':{'availableInNewTerritories':True},'relationships':{'app':{'data':{'type':'apps','id':A}},'territoryAvailabilities':{'data':[{'type':'territoryAvailabilities','id':'${'+t+'}'} for t in T]}}},'included':[{'type':'territoryAvailabilities','id':'${'+t+'}','attributes':{'available':t not in off,'preOrderEnabled':False},'relationships':{'territory':{'data':{'type':'territories','id':t}}}} for t in T]}
     print('стран',len(T),'выключены',sorted(off),bool(api('POST','/v2/appAvailabilities',b)))
+def do_test():
+    u=[x['attributes'] for x in api('GET','/v1/users?limit=10')['data']];u=[x for x in u if 'ACCOUNT_HOLDER' in x['roles']][0]
+    for k in('username','firstName','lastName'):print('::add-mask::'+str(u[k]))
+    g=[x for x in api('GET',f'/v1/betaGroups?filter[app]={A}')['data'] if x['attributes']['isInternalGroup']]
+    g=g[0]['id'] if g else api('POST','/v1/betaGroups',body('betaGroups',{'name':'Family','isInternalGroup':True,'hasAccessToAllBuilds':True},{'app':('apps',A)}))['data']['id'];print('группа есть')
+    t=api('GET',f'/v1/betaGroups/{g}/betaTesters')['data']
+    if not t:print('проверяющий',bool(api('POST','/v1/betaTesters',{'data':{'type':'betaTesters','attributes':{'email':u['username'],'firstName':u['firstName'],'lastName':u['lastName']},'relationships':{'betaGroups':{'data':[{'type':'betaGroups','id':g}]}}}})))
+    print('проверяющих',len(api('GET',f'/v1/betaGroups/{g}/betaTesters')['data']))
+    b=[x for x in api('GET',f'/v1/builds?filter[app]={A}')['data']][0]
+    print(api('GET',f"/v1/builds/{b['id']}/buildBetaDetail")['data']['attributes'],b['attributes'].get('usesNonExemptEncryption'))
 for c in sys.argv[1].split(','):print('==',c);globals()['do_'+c]()
