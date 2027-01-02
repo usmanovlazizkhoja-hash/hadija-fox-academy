@@ -114,4 +114,7 @@ def do_review():
     for x in r['data'][:1]:
         q=api('GET','/v1/reviewSubmissions/%s/items?limit=20&include=appStoreVersion'%x['id'])
         for y in q['data']:print('пункт',y['attributes'],[k for k,v in y['relationships'].items() if v.get('data')])
+def do_notes():
+    d=api('GET',f"/v1/appStoreVersions/{ver['id']}/appStoreReviewDetail")['data'];t=open('notes.txt',encoding='utf8').read().strip()
+    print('заметки',len(t),bool(api('PATCH',f"/v1/appStoreReviewDetails/{d['id']}",body('appStoreReviewDetails',{'notes':t},i=d['id']))))
 for c in sys.argv[1].split(','):print('==',c);globals()['do_'+c]()

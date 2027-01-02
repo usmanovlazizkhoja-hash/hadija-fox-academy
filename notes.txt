@@ -1,9 +1,24 @@
-Hadija & Fox Academy is a free learning app. No sign-in is needed: choose a language, a grade and any nickname, and all lessons open.
+1. SCREEN RECORDING
+Recorded on a physical iPhone 18 Pro with iOS 27.2, using build 1.0 (65). It shows launching the app, a typical lesson, the Parents section, account creation, account deletion and sign-in. There is no user-generated content shared between users and no paid content.
 
-The Parents section is protected by a 4-digit code that the grown-up sets at first launch. If no code is set, the app asks a multiplication question instead.
+2. PURPOSE AND AUDIENCE
+Hadija & Fox Academy is an educational app for children from preschool age to grade 8, used together with their parents. Two characters guide the child through short lessons: maths, English, Russian, Uzbek, German, French, Spanish, Portuguese and Arabic, science, geography, history, reading, logic and chess. Families in Central Asia have few learning apps in their own languages. This app offers a menu in 9 languages, including Uzbek, Tajik and Kazakh, and works without ads. Children get short practice with hints and explanations, and parents can see progress.
 
-The parent account is optional and keeps a copy of the progress. To check it, open Parents, Parent account, Sign in, and use the test account given in this form. Account deletion is on the same screen.
+3. SETUP AND ACCESS
+No sign-in, subscription or sample files are needed. Open the app, choose a language, a grade and any nickname, and all lessons open. Tap Continue on the home screen for the next lesson, or Islands to choose a subject.
+The Parents section is protected by a 4-digit code that the grown-up sets at first launch. If no code is set, the app asks a multiplication question.
+The parent account is optional. It only keeps a copy of the progress. Open Parents, Parent account, Sign in, and use the test account from the App Review Information form. Account deletion is on the same screen: Delete the account.
+The microphone is optional and is used only in the Little ones section after a grown-up turns it on. In the games the app only measures loudness. In the parents' tips a grown-up can also record word prompts. These recordings stay on the device and are never uploaded.
 
-The microphone is used only in the Little ones section. A grown-up turns it on. The app measures loudness on the device. The child’s voice is not recorded or sent.
+4. EXTERNAL SERVICES
+Google Firebase Authentication: sign-in to the optional parent account. Google Cloud Firestore: the copy of progress for that account. The child's nickname, grade and voice are not sent.
+Apple's built-in text-to-speech reads some texts aloud. Other phrases are audio files inside the app, prepared in advance with text-to-speech software. The app does not connect to any AI service, data provider, payment processor, advertising or analytics service.
 
-There are no ads, purchases, chats or analytics.
+5. REGIONS
+The app works the same way in all regions where it is available. Only the menu language chosen by the user changes.
+
+6. REGULATED INDUSTRY AND THIRD-PARTY MATERIAL
+The app is not in a regulated industry. It includes openly licensed material: history pictures from The Metropolitan Museum of Art Open Access (CC0) and NASA (public domain), map outlines from Natural Earth (public domain), flags from flag-icons (MIT License) and sounds marked CC0. The lessons were written for this app.
+
+7. IN-APP PURCHASE
+Not implemented. The app is free and has nothing to buy.
