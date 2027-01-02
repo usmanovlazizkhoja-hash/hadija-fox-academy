@@ -2983,7 +2983,7 @@ crab|سَرَطَان الْبَحْر|le crabe|el cangrejo|o caranguejo
 eagle|نَسْر|l’aigle|el águila|a águia
 parrot|بَبْغَاء|le perroquet|el loro|o papagaio
 owl|بُومَة|le hibou|el búho|a coruja
-penguin|بِطْرِيق|le pingouin|el pingüino|o pinguim
+penguin|بِطْرِيق|le manchot|el pingüino|o pinguim
 chicken|دَجَاجَة|la poule|la gallina|a galinha
 butterfly|فَرَاشَة|le papillon|la mariposa|a borboleta
 bee|نَحْلَة|l’abeille|la abeja|a abelha
@@ -3110,7 +3110,7 @@ friday|الْجُمُعَة|vendredi|viernes|sexta-feira
 saturday|السَّبْت|samedi|sábado|sábado
 sunday|الْأَحَد|dimanche|domingo|domingo
 morning|صَبَاح|le matin|la mañana|a manhã
-evening|مَسَاء|le soir|la tarde|a tarde
+evening|مَسَاء|le soir|la tarde|o anoitecer
 night|لَيْل|la nuit|la noche|a noite
 week|أُسْبُوع|la semaine|la semana|a semana
 birthday|عِيد مِيلَاد|l’anniversaire|el cumpleaños|o aniversário

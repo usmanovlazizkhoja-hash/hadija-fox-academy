@@ -256,7 +256,7 @@ crab|سَرَطَان الْبَحْر|le crabe|el cangrejo|o caranguejo|die Kra
 eagle|نَسْر|l’aigle|el águila|a águia|der Adler
 parrot|بَبْغَاء|le perroquet|el loro|o papagaio|der Papagei
 owl|بُومَة|le hibou|el búho|a coruja|die Eule
-penguin|بِطْرِيق|le pingouin|el pingüino|o pinguim|der Pinguin
+penguin|بِطْرِيق|le manchot|el pingüino|o pinguim|der Pinguin
 chicken|دَجَاجَة|la poule|la gallina|a galinha|das Huhn
 butterfly|فَرَاشَة|le papillon|la mariposa|a borboleta|der Schmetterling
 bee|نَحْلَة|l’abeille|la abeja|a abelha|die Biene
@@ -390,7 +390,7 @@ Friday|الْجُمُعَة|vendredi|viernes|sexta-feira|Freitag
 Saturday|السَّبْت|samedi|sábado|sábado|Samstag
 Sunday|الْأَحَد|dimanche|domingo|domingo|Sonntag
 morning|صَبَاح|le matin|la mañana|a manhã|der Morgen
-evening|مَسَاء|le soir|la tarde|a tarde|der Abend
+evening|مَسَاء|le soir|la tarde|o anoitecer|der Abend
 night|لَيْل|la nuit|la noche|a noite|die Nacht
 week|أُسْبُوع|la semaine|la semana|a semana|die Woche
 birthday|عِيد مِيلَاد|l’anniversaire|el cumpleaños|o aniversário|der Geburtstag
@@ -563,7 +563,7 @@ fe3:sweet|الْحَلْوَى حُلْوَةٌ جِدًّا.|Le bonbon est sucr
 fe3:sour|اللَّيْمُونُ حَامِضٌ جِدًّا.|Le citron est acide.|El limón es ácido.|O limão é azedo.|Die Zitrone ist sauer.
 fe3:spicy|الْفُلْفُلُ حَارٌّ جِدًّا.|Le piment est épicé.|El chile es picante.|A pimenta é picante.|Die Chilischote ist scharf.
 nu5:morning|أَسْتَيْقِظُ فِي الصَّبَاح.|Je me lève le matin.|Me levanto por la mañana.|Eu me levanto de manhã.|Am Morgen stehe ich auf.
-nu5:evening|نَقْرَأُ فِي الْمَسَاء.|Nous lisons le soir.|Leemos por la tarde.|Nós lemos à tarde.|Am Abend lesen wir.
+nu5:evening|نَقْرَأُ فِي الْمَسَاء.|Nous lisons le soir.|Leemos por la tarde.|Nós lemos ao anoitecer.|Am Abend lesen wir.
 nu5:night|الْبُومَةُ تَطِيرُ فِي اللَّيْل.|Les hiboux volent la nuit.|Los búhos vuelan de noche.|As corujas voam à noite.|Eulen fliegen in der Nacht.
 nu5:week|فِي الْأُسْبُوعِ سَبْعَةُ أَيَّام.|La semaine a sept jours.|La semana tiene siete días.|A semana tem sete dias.|Die Woche hat sieben Tage.
 nu5:birthday|عِيدُ مِيلَادِي فِي مَايُو.|Mon anniversaire est en mai.|Mi cumpleaños es en mayo.|Meu aniversário é em maio.|Ich habe im Mai Geburtstag.

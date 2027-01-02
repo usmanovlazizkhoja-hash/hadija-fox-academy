@@ -349,7 +349,7 @@ function toast(m, img){ var o = document.querySelector(".toast"); if (o) o.remov
 
 /* ---------- Э8 Начало урока: знакомство с 5 словами ---------- */
 function intro(id){
-  var X = lessonById(id), l = X.l, n = 0, speak = l.k === "s"; VL = X.lg; Live.sky(X.I.id);
+  var X = lessonById(id), l = X.l, n = 0, speak = l.k === "s"; VL = X.lg; if (window.Vox && VL) Vox.load(VL); Live.sky(X.I.id);
   function voice(){ var w = l.w[n], a = l.letters && l.letters[n]; return (a && a !== "ß" ? a.toUpperCase() + ". " : "") + w[1]; }
   /* слово, а за ним настоящий голос животного */
   function sound(){ var a = window.Vox && Vox.of((l.w[n][9] || l.w[n][1]).replace(/^an? /, "")); return [[VL, voice()]].concat(a ? [["snd", a]] : []); }

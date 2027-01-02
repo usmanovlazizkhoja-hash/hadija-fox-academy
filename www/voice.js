@@ -13,11 +13,13 @@ function load(l, f){
   s.src = "voice/" + l + ".js"; s.onload = s.onerror = end; document.head.appendChild(s);
 }
 function own(l){ return l === "uz" || l === "tg" || l === "kk"; }
-/* русский записан не весь: чего нет в записи, говорит телефон */
-function rec(l){ return l === "ru" || own(l); }
+/* эти языки записаны не целиком: чего нет в записи, говорит телефон */
+function rec(l){ return /^(ru|en|ar|fr|es|pt|de)$/.test(l) || own(l); }
 var PIC = /[\u2190-\u21FF\u2300-\u23FF\u2460-\u2BFF\uFE0F\u200D]|[\uD83C-\uD83E][\uDC00-\uDFFF]/g;
 function clean(s){ return String(s).replace(PIC, " ").replace(/[\u00a0\u202f\s]+/g, " ").trim(); }
-function norm(s){ return clean(s).replace(/^[^0-9A-Za-z\u0400-\u04FF]+|[^0-9A-Za-z\u0400-\u04FF]+$/g, "").replace(/[‘’`]/g, "'").toLowerCase(); }
+/* буквы всех языков приложения: латиница с надстрочными знаками, кириллица, арабские с огласовками */
+var EDGE = (function(){ var c = "[^0-9A-Za-z\\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u024F\\u0400-\\u04FF\\u0620-\\u065F\\u066E-\\u06D3]+"; return new RegExp("^" + c + "|" + c + "$", "g"); })();
+function norm(s){ return clean(s).replace(EDGE, "").replace(/[‘’`]/g, "'").toLowerCase(); }
 /* число по-таджикски связывается: саду бист */
 function num(n, l){
   var o = [], u = l === "tg" ? "u" : ""; n = +n; if (n > 9999) return null; if (n <= 100) return ["#" + n];
@@ -67,7 +69,7 @@ function ruKey(k, x){
 function ruPlan(s, k){ var o = ruSplit(s.replace(/(римскими цифрами): [IVXLC]+/, "$1"), k), r = []; if (!o) return null; return o.every(function(x){ var q = ruKey(k, x); if (q) r = r.concat(q); return q; }) ? r : null; }
 /* карточки и рассказы лежат отдельно (ru2.js), их грузят только в этих разделах */
 function plan(l, s){ if (l === "ru" && P.ru2 && P.ru2.k[norm(s)]) return ["2:" + norm(s)]; return plan1(l, s); }
-function plan1(l, s){ var k = P[l] && P[l].k, n = norm(s), o; if (!k) return null; if (k[n]) return [n]; if (l === "en") return null; if (l === "ru") return ruPlan(s, k); o = split(s, l); return o && o.every(function(x){ return x === null || k[x]; }) ? o : null; }
+function plan1(l, s){ var k = P[l] && P[l].k, n = norm(s), o; if (!k) return null; if (k[n]) return [n]; if (l === "ru") return ruPlan(s, k); if (!own(l)) return null; o = split(s, l); return o && o.every(function(x){ return x === null || k[x]; }) ? o : null; }
 function has(l, s){ return !!plan(l, s); }
 function ctx(){ return window.Live && Live.ctx ? Live.ctx() : null; }
 function clip(l, k){
@@ -95,7 +97,7 @@ function run(l, keys, vol, free){
     return new Promise(function(ok){
       var t = c.currentTime + .03, g = c.createGain(); g.gain.value = vol || 1;
       /* прежние узбекский и казахский голоса глуховаты: добавляем звонкости; новым записям (третье число 1) это не нужно */
-      if (l === "kk" || l === "uz" && !keys.every(function(k){ return !k || P.uz.k[k][2]; })){ var h = c.createBiquadFilter(); h.type = "highshelf"; h.frequency.value = 2600; h.gain.value = 5; g.connect(h); h.connect(bus(c)); } else g.connect(bus(c));
+      if ((l === "kk" || l === "uz") && !keys.every(function(k){ return !k || P[l].k[k][2]; })){ var h = c.createBiquadFilter(); h.type = "highshelf"; h.frequency.value = 2600; h.gain.value = 5; g.connect(h); h.connect(bus(c)); } else g.connect(bus(c));
       bs.forEach(function(b){ if (!b){ t += b === 0 ? .07 : .22; return; } var s = c.createBufferSource(), v = c.createGain(); s.buffer = b; v.gain.value = b.lift || 1; s.connect(v); v.connect(g); s.start(t); t += b.duration + .02; me.src.push(s); });
       var tm = setTimeout(function(){ ok(fin(true)); }, (t - c.currentTime) * 1000 + 30); me.end = function(){ clearTimeout(tm); ok(fin(false)); };
     });

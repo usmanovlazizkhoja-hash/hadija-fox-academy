@@ -77,8 +77,8 @@ function talk(list, done){
     if (my !== turn){ if (done) done(); return; }
     if (Away.on){ onTalk(false); Away.back(next); return; }
     if (i >= list.length){ onTalk(false); if (done) done(); return; }
-    /* русские записи ещё грузятся: чуть подождём, чтобы голос не менялся посреди игры */
-    if (list[i][0] === "ru" && V && !V.ready("ru") && !waited){ waited = true; var go = function(){ if (go){ go = null; next(); } }; V.load("ru", go); setTimeout(function(){ if (go) go(); }, 2500); return; }
+    /* записи ещё грузятся: чуть подождём, чтобы голос не менялся посреди игры */
+    if (V && V.rec(list[i][0]) && !V.ready(list[i][0]) && !waited){ waited = true; var go = function(){ if (go){ go = null; next(); } }; V.load(list[i][0], go); setTimeout(function(){ if (go) go(); }, 2500); return; }
     /* вышли из приложения посреди фразы: когда вернутся, скажем её ещё раз */
     var x = list[i], n = Away.n, j = i;
     if (ours(x)){ i++; onTalk(x[0] !== "snd" || /^hd/.test(x[1])); (x[0] === "snd" ? V.snd(x[1]) : V.say(x[0], x[1])).then(function(){ if (Away.n !== n) i = j; next(); }); return; }
