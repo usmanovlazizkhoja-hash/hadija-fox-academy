@@ -1,5 +1,5 @@
 1. SCREEN RECORDING
-Recorded on a physical iPhone 18 Pro with iOS 27.2, using build 1.0 (65). It shows launching the app, a typical lesson, the Parents section, account creation, account deletion and sign-in. There is no user-generated content shared between users and no paid content.
+Recorded on a physical iPhone 18 Pro with iOS 27.2, using version 1.0 installed from TestFlight. The recording is attached in Reply to App Review. It shows launching the app, a typical lesson, the Parents section, account creation, account deletion and sign-in. There is no user-generated content shared between users and no paid content.
 
 2. PURPOSE AND AUDIENCE
 Hadija & Fox Academy is an educational app for children from preschool age to grade 8, used together with their parents. Two characters guide the child through short lessons: maths, English, Russian, Uzbek, German, French, Spanish, Portuguese and Arabic, science, geography, history, reading, logic and chess. Families in Central Asia have few learning apps in their own languages. This app offers a menu in 9 languages, including Uzbek, Tajik and Kazakh, and works without ads. Children get short practice with hints and explanations, and parents can see progress.
